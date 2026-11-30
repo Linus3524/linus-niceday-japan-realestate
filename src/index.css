@@ -1456,7 +1456,9 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     gap: 14px;
     overflow: visible;
     padding-bottom: 0;
-    touch-action: pan-y;
+    /* 原本 pan-y 只允許上下捲動，手指放在貼文卡片上就不能雙指縮放、也不能左右移動畫面；
+       manipulation = 上下左右捲動＋雙指縮放（只關掉雙擊放大）。 */
+    touch-action: manipulation;
   }
   .threads-page-mode .threads-slide {
     width: 100%;
