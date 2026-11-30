@@ -6987,3 +6987,13 @@ button.ui-switch-large:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .about-flow *, .about-flow *::before { transition: none; }
 }
+
+/* iPhone／iPad 的 Safari：輸入框字小於 16px 時，點下去會自動放大畫面，而且離開輸入框也不會縮回來
+   （Threads 搜尋、AI 顧問、費用試算、申請表單都中過）。觸控裝置上的輸入框一律至少 16px；電腦版維持原本字級。 */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="color"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
