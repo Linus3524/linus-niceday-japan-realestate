@@ -30,7 +30,7 @@ export interface RadarCriteria {
 export interface RadarResult {
   checkedAt: string;
   complete: boolean;
-  sources: { name: string; status: string; count: number }[];
+  sources: { name: string; status: string; count: number; message?: string }[];
   candidates: {
     name: string;
     address: string;
@@ -40,6 +40,8 @@ export interface RadarResult {
     area?: number;
     layout?: string;
     needsReview: boolean;
+    manager?: string;
+    visa?: { level: "ok" | "ng" | "check"; label: string; reasons: string[] };
   }[];
 }
 
@@ -147,9 +149,25 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
   };
 }
 
+const visaGroups: Record<string, ApplicantProfile["visa"]> = {
+  "日本籍": "japanese", "永住者": "permanent", "技術・人文知識・國際業務": "work", "高度人才": "work",
+  "留學": "student", "留學（日本語學校）": "language_student", "打工度假": "working_holiday",
+  "家族滯在": "family", "經營管理": "business",
+};
+export interface ApplicantProfile {
+  visa: "japanese" | "permanent" | "work" | "student" | "language_student" | "working_holiday" | "family" | "business" | "other";
+  overseas: boolean;
+}
+/** 只給 Mac 簽證大類與是否海外審查，用來對照管理公司條件；不含國籍、姓名等個資。 */
+export function applicantProfile(requirement?: AnyRequirement): ApplicantProfile | undefined {
+  if (!requirement || isBuyRequirement(requirement) || !requirement.visaType) return undefined;
+  return { visa: visaGroups[requirement.visaType] ?? "other", overseas: requirement.residence === "overseas" };
+}
+
 // Only fixed, navigational identifiers and search fields leave the website.
-export function radarWorkerPayload(lead: { id: string; refCode: string; radar?: LeadRadar }) {
+export function radarWorkerPayload(lead: { id: string; refCode: string; radar?: LeadRadar; requirement?: AnyRequirement }) {
   const radar = lead.radar;
   if (!radar || radar.status !== "queued") return null;
-  return { leadId: lead.id, refCode: lead.refCode, revision: radar.revision, criteria: radar.criteria };
+  const applicant = applicantProfile(lead.requirement);
+  return { leadId: lead.id, refCode: lead.refCode, revision: radar.revision, criteria: radar.criteria, ...(applicant ? { applicant } : {}) };
 }

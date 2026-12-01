@@ -15,6 +15,7 @@ import {
 } from "../src/lib/leadStore";
 import findHomeHandler from "../api/find-home";
 import { planLeadRadar } from "../src/lib/findHome/radar";
+import { readRadarResult } from "../src/lib/radarWorkerRequest";
 import { validateBuySubmission } from "../src/lib/findHome/buySchema";
 import leadsHandler from "../api/leads";
 
@@ -78,18 +79,28 @@ await test("房源雷達：收件排隊、只交接搜尋條件、舊結果不�
     assert.equal(job.criteria.maxMonthly, 100000);
     assert.ok(job.criteria.stations.includes("田町"));
     assert.doesNotMatch(JSON.stringify(job), /Kobayashi|小林|台灣|技術/);
+    assert.deepEqual(job.applicant, { visa: "work", overseas: true }, "只送簽證大類與是否海外審查");
 
     const changed = await patchLead(submission.leadId, submission.lead.ver, {
       requirement: { ...checked.value.requirement, rentMaxMan: 12 },
     });
     assert.ok(typeof changed === "object" && changed.radar);
     const complete = mockRes();
-    const result = { complete: true, sources: [{ name: "測試來源", status: "success_zero", count: 0 }], candidates: [] };
+    const result = { complete: true, sources: [{ name: "測試來源", status: "success_zero", count: 0, message: "未查詢：田町（車站搜尋尚未驗證）" }], candidates: [] };
     await leadsHandler({ method: "POST", query, headers, body: { leadId: job.leadId, revision: job.revision, result } }, complete);
     assert.equal(complete.statusCode, 200);
     assert.equal((await getLead(job.leadId))?.radar?.status, "queued");
     await leadsHandler({ method: "POST", query, headers, body: { leadId: job.leadId, revision: changed.radar.revision, result } }, mockRes());
-    assert.equal((await getLead(job.leadId))?.radar?.status, "complete");
+    const saved = (await getLead(job.leadId))?.radar;
+    assert.equal(saved?.status, "complete");
+    assert.equal(saved?.result?.sources[0].message, "未查詢：田町（車站搜尋尚未驗證）");
+    const parsed = readRadarResult({ complete: true, sources: [], candidates: [
+      { name: "A", manager: "株式会社OneLife", visa: { level: "ok", label: "工作簽證・海外審查可", reasons: ["ITANDI業務專用清單"] } },
+      { name: "B", visa: { level: "hacked", label: "x" } },
+    ] });
+    assert.equal(parsed?.candidates[0].visa?.level, "ok");
+    assert.equal(parsed?.candidates[0].manager, "株式会社OneLife");
+    assert.equal(parsed?.candidates[1].visa, undefined, "未知等級不接受");
   } finally {
     if (originalKey === undefined) delete process.env.LINUS_RADAR_WORKER_KEY;
     else process.env.LINUS_RADAR_WORKER_KEY = originalKey;
