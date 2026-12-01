@@ -67,6 +67,34 @@ const requiredLabels: Record<string, string> = {
 const kinds: Record<string, string> = { condo: "中古マンション", house: "一戸建て", land: "土地" };
 const wards = /^(千代田|中央|港|新宿|文京|台東|墨田|江東|品川|目黒|大田|世田谷|渋谷|中野|杉並|豊島|北|荒川|板橋|練馬|足立|葛飾|江戸川)区$/;
 
+/** 客人常寫「池袋車站或鄰近區域」「東京中央區為主」「千代田區 中央區」：先切開再去掉填充字。 */
+export function areaFragments(text: string) {
+  return text
+    .normalize("NFKC")
+    .split(/[、,，。；;／/\n\s]+|或者?|以及|及/)
+    .map((x) => x.trim())
+    .filter(Boolean);
+}
+const FILLER = /(?:為主|为主|為佳|尤佳|優先|优先|也可以|也可|皆可|都可以|都可|附近[區区]?|周邊|周边|周辺|[鄰隣邻]近(?:[區区]域)?|近[鄰隣]|一[帶帯带]|[區区]域|[地][區区]|左右|沿線|沿线|等)$/;
+function stripFiller(text: string) {
+  let place = text.trim();
+  for (let i = 0; i < 5 && FILLER.test(place); i++) place = place.replace(FILLER, "").trim();
+  return place;
+}
+export function cleanPlace(raw: string) {
+  let place = stripFiller(toJapanesePlaceName(stripFiller(raw.normalize("NFKC"))));
+  if (/^(?:東京)?(?:市区|市區|23区|23區)$/.test(place)) return "東京23区";
+  // 「東京中央区」→「中央区」；「東京都」本身保留
+  if (/^東京都?.+[区市]$/.test(place) && !/^東京都$/.test(place)) place = place.replace(/^東京都?/, "");
+  // 「池袋車站」「中央林間站」→ 站名
+  place = place.replace(/(?:車站|捷運站|地鐵站|車駅|駅|站)$/, "").trim();
+  return place;
+}
+const BARE_PREFS = new Map([
+  ["東京", "東京都"], ["神奈川", "神奈川県"], ["埼玉", "埼玉県"], ["千葉", "千葉県"],
+  ["大阪", "大阪府"], ["京都", "京都府"], ["福岡", "福岡県"], ["愛知", "愛知県"], ["兵庫", "兵庫県"],
+]);
+
 export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, force = false, at = new Date()): LeadRadar {
   const buy = isBuyRequirement(requirement);
   const regions = new Set<string>();
@@ -74,13 +102,16 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
   const stations = new Set<string>();
   const review: string[] = [];
   const unresolved: string[] = [];
-  for (const raw of requirement.areas.split(/[、,，。；;／/\n]+|\s+或\s+/).map(x => x.trim()).filter(Boolean)) {
-    const place = toJapanesePlaceName(raw.normalize("NFKC")).replace(/(?:沿線|附近|周辺|周邊|皆可|都可以)$/, "").trim();
+  for (const raw of areaFragments(requirement.areas)) {
+    const place = cleanPlace(raw);
+    if (!place) continue; // 只有「附近也可以」「皆可」之類的填充字，不算地點
     const pref = normalizeRentPrefecture(place);
     const station = toJapaneseStationName(place);
     if (/^(?:東京23区|東京市部)$/.test(place)) regions.add(place);
     else if (pref && /[都道府県]$/.test(place)) regions.add(pref);
+    else if (BARE_PREFS.has(place)) regions.add(BARE_PREFS.get(place)!);
     else if (wards.test(place)) regions.add("東京都" + place);
+    else if (wards.test(place + "区")) regions.add("東京都" + place + "区");
     else if (/^(?:東京都|北海道|.{2,4}[県府])[^\s\d]{1,16}[区市町村]$/.test(place)) regions.add(place);
     else if (/^(?:横浜|川崎)市$/.test(place)) regions.add("神奈川県" + place);
     else if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9・]{1,24}線$/u.test(place)) routes.add(place);

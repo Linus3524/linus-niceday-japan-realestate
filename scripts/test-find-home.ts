@@ -146,6 +146,23 @@ await test("房源雷達：部分地點可辨識就先查已辨識範圍，全�
   assert.equal(same, partial, "同條件重送不重排新一輪");
 });
 
+await test("房源雷達：客人常見寫法（站名加填充字、空白分隔、省略區／都）可辨識，真的查不了的保留待補", () => {
+  const rent = validateSubmission(validInput()).value!.requirement;
+  const plan = (areas: string) => planLeadRadar({ ...rent, areas });
+  const where = (areas: string) => { const r = plan(areas); return [...r.criteria.regions, ...r.criteria.stations, ...r.criteria.routes]; };
+  assert.deepEqual(where("池袋車站或鄰近區域"), ["池袋"]);
+  assert.equal(plan("池袋車站或鄰近區域").unresolved, undefined, "填充字不算未辨識");
+  assert.deepEqual(where("千代田區 中央區 港區"), ["東京都千代田区", "東京都中央区", "東京都港区"]);
+  assert.deepEqual(where("東京中央區為主，附近區也可以"), ["東京都中央区"]);
+  assert.deepEqual(where("中野、練馬、豐島"), ["東京都中野区", "東京都練馬区", "東京都豊島区"]);
+  assert.deepEqual(where("東京 神奈川 埼玉 千葉皆可"), ["東京都", "神奈川県", "埼玉県", "千葉県"]);
+  assert.deepEqual(where("京濱東北線"), ["京浜東北線"]);
+  assert.deepEqual(where("中央林間站"), ["中央林間"]);
+  assert.deepEqual(where("東京市區或近郊離車站10分內距離皆可"), ["東京23区"]);
+  assert.equal(plan("車程40分鐘內").status, "review");
+  assert.equal(plan("有車可達五反田").status, "review", "通勤描述不能被猜成車站");
+});
+
 console.log("find-home schema");
 
 await test("合格的問卷通過驗證，未知選項與不在已選條件中的 top3 被剔除", () => {
