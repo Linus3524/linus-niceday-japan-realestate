@@ -47,6 +47,54 @@ function mockRes() {
   return res;
 }
 
+await test("房源雷達：收件排隊、只交接搜尋條件、舊結果不可覆蓋修改後條件", async () => {
+  setLeadBackendForTests(new MemoryBackend());
+  const originalKey = process.env.LINUS_RADAR_WORKER_KEY;
+  const workerKey = "test-only-radar-worker-key-000000000";
+  process.env.LINUS_RADAR_WORKER_KEY = workerKey;
+  try {
+    const form = validInput();
+    form.requirement.areas = "目黑區、田町駅";
+    const checked = validateSubmission(form);
+    assert.ok(checked.value);
+    const meta = { source: "direct" as const, idempotencyKey: "radar-test-one-request" };
+    const submission = await submitLead(checked.value, meta);
+    const duplicate = await submitLead(checked.value, meta);
+    assert.equal(duplicate.lead.radar?.revision, submission.lead.radar?.revision);
+    const query = { task: "radar-worker" };
+    const unauth = mockRes();
+    await leadsHandler({ method: "GET", query, headers: {} }, unauth);
+    assert.equal(unauth.statusCode, 401);
+
+    const headers = { authorization: "Bearer " + workerKey };
+    const queue = mockRes();
+    await leadsHandler({ method: "GET", query, headers }, queue);
+    assert.equal(queue.statusCode, 200);
+    assert.equal(queue.body.jobs.length, 1);
+    const job = queue.body.jobs[0];
+    assert.equal(job.criteria.mode, "rent");
+    assert.equal(job.criteria.maxMonthly, 100000);
+    assert.ok(job.criteria.stations.includes("田町"));
+    assert.doesNotMatch(JSON.stringify(job), /Kobayashi|小林|台灣|技術/);
+
+    const changed = await patchLead(submission.leadId, submission.lead.ver, {
+      requirement: { ...checked.value.requirement, rentMaxMan: 12 },
+    });
+    assert.ok(typeof changed === "object" && changed.radar);
+    const complete = mockRes();
+    const result = { complete: true, sources: [{ name: "測試來源", status: "success_zero", count: 0 }], candidates: [] };
+    await leadsHandler({ method: "POST", query, headers, body: { leadId: job.leadId, revision: job.revision, result } }, complete);
+    assert.equal(complete.statusCode, 200);
+    assert.equal((await getLead(job.leadId))?.radar?.status, "queued");
+    await leadsHandler({ method: "POST", query, headers, body: { leadId: job.leadId, revision: changed.radar.revision, result } }, mockRes());
+    assert.equal((await getLead(job.leadId))?.radar?.status, "complete");
+  } finally {
+    if (originalKey === undefined) delete process.env.LINUS_RADAR_WORKER_KEY;
+    else process.env.LINUS_RADAR_WORKER_KEY = originalKey;
+    setLeadBackendForTests(null);
+  }
+});
+
 console.log("find-home schema");
 
 await test("合格的問卷通過驗證，未知選項與不在已選條件中的 top3 被剔除", () => {

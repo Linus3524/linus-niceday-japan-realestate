@@ -13,6 +13,8 @@ import {
   removeContact, setNotifyStatus, tryAcquirePurgeLock, type AdminPatch,
 } from "../src/lib/leadStore.js";
 import { leadNotifyConfigured, sendLeadEmail } from "../src/lib/leadNotify.js";
+import { pendingLeadRadar, queueLeadRadar, radarWorkerOnline, saveLeadRadarResult } from "../src/lib/leadStore.js";
+import { readRadarResult } from "../src/lib/radarWorkerRequest.js";
 
 /**
  * 後台：客戶需求（需要 LEADS_ADMIN_TOKEN，放 x-admin-token 標頭）。
@@ -132,6 +134,27 @@ export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("X-Robots-Tag", "noindex");
 
+  if (req.query?.task === "radar-worker") {
+    const secret = process.env.LINUS_RADAR_WORKER_KEY;
+    if (!secret || secret.length < 32 || !safeEqual(String(req.headers?.authorization || ""), `Bearer ${secret}`)) {
+      return res.status(401).json({ error: "Unauthorized." });
+    }
+    if (!leadStoreConfigured()) return res.status(503).json({ error: "Lead storage is not configured." });
+    try {
+      if (req.method === "GET") return res.json({ jobs: await pendingLeadRadar() });
+      if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed." });
+      const body = parseBody(req.body);
+      const result = readRadarResult(body?.result);
+      if (!isValidLeadId(body?.leadId) || typeof body?.revision !== "string" || !/^[a-f0-9-]{36}$/.test(body.revision) || !result) {
+        return res.status(400).json({ error: "Invalid radar result." });
+      }
+      if (!await saveLeadRadarResult(body.leadId, body.revision, result)) return res.status(409).json({ error: "Retry." });
+      return res.json({ ok: true });
+    } catch {
+      return res.status(503).json({ error: "Radar storage unavailable." });
+    }
+  }
+
   // 每日排程：只做「刪除過期聯絡方式」，用 Vercel 的 CRON_SECRET 驗證。
   if (req.method === "GET" && req.query?.task === "purge") {
     // 有設 CRON_SECRET 就驗證；沒設時只接受 Vercel Cron 的請求，並且每小時最多跑一次。
@@ -168,7 +191,7 @@ export default async function handler(req: any, res: any) {
       const id = typeof req.query?.id === "string" ? req.query.id : "";
       if (id) {
         const lead = await getLead(id);
-        return lead ? res.json({ lead }) : res.status(404).json({ error: "找不到這筆資料。" });
+        return lead ? res.json({ lead, radarOnline: await radarWorkerOnline() }) : res.status(404).json({ error: "找不到這筆資料。" });
       }
       const summaries = await listLeads();
       if (req.query?.export === "csv") {
@@ -199,6 +222,12 @@ export default async function handler(req: any, res: any) {
 
     if (req.method === "POST") {
       switch (body.action) {
+        case "queue-radar": {
+          const lead = await queueLeadRadar(id);
+          if (lead === "not-found") return res.status(404).json({ error: "找不到這筆資料。" });
+          if (lead === "conflict") return res.status(409).json({ error: "需求剛更新，請重試。" });
+          return res.json({ lead, radarOnline: await radarWorkerOnline() });
+        }
         case "remove-contact": {
           const ver = Number(body.ver);
           const result = await removeContact(id, "contacted", Number.isInteger(ver) ? ver : null);

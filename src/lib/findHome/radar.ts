@@ -1,0 +1,146 @@
+import { isBuyRequirement, BUY_MUST_HAVE_OPTIONS, type AnyRequirement } from "./buySchema.js";
+import { MUST_HAVE_LABEL_OPTIONS } from "./schema.js";
+import { toJapanesePlaceName, toJapaneseStationName } from "../transit.js";
+import { isGraphStation } from "../localTransitRoute.js";
+import { normalizeRentPrefecture } from "../rentLocations.js";
+
+export interface RadarCriteria {
+  mode: "sale" | "rent";
+  kinds: string[];
+  regions: string[];
+  routes: string[];
+  stations: string[];
+  layouts: string[];
+  required: string[];
+  preferences: string[];
+  maxPrice: number;
+  maxMonthly?: number;
+  minArea?: number;
+  minFloor?: number;
+  maxWalk?: number;
+  maxAge?: number;
+  minRooms?: number;
+  maxDepositMonths?: number;
+  maxKeyMonths?: number;
+  ownershipOnly?: boolean;
+  moveInBy?: string;
+  commuteTo?: string;
+}
+
+export interface RadarResult {
+  checkedAt: string;
+  complete: boolean;
+  sources: { name: string; status: string; count: number }[];
+  candidates: {
+    name: string;
+    address: string;
+    source: string;
+    status: string;
+    price?: number;
+    area?: number;
+    layout?: string;
+    needsReview: boolean;
+  }[];
+}
+
+export interface LeadRadar {
+  revision: string;
+  criteria: RadarCriteria;
+  fingerprint: string;
+  status: "queued" | "review" | "complete" | "partial" | "failed";
+  updatedAt: string;
+  review: string[];
+  result?: RadarResult;
+}
+
+const requiredLabels: Record<string, string> = {
+  pets: "ペット可", balcony: "陽台", autolock: "オートロック", elevator: "電梯",
+  washbasin: "独立洗面台", bidet: "温水洗浄便座", "separate-bath": "バス・トイレ別",
+  furnished: "家具家電付き", "free-internet": "インターネット無料", "two-burner": "コンロ二口以上",
+  "city-gas": "都市ガス", "indoor-washer": "室内洗濯機置場", "south-facing": "南向き",
+  parking: "駐車場", renovated: "特色翻新",
+};
+const kinds: Record<string, string> = { condo: "中古マンション", house: "一戸建て", land: "土地" };
+const wards = /^(千代田|中央|港|新宿|文京|台東|墨田|江東|品川|目黒|大田|世田谷|渋谷|中野|杉並|豊島|北|荒川|板橋|練馬|足立|葛飾|江戸川)区$/;
+
+export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, force = false, at = new Date()): LeadRadar {
+  const buy = isBuyRequirement(requirement);
+  const regions = new Set<string>();
+  const routes = new Set<string>();
+  const stations = new Set<string>();
+  const review: string[] = [];
+  let unresolved = false;
+  for (const raw of requirement.areas.split(/[、,，。；;／/\n]+|\s+或\s+/).map(x => x.trim()).filter(Boolean)) {
+    const place = toJapanesePlaceName(raw.normalize("NFKC")).replace(/(?:沿線|附近|周辺|周邊|皆可|都可以)$/, "").trim();
+    const pref = normalizeRentPrefecture(place);
+    const station = toJapaneseStationName(place);
+    if (/^(?:東京23区|東京市部)$/.test(place)) regions.add(place);
+    else if (pref && /[都道府県]$/.test(place)) regions.add(pref);
+    else if (wards.test(place)) regions.add("東京都" + place);
+    else if (/^(?:東京都|北海道|.{2,4}[県府])[^\s\d]{1,16}[区市町村]$/.test(place)) regions.add(place);
+    else if (/^(?:横浜|川崎)市$/.test(place)) regions.add("神奈川県" + place);
+    else if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9・]{1,24}線$/u.test(place)) routes.add(place);
+    else if (isGraphStation(station)) stations.add(station);
+    else unresolved = true;
+  }
+  if (unresolved) review.push("部分希望地點無法辨識。請填正式市區、路線或車站名稱。");
+  if (!regions.size && !routes.size && !stations.size) review.push("請補上可查詢的地點。");
+
+  const criteria: RadarCriteria = {
+    mode: buy ? "sale" : "rent",
+    kinds: buy ? requirement.propertyTypes.flatMap(kind => kinds[kind] ? [kinds[kind]] : []) : [],
+    regions: [...regions], routes: [...routes], stations: [...stations],
+    layouts: requirement.layouts.flatMap(layout => layout === "2K+" ? ["2K", "2DK"] : layout.endsWith("+") ? [] : [layout]),
+    required: [], preferences: [],
+    maxPrice: Math.round((buy ? requirement.budgetMaxMan : requirement.rentMaxMan) * 10000),
+    minArea: requirement.minAreaSqm || undefined,
+    maxWalk: requirement.walkMaxMin || undefined,
+    maxAge: requirement.ageMaxYears || undefined,
+  };
+  if (requirement.layouts.some(layout => layout.endsWith("LDK+"))) {
+    review.push("「以上」格局需要核對，搜尋會保留可能的格局。");
+    criteria.layouts = [];
+  }
+  if (requirement.structure && requirement.structure !== "any") review.push("建築結構需核對。");
+
+  const labels = buy ? BUY_MUST_HAVE_OPTIONS : MUST_HAVE_LABEL_OPTIONS;
+  for (const item of requirement.mustHaves) {
+    if (item === "second-floor") criteria.minFloor = 2;
+    else if (item === "near-station") criteria.maxWalk = Math.min(criteria.maxWalk ?? 10, 10);
+    else if (item === "newer-building") criteria.maxAge = Math.min(criteria.maxAge ?? 20, 20);
+    else if (item === "freehold") criteria.ownershipOnly = true;
+    else if (item === "no-key-money") criteria.maxKeyMonths = 0;
+    else if (item === "no-deposit") criteria.maxDepositMonths = 0;
+    else if (requiredLabels[item]) criteria.required.push(requiredLabels[item]);
+    else review.push(`${labels.find(option => option.id === item)?.label ?? "特殊條件"}需核對。`);
+  }
+  if (buy) {
+    criteria.minFloor = requirement.floorMin || undefined;
+    if (requirement.budgetScope !== "property") review.push("購屋費用另行計算，須核對總預算。");
+    if (requirement.propertyTypes.includes("building")) {
+      criteria.kinds = [];
+      review.push("整棟物件的種類需人工核對。");
+    }
+  } else {
+    criteria.maxMonthly = criteria.maxPrice;
+    if (requirement.moveIn === "date") criteria.moveInBy = requirement.moveInDate;
+    if (requirement.commuteTarget?.trim()) review.push("通勤目的地留在官網，可用物件健檢查路線。");
+    if (requirement.initialCostMaxMan) review.push("初期費用上限需依實際費目核對。");
+    if (requirement.occupants > 1) review.push("入住人數與契約條件需核對。");
+  }
+  const fingerprint = JSON.stringify([criteria, review]);
+  if (!force && old?.fingerprint === fingerprint) return old;
+  return {
+    revision: globalThis.crypto.randomUUID(),
+    criteria, fingerprint, review,
+    status: unresolved || !(regions.size || routes.size || stations.size) ? "review" : "queued",
+    updatedAt: at.toISOString(),
+  };
+}
+
+// Only fixed, navigational identifiers and search fields leave the website.
+export function radarWorkerPayload(lead: { id: string; refCode: string; radar?: LeadRadar }) {
+  const radar = lead.radar;
+  if (!radar || radar.status !== "queued") return null;
+  return { leadId: lead.id, refCode: lead.refCode, revision: radar.revision, criteria: radar.criteria };
+}

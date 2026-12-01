@@ -1,5 +1,6 @@
 import { isBuyRequirement, BUY_LAYOUT_OPTIONS, BUY_ON_MATCH_OPTIONS, BUY_TIMING_OPTIONS, type AnyRequirement } from "./buySchema.js";
 import { BUY_REQUIREMENT_FIELDS, computeBuyDimensions } from "./buyLead.js";
+import type { LeadRadar } from "./radar.js";
 import {
   ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, STRUCTURE_OPTIONS,
   OTHER_AGENTS_OPTIONS, REASON_OPTIONS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, labelsOf,
@@ -100,6 +101,7 @@ export interface Lead {
   };
   dims: Dimensions;
   notify: { status: "pending" | "sent" | "failed" | "skipped"; at?: string; error?: string };
+  radar?: LeadRadar;
   revisions: Revision[];
   events: ContactEvent[];
   consents: ConsentRecord[];
@@ -123,6 +125,7 @@ export interface LeadSummary {
   tags: LeadTag[];
   dims: Pick<Dimensions, "urgency" | "readiness" | "flexibility">;
   notifyStatus: Lead["notify"]["status"];
+  radarStatus?: LeadRadar["status"];
   moveIn: string;
   residence: Requirement["residence"];
   entryDate?: string;
@@ -203,6 +206,7 @@ export function toSummary(lead: Lead): LeadSummary {
     tags: lead.admin.tags,
     dims: effectiveDims(lead),
     notifyStatus: lead.notify.status,
+    radarStatus: lead.radar?.status,
     dealType: isBuyRequirement(req) ? "buy" : "rent",
     budgetMaxMan: isBuyRequirement(req) ? req.budgetMaxMan : req.rentMaxMan,
     moveIn: isBuyRequirement(req) ? (req.purchaseTiming === "date" ? req.purchaseDate || "—" : labelOf(BUY_TIMING_OPTIONS, req.purchaseTiming))

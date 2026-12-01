@@ -6,6 +6,7 @@ import {
   type ContactEvent, type Feasibility, type Lead, type LeadStatus, type LeadSummary, type LeadTag, type Level,
 } from "./findHome/lead.js";
 import { PRIVACY_POLICY_VERSION, type Decision, type LeadSource } from "./findHome/schema.js";
+import { planLeadRadar, radarWorkerPayload, type RadarResult } from "./findHome/radar.js";
 
 /**
  * 客戶需求（找房問卷）的儲存。
@@ -41,7 +42,7 @@ export interface LeadBackend {
   set(key: string, value: unknown, opts?: { nx?: boolean; ex?: number }): Promise<boolean>;
   del(...keys: string[]): Promise<void>;
   zadd(key: string, score: number, member: string): Promise<void>;
-  zrevrange(key: string, count: number): Promise<string[]>;
+  zrevrange(key: string, count: number, offset?: number): Promise<string[]>;
   zrem(key: string, member: string): Promise<void>;
   mget<T>(keys: string[]): Promise<(T | null)[]>;
   /** 版本相符才寫入（Lua 腳本，原子操作）。 */
@@ -59,7 +60,7 @@ class RedisBackend implements LeadBackend {
   }
   async del(...keys: string[]) { if (keys.length) await this.redis.del(...keys); }
   async zadd(key: string, score: number, member: string) { await this.redis.zadd(key, { score, member }); }
-  async zrevrange(key: string, count: number) { return (await this.redis.zrange<string[]>(key, 0, count - 1, { rev: true })).map(String); }
+  async zrevrange(key: string, count: number, offset = 0) { return (await this.redis.zrange<string[]>(key, offset, offset + count - 1, { rev: true })).map(String); }
   async zrem(key: string, member: string) { await this.redis.zrem(key, member); }
   async mget<T>(keys: string[]) { return keys.length ? ((await this.redis.mget<T[]>(...keys)) as (T | null)[]) : []; }
   async casWrite(docKey: string, verKey: string, expectedVer: number, doc: unknown, newVer: number) {
@@ -95,8 +96,8 @@ export class MemoryBackend implements LeadBackend {
     if (!this.zsets.has(key)) this.zsets.set(key, new Map());
     this.zsets.get(key)!.set(member, score);
   }
-  async zrevrange(key: string, count: number) {
-    return [...(this.zsets.get(key) ?? new Map()).entries()].sort((a, b) => b[1] - a[1]).slice(0, count).map(([member]) => member);
+  async zrevrange(key: string, count: number, offset = 0) {
+    return [...(this.zsets.get(key) ?? new Map()).entries()].sort((a, b) => b[1] - a[1]).slice(offset, offset + count).map(([member]) => member);
   }
   async zrem(key: string, member: string) { this.zsets.get(key)?.delete(member); }
   async mget<T>(keys: string[]) { return Promise.all(keys.map(key => this.get<T>(key))); }
@@ -215,6 +216,7 @@ export async function submitLead(
     admin: { status: "new", feasibility: "unknown", tags: [], notes: "" },
     dims: computeDimensions(input.requirement, input.decision, now),
     notify: { status: "pending" },
+    radar: planLeadRadar(input.requirement, undefined, false, now),
     revisions: [],
     events: [],
     consents: [{ at, policyVersion: PRIVACY_POLICY_VERSION, privacyAck: true, channel: "form" }],
@@ -235,6 +237,7 @@ async function mergeResubmission(id: string, input: AnyFindHomeSubmission, now: 
     const changes = diffRequirement(lead.requirement, input.requirement, lead.decision, input.decision);
     const at = nowIso(now);
     lead.requirement = input.requirement;
+    lead.radar = planLeadRadar(input.requirement, lead.radar, false, now);
     lead.decision = input.decision;
     lead.nickname = input.nickname;
     lead.contactTimes = input.contactTimes;
@@ -294,6 +297,52 @@ export async function listLeads(now = new Date()): Promise<LeadSummary[]> {
   const ids = await db.zrevrange(INDEX, MAX_LIST);
   const docs = await db.mget<Lead>(ids.map(id => `${DOC}${id}`));
   return docs.filter((doc): doc is Lead => Boolean(doc)).map(toSummary);
+}
+
+export async function radarWorkerOnline(now = Date.now()) {
+  const seen = await store().get<number>("lead:radar-worker-seen");
+  return seen !== null && now - seen < 5 * 60_000;
+}
+
+function radarActive(lead: Lead) {
+  return !["paused", "won", "closed", "unreachable"].includes(lead.admin.status);
+}
+
+export async function pendingLeadRadar() {
+  const db = store();
+  await db.set("lead:radar-worker-seen", Date.now(), { ex: 600 });
+  const batchSize = 100;
+  const pending: NonNullable<ReturnType<typeof radarWorkerPayload>>[] = [];
+  for (let offset = 0; ; offset += batchSize) {
+    const ids = await db.zrevrange(INDEX, batchSize, offset);
+    const leads = await db.mget<Lead>(ids.map(id => DOC + id));
+    for (const lead of leads) {
+      if (!lead || !radarActive(lead)) continue;
+      const job = radarWorkerPayload(lead);
+      if (job) pending.push(job);
+    }
+    if (pending.length >= 10 || ids.length < batchSize) return pending.slice(0, 10);
+  }
+}
+
+export async function saveLeadRadarResult(id: string, revision: string, result: RadarResult) {
+  const lead = await updateLeadChecked(id, null, draft => {
+    if (draft.radar?.revision !== revision || draft.radar.status !== "queued" || !radarActive(draft)) return null;
+    const succeeded = result.sources.some(source => ["success", "success_zero"].includes(source.status));
+    draft.radar.result = result;
+    draft.radar.status = result.complete && succeeded ? "complete" : succeeded ? "partial" : "failed";
+    draft.radar.updatedAt = result.checkedAt;
+    return draft;
+  });
+  return lead !== "conflict";
+}
+
+export function queueLeadRadar(id: string) {
+  return updateLeadChecked(id, null, lead => {
+    if (!radarActive(lead)) return null;
+    lead.radar = planLeadRadar(lead.requirement, lead.radar, true);
+    return lead;
+  });
 }
 
 /** 刪除聯絡方式（「已聯絡上」或送出滿 30 天）。稱呼與需求保留。 */
@@ -381,6 +430,7 @@ export async function patchLead(id: string, expectedVer: number, patch: AdminPat
       const changes = diffRequirement(lead.requirement, requirement, lead.decision, decision);
       if (changes.length) lead.revisions.unshift({ at, by: "admin", changes });
       lead.requirement = requirement;
+      if (patch.requirement) lead.radar = planLeadRadar(requirement, lead.radar, false, now);
       lead.decision = decision;
       lead.dims = computeDimensions(requirement, decision, now);
     }
