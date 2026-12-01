@@ -371,7 +371,8 @@ function LeadDetail({ id, api, onBack }: { id: string; api: Api; onBack: () => v
 
       <LeadRadarPanel radar={lead.radar} online={radarOnline} busy={busy} stopped={["paused", "won", "closed", "unreachable"].includes(lead.admin.status)}
         onQueue={() => void post({ action: "queue-radar" })}
-        onRefresh={() => void load()} />
+        onRefresh={() => void load()}
+        onEditArea={() => setEditing(true)} />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="space-y-4">

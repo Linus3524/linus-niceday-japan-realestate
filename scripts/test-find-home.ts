@@ -14,6 +14,8 @@ import {
   MemoryBackend, deleteLead, getLead, listLeads, patchLead, purgeExpiredContacts, removeContact, setLeadBackendForTests, submitLead,
 } from "../src/lib/leadStore";
 import findHomeHandler from "../api/find-home";
+import { planLeadRadar } from "../src/lib/findHome/radar";
+import { validateBuySubmission } from "../src/lib/findHome/buySchema";
 import leadsHandler from "../api/leads";
 
 let passed = 0;
@@ -93,6 +95,44 @@ await test("房源雷達：收件排隊、只交接搜尋條件、舊結果不�
     else process.env.LINUS_RADAR_WORKER_KEY = originalKey;
     setLeadBackendForTests(null);
   }
+});
+
+await test("房源雷達：部分地點可辨識就先查已辨識範圍，全未知才待補", async () => {
+  const rent = validateSubmission(validInput()).value!.requirement;
+  const partial = planLeadRadar({ ...rent, areas: "目黑區、公司附近" });
+  assert.equal(partial.status, "queued");
+  assert.deepEqual(partial.criteria.regions, ["東京都目黒区"]);
+  assert.deepEqual(partial.unresolved, ["公司附近"]);
+  assert.ok(partial.review.some(note => note.includes("本輪先查已辨識範圍") && note.includes("公司附近") && note.includes("不代表完整需求")));
+  assert.equal(partial.criteria.maxMonthly, 100000, "租房以含管理費月額上限換算万円");
+  assert.doesNotMatch(JSON.stringify(partial.criteria), /公司/, "未辨識片段不能被當成搜尋範圍送到 Mac");
+
+  const station = planLeadRadar({ ...rent, areas: "田町駅附近" });
+  assert.deepEqual([station.criteria.stations, station.criteria.regions], [["田町"], []], "車站不能默默變成整個行政區");
+
+  const unknown = planLeadRadar({ ...rent, areas: "公司附近、安靜一點" });
+  assert.equal(unknown.status, "review");
+  assert.deepEqual(unknown.unresolved, ["公司附近", "安靜一點"]);
+  assert.deepEqual([unknown.criteria.regions, unknown.criteria.routes, unknown.criteria.stations], [[], [], []], "全未知不可只用租金做大範圍掃描");
+
+  assert.equal(planLeadRadar({ ...rent, rentMaxMan: 0 }).status, "review", "沒有有效預算不排隊");
+  assert.equal(planLeadRadar({ ...rent, areas: "目黑區" }).unresolved, undefined);
+
+  const buy = validateBuySubmission({
+    dealType: "buy", nickname: "測試", contact: { channel: "line", value: "radar_buy" }, contactTimes: [], privacyAck: true,
+    requirement: { kind: "buy", gender: "female", ageRange: "30s", residence: "japan", nationality: "台灣", visaType: "other", visaTypeOther: "x",
+      funding: "cash", viewing: "in-person", purchaseTiming: "6m", budgetIdealMan: "3000", budgetMaxMan: "5000", budgetScope: "property",
+      purpose: "own", propertyTypes: ["condo"], areas: "中野、老家旁邊", layouts: ["2LDK"], mustHaves: [], adjustable: [] },
+    decision: { onMatch: "view-first", note: "", applicationRoutes: [] },
+  }).value!.requirement;
+  const sale = planLeadRadar(buy);
+  assert.equal(sale.status, "queued");
+  assert.equal(sale.criteria.mode, "sale");
+  assert.equal(sale.criteria.maxPrice, 50000000, "買房 5000 万円換算");
+  assert.deepEqual(sale.unresolved, ["老家旁邊"]);
+
+  const same = planLeadRadar({ ...rent, areas: "目黑區、公司附近" }, partial);
+  assert.equal(same, partial, "同條件重送不重排新一輪");
 });
 
 console.log("find-home schema");

@@ -10,19 +10,23 @@ const SOURCE_LABEL: Record<string, string> = {
 };
 const yen = (value?: number) => value === undefined ? "待確認" : "¥" + value.toLocaleString("ja-JP");
 
-export function LeadRadarPanel({ radar, online, busy, stopped, onQueue, onRefresh }: {
+export function LeadRadarPanel({ radar, online, busy, stopped, onQueue, onRefresh, onEditArea }: {
   radar?: LeadRadar;
   online: boolean;
   busy: boolean;
   stopped: boolean;
   onQueue: () => void;
   onRefresh: () => void;
+  onEditArea?: () => void;
 }) {
+  const unresolved = radar?.unresolved ?? [];
+  const partialScope = unresolved.length > 0;
   const criteria = radar?.criteria;
   const result = radar?.result;
   const facts = criteria ? [
     [criteria.mode === "rent" ? "每月含管理費上限" : "搜尋價格上限", yen(criteria.maxMonthly ?? criteria.maxPrice)],
     ["地區／車站／路線", [...criteria.regions, ...criteria.stations, ...criteria.routes].join("、") || "待補"],
+    ...(partialScope ? [["未納入搜尋", unresolved.join("、")]] : []),
     ["物件種類", criteria.kinds.join("、") || "不限"],
     ["格局", criteria.layouts.join("、") || "依問卷核對"],
     ["面積", criteria.minArea ? criteria.minArea + " ㎡起" : "不限"],
@@ -54,6 +58,9 @@ export function LeadRadarPanel({ radar, online, busy, stopped, onQueue, onRefres
       {!!radar?.review.length && <ul className="list-disc space-y-1 bg-[#FAFCFB] p-3 pl-7 text-xs text-[#3F5147]">
         {radar.review.map(note => <li key={note}>{note}</li>)}
       </ul>}
+      {(partialScope || radar?.status === "review") && onEditArea && <button type="button" onClick={onEditArea} className="text-xs font-bold text-[#007755] hover:underline">
+        修改需求的地區或預算
+      </button>}
 
       {result && <>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -76,7 +83,7 @@ export function LeadRadarPanel({ radar, online, busy, stopped, onQueue, onRefres
               <p className="text-xs text-[#3F5147]">{row.status}{row.needsReview ? "・條件待核對" : ""}</p>
             </div>
           </li>)}
-        </ul> : <p className="text-sm text-[#66736C]">{result.complete ? "已查完本輪來源，沒有符合條件的候選。" : "本輪沒有可顯示的候選。請查看下方的來源狀態。"}</p>}
+        </ul> : <p className="text-sm text-[#66736C]">{result.complete ? (partialScope ? "已查完本輪已辨識範圍，沒有符合條件的候選；未辨識的地點沒有查。" : "已查完本輪來源，沒有符合條件的候選。") : "本輪沒有可顯示的候選。請查看下方的來源狀態。"}</p>}
         <details className="border-t border-[#DDE3DF] pt-3">
           <summary className="cursor-pointer text-sm font-bold">搜尋來源（{result.sources.length}）</summary>
           {result.sources.length ? <ul className="mt-2 divide-y divide-[#DDE3DF]">

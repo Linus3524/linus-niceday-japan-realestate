@@ -50,6 +50,8 @@ export interface LeadRadar {
   status: "queued" | "review" | "complete" | "partial" | "failed";
   updatedAt: string;
   review: string[];
+  /** 問卷裡這輪沒辨識出來、沒有拿去搜尋的地點片段。有值代表結果只涵蓋已辨識範圍。 */
+  unresolved?: string[];
   result?: RadarResult;
 }
 
@@ -69,7 +71,7 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
   const routes = new Set<string>();
   const stations = new Set<string>();
   const review: string[] = [];
-  let unresolved = false;
+  const unresolved: string[] = [];
   for (const raw of requirement.areas.split(/[、,，。；;／/\n]+|\s+或\s+/).map(x => x.trim()).filter(Boolean)) {
     const place = toJapanesePlaceName(raw.normalize("NFKC")).replace(/(?:沿線|附近|周辺|周邊|皆可|都可以)$/, "").trim();
     const pref = normalizeRentPrefecture(place);
@@ -81,10 +83,14 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
     else if (/^(?:横浜|川崎)市$/.test(place)) regions.add("神奈川県" + place);
     else if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9・]{1,24}線$/u.test(place)) routes.add(place);
     else if (isGraphStation(station)) stations.add(station);
-    else unresolved = true;
+    else if (!unresolved.includes(raw)) unresolved.push(raw);
   }
-  if (unresolved) review.push("部分希望地點無法辨識。請填正式市區、路線或車站名稱。");
-  if (!regions.size && !routes.size && !stations.size) review.push("請補上可查詢的地點。");
+  const located = regions.size + routes.size + stations.size > 0;
+  const quoted = unresolved.map(x => `「${x}」`).join("、");
+  if (!located) review.push(unresolved.length
+    ? `希望地點${quoted}無法辨識，請改成正式市區、路線或車站名稱後再搜尋。`
+    : "請補上可查詢的地點。");
+  else if (unresolved.length) review.push(`本輪先查已辨識範圍；${quoted}無法辨識，沒有包含在這輪搜尋，結果不代表完整需求。`);
 
   const criteria: RadarCriteria = {
     mode: buy ? "sale" : "rent",
@@ -128,12 +134,15 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
     if (requirement.initialCostMaxMan) review.push("初期費用上限需依實際費目核對。");
     if (requirement.occupants > 1) review.push("入住人數與契約條件需核對。");
   }
+  const budgeted = Number.isFinite(criteria.maxPrice) && criteria.maxPrice > 0;
+  if (!budgeted) review.push("請補上有效的預算上限。");
   const fingerprint = JSON.stringify([criteria, review]);
   if (!force && old?.fingerprint === fingerprint) return old;
   return {
     revision: globalThis.crypto.randomUUID(),
     criteria, fingerprint, review,
-    status: unresolved || !(regions.size || routes.size || stations.size) ? "review" : "queued",
+    ...(unresolved.length ? { unresolved } : {}),
+    status: located && budgeted ? "queued" : "review",
     updatedAt: at.toISOString(),
   };
 }
