@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { MemoryBackend, setLeadBackendForTests } from "../src/lib/leadStore";
 import { MemoryDrive, setDriveForTests } from "../src/lib/moushikomi/drive";
-import { addrRegion, cleanForm, docsFor, displayValue, normalizeDob, stepsFor, toJapaneseSheet, validateForm, type FormValues } from "../src/lib/moushikomi/schema";
+import { addrRegion, cleanForm, docsFor, displayValue, formatPhone, normalizeDob, stepsFor, toJapaneseSheet, validateForm, type FormValues } from "../src/lib/moushikomi/schema";
 import { createApplication } from "../src/lib/moushikomi/store";
 import handler from "../api/moushikomi";
 
@@ -91,6 +91,19 @@ const missing = validateForm(cleanForm({ ...student, Phone: "", Email: "bad" }, 
 assert.equal(missing.Phone, "請填寫這一格");
 assert.equal(missing.Email, "Email 格式看起來不對");
 assert.ok(validateForm(cleanForm(student, {})).Kana, "片假名沒勾不知道就必填");
+// 手機：存成「+國碼 號碼」；國內撥號的 0 自動去掉；沒寫國碼的舊資料補預設（申請人跟著人在哪裡、母國聯絡人 +886）。
+assert.equal(formatPhone("81", "090-1234-5678"), "+81 90-1234-5678");
+assert.equal(formatPhone("886", "０９１２３４５６７８"), "+886 912345678");
+assert.equal(formatPhone("81", "+886 912-345-678"), "+886 912-345-678", "號碼欄直接貼國際格式");
+assert.equal(formatPhone("81", "  "), "");
+assert.equal(formatPhone("81", "080 5555 6666"), "+81 80-5555-6666", "空白改成連字號");
+assert.equal(cleanForm({ ...student, Phone: "080-1111-2222", homePhone: "0912-345-678" }, studentUnknown).values.Phone, "+81 80-1111-2222");
+assert.equal(cleanForm({ ...student, homePhone: "0912-345-678" }, studentUnknown).values.homePhone, "+886 912-345-678");
+assert.equal(cleanForm({ ...student, where: "overseas", Phone: "0912345678" }, studentUnknown).values.Phone, "+886 912345678");
+assert.equal(validateForm(cleanForm({ ...student, Phone: "+81 90-12" }, studentUnknown)).Phone, "手機號碼位數看起來不對");
+const phoneField = stepsFor(student).flatMap(s => s.fields).find(f => f.id === "Phone")!;
+assert.equal(displayValue(phoneField, cleanForm(student, studentUnknown), "ja"), "090-1234-5678", "日文申込書用國內格式");
+assert.equal(displayValue(phoneField, cleanForm(student, studentUnknown), "zh"), "+81 90-1234-5678");
 // 地址：日本拆行、海外一行；母國聯絡人預設海外，申請人跟著「人在哪裡」。
 const homeAddr = stepsFor({}).find(s => s.id === "home")!.fields.find(f => f.id === "homeAddress")!;
 const applicantAddr = stepsFor({}).find(s => s.id === "applicant")!.fields.find(f => f.id === "Address")!;
