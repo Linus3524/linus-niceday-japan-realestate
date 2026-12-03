@@ -1,0 +1,329 @@
+<title>工作台五頁改版</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a plan the owner reads and then approves
+   IDEA the workbench itself, laid out as the five counters a case walks past
+   PICTURE the 14→5 map: every old page wired to the station it moves into
+   COLOUR brand: ink #1A2A22, emerald #00A174, mint #E6F6F1, mint line #9EE2CF, paper #F5F8F6
+   TYPE Noto Sans TC 900 for titles + Noto Sans TC; Jost for numbers
+   LAYOUT laptop: title with figures to its right, full-width map below; phone: stacked, map vertical */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101814);--paper:light-dark(#f5f8f6,#16211b);--ink:light-dark(#1a2a22,#e7efe9);--body:light-dark(#3f5147,#c3cfc8);--muted:light-dark(#66736c,#93a39a);
+--brand:light-dark(#00a174,#2fc595);--action:light-dark(#007759,#2fc595);--mint:light-dark(#e6f6f1,#173a2d);--mintline:light-dark(#9ee2cf,#2b6b55);--line:light-dark(#dde3df,#2a3a31);
+--warn:light-dark(#854d0e,#f2c36b);--warnbg:light-dark(#fef3c7,#3a2e12);--bad:light-dark(#b42318,#ff8a7e);--badbg:light-dark(#fee2e2,#3d1a17);--dark:#1a2a22}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;border-radius:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC","PingFang TC",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(32px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.num{font-family:Jost,"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.08;letter-spacing:-.02em;font-weight:900;margin:0 0 14px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.15;letter-spacing:-.01em;font-weight:900;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;color:var(--body);max-width:68ch}
+.lead{font-size:18px;color:var(--ink)}
+.top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end;border-bottom:2px solid var(--brand);padding-bottom:26px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line)}
+.figs div{padding:14px 16px;border-left:1px solid var(--line)}.figs div:first-child{border-left:0}
+.figs b{display:block;font:600 40px/1 Jost,sans-serif;color:var(--ink)}.figs span{font-size:13px;color:var(--muted)}
+.figs .hi b{color:var(--brand)}
+/* map */
+.map{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1.15fr);margin-top:30px;position:relative}
+.olds{display:grid;gap:6px}
+.old{border:1px solid var(--line);background:var(--paper);padding:6px 12px;font-size:14px;display:flex;justify-content:space-between;gap:8px;height:34px;align-items:center}
+.old small{color:var(--muted);font-size:13px;white-space:nowrap}
+.wires{position:relative}.wires svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.news{display:grid;gap:10px}
+.new{background:var(--bg);border:1px solid var(--mintline);padding:12px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}
+.new .n{font:600 30px/1 Jost,sans-serif;color:var(--brand);grid-row:span 2}
+.new b{font-size:19px}.new span{font-size:13px;color:var(--muted)}
+.new.star{background:var(--mint);border-color:var(--brand);box-shadow:inset 4px 0 0 var(--brand)}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);margin-top:18px}
+.flow div{padding:14px;border-left:1px solid var(--line);background:var(--bg)}.flow div:first-child{border-left:0}
+.flow b{display:block;font-size:15px}.flow small{color:var(--muted);font-size:13px;line-height:1.5;display:block}
+.flow i{font:600 13px Jost,sans-serif;color:var(--brand);font-style:normal}
+.paper{background:var(--paper)}
+/* page sections */
+.pg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:40px;align-items:start;padding-block:44px;border-top:1px solid var(--line)}
+.pg:first-of-type{border-top:0}
+.tag{display:inline-block;font-size:13px;border:1px solid var(--mintline);background:var(--mint);color:var(--action);padding:1px 8px;margin:0 6px 6px 0}
+.merge{font-size:14px;color:var(--muted);margin-bottom:12px}
+ul{margin:0 0 12px;padding-left:20px;color:var(--body)}li{margin-bottom:4px}
+li b{color:var(--ink)}
+/* mock window */
+.win{border:1px solid var(--line);background:var(--bg);font-size:13px;box-shadow:0 1px 0 var(--line)}
+.bar{display:flex;align-items:center;gap:10px;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:inset 0 2px 0 var(--brand);padding:8px 12px}
+.bar b{font:600 14px Jost,sans-serif;letter-spacing:.02em;color:var(--brand)}.bar .sr{flex:1;background:var(--paper);border:1px solid var(--line);color:var(--muted);padding:3px 10px;font-size:12px}
+.body{display:grid;grid-template-columns:118px minmax(0,1fr);min-height:300px}
+.nav{background:var(--paper);border-right:1px solid var(--line);padding:8px 0}
+.nav div{padding:7px 12px;display:flex;justify-content:space-between;color:var(--body);font-size:13px}
+.nav .on{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--brand)}
+.nav em{font:500 12px Jost,sans-serif;font-style:normal;background:var(--mint);color:var(--action);padding:0 5px}
+.main{padding:12px 14px;display:grid;gap:10px;align-content:start}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--brand);color:#fff;padding:4px 10px;font-size:12px}.btn.g{background:var(--brand)}.btn.o{background:none;color:var(--ink);border:1px solid var(--control,#c9d2cd)}
+.inp{flex:1;border:1px solid #c9d2cd;padding:4px 8px;color:var(--muted);background:var(--bg);font-size:12px}
+.t{width:100%;border-collapse:collapse}.t td,.t th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;white-space:nowrap}
+.t th{font-weight:500;color:var(--muted);font-size:12px;background:var(--paper)}
+.ok,.ng,.wt,.gr{font-size:12px;padding:0 6px;border:1px solid}
+.ok{color:var(--action);background:var(--mint);border-color:var(--mintline)}.ng{color:var(--bad);background:var(--badbg);border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.wt{color:var(--warn);background:var(--warnbg);border-color:color-mix(in srgb,var(--warn) 30%,transparent)}.gr{color:var(--muted);border-color:var(--line)}
+.card{border:1px solid var(--line);padding:8px 10px}.card.hl{border-color:var(--mintline);background:var(--mint)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tabs{display:flex;border-bottom:1px solid var(--line);gap:14px;font-size:12px}.tabs span{padding-bottom:4px;color:var(--muted)}.tabs .on{color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--brand)}
+.split{display:grid;grid-template-columns:120px minmax(0,1fr);gap:10px}
+.list div{padding:5px 8px;border-bottom:1px solid var(--line)}.list .on{background:var(--mint);box-shadow:inset 3px 0 0 var(--brand)}
+.scroll{overflow-x:auto}
+.mut{color:var(--muted)}
+/* design system */
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line);margin:18px 0}
+.sw div{padding:70px 12px 10px;font-size:13px;border-left:1px solid var(--line);position:relative}.sw div:first-child{border-left:0}
+.sw div::before{content:"";position:absolute;inset:0 0 auto 0;height:58px;background:var(--c)}
+.sw b{display:block}.sw span{color:var(--muted);font-family:Jost,sans-serif}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.rules div{border-top:1px solid var(--line);padding:12px 0}
+.ba{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:10px}
+/* phases */
+.ph{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line)}
+.ph div{padding:14px;border-left:1px solid var(--line)}.ph div:first-child{border-left:0;background:var(--mint)}
+.ph i{font:600 28px/1 Jost,sans-serif;color:var(--brand);font-style:normal;display:block;margin-bottom:6px}
+.ph b{display:block;margin-bottom:4px}.ph small{color:var(--body);font-size:13px;line-height:1.55;display:block}
+.ask{background:var(--mint);border-top:2px solid var(--brand)}.ask b{color:var(--action)}
+footer{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.top,.pg{grid-template-columns:1fr;gap:22px}.map{grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr)}.flow,.ph{grid-template-columns:1fr 1fr}.flow div,.ph div{border-top:1px solid var(--line)}.rules,.ba{grid-template-columns:1fr}}
+@media(max-width:600px){.map{grid-template-columns:1fr}.wires{display:none}.olds{grid-template-columns:1fr 1fr}.old small{display:none}.news{margin-top:14px}.body{grid-template-columns:1fr}.nav{display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);padding:0}.nav div{white-space:nowrap}.cols{grid-template-columns:1fr}.split{grid-template-columns:1fr}.flow,.ph{grid-template-columns:1fr}.figs b{font-size:30px}}
+</style>
+
+<section class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>工作台從 14 頁收成 5 頁<br>照一件案子的工作順序走</h1>
+      <p class="lead">客人進來、找房、物確、推薦帶看，每一步只去一頁。功能一個都不拿掉，只是搬到它該在的位置。外觀改用官網的翡翠綠與墨綠黑，全部維持方角。</p>
+    </div>
+    <div class="figs">
+      <div><b class="num">14</b><span>現在的頁數</span></div>
+      <div class="hi"><b class="num">5</b><span>改版後</span></div>
+      <div><b class="num">0</b><span>拿掉的功能</span></div>
+    </div>
+  </div>
+  <div class="map" id="map">
+    <div class="olds" id="olds"></div>
+    <div class="wires"><svg id="wires" aria-hidden="true"></svg></div>
+    <div class="news" id="news"></div>
+  </div>
+</div></section>
+
+<section class="band paper"><div class="wrap">
+  <h2>一件案子實際怎麼走</h2>
+  <p>照你說的：客人需求從官網問卷和後台進來，物確主要看 ATBB、ITANDI、いえらぶ，另外要能確認客人貼來的釣魚網址物件還在不在。新的五頁就是這條路上的五個站。</p>
+  <div class="flow">
+    <div><i>1 今日</i><b>打開先看今天要處理什麼</b><small>新問卷、候選待看、物確有變化、平台要重新登入</small></div>
+    <div><i>2 客人</i><b>確認客人要什麼</b><small>簽證、預算、地區、必要條件，一個客人一個工作區</small></div>
+    <div><i>3 找房</i><b>一次查所有來源</b><small>ATBB・ITANDI・いえらぶ・REINS・管理公司，同棟自動折疊</small></div>
+    <div><i>4 物確</i><b>確認真的還能介紹</b><small>貼 SUUMO 等網址查釣魚，追蹤中的物件定時重查</small></div>
+    <div><i>5 客人</i><b>推薦、帶看、申請</b><small>回到客人工作區，候選標成已推薦、排內見</small></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>五頁各自做什麼</h2>
+  <p>每一頁都是左邊固定導覽、上面一條全域搜尋（物件名、地址、客人名都能找）。右邊是實際畫面的草圖，數字是示意。</p>
+
+  <div class="pg">
+    <div>
+      <h3>① 今日待辦</h3>
+      <div class="merge">合併：<span class="tag">業務總覽</span><span class="tag">通知</span></div>
+      <p>不再放統計圖卡，只列「要你動手的事」，做完就消失。</p>
+      <ul>
+        <li><b>新的官網問卷</b>：綽號、需求摘要，一鍵建成客人案件</li>
+        <li><b>候選待看</b>：每個客人有幾筆新符合的物件</li>
+        <li><b>物確有變化</b>：追蹤中的物件變成已成約、改價</li>
+        <li><b>平台狀態</b>：哪個平台登入過期，直接去重新登入</li>
+        <li><b>今天的內見</b>：時間、物件、客人</li>
+      </ul>
+    </div>
+    <div class="win scroll"><div class="bar"><b>LINUS</b><span class="sr">搜尋物件、地址、客人</span></div><div class="body">
+      <div class="nav"><div class="on">今日 <em>7</em></div><div>客人 <em>3</em></div><div>找房</div><div>物確 <em>2</em></div><div>設定</div></div>
+      <div class="main">
+        <div class="row"><b style="font-size:15px">12 月 3 日（三）</b><span class="mut">還有 7 件要處理</span></div>
+        <div class="cols">
+          <div class="card hl"><b>新問卷 2</b><div class="mut">小林・中野 8 萬內<br>Mia・目黒 1LDK</div></div>
+          <div class="card"><b>候選待看 3</b><div class="mut">案件 A 新 5 筆<br>王先生 新 2 筆</div></div>
+          <div class="card"><b>物確變化 2</b><div><span class="ng">已成約</span> ES-Grande 203</div></div>
+        </div>
+        <div class="card"><div class="row"><span class="wt">需重新登入</span><b>ITANDI BB</b><span class="mut">登入期限已過，雷達會略過它</span><span class="btn o" style="margin-left:auto">重新登入</span></div></div>
+        <div class="card"><div class="row"><b class="num">14:00</b><span>メゾンタネムラ 202 內見</span><span class="mut">小林</span></div></div>
+      </div></div></div>
+  </div>
+
+  <div class="pg">
+    <div>
+      <h3>② 客人案件</h3>
+      <div class="merge">合併：<span class="tag">客戶管理</span><span class="tag">官網問卷案件</span><span class="tag">物件比較</span><span class="tag">內見管理</span></div>
+      <p>左邊客人名單，右邊是這個客人的工作區。所有跟這個客人有關的事都在這裡，不用切頁。</p>
+      <ul>
+        <li><b>需求</b>：簽證、海外與否、預算、地區、必要條件，改了直接重新比對</li>
+        <li><b>候選</b>：未處理／保留／已推薦／已隱藏，勾幾筆就能並排比較</li>
+        <li><b>推薦訊息</b>：選好的物件產生給客人的介紹文字</li>
+        <li><b>內見與申請</b>：排時間、記結果，接到 /moushikomi 申請連結</li>
+      </ul>
+    </div>
+    <div class="win scroll"><div class="bar"><b>LINUS</b><span class="sr">搜尋物件、地址、客人</span></div><div class="body">
+      <div class="nav"><div>今日 <em>7</em></div><div class="on">客人 <em>3</em></div><div>找房</div><div>物確 <em>2</em></div><div>設定</div></div>
+      <div class="main"><div class="split">
+        <div class="list"><div class="on"><b>小林</b><br><span class="mut">租・新 5</span></div><div>王先生<br><span class="mut">買・新 2</span></div><div>Mia<br><span class="mut">租・問卷</span></div></div>
+        <div style="display:grid;gap:8px;align-content:start">
+          <div class="row"><b style="font-size:15px">小林</b><span class="gr">工作簽證</span><span class="gr">中野・8 萬內</span><span class="btn o" style="margin-left:auto">改需求</span></div>
+          <div class="tabs"><span class="on">候選 12</span><span>已推薦 3</span><span>內見 1</span><span>申請</span></div>
+          <table class="t"><tr><th>物件</th><th>租金</th><th>符合</th><th></th></tr>
+          <tr><td>ES-Grande 東中野 203</td><td class="num">78,000</td><td class="num">90</td><td><span class="btn o">保留</span> <span class="btn g">推薦</span></td></tr>
+          <tr><td>レオパレス 201</td><td class="num">69,000</td><td class="num">80</td><td><span class="btn o">保留</span> <span class="btn g">推薦</span></td></tr>
+          <tr><td>Luce 101</td><td class="num">72,000</td><td class="num">75</td><td><span class="btn o">保留</span> <span class="btn g">推薦</span></td></tr></table>
+        </div></div></div></div></div>
+  </div>
+
+  <div class="pg">
+    <div>
+      <h3>③ 找房搜尋</h3>
+      <div class="merge">合併：<span class="tag">房源雷達</span><span class="tag">買賣搜尋</span><span class="tag">租賃搜尋</span><span class="tag">物件資料庫</span><span class="tag">圖面管理</span></div>
+      <p>一個搜尋入口：選一個客人就帶入他的條件，或臨時輸入條件。結果和已收錄的物件用同一張表。</p>
+      <ul>
+        <li><b>來源</b>：ATBB、ITANDI、いえらぶ、REINS、管理公司，預設全選，可勾掉</li>
+        <li><b>結果</b>：表格為主，同棟不同房號折疊，管理公司不同會標出</li>
+        <li><b>物件詳情</b>：從右側滑出，圖面、照片、OCR 都在裡面，不用另一頁</li>
+        <li><b>已收錄</b>：原本的物件資料庫變成一個分頁，可刪除、批次操作</li>
+      </ul>
+    </div>
+    <div class="win scroll"><div class="bar"><b>LINUS</b><span class="sr">搜尋物件、地址、客人</span></div><div class="body">
+      <div class="nav"><div>今日 <em>7</em></div><div>客人 <em>3</em></div><div class="on">找房</div><div>物確 <em>2</em></div><div>設定</div></div>
+      <div class="main">
+        <div class="row"><span class="inp">幫誰找：小林（工作簽證・中野・8 萬內）</span><span class="btn g">開始搜尋</span></div>
+        <div class="row"><span class="ok">ATBB</span><span class="ok">ITANDI</span><span class="ok">いえらぶ</span><span class="ok">REINS</span><span class="gr">管理公司 242</span></div>
+        <div class="tabs"><span class="on">這次結果 38</span><span>已收錄</span><span>圖面</span></div>
+        <table class="t"><tr><th>建物</th><th>房數</th><th>租金</th><th>來源</th></tr>
+        <tr><td><b>ES-Grande 東中野</b> <span class="wt">2 家管理公司</span></td><td class="num">3</td><td class="num">72,000–81,000</td><td>ATBB・いえらぶ</td></tr>
+        <tr><td>メゾンタネムラ</td><td class="num">1</td><td class="num">66,000</td><td>ITANDI</td></tr>
+        <tr><td>レオパレス駒場東大前</td><td class="num">2</td><td class="num">69,000</td><td>管理公司</td></tr></table>
+      </div></div></div>
+  </div>
+
+  <div class="pg">
+    <div>
+      <h3>④ 物件確認</h3>
+      <div class="merge">合併：<span class="tag">自動物確</span><span class="tag">物件追蹤</span><span class="tag">物確紀錄</span></div>
+      <p>你說最重要的釣魚網址確認放在最上面。貼網址就查，結果用一句話說清楚能不能介紹。</p>
+      <ul>
+        <li><b>可以一次貼多個網址</b>：SUUMO、HOME'S、at home，一行一個</li>
+        <li><b>四種結論</b>：可介紹／已成約・疑似釣魚／平台上找不到／要打電話確認</li>
+        <li><b>附證據</b>：在哪個平台、看到的狀態文字、查詢時間，客人問起有根據</li>
+        <li><b>一鍵回覆客人</b>：產生「這間已經租出去了，類似的還有…」的文字</li>
+        <li><b>加入追蹤</b>：每天自動重查，有變化就出現在「今日」</li>
+      </ul>
+    </div>
+    <div class="win scroll"><div class="bar"><b>LINUS</b><span class="sr">搜尋物件、地址、客人</span></div><div class="body">
+      <div class="nav"><div>今日 <em>7</em></div><div>客人 <em>3</em></div><div>找房</div><div class="on">物確 <em>2</em></div><div>設定</div></div>
+      <div class="main">
+        <div class="row"><span class="inp">貼上 SUUMO／HOME'S／at home 網址，一行一個</span><span class="btn g">確認</span></div>
+        <table class="t"><tr><th>廣告物件</th><th>結論</th><th>依據</th><th></th></tr>
+        <tr><td>中野 1K 7.8 萬</td><td><span class="ok">可介紹</span></td><td class="mut">ATBB 募集中・12/3 10:42</td><td><span class="btn o">回覆客人</span></td></tr>
+        <tr><td>目黒 1LDK 13 萬</td><td><span class="ng">已成約・疑似釣魚</span></td><td class="mut">ITANDI 申込あり</td><td><span class="btn o">找類似</span></td></tr>
+        <tr><td>高円寺 1R 6.5 萬</td><td><span class="wt">要打電話</span></td><td class="mut">平台查無，管理公司 03-…</td><td><span class="btn o">記錄結果</span></td></tr></table>
+        <div class="tabs"><span class="on">追蹤中 8</span><span>紀錄</span></div>
+        <div class="row mut">每天 09:00 自動重查・上次 12/3 09:00・2 筆有變化</div>
+      </div></div></div>
+  </div>
+
+  <div class="pg">
+    <div>
+      <h3>⑤ 系統設定</h3>
+      <div class="merge">合併：<span class="tag">平台連接設定</span><span class="tag">管理公司平台</span><span class="tag">自動排程</span><span class="tag">執行紀錄</span></div>
+      <p>平時很少來，所以收在最後，用分頁整理。平台連接頁會重新設計，解決現在有的擠、有的空的問題。</p>
+      <ul>
+        <li><b>平台帳號</b>：ATBB、ITANDI、いえらぶ、REINS 四張一樣大的卡，狀態、上次登入、重新登入</li>
+        <li><b>管理公司</b>：242 家用一張可搜尋的表，依狀態篩選</li>
+        <li><b>自動排程</b>：雷達與物確重查的時間</li>
+        <li><b>紀錄</b>：執行紀錄、錯誤，出問題時才看</li>
+      </ul>
+    </div>
+    <div class="win scroll"><div class="bar"><b>LINUS</b><span class="sr">搜尋物件、地址、客人</span></div><div class="body">
+      <div class="nav"><div>今日 <em>7</em></div><div>客人 <em>3</em></div><div>找房</div><div>物確 <em>2</em></div><div class="on">設定</div></div>
+      <div class="main">
+        <div class="tabs"><span class="on">平台帳號</span><span>管理公司 242</span><span>自動排程</span><span>紀錄</span></div>
+        <div class="cols" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+          <div class="card"><div class="row"><b>ATBB</b><span class="ok" style="margin-left:auto">已登入</span></div><div class="mut">上次 12/3 08:58</div></div>
+          <div class="card"><div class="row"><b>ITANDI BB</b><span class="wt" style="margin-left:auto">需重新登入</span></div><div class="mut">上次 11/29</div></div>
+          <div class="card"><div class="row"><b>いえらぶ</b><span class="ok" style="margin-left:auto">已登入</span></div><div class="mut">上次 12/3 08:59</div></div>
+          <div class="card"><div class="row"><b>REINS</b><span class="ok" style="margin-left:auto">已登入</span></div><div class="mut">上次 12/2 18:10</div></div>
+        </div>
+      </div></div></div>
+  </div>
+</div></section>
+
+<section class="band paper"><div class="wrap">
+  <h2>外觀：沿用官網，整體更精緻</h2>
+  <p>顏色全部取自官網色彩指南，所有元件維持方角。整體是白底配翡翠綠，深墨綠只用在文字，不當作頂部列、按鈕或區塊底色。重點不是加裝飾，而是讓每頁的密度、間距、狀態標示一致。</p>
+  <div class="sw">
+    <div style="--c:#FFFFFF"><b>日系雪白</b><span>#FFFFFF</span><br>頂部列、內容區、表格</div>
+    <div style="--c:#00A174"><b>翡翠綠</b><span>#00A174</span><br>主要按鈕、選中狀態、Logo</div>
+    <div style="--c:#E6F6F1"><b>薄荷淺綠</b><span>#E6F6F1</span><br>選中列、可介紹標籤</div>
+    <div style="--c:#9EE2CF"><b>薄荷邊框</b><span>#9EE2CF</span><br>重點卡片外框</div>
+    <div style="--c:#F5F8F6"><b>和紙白</b><span>#F5F8F6</span><br>導覽、表頭底色</div>
+  </div>
+  <div class="rules">
+    <div><h3>一種表格</h3><p>所有清單同一種表格：列高 44px、表頭和紙白、數字用 Jost 靠右對齊。不再有卡片、列表、表格三種混用。</p></div>
+    <div><h3>狀態只有四色</h3><p>可以（薄荷綠）、要注意（琥珀）、不行（紅）、未知（灰）。每個標籤都寫字，不只靠顏色。</p></div>
+    <div><h3>每頁一個主要按鈕</h3><p>翡翠綠只給這頁最重要的一個動作，其他都是外框按鈕或文字連結。</p></div>
+    <div><h3>一律方角</h3><p>按鈕、輸入框、標籤、卡片、彈窗全部直角，用細線和留白分層，不用陰影和圓角。</p></div>
+    <div><h3>詳情用側欄</h3><p>點物件從右側滑出詳情，看完關掉還在原來的位置，不會跳頁或捲回頂端。</p></div>
+    <div><h3>預設收合</h3><p>長清單分頁、次要資訊收合，每頁第一屏只放今天要做的事。</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>分五段做，每段做完都能用</h2>
+  <p>每段完成都跑單元測試、e2e 和版面檢查（0 問題）才進下一段。舊頁面的功能在新頁接好之前不會拿掉。</p>
+  <div class="ph">
+    <div><i>1</i><b>骨架與外觀</b><small>新導覽五項、全域搜尋、顏色字體與方角元件統一、舊頁先掛在對應的新頁下</small></div>
+    <div><i>2</i><b>物確</b><small>多網址貼上、四種結論、證據、回覆客人文字、追蹤重查</small></div>
+    <div><i>3</i><b>客人</b><small>名單＋工作區、需求、候選分類、比較、內見申請</small></div>
+    <div><i>4</i><b>找房</b><small>雷達、買賣、租賃、資料庫、圖面合成一個入口，詳情側欄</small></div>
+    <div><i>5</i><b>今日與設定</b><small>待辦匯整、平台連接頁重新設計、管理公司表、排程、紀錄</small></div>
+  </div>
+</div></section>
+
+<section class="band ask"><div class="wrap">
+  <h2>已決定</h2>
+  <ul>
+    <li><b>いえらぶ升格</b>：跟 ATBB、ITANDI、REINS 一樣是主要平台卡（第 5 段平台頁重新設計時做）。</li>
+    <li><b>REINS</b>：主要用在買賣。網址物件確認預設會查 REINS；條件找房預設不勾，避免一次下載大量圖面，需要時手動勾選（試做分支已完成）。</li>
+    <li><b>名稱用四個字</b>：今日待辦、客人案件、找房搜尋、物件確認、系統設定。</li>
+    <li><b>配色</b>：白底＋翡翠綠按鈕，深墨綠只當文字色，圖示用薄荷底方塊。</li>
+  </ul>
+  <p>第 1 段「骨架與外觀」已在 redesign/five-pages 分支試做，確認好看再合併，接著做物件確認。</p>
+</div></section>
+
+<footer class="band paper"><div class="wrap">LINUS 本機工作台・改版規劃・2026 年 12 月 3 日・草圖中的物件、客人、時間都是示意</div></footer>
+
+<script>
+{
+const olds=[["業務總覽","今日",0],["客戶管理","客人",1],["物件比較","客人",1],["內見管理","客人",1],["房源雷達","找房",2],["買賣搜尋","找房",2],["租賃搜尋","找房",2],["物件資料庫","找房",2],["圖面管理","找房",2],["自動物確","物確",3],["平台連接設定","設定",4],["管理公司平台","設定",4],["自動排程","設定",4],["執行紀錄","設定",4]];
+const news=[["今日待辦","今天要處理的事"],["客人案件","每個客人一個工作區"],["找房搜尋","所有來源一次查"],["物件確認","釣魚網址確認與追蹤",1],["系統設定","平台、管理公司、排程"]];
+const oEl=document.getElementById("olds"),nEl=document.getElementById("news"),svg=document.getElementById("wires");
+oEl.innerHTML=olds.map(o=>`<div class="old"><span>${o[0]}</span><small>→ ${o[1]}</small></div>`).join("");
+nEl.innerHTML=news.map((n,i)=>`<div class="new${n[2]?" star":""}"><span class="n">${i+1}</span><b>${n[0]}</b><span>${n[1]}</span></div>`).join("");
+const draw=()=>{
+  const W=svg.clientWidth;if(!W){svg.innerHTML="";return}
+  const box=svg.getBoundingClientRect(),os=[...oEl.children],ns=[...nEl.children];
+  svg.innerHTML=olds.map((o,i)=>{
+    const a=os[i].getBoundingClientRect(),b=ns[o[2]].getBoundingClientRect();
+    const y1=a.top+a.height/2-box.top,y2=b.top+b.height/2-box.top,m=W/2;
+    const c=o[2]===3?"var(--brand)":"var(--mintline)";
+    return `<path d="M0 ${y1} C ${m} ${y1}, ${m} ${y2}, ${W} ${y2}" fill="none" stroke="${c}" stroke-width="${o[2]===3?2.5:1.5}"/>`;
+  }).join("");
+};
+const ro=new ResizeObserver(draw);ro.observe(document.getElementById("map"));
+}
+</script>
