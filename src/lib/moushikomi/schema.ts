@@ -13,7 +13,7 @@ export type FormValues = Record<string, string>;
 export type Requirement = "req" | "opt" | "unk";
 /** dob：出生年月日，用三格數字輸入（年／月／日），不用難找年份的日曆選單。
  *  address：地址，可切換日本（郵遞區號帶出都道府縣、市區町村）或海外（一格自由填寫）。 */
-export type FieldType = "text" | "tel" | "email" | "date" | "dob" | "chips" | "textarea" | "check" | "address";
+export type FieldType = "text" | "tel" | "mobile" | "email" | "date" | "dob" | "chips" | "textarea" | "check" | "address";
 
 export interface Option { id: string; label: string; ja?: string; note?: string }
 
@@ -36,6 +36,8 @@ export interface FieldDef {
   max?: number;
   /** 地址預設日本或海外；where：跟著申請人「你現在人在哪裡」。 */
   addrDefault?: "jp" | "overseas" | "where";
+  /** mobile：手機國碼預設值；where：跟著申請人「你現在人在哪裡」（海外預設 +886）。 */
+  ccDefault?: string | "where";
 }
 
 export interface StepDef {
@@ -185,6 +187,46 @@ export function formatAddress(f: FieldDef, x: FormValues) {
   return [zip ? `〒${formatZip(zip)}` : "", line, bldg].filter(Boolean).join(" ");
 }
 
+// ── 手機號碼 ───────────────────────────────────────────────
+/** 手機國碼選單；不在清單裡的選「其他」自己填。 */
+export const PHONE_CODES: { cc: string; label: string }[] = [
+  { cc: "81", label: "日本" }, { cc: "886", label: "台灣" }, { cc: "852", label: "香港" }, { cc: "853", label: "澳門" },
+  { cc: "86", label: "中國" }, { cc: "82", label: "韓國" }, { cc: "65", label: "新加坡" }, { cc: "60", label: "馬來西亞" },
+  { cc: "66", label: "泰國" }, { cc: "84", label: "越南" }, { cc: "63", label: "菲律賓" }, { cc: "62", label: "印尼" },
+  { cc: "1", label: "美國・加拿大" }, { cc: "61", label: "澳洲" }, { cc: "64", label: "紐西蘭" }, { cc: "44", label: "英國" },
+];
+
+export function phoneDefaultCc(f: FieldDef, x: FormValues) {
+  if (f.ccDefault === "where") return is.overseas(x) ? "886" : "81";
+  return f.ccDefault || "81";
+}
+
+/** "+81 90-1234-5678" → { cc: "81", local: "90-1234-5678" }；沒有國碼的舊資料 cc 為空。 */
+export function splitPhone(value: string): { cc: string; local: string } {
+  const m = value.trim().match(/^\+\s*(\d{1,4})[\s-]*(.*)$/);
+  return m ? { cc: m[1], local: m[2].trim() } : { cc: "", local: value.trim() };
+}
+
+/** 整理成「+國碼 號碼」：號碼只留數字與連字號，去掉國內撥號的開頭 0（090 → 90）。號碼空白回傳空字串。 */
+export function formatPhone(cc: string, local: string) {
+  const inner = splitPhone(local);
+  if (inner.cc) { cc = inner.cc; local = inner.local; }
+  const digits = local.normalize("NFKC").trim().replace(/[\s.()（）]+/g, "-").replace(/[^\d-]/g, "").replace(/^[-0]+/, "").replace(/-{2,}/g, "-").replace(/-$/, "");
+  if (!digits) return "";
+  return `+${cc.replace(/\D/g, "") || "81"} ${digits}`;
+}
+
+function normalizePhone(f: FieldDef, x: FormValues, raw: string) {
+  const { cc, local } = splitPhone(raw);
+  return formatPhone(cc || phoneDefaultCc(f, x), local);
+}
+
+/** 日文申込書：日本手機寫回國內格式 090-…，其他國家保留 +國碼。 */
+function phoneJa(value: string) {
+  const { cc, local } = splitPhone(value);
+  return cc === "81" ? "0" + local : value;
+}
+
 // ── 出生年月日 ─────────────────────────────────────────────
 /** "1995-6-1" → "1995-06-01"；不是真的日期回傳 null。 */
 export function normalizeDob(raw: string): string | null {
@@ -206,7 +248,7 @@ export function isBlank(f: FieldDef, x: FormValues) {
 }
 
 /** kanaHelp：片假名可以勾「不會寫，請 Linus 幫我寫」（申請人、同居人、母國聯絡人）；在日聯絡人與連帶保證人必須自己填。 */
-function person(prefix: string, o: { noKanji?: boolean; relation?: Option[]; emailOpt?: boolean; phoneHint?: string; jaRole: string; addrDefault?: FieldDef["addrDefault"]; nationality?: boolean; kanaHelp?: boolean }): FieldDef[] {
+function person(prefix: string, o: { noKanji?: boolean; relation?: Option[]; emailOpt?: boolean; phoneHint?: string; ccDefault?: FieldDef["ccDefault"]; jaRole: string; addrDefault?: FieldDef["addrDefault"]; nationality?: boolean; kanaHelp?: boolean }): FieldDef[] {
   const f: (FieldDef | null)[] = [
     { id: `${prefix}NameEn`, label: "姓名（護照英文拼音，大寫）", ja: `${o.jaRole}氏名（ローマ字）`, type: "text", req: "req", upper: true, placeholder: "WANG XIAOMING" },
     o.noKanji ? null : { id: `${prefix}NameKanji`, label: "姓名（漢字）", ja: `${o.jaRole}氏名（漢字）`, type: "text", req: "req", placeholder: "王小明" },
@@ -217,7 +259,7 @@ function person(prefix: string, o: { noKanji?: boolean; relation?: Option[]; ema
     { id: `${prefix}Gender`, label: "性別", ja: `${o.jaRole}性別`, type: "chips", req: "req", options: GENDER },
     o.nationality ? { id: `${prefix}Nationality`, label: "國籍", ja: `${o.jaRole}国籍`, type: "text", req: "req", placeholder: "例：台灣、日本" } : null,
     o.relation ? { id: `${prefix}Relation`, label: "跟你的關係", ja: `${o.jaRole}続柄`, type: "chips", req: "req", options: o.relation } : null,
-    { id: `${prefix}Phone`, label: "手機號碼", ja: `${o.jaRole}携帯電話`, type: "tel", req: "req", hint: o.phoneHint || "含國碼，例如 +81 90-1234-5678 或 +886 912-345-678" },
+    { id: `${prefix}Phone`, label: "手機號碼", ja: `${o.jaRole}携帯電話`, type: "mobile", req: "req", ccDefault: o.ccDefault ?? "81", hint: o.phoneHint || "先選國碼再填號碼。開頭的 0 照填也可以，系統會整理成國際格式。" },
     { id: `${prefix}Email`, label: "Email", ja: `${o.jaRole}メール`, type: "email", req: o.emailOpt ? "opt" : "req" },
     { id: `${prefix}Address`, label: "現在住的地址", ja: `${o.jaRole}現住所`, type: "address", req: "req", addrDefault: o.addrDefault ?? "jp" },
   ];
@@ -235,7 +277,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     ...(is.allowance(x) ? [{ id: "rent", label: "這間房子的月租＋管理費（円）", ja: "賃料＋管理費", type: "text", req: "opt", placeholder: "例：85000", hint: "填了會幫你算財力證明要準備多少（15 個月份）。", max: 12 } as FieldDef] : []),
   ];
 
-  const applicant: FieldDef[] = person("", { jaRole: "", addrDefault: "where", kanaHelp: true });
+  const applicant: FieldDef[] = person("", { jaRole: "", addrDefault: "where", ccDefault: "where", kanaHelp: true });
   applicant.splice(5, 0, { id: "nationality", label: "國籍", ja: "国籍", type: "text", req: "req" });
   applicant.push(
     { id: "housing", label: "現在住的地方", ja: "現住居", type: "chips", req: "req", options: HOUSING },
@@ -326,7 +368,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     },
     ...(is.corporate(x) ? [{ id: "guarantor", title: "連帶保證人", ja: "連帯保証人", intro: "法人契約需要一位連帶保證人，請照對方的護照或在留卡填寫。", fields: guarantor } as StepDef] : []),
     { id: "jp", title: "在日緊急聯絡人", ja: "緊急連絡先（日本）", intro: "有日本朋友優先填日本人；沒有的話，填在日本的親戚、朋友或同學也可以。", fields: jpContact },
-    { id: "home", title: "母國緊急聯絡人", ja: "緊急連絡先（母国）", intro: "以父母為主，其次是祖父母、兄弟姊妹。", fields: person("home", { jaRole: "", noKanji: true, relation: HOME_RELATION, phoneHint: "含國碼，例如 +886 912-345-678", addrDefault: "overseas", nationality: true, kanaHelp: true }) },
+    { id: "home", title: "母國緊急聯絡人", ja: "緊急連絡先（母国）", intro: "以父母為主，其次是祖父母、兄弟姊妹。", fields: person("home", { jaRole: "", noKanji: true, relation: HOME_RELATION, ccDefault: "886", addrDefault: "overseas", nationality: true, kanaHelp: true }) },
     { id: "cohab", title: "同居人", ja: "同居人", intro: "一個人住選「自己住」就好。", fields: cohab },
   ];
 }
@@ -456,6 +498,13 @@ export function validateStep(step: StepDef, values: FormValues, unknown: Record<
       continue;
     }
     if (f.type === "dob") { if (!normalizeDob(value)) errors[f.id] = "請填完整的出生年月日（例：1995 年 6 月 1 日）"; continue; }
+    if (f.type === "mobile") {
+      const { cc, local } = splitPhone(normalizePhone(f, values, value));
+      const n = local.replace(/\D/g, "").length;
+      if (!/^\d{1,4}$/.test(cc)) errors[f.id] = "請選國碼";
+      else if (n < 7 || n > 14) errors[f.id] = "手機號碼位數看起來不對";
+      continue;
+    }
     if (f.type === "chips" && !f.options?.some(o => o.id === value)) errors[f.id] = "請選一個";
     else if (f.type === "email" && !EMAIL.test(value)) errors[f.id] = "Email 格式看起來不對";
     else if (f.type === "date" && (!DATE.test(value) || Number.isNaN(Date.parse(value)))) errors[f.id] = "日期格式不正確";
@@ -496,6 +545,7 @@ export function cleanForm(rawValues: unknown, rawUnknown: unknown): CleanForm {
         const text = clean(values[f.id], f.max ?? (f.type === "textarea" ? LONG_MAX : TEXT_MAX));
         if (!text) continue;
         if (f.type === "dob") { if (!dobEmpty(text)) next[f.id] = normalizeDob(text) ?? text; continue; }
+        if (f.type === "mobile") { const phone = normalizePhone(f, values, text); if (phone) next[f.id] = phone; continue; }
         if (f.type === "check") { if (text === "1" || text === "true") next[f.id] = "1"; continue; }
         if (f.type === "chips" && !f.options?.some(o => o.id === text)) continue;
         next[f.id] = f.upper ? text.toUpperCase() : text;
@@ -539,6 +589,7 @@ export function displayValue(f: FieldDef, form: CleanForm, lang: "zh" | "ja" = "
     const m = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
     if (m) return `${m[1]}年${Number(m[2])}月${Number(m[3])}日`;
   }
+  if (f.type === "mobile" && lang === "ja") return phoneJa(value);
   if (f.type === "check") return lang === "ja" ? "該当" : "是";
   if (f.type === "chips") return optionLabel(f, value, lang);
   return value;

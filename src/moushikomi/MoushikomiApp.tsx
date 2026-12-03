@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ArrowLeft, Camera, Check, Clock, FileUp, Loader2, Plus, X } from "lucide-react";
 import { inputClass, LINE_URL } from "../findHome/FormFields";
 import { prepareUpload, uploadName } from "../lib/moushikomi/compress";
-import { AddressInput, DobInput } from "./AddressDobInputs";
+import { AddressInput, DobInput, PhoneInput } from "./AddressDobInputs";
 import { PREVIEW_FILES, PREVIEW_PRESETS, PREVIEW_TOKEN } from "./preview";
 import {
   DOC_TIMING_OPTIONS, MAX_FILE_BYTES, cleanForm, displayValue, docsFor, isBlank, stepsFor, validateStep,
@@ -114,6 +114,7 @@ function FieldInput({ field, values, unknown, error, onValue, onUnknown }: {
   const unk = field.req === "unk" && Boolean(unknown[field.id]);
   let control: ReactNode;
   if (field.type === "dob") control = <DobInput id={field.id} value={value} onChange={v => onValue(field.id, v)} invalid={Boolean(error)} />;
+  else if (field.type === "mobile") control = <PhoneInput field={field} values={values} value={value} onChange={v => onValue(field.id, v)} invalid={Boolean(error)} />;
   else if (field.type === "address") control = <AddressInput field={field} values={values} disabled={unk} onValue={onValue} invalid={Boolean(error)} />;
   else if (field.type === "chips") control = <ChoiceChips options={field.options || []} value={value} onPick={id => onValue(field.id, id)} stack={field.stack} label={field.label} />;
   else if (field.type === "textarea") control = (

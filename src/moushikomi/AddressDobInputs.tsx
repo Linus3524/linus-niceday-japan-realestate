@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Loader2 } from "lucide-react";
-import { addrRegion, type FieldDef, type FormValues } from "../lib/moushikomi/schema";
+import { addrRegion, formatPhone, PHONE_CODES, phoneDefaultCc, splitPhone, type FieldDef, type FormValues } from "../lib/moushikomi/schema";
 
 /**
  * 申請資料表單的兩種輸入：
@@ -129,6 +129,52 @@ export function AddressInput({ field, values, disabled, onValue, invalid }: {
           {row("建物名・房號", <input value={get("Bldg")} disabled={disabled} autoComplete="address-line2" placeholder="○○マンション 101（獨棟填「一戶建」）" onChange={e => set("Bldg", e.target.value)} className={`${box} border-[#C9D2CD]`} />)}
         </div>
       )}
+    </div>
+  );
+}
+
+/**
+ * 手機號碼：左邊國碼選單、右邊號碼，存成「+81 90-1234-5678」一個字串。
+ * 打字時照客人輸入保留，離開欄位才整理（去掉開頭 0、只留數字與連字號）。
+ */
+export function PhoneInput({ field, values, value, onChange, invalid }: {
+  field: FieldDef; values: FormValues; value: string; onChange: (v: string) => void; invalid?: boolean;
+}) {
+  const parsed = splitPhone(value);
+  const [cc, setCc] = useState(parsed.cc || phoneDefaultCc(field, values));
+  const known = PHONE_CODES.some(code => code.cc === cc);
+  const [other, setOther] = useState(!known);
+  const local = parsed.local;
+  const border = invalid ? "border-[#B42318] bg-[#FEF3F2]" : "border-[#C9D2CD]";
+  const cell = box.replace("w-full ", "");
+  const emit = (nextCc: string, nextLocal: string) => onChange(nextLocal.trim() ? `+${nextCc} ${nextLocal}` : "");
+  const pickCc = (next: string) => { setCc(next); emit(next, local); };
+
+  return (
+    <div className="flex items-stretch gap-1.5" role="group" aria-label={field.label}>
+      <select aria-label="國碼" value={other ? "other" : cc}
+        className={`${cell} ${border} w-[8.5rem] shrink-0 px-2 font-jost`}
+        onChange={e => {
+          if (e.target.value === "other") { setOther(true); return; }
+          setOther(false); pickCc(e.target.value);
+        }}>
+        {PHONE_CODES.map(code => <option key={code.cc} value={code.cc}>+{code.cc} {code.label}</option>)}
+        <option value="other">其他</option>
+      </select>
+      {other && (
+        <input aria-label="國碼（數字）" value={cc} inputMode="numeric" placeholder="國碼"
+          className={`${cell} ${border} w-[4.5rem] shrink-0 text-center font-jost`}
+          onChange={e => pickCc(e.target.value.replace(/\D/g, "").slice(0, 4))} />
+      )}
+      <input id={`in-${field.id}`} type="tel" inputMode="tel" autoComplete="tel-national" value={local}
+        placeholder={cc === "886" ? "912-345-678" : cc === "81" ? "90-1234-5678" : "號碼"} aria-label="手機號碼（不含國碼）"
+        className={`${cell} ${border} min-w-0 flex-1 font-jost`}
+        onChange={e => {
+          const typed = splitPhone(e.target.value);
+          if (typed.cc) { setCc(typed.cc); setOther(!PHONE_CODES.some(code => code.cc === typed.cc)); emit(typed.cc, typed.local); }
+          else emit(cc, e.target.value);
+        }}
+        onBlur={() => onChange(formatPhone(cc, local))} />
     </div>
   );
 }
