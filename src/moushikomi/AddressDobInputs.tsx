@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Loader2 } from "lucide-react";
+import { ChevronDown, Loader2 } from "lucide-react";
 import { addrRegion, formatPhone, PHONE_CODES, phoneDefaultCc, splitPhone, type FieldDef, type FormValues } from "../lib/moushikomi/schema";
 
 /**
@@ -152,15 +152,18 @@ export function PhoneInput({ field, values, value, onChange, invalid }: {
 
   return (
     <div className="flex items-stretch gap-1.5" role="group" aria-label={field.label}>
-      <select aria-label="國碼" value={other ? "other" : cc}
-        className={`${cell} ${border} w-[8.5rem] shrink-0 px-2 font-jost`}
-        onChange={e => {
-          if (e.target.value === "other") { setOther(true); return; }
-          setOther(false); pickCc(e.target.value);
-        }}>
-        {PHONE_CODES.map(code => <option key={code.cc} value={code.cc}>+{code.cc} {code.label}</option>)}
-        <option value="other">其他</option>
-      </select>
+      <div className="relative w-[8.75rem] shrink-0">
+        <select aria-label="國碼" value={other ? "other" : cc}
+          className={`${cell} ${border} w-full appearance-none pl-3 pr-9 font-jost`}
+          onChange={e => {
+            if (e.target.value === "other") { setOther(true); return; }
+            setOther(false); pickCc(e.target.value);
+          }}>
+          {PHONE_CODES.map(code => <option key={code.cc} value={code.cc}>+{code.cc} {code.label}</option>)}
+          <option value="other">其他</option>
+        </select>
+        <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#66736C]" />
+      </div>
       {other && (
         <input aria-label="國碼（數字）" value={cc} inputMode="numeric" placeholder="國碼"
           className={`${cell} ${border} w-[4.5rem] shrink-0 text-center font-jost`}
