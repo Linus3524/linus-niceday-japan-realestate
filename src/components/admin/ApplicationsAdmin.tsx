@@ -229,12 +229,12 @@ function Detail({ id, call, onBack }: { id: string; call: Call; onBack: () => vo
           {!form ? <p className="text-[#66736C]">客人還沒送出；已上傳 {app.files.length} 個檔案。</p>
             : form.values.docTiming === "later" && !app.files.length ? <p>客人選擇「先準備，之後再給」，傳好時會收到通知信。</p>
             : (
-              <dl className="grid grid-cols-[12em_minmax(0,1fr)] gap-x-3 gap-y-1.5">
+              <dl className="grid grid-cols-[12em_minmax(0,1fr)] gap-x-3 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-8 gap-y-1.5">
                 {docs.map(doc => {
                   const files = app.files.filter(file => file.docId === doc.id);
                   return (
                     <div key={doc.id} className="contents">
-                      <dt className="text-[#66736C]">{doc.label}{doc.required ? "" : "（選交）"}</dt>
+                      <dt className="text-[#66736C] sm:whitespace-nowrap">{doc.label}{doc.required ? "" : "（選交）"}</dt>
                       <dd className={!files.length && doc.required ? "font-bold text-[#B42318]" : ""}>
                         {files.length ? files.map(file => file.name).join("、") : app.docLater[doc.id] ? "之後再補" : doc.required ? "未上傳" : "—"}
                       </dd>
@@ -249,10 +249,10 @@ function Detail({ id, call, onBack }: { id: string; call: Call; onBack: () => vo
       {form && stepsFor(form.values).map(step => (
         <section key={step.id} className="border border-[#DDE3DF] bg-white">
           <h2 className="border-b border-[#DDE3DF] px-4 py-3 font-serif text-lg font-bold">{step.title}</h2>
-          <dl className="grid grid-cols-[12em_minmax(0,1fr)] gap-x-3 gap-y-1.5 px-4 py-3 text-[13px]">
-            {step.skip ? <><dt className="text-[#66736C]">—</dt><dd>不用填</dd></> : step.fields.filter(f => f.type !== "check" || form.values[f.id]).map(f => (
+          <dl className="grid grid-cols-[12em_minmax(0,1fr)] gap-x-3 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-8 gap-y-1.5 px-4 py-3 text-[13px]">
+            {step.skip ? <><dt className="text-[#66736C] sm:whitespace-nowrap">—</dt><dd>不用填</dd></> : step.fields.filter(f => f.type !== "check" || form.values[f.id]).map(f => (
               <div key={f.id} className="contents">
-                <dt className="text-[#66736C]">{f.type === "check" ? "備註" : f.label}</dt>
+                <dt className="text-[#66736C] sm:whitespace-nowrap">{f.type === "check" ? "備註" : f.label}</dt>
                 <dd className={`break-words ${f.req === "unk" && form.unknown[f.id] ? "font-bold text-[#8A5A00]" : ""}`}>{f.type === "check" ? f.label : displayValue(f, form)}</dd>
               </div>
             ))}

@@ -592,12 +592,12 @@ function Summary({ steps, values, unknown, docs, docTiming, filesFor, docLater, 
           <h3 className="flex items-center justify-between bg-[#F5F8F6] px-3 py-2 text-[13px] font-bold">
             {step.title}<button type="button" onClick={() => onEdit(index)} className="text-[12px] font-bold text-[#00A174]">修改</button>
           </h3>
-          <dl className="grid grid-cols-[8.5em_minmax(0,1fr)] gap-x-3 gap-y-1 px-3 py-2 text-[12.5px]">
-            {step.skip ? <><dt className="text-[#66736C]">—</dt><dd>不用填</dd></> : step.fields.filter(f => f.type !== "check" || values[f.id]).map(f => {
+          <dl className="grid grid-cols-[8.5em_minmax(0,1fr)] gap-x-3 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-8 gap-y-1 px-3 py-2 text-[12.5px]">
+            {step.skip ? <><dt className="text-[#66736C] sm:whitespace-nowrap">—</dt><dd>不用填</dd></> : step.fields.filter(f => f.type !== "check" || values[f.id]).map(f => {
               const empty = isBlank(f, values) && !(f.req === "unk" && unknown[f.id]);
               return (
                 <div key={f.id} className="contents">
-                  <dt className="text-[#66736C]">{f.type === "check" ? "備註" : f.label}</dt>
+                  <dt className="text-[#66736C] sm:whitespace-nowrap">{f.type === "check" ? "備註" : f.label}</dt>
                   <dd className={`break-words ${(f.req === "unk" && unknown[f.id]) || (empty && f.req !== "opt") ? "text-[#B42318]" : ""}`}>
                     {f.type === "check" ? f.label : empty && f.req !== "opt" ? "未填" : displayValue(f, form)}
                   </dd>
@@ -609,12 +609,12 @@ function Summary({ steps, values, unknown, docs, docTiming, filesFor, docLater, 
       ))}
       <section className="border border-[#DDE3DF]">
         <h3 className="flex items-center justify-between bg-[#F5F8F6] px-3 py-2 text-[13px] font-bold">文件<button type="button" onClick={() => onEdit(docsStep)} className="text-[12px] font-bold text-[#00A174]">修改</button></h3>
-        <dl className="grid grid-cols-[8.5em_minmax(0,1fr)] gap-x-3 gap-y-1 px-3 py-2 text-[12.5px]">
-          {docTiming === "later" ? <><dt className="text-[#66736C]">交件方式</dt><dd>先準備，之後再給</dd></> : docs.map(doc => {
+        <dl className="grid grid-cols-[8.5em_minmax(0,1fr)] gap-x-3 sm:grid-cols-[max-content_minmax(0,1fr)] sm:gap-x-8 gap-y-1 px-3 py-2 text-[12.5px]">
+          {docTiming === "later" ? <><dt className="text-[#66736C] sm:whitespace-nowrap">交件方式</dt><dd>先準備，之後再給</dd></> : docs.map(doc => {
             const count = filesFor(doc.id).length;
             return (
               <div key={doc.id} className="contents">
-                <dt className="text-[#66736C]">{doc.label}</dt>
+                <dt className="text-[#66736C] sm:whitespace-nowrap">{doc.label}</dt>
                 <dd className={!count && (doc.required || docLater[doc.id]) ? "text-[#B42318]" : ""}>{count ? `${count} 個檔案` : docLater[doc.id] ? "之後再補" : doc.required ? "未上傳" : "—"}</dd>
               </div>
             );
