@@ -14,6 +14,7 @@ import {
 } from "../src/lib/leadStore.js";
 import { leadNotifyConfigured, sendLeadEmail } from "../src/lib/leadNotify.js";
 import { pendingLeadRadar, queueLeadRadar, radarWorkerOnline, saveLeadRadarResult } from "../src/lib/leadStore.js";
+import { leadRadarEnabled } from "../src/lib/findHome/radar.js";
 import { readRadarResult } from "../src/lib/radarWorkerRequest.js";
 
 /**
@@ -223,6 +224,7 @@ export default async function handler(req: any, res: any) {
     if (req.method === "POST") {
       switch (body.action) {
         case "queue-radar": {
+          if (!leadRadarEnabled()) return res.status(400).json({ error: "房源雷達目前暫停中。" });
           const lead = await queueLeadRadar(id);
           if (lead === "not-found") return res.status(404).json({ error: "找不到這筆資料。" });
           if (lead === "conflict") return res.status(409).json({ error: "需求剛更新，請重試。" });

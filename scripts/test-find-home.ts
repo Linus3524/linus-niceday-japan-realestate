@@ -14,7 +14,7 @@ import {
   MemoryBackend, deleteLead, getLead, listLeads, patchLead, purgeExpiredContacts, removeContact, setLeadBackendForTests, submitLead,
 } from "../src/lib/leadStore";
 import findHomeHandler from "../api/find-home";
-import { planLeadRadar } from "../src/lib/findHome/radar";
+import { planLeadRadar, setLeadRadarEnabledForTests } from "../src/lib/findHome/radar";
 import { readRadarResult } from "../src/lib/radarWorkerRequest";
 import { validateBuySubmission } from "../src/lib/findHome/buySchema";
 import leadsHandler from "../api/leads";
@@ -50,8 +50,30 @@ function mockRes() {
   return res;
 }
 
+await test("房源雷達暫停時：收件不建立搜尋、Mac 拿不到工作、後台不能手動排隊", async () => {
+  setLeadBackendForTests(new MemoryBackend());
+  setLeadRadarEnabledForTests(false);
+  const originalKey = process.env.LINUS_RADAR_WORKER_KEY;
+  process.env.LINUS_RADAR_WORKER_KEY = "test-only-radar-worker-key-000000000";
+  try {
+    const form = validInput();
+    form.requirement.areas = "目黑區";
+    const submission = await submitLead(validateSubmission(form).value!, { source: "direct", idempotencyKey: "radar-paused" });
+    assert.equal(submission.lead.radar, undefined);
+    const queue = mockRes();
+    await leadsHandler({ method: "GET", query: { task: "radar-worker" }, headers: { authorization: "Bearer test-only-radar-worker-key-000000000" } }, queue);
+    assert.deepEqual(queue.body.jobs, []);
+  } finally {
+    if (originalKey === undefined) delete process.env.LINUS_RADAR_WORKER_KEY;
+    else process.env.LINUS_RADAR_WORKER_KEY = originalKey;
+    setLeadRadarEnabledForTests(null);
+    setLeadBackendForTests(null);
+  }
+});
+
 await test("房源雷達：收件排隊、只交接搜尋條件、舊結果不可覆蓋修改後條件", async () => {
   setLeadBackendForTests(new MemoryBackend());
+  setLeadRadarEnabledForTests(true);
   const originalKey = process.env.LINUS_RADAR_WORKER_KEY;
   const workerKey = "test-only-radar-worker-key-000000000";
   process.env.LINUS_RADAR_WORKER_KEY = workerKey;
@@ -104,6 +126,7 @@ await test("房源雷達：收件排隊、只交接搜尋條件、舊結果不�
   } finally {
     if (originalKey === undefined) delete process.env.LINUS_RADAR_WORKER_KEY;
     else process.env.LINUS_RADAR_WORKER_KEY = originalKey;
+    setLeadRadarEnabledForTests(null);
     setLeadBackendForTests(null);
   }
 });

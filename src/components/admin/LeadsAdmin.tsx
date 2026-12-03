@@ -1,5 +1,6 @@
 import { BuyRequirementEditor } from "./BuyRequirementEditor";
 import { LeadRadarPanel, RADAR_LABEL } from "./LeadRadarPanel";
+import { LEAD_RADAR_ENABLED } from "../../lib/findHome/radar";
 import { isBuyRequirement } from "../../lib/findHome/buySchema";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { copyToClipboard } from "../../lib/clipboard";
@@ -267,7 +268,7 @@ function LeadList({ api, onOpen, onLogout }: { api: Api; onOpen: (id: string) =>
               <span>來源 {LEAD_SOURCE_LABEL[lead.source]}</span>
               <span>{fmtTime(lead.createdAt)}</span>
               {lead.nextFollowUpAt && <span className={lead.nextFollowUpAt <= today ? "font-bold text-[#B42318]" : ""}>追蹤 {lead.nextFollowUpAt.slice(5).replace("-", "/")}</span>}
-              {lead.radarStatus && <span className="font-bold text-[#007755]">房源雷達 {RADAR_LABEL[lead.radarStatus]}</span>}
+              {LEAD_RADAR_ENABLED && lead.radarStatus && <span className="font-bold text-[#007755]">房源雷達 {RADAR_LABEL[lead.radarStatus]}</span>}
               {lead.hasContact ? <span>聯絡方式保留中（{CHANNEL_NAME[lead.contactChannel || ""]}）</span> : <span>聯絡方式已刪除</span>}
               {(lead.notifyStatus === "failed" || lead.notifyStatus === "pending") && <span className="font-bold text-[#B42318]">通知未寄出</span>}
             </p>
@@ -369,10 +370,10 @@ function LeadDetail({ id, api, onBack }: { id: string; api: Api; onBack: () => v
       {error && <p className="border border-[#FDE047] bg-[#FEF9C3] p-3 text-xs text-[#854D0E]" role="alert">{error}</p>}
       {notice && <p className="border border-[#9EE2CF] bg-[#F0FAF6] p-3 text-xs text-[#00A174]" role="status">{notice}</p>}
 
-      <LeadRadarPanel radar={lead.radar} online={radarOnline} busy={busy} stopped={["paused", "won", "closed", "unreachable"].includes(lead.admin.status)}
+      {LEAD_RADAR_ENABLED && <LeadRadarPanel radar={lead.radar} online={radarOnline} busy={busy} stopped={["paused", "won", "closed", "unreachable"].includes(lead.admin.status)}
         onQueue={() => void post({ action: "queue-radar" })}
         onRefresh={() => void load()}
-        onEditArea={() => setEditing(true)} />
+        onEditArea={() => setEditing(true)} />}
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div className="space-y-4">

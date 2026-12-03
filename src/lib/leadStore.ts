@@ -6,7 +6,7 @@ import {
   type ContactEvent, type Feasibility, type Lead, type LeadStatus, type LeadSummary, type LeadTag, type Level,
 } from "./findHome/lead.js";
 import { PRIVACY_POLICY_VERSION, type Decision, type LeadSource } from "./findHome/schema.js";
-import { planLeadRadar, radarWorkerPayload, type RadarResult } from "./findHome/radar.js";
+import { leadRadarEnabled, planLeadRadar, radarWorkerPayload, type RadarResult } from "./findHome/radar.js";
 
 /**
  * 客戶需求（找房問卷）的儲存。
@@ -216,7 +216,7 @@ export async function submitLead(
     admin: { status: "new", feasibility: "unknown", tags: [], notes: "" },
     dims: computeDimensions(input.requirement, input.decision, now),
     notify: { status: "pending" },
-    radar: planLeadRadar(input.requirement, undefined, false, now),
+    ...(leadRadarEnabled() ? { radar: planLeadRadar(input.requirement, undefined, false, now) } : {}),
     revisions: [],
     events: [],
     consents: [{ at, policyVersion: PRIVACY_POLICY_VERSION, privacyAck: true, channel: "form" }],
@@ -237,7 +237,7 @@ async function mergeResubmission(id: string, input: AnyFindHomeSubmission, now: 
     const changes = diffRequirement(lead.requirement, input.requirement, lead.decision, input.decision);
     const at = nowIso(now);
     lead.requirement = input.requirement;
-    lead.radar = planLeadRadar(input.requirement, lead.radar, false, now);
+    if (leadRadarEnabled()) lead.radar = planLeadRadar(input.requirement, lead.radar, false, now);
     lead.decision = input.decision;
     lead.nickname = input.nickname;
     lead.contactTimes = input.contactTimes;
@@ -309,6 +309,7 @@ function radarActive(lead: Lead) {
 }
 
 export async function pendingLeadRadar() {
+  if (!leadRadarEnabled()) return []; // 雷達暫停：不交給 Mac 任何搜尋
   const db = store();
   await db.set("lead:radar-worker-seen", Date.now(), { ex: 600 });
   const batchSize = 100;
@@ -326,6 +327,7 @@ export async function pendingLeadRadar() {
 }
 
 export async function saveLeadRadarResult(id: string, revision: string, result: RadarResult) {
+  if (!leadRadarEnabled()) return true; // 雷達暫停：不再寫入舊工作的結果
   const lead = await updateLeadChecked(id, null, draft => {
     if (draft.radar?.revision !== revision || draft.radar.status !== "queued" || !radarActive(draft)) return null;
     const succeeded = result.sources.some(source => ["success", "success_zero"].includes(source.status));
@@ -339,7 +341,7 @@ export async function saveLeadRadarResult(id: string, revision: string, result: 
 
 export function queueLeadRadar(id: string) {
   return updateLeadChecked(id, null, lead => {
-    if (!radarActive(lead)) return null;
+    if (!leadRadarEnabled() || !radarActive(lead)) return null;
     lead.radar = planLeadRadar(lead.requirement, lead.radar, true);
     return lead;
   });
@@ -430,7 +432,7 @@ export async function patchLead(id: string, expectedVer: number, patch: AdminPat
       const changes = diffRequirement(lead.requirement, requirement, lead.decision, decision);
       if (changes.length) lead.revisions.unshift({ at, by: "admin", changes });
       lead.requirement = requirement;
-      if (patch.requirement) lead.radar = planLeadRadar(requirement, lead.radar, false, now);
+      if (patch.requirement && leadRadarEnabled()) lead.radar = planLeadRadar(requirement, lead.radar, false, now);
       lead.decision = decision;
       lead.dims = computeDimensions(requirement, decision, now);
     }

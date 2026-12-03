@@ -4,6 +4,20 @@ import { toJapanesePlaceName, toJapaneseStationName } from "../transit.js";
 import { isGraphStation } from "../localTransitRoute.js";
 import { normalizeRentPrefecture } from "../rentLocations.js";
 
+/**
+ * 房源雷達總開關。功能尚未完善，2026-12 先暫停：不建立搜尋、不交給 Mac、後台不顯示。
+ * 程式與資料保留，改成 true 即可恢復。
+ */
+export const LEAD_RADAR_ENABLED = false;
+let radarOverride: boolean | null = null;
+export function leadRadarEnabled() {
+  return radarOverride ?? LEAD_RADAR_ENABLED;
+}
+/** 只給測試用：在測試裡打開或關閉雷達。 */
+export function setLeadRadarEnabledForTests(on: boolean | null) {
+  radarOverride = on;
+}
+
 export interface RadarCriteria {
   mode: "sale" | "rent";
   kinds: string[];
