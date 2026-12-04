@@ -125,3 +125,20 @@ console.log("Internet, Wi-Fi, Pet and negative restriction exclusion tests passe
 }
 console.log("Renovation bullet grouping tests passed.");
 
+
+// 附家具家電、英文圖紙的核心設備也要打綠勾；沒附家具、套房內的洗面盆不算
+{
+  const hl = (raw: string, ai?: Array<{ ja: string; zh: string }>) =>
+    parseEquipmentList(raw, ai).filter((i) => i.highlight).map((i) => i.nameZh);
+  assert.ok(hl("家具家電付、冷蔵庫、ベッド").includes("附家具家電"));
+  assert.ok(hl("Furnished, Bed, Microwave").includes("附家具家電"));
+  assert.ok(!hl("Unfurnished").includes("附家具家電"));
+  assert.ok(!hl("家具なし").includes("附家具家電"));
+  const en = hl("Elevator, Independent washbasin, Washlet, Separate bath and toilet");
+  for (const name of ["大樓電梯", "獨立洗面化妝台", "免治馬桶", "乾濕分離"]) assert.ok(en.includes(name), name);
+  // 3 點式整體衛浴裡的洗面盆不是獨立洗面台
+  assert.ok(!hl("Unit bath, Washbasin", [{ ja: "Washbasin", zh: "洗面台" }]).length);
+  // AI 翻成中文的也照中文判斷
+  assert.ok(hl("Warm toilet", [{ ja: "Warm toilet", zh: "免治馬桶" }]).includes("免治馬桶"));
+}
+console.log("Furnished & English highlight tests passed.");
