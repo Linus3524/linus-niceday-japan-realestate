@@ -1,15 +1,17 @@
 // 全站轉場的共用設定：短、不擋操作。使用者系統開「減少動態效果」時不位移，只淡入。
 //
 // 分類（index.css「全站轉場」那段有對應的 CSS）：
-//   1. 分頁切換（主選單：租屋、買房、試算…）：舊頁直接換掉，新頁 260ms 淡入並輕微上浮。
-//   2. 章節／子主題翻頁（章節列、上一章下一章、流程的子主題、問卷步驟）：有前後順序，
-//      往後翻從右邊滑進、往回翻從左邊滑進，位移 16px，260ms。
-//   3. 展開收合（區塊箭頭、費用明細）：內容往下微微展開 200ms。
+//   1. 分頁切換（主選單：租屋、買房、試算…）：依選單順序有方向，往後從右、往回從左滑進 350ms ease-out；
+//      從首頁進來沒有方向，淡入並輕微上浮。
+//   2. 章節／子主題翻頁（章節列、上一章下一章、流程的子主題、問卷步驟）：同上，進入、返回都有方向，
+//      位移 28px，350ms ease-out。
+//   3. 展開收合（區塊箭頭、費用明細）：內容往下微微展開 220ms。
 //   所有動畫都等新內容畫出來之後才開始（animateIn），內容很重時也不會被吃掉變硬切。
 //   4. 彈出視窗（名詞解釋）：背景淡入＋視窗輕微放大，原本就有。
 import { useLayoutEffect, useRef, type RefObject } from "react";
+import type React from "react";
 
-export const EASE_OUT = "cubic-bezier(0.2, 0.6, 0.35, 1)";
+export const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /** 主分頁：轉場改由 App 在新頁畫出來之後才播（見 animateIn），motion.div 本身不再做淡入 */
 export const paneMotion = { initial: false } as const;
@@ -25,13 +27,13 @@ type Direction = 1 | -1 | 0 | "fade";
  * 等瀏覽器把新內容畫出來之後的下一格才開始播，整段動畫都看得到。
  *   1＝往後（從右滑進）、-1＝往回（從左滑進）、0＝展開（往下微展）、"fade"＝分頁淡入（輕微上浮）
  */
-export function animateIn(elements: Iterable<Element>, dir: Direction, duration = 260) {
+export function animateIn(elements: Iterable<Element>, dir: Direction, duration = 350) {
   const targets = [...elements].filter((el): el is HTMLElement => el instanceof HTMLElement && typeof el.animate === "function");
   if (!targets.length) return;
   // 系統開「減少動態效果」：不位移，只保留淡入（淡入不算動態，不會讓人暈）
   const from = prefersReducedMotion()
     ? "none"
-    : dir === "fade" ? "translateY(8px)" : dir === 0 ? "translateY(-4px)" : `translateX(${dir * 16}px)`;
+    : dir === "fade" ? "translateY(8px)" : dir === 0 ? "translateY(-6px)" : `translateX(${dir * 28}px)`;
   // 用行內樣式先藏起來：在第一次繪製之前就生效，新內容不會先完整閃一下再消失
   for (const el of targets) {
     el.style.opacity = "0";
@@ -81,6 +83,12 @@ export function useRevealAfter(open: boolean | undefined, ref: RefObject<Element
   useLayoutEffect(() => {
     const was = previous.current;
     previous.current = open;
-    if (open && was === false) animateIn(followingSiblings(ref.current), 0, 200);
+    if (open && was === false) animateIn(followingSiblings(ref.current), 0, 220);
   }, [open, ref]);
 }
+
+/** 逐行淡入（Soft Line Fade）：第 i 行的 class 與延遲，樣式見 index.css .soft-line */
+export const softLine = (i: number, className = "") => ({
+  className: ("soft-line " + className).trim(),
+  style: { "--i": i } as React.CSSProperties,
+});

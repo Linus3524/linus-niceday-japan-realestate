@@ -1,4 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { softLine } from "../../lib/motion";
+import { TypewriterSlogan } from "../TypewriterSlogan";
 import type { AppTab } from "../../lib/uiTypes";
 import { toRoman } from "../../lib/roman";
 
@@ -255,36 +257,40 @@ export function DesktopStage({
       {/* 四組場景的日文標語：和手機版一樣直書，放在人物左上方 */}
       <div className="stage-slogans" aria-hidden="true">
         {scenes.map((s, i) => (
-          <p key={`sl-${s.key}`} className={`stage-vslogan stage-vslogan--${s.key} ${i === current ? "is-active" : ""}`}>
-            <span>{s.slogan[0]}</span>
-            <br />
-            <span>　　{s.slogan[1]}</span>
-          </p>
+          <TypewriterSlogan
+            key={`sl-${s.key}`}
+            className={`stage-vslogan stage-vslogan--${s.key} ${i === current ? "is-active" : ""}`}
+            lines={[s.slogan[0], "　　" + s.slogan[1]]}
+            active={i === current && page === "home"}
+            paused={paused}
+            rotateMs={rotateMs}
+          />
         ))}
       </div>
 
       {/* 中央文案 */}
       <div className="stage-copy">
-        <p className="stage-eyebrow">
+        {/* 文案逐行淡入（Soft Line Fade）：每行從下方 10px、帶點模糊慢慢變清楚，行距 0.28 秒 */}
+        <p {...softLine(0, "stage-eyebrow")}>
           <span className="stage-eyebrow-dash" aria-hidden="true" />
           Have a nice day in Japan
         </p>
         <h1 className="stage-title">
-          日本での暮らしを、
+          <span {...softLine(1)}>日本での暮らしを、</span>
           <br />
-          <span className="stage-title-accent">好日へ。</span>
+          <span {...softLine(2, "stage-title-accent")}>好日へ。</span>
         </h1>
         {/* 副標與自介沿用原本首圖的文案 */}
         <div className="stage-readable">
-        <h2 className="stage-subtitle">台灣人仲介帶你看懂日本租屋、買房與置產。</h2>
+        <h2 {...softLine(3, "stage-subtitle")}>台灣人仲介帶你看懂日本租屋、買房與置產。</h2>
         <div className="stage-intro">
-          <p>我是 Linus，在東京從事不動產仲介，也是一名來自台灣的平面設計師。</p>
-          <p>分享日本租屋、買房、貸款與生活資訊，提供 24 小時 AI 顧問及線上諮詢。</p>
-          <p>從找房到安居，希望成為你在日本最值得信賴的夥伴。</p>
-          <p>Linus 住好日，一起在日本住好日！</p>
+          <p {...softLine(4)}>我是 Linus，在東京從事不動產仲介，也是一名來自台灣的平面設計師。</p>
+          <p {...softLine(5)}>分享日本租屋、買房、貸款與生活資訊，提供 24 小時 AI 顧問及線上諮詢。</p>
+          <p {...softLine(6)}>從找房到安居，希望成為你在日本最值得信賴的夥伴。</p>
+          <p {...softLine(7)}>Linus 住好日，一起在日本住好日！</p>
         </div>
         {/* 沿用原本首圖的標示列：分隔線寬度跟著這一行 */}
-        <div className="stage-meta">
+        <div {...softLine(8, "stage-meta")}>
           <span>Since 2024</span>
           <span aria-hidden="true">•</span>
           <span>Real Estate Guide</span>
