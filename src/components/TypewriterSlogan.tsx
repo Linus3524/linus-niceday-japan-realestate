@@ -88,9 +88,8 @@ export function TypewriterSlogan({ lines, active, paused, rotateMs, className, s
 
   return (
     <p className={className}>
-      <span>{renderLine(lines[0])}</span>
-      <br />
-      <span className={`tw-line-2 ${secondLineClassName}`.trim()}>{renderLine(lines[1])}</span>
+      <span className="tw-line">{renderLine(lines[0])}</span>
+      <span className={`tw-line tw-line-2 ${secondLineClassName}`.trim()}>{renderLine(lines[1])}</span>
     </p>
   );
 }

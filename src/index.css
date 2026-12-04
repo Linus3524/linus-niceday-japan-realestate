@@ -1117,9 +1117,6 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     transform: translateY(0);
     transition: opacity 450ms ease 200ms, transform 450ms ease 200ms;
   }
-  .mobile-scene-slogan-second {
-    display: inline;
-  }
   .mobile-scene-slogan--lemon {
     color: #FFFFFF; /* 🍋 檸檬場景：對標色票指南「日系雪白」#FFFFFF */
     text-shadow: 0 1px 14px rgba(0, 85, 112, 0.35);
@@ -7073,11 +7070,14 @@ span.soft-line {
 @keyframes tw-caret-blink {
   50% { opacity: 0; }
 }
-/* 第二行較淡（明體字沿用原本設定） */
-.stage-vslogan .tw-line-2,
-.hero-vslogan .tw-line-2,
-.mobile-scene-slogan .tw-line-2 {
-  opacity: 0.72;
+/* 每行各自成一個區塊：直書（vertical-rl）時第一行固定在右、第二行固定在左，
+   不依賴 <br> 換行（iPhone Safari 在逐字 span＋<br> 的直書下會把第二行排錯邊）。
+   兩行都是實色，不另外調淡。 */
+.stage-vslogan .tw-line,
+.hero-vslogan .tw-line,
+.mobile-scene-slogan .tw-line,
+.mobile-scene-slogan .mobile-scene-slogan-second {
+  display: block;
 }
 @media (prefers-reduced-motion: reduce) {
   .tw-ch.has-caret::after { animation: none; }
