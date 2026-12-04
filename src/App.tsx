@@ -9,10 +9,11 @@ Sparkles
 } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import { FormEvent, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { animateIn } from "./lib/motion";
+import { animateIn, softLine } from "./lib/motion";
 import { BuyGuideTab } from "./components/BuyGuideTab";
 import { ChatTab } from "./components/ChatTab";
 import { ThemeContactPortrait } from "./components/ThemeContactPortrait";
+import { TypewriterSlogan } from "./components/TypewriterSlogan";
 import { AboutPage } from "./components/desktop/AboutPage";
 import { DesktopStage, type StagePage } from "./components/desktop/DesktopStage";
 import { useIsDesktop } from "./hooks/useIsDesktop";
@@ -133,7 +134,7 @@ function getThreadsSearchFromHash(hash = window.location.hash) {
   return new URLSearchParams(queryString).get("search") || "";
 }
 
-function MobileSceneHero({ heroSet, booting }: { heroSet: number; booting: boolean }) {
+function MobileSceneHero({ heroSet, booting, paused }: { heroSet: number; booting: boolean; paused: boolean }) {
   return (
     <section className={`mobile-scene-shell mobile-scene--${HERO_SETS[heroSet].key}`} aria-label="LINUS 住好日手機版主視覺">
       <div className={`mobile-scene-stage ${booting ? "is-booting" : ""}`} aria-live="polite">
@@ -163,14 +164,15 @@ function MobileSceneHero({ heroSet, booting }: { heroSet: number; booting: boole
           ))}
         </div>
         {HERO_SETS.map((set, index) => (
-          <p
+          <TypewriterSlogan
             key={set.key}
             className={`mobile-scene-slogan mobile-scene-slogan--${set.key} ${index === heroSet ? "is-active" : ""}`}
-          >
-            <span>{set.slogan[0]}</span>
-            <br />
-            <span className="mobile-scene-slogan-second">　　{set.slogan[1]}</span>
-          </p>
+            secondLineClassName="mobile-scene-slogan-second"
+            lines={[set.slogan[0], "　　" + set.slogan[1]]}
+            active={index === heroSet}
+            paused={paused}
+            rotateMs={HERO_ROTATE_MS}
+          />
         ))}
         <HeaderInfoBar variant="hero" />
         {/* 居住人格診斷入口：放在右上日期天氣下方的天空留白，不跟下排導覽、Threads 膠囊擠在一起 */}
@@ -599,12 +601,16 @@ export default function App() {
     const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2500));
     idle(() => { void loadCalculator(); });
   }, []);
-  // 換主分頁：新頁畫出來之後才淡入（輕微上浮），內容多的分頁也看得到轉場
-  const firstPane = useRef(true);
+  // 換主分頁：新頁畫出來之後才播轉場，內容多的分頁也看得到
+  // 依主選單順序決定方向：往後的分頁從右滑進、往回從左滑進
+  const prevPane = useRef<AppTab | null>(null);
   useLayoutEffect(() => {
-    if (firstPane.current) { firstPane.current = false; return; }
+    const from = prevPane.current;
+    prevPane.current = activeTab;
+    if (from === null || from === activeTab) return;
+    const order: AppTab[] = ["cards", "buyHouse", "calculator", "chat", "contact"];
     const main = document.getElementById("main-content");
-    if (main) animateIn(main.children, "fade");
+    if (main) animateIn(main.children, order.indexOf(activeTab) > order.indexOf(from) ? 1 : -1);
   }, [activeTab]);
   const handleTabChange = (tab: AppTab) => {
     setIsMobileHome(false);
@@ -921,7 +927,7 @@ export default function App() {
         }}
       />
 
-      <MobileSceneHero heroSet={heroSet} booting={heroBooting} />
+      <MobileSceneHero heroSet={heroSet} booting={heroBooting} paused={heroPaused} />
 
       <DesktopStage
         scenes={HERO_SETS}
@@ -997,11 +1003,14 @@ export default function App() {
           {/* 直式平板：手機版的直書日文標語，放在文字與人物之間的天空，顏色跟著場景換（其他尺寸隱藏） */}
           <div className="hero-vslogans">
             {HERO_SETS.map((set, i) => (
-              <p key={set.key} className={`hero-vslogan hero-vslogan--${set.key} ${i === heroSet ? "is-active" : ""}`}>
-                <span>{set.slogan[0]}</span>
-                <br />
-                <span>　　{set.slogan[1]}</span>
-              </p>
+              <TypewriterSlogan
+                key={set.key}
+                className={`hero-vslogan hero-vslogan--${set.key} ${i === heroSet ? "is-active" : ""}`}
+                lines={[set.slogan[0], "　　" + set.slogan[1]]}
+                active={i === heroSet}
+                paused={heroPaused}
+                rotateMs={HERO_ROTATE_MS}
+              />
             ))}
           </div>
         </div>
@@ -1010,33 +1019,33 @@ export default function App() {
           
           {/* Left side: Heading */}
           <div className="lg:col-span-8 space-y-4 pr-0 lg:pr-10">
-            <div className="hero-eyebrow flex items-center gap-2 text-[11px] font-jost font-semibold tracking-wider uppercase select-none">
+            <div {...softLine(0, "hero-eyebrow flex items-center gap-2 text-[11px] font-jost font-semibold tracking-wider uppercase select-none")}>
               <span className="hero-eyebrow-dash w-6 h-[1px] inline-block"></span>
               <span>HAVE A NICE DAY IN JAPAN</span>
             </div>
 
             <h1 className="font-serif font-bold text-4xl md:text-5xl leading-tight text-[#1A2A22] mt-2">
-              <span className="hero-title-first-line">
+              <span {...softLine(1, "hero-title-first-line")}>
                 日本での<span className="hero-marker relative inline-block px-1 z-10 after:content-[''] after:absolute after:left-0 after:bottom-1 after:w-full after:h-3.5 after:-z-10">暮らしを</span>、
               </span>
               <br />
-              <span className="hero-accent-text">好日へ。</span>
+              <span {...softLine(2, "hero-accent-text")}>好日へ。</span>
             </h1>
 
-            <h2 className="font-serif text-lg md:text-xl text-[#3F5147] tracking-wide pt-4 font-semibold leading-normal">
+            <h2 {...softLine(3, "font-serif text-lg md:text-xl text-[#3F5147] tracking-wide pt-4 font-semibold leading-normal")}>
               台灣人仲介帶你看懂日本租屋、買房與置產。
             </h2>
 
             {/* 限制寬度讓長句提早換行，避免文字延伸過去壓到人物 */}
             <div className="max-w-[30rem] text-xs md:text-sm text-[#66736C] font-sans tracking-wide leading-relaxed space-y-1 mt-4">
-              <p>我是 Linus，在東京從事不動產仲介，也是一名來自台灣的平面設計師。</p>
-              <p>分享日本租屋、買房、貸款與生活資訊，提供 24 小時 AI 顧問及線上諮詢。</p>
-              <p>從找房到安居，希望成為你在日本最值得信賴的夥伴。</p>
-              <p>Linus 住好日，一起在日本住好日！</p>
+              <p {...softLine(4)}>我是 Linus，在東京從事不動產仲介，也是一名來自台灣的平面設計師。</p>
+              <p {...softLine(5)}>分享日本租屋、買房、貸款與生活資訊，提供 24 小時 AI 顧問及線上諮詢。</p>
+              <p {...softLine(6)}>從找房到安居，希望成為你在日本最值得信賴的夥伴。</p>
+              <p {...softLine(7)}>Linus 住好日，一起在日本住好日！</p>
             </div>
 
             {/* w-fit 讓分隔線寬度自動等於下方 SINCE…TOKYO 這一行，桌機與手機都會自動吻合 */}
-            <div className="w-fit">
+            <div {...softLine(8, "w-fit")}>
               <div className="border-t border-[#DDE3DF] my-6"></div>
 
               <div className="flex items-center gap-x-2 sm:gap-x-3 flex-wrap gap-y-1 text-[9px] sm:text-[10px] text-[#8A9590] font-jost tracking-wider uppercase font-semibold">
