@@ -1,6 +1,7 @@
 import { ThemeContactPortrait } from "../ThemeContactPortrait";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bot, Calculator, Clock, FileSearch, House, KeyRound, Languages, PenTool, ScanText, Sparkles, TrendingUp, UsersRound, type LucideIcon } from "lucide-react";
+import { useScrollReveal } from "../../lib/reveal";
 import { linusContact } from "../../data/rentGuideData";
 import { trackAction } from "../../lib/trackView";
 import type { AppTab } from "../../lib/uiTypes";
@@ -86,7 +87,7 @@ function AboutProfile({ visitorDisplay, scene }: { visitorDisplay: string; scene
     };
   }, []);
   return (
-    <aside className="about-profile">
+    <aside className="about-profile" data-reveal>
       <button
         ref={avatarRef}
         type="button"
@@ -131,8 +132,9 @@ function Section({ id, className = "", en, title, children }: { id?: string; cla
   return (
     <section className={`about-section ${className}`} id={id}>
       <header className="about-section-head">
-        <p className="about-section-en">{en}</p>
-        <h2 className="about-section-title">{title}</h2>
+        <p className="about-section-en" data-reveal>{en}</p>
+        {/* 短標題用「展開」進場 */}
+        <h2 className="about-section-title" data-reveal="spread">{title}</h2>
       </header>
       {children}
     </section>
@@ -140,25 +142,28 @@ function Section({ id, className = "", en, title, children }: { id?: string; cla
 }
 
 export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (tab: AppTab) => void; visitorDisplay: string; scene: string }) {
+  const pageRef = useRef<HTMLDivElement>(null);
+  // 各段捲進畫面才依閱讀順序上浮進場（標了 data-reveal 的元素），見 lib/reveal.ts
+  useScrollReveal(pageRef);
   return (
-    <div className="about-page" id="about-linus" aria-label="關於 Linus">
+    <div ref={pageRef} className="about-page" id="about-linus" aria-label="關於 Linus">
       {/* 標題放進右欄，左欄名片上緣與標題對齊 */}
       <section className="about-section about-section--me">
         <div className="about-grid">
           <AboutProfile visitorDisplay={visitorDisplay} scene={scene} />
           <div className="about-story">
             <header className="about-section-head">
-              <p className="about-section-en">About me</p>
-              <h2 className="about-section-title">我是 Linus，一個在東京當不動產仲介的台灣設計師。</h2>
+              <p className="about-section-en" data-reveal>About me</p>
+              <h2 className="about-section-title" data-reveal>我是 Linus，一個在東京當不動產仲介的台灣設計師。</h2>
             </header>
-            <p>
+            <p data-reveal>
               彰化人，商業設計出身。<br />
               以前的生活在格線與色票裡打轉，後來打包行李來到東京，日常也變成了穿梭在車站、月台與不同公寓之間。<br />
               這座城市很大，但每個人需要的，或許只是一扇通風良好、夕陽能剛好照進來的窗戶。
             </p>
-            <p>我喜歡觀察東京的住宅、街區文化與城市變化，也習慣用設計師的思維，把繁雜的日文契約、不動產制度與市場資訊，整理成清楚易懂的文字與圖表，讓人在陌生的地名裡，也能看懂自己即將落腳的地方。</p>
-            <p className="about-motto">用設計的眼光觀察城市，用房仲的視角記錄生活。</p>
-            <dl className="about-facts">
+            <p data-reveal>我喜歡觀察東京的住宅、街區文化與城市變化，也習慣用設計師的思維，把繁雜的日文契約、不動產制度與市場資訊，整理成清楚易懂的文字與圖表，讓人在陌生的地名裡，也能看懂自己即將落腳的地方。</p>
+            <p className="about-motto" data-reveal>用設計的眼光觀察城市，用房仲的視角記錄生活。</p>
+            <dl className="about-facts" data-reveal>
               <div><dt>出身</dt><dd>台灣 彰化縣</dd></div>
               <div><dt>學歷</dt><dd>銘傳大學 商業設計學系</dd></div>
               <div><dt>服務</dt><dd>租屋仲介／買房置產／包租代管</dd></div>
@@ -171,7 +176,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
       <Section en="What I can do" title="我能幫你什麼">
         <div className="about-services">
           {SERVICES.map(s => (
-            <article key={s.no} className="about-card">
+            <article key={s.no} className="about-card" data-reveal>
               <p className="about-card-head"><s.icon className="about-card-icon" aria-hidden="true" /><span>{s.en}</span></p>
               <h3 className="about-card-title">{s.title}</h3>
               <p className="about-card-label">適合誰</p>
@@ -187,7 +192,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
       <Section en="Why Linus" title="為什麼找 Linus">
         <ul className="about-reasons">
           {REASONS.map(r => (
-            <li key={r.title}>
+            <li key={r.title} data-reveal>
               <r.icon className="about-reason-icon" aria-hidden="true" />
               <div>
                 <h3>{r.title}</h3>
@@ -201,7 +206,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
       <Section en="How we work" title="合作流程">
         <ol className="about-steps">
           {STEPS.map((step, i) => (
-            <li key={step.title}>
+            <li key={step.title} data-reveal>
               <span className="about-step-no">Step <strong>{String(i + 1).padStart(2, "0")}</strong></span>
               <h3>{step.title}</h3>
               <p>{step.body}</p>
@@ -212,22 +217,22 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
 
       <Section className="about-section--tools" en="Free tools" title="免費工具">
         <ul className="about-tools">
-          <li>
+          <li data-reveal>
             <ScanText className="about-tool-icon" aria-hidden="true" />
             <div><h3>圖紙分析</h3><p>上傳圖紙，看租金行情、初期費用、通勤與治安。</p></div>
             <button type="button" className="about-tool-link" onClick={() => onNavigate("calculator")}>開始分析 →</button>
           </li>
-          <li>
+          <li data-reveal>
             <Calculator className="about-tool-icon" aria-hidden="true" />
             <div><h3>預算試算</h3><p>輸入條件，估算合理的房租與初期費用。</p></div>
             <button type="button" className="about-tool-link" onClick={() => onNavigate("calculator")}>前往試算 →</button>
           </li>
-          <li>
+          <li data-reveal>
             <Bot className="about-tool-icon" aria-hidden="true" />
             <div><h3>AI 顧問</h3><p>24 小時回答日本租屋與買房的問題。</p></div>
             <button type="button" className="about-tool-link" onClick={() => onNavigate("chat")}>開始提問 →</button>
           </li>
-          <li>
+          <li data-reveal>
             <Sparkles className="about-tool-icon" aria-hidden="true" />
             <div><h3>東京居住人格診斷</h3><p>12 題測出最適合你的東京生活圈。</p></div>
             <a className="about-tool-link" href={QUIZ_URL} onClick={openQuizInline}>開始測驗 →</a>
@@ -236,9 +241,9 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
       </Section>
 
       <section className="about-contact">
-        <p className="about-section-en">Let&apos;s talk</p>
-        <h2 className="about-section-title">在日本找房、買房，先聊聊吧</h2>
-        <button type="button" className="about-contact-btn" onClick={() => onNavigate("contact")}>聯絡 Linus →</button>
+        <p className="about-section-en" data-reveal>Let&apos;s talk</p>
+        <h2 className="about-section-title" data-reveal>在日本找房、買房，先聊聊吧</h2>
+        <button type="button" className="about-contact-btn" data-reveal onClick={() => onNavigate("contact")}>聯絡 Linus →</button>
       </section>
     </div>
   );

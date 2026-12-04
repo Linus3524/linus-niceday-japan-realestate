@@ -7064,3 +7064,75 @@ span.soft-line {
 @media (prefers-reduced-motion: reduce) {
   .tw-ch.has-caret::after { animation: none; }
 }
+
+/* 首頁「關於 Linus」的圖示微動畫：滑鼠移到卡片／列上，圖示底色亮起，並做符合意思的小動作。
+   只在有滑鼠的裝置播；系統開「減少動態效果」時只亮底色、不動。
+   SVG 內個別元素要 transform-box: fill-box，transform-origin 才會以那個元素自己的框為準。 */
+.about-card-icon,
+.about-reason-icon,
+.about-tool-icon {
+  overflow: visible;
+  transition: background-color 200ms ease, box-shadow 200ms ease;
+}
+.about-card-icon *,
+.about-reason-icon *,
+.about-tool-icon * {
+  transform-box: fill-box;
+}
+@media (hover: hover) and (pointer: fine) {
+  .about-card:hover .about-card-icon,
+  .about-reasons li:hover .about-reason-icon,
+  .about-tools li:hover .about-tool-icon {
+    background-color: #e6f6f1;
+    box-shadow: 0 0 0 6px #e6f6f1;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* 租屋：鑰匙插進去轉一下 */
+  .about-card:hover .lucide-key-round { transform-origin: 20% 80%; animation: ic-key-turn 700ms cubic-bezier(0.33, 1, 0.68, 1); }
+  /* 買房自住：門往內開再關上 */
+  .about-card:hover .lucide-house path:first-child { transform-origin: 0% 50%; animation: ic-door 800ms ease-in-out; }
+  /* 投資置產：趨勢線往右上衝一下 */
+  .about-card:hover .lucide-trending-up path { animation: ic-trend 650ms cubic-bezier(0.33, 1, 0.68, 1); }
+  /* 圖紙健檢：放大鏡在紙上繞一圈 */
+  .about-card:hover .lucide-file-search path:nth-child(3),
+  .about-card:hover .lucide-file-search circle { animation: ic-magnify 900ms ease-in-out; }
+  /* 中文一對一：整個圖示左右點頭，像在對話 */
+  .about-reasons li:hover .lucide-languages { transform-origin: 50% 100%; animation: ic-nod 700ms ease-in-out; }
+  /* 設計師：鋼筆以筆尖為軸畫一筆 */
+  .about-reasons li:hover .lucide-pen-tool { transform-origin: 8% 8%; animation: ic-pen 800ms ease-in-out; }
+  /* 台灣人最懂台灣人：後面那位往旁邊探出頭 */
+  .about-reasons li:hover .lucide-users-round path:last-child { animation: ic-peek 700ms cubic-bezier(0.33, 1, 0.68, 1); }
+  /* 24 小時：時針以中心為軸轉一圈（指針框的左下 = 錶盤中心） */
+  .about-reasons li:hover .lucide-clock path:first-child { transform-origin: 0% 75%; animation: ic-clock 1000ms cubic-bezier(0.65, 0, 0.35, 1); }
+  /* 圖紙分析：三行文字依序被掃描出來 */
+  .about-tools li:hover .lucide-scan-text path:nth-child(n + 5) { transform-origin: 0% 50%; animation: ic-scan 600ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+  .about-tools li:hover .lucide-scan-text path:nth-child(6) { animation-delay: 90ms; }
+  .about-tools li:hover .lucide-scan-text path:nth-child(7) { animation-delay: 180ms; }
+  /* 預算試算：按鍵依序亮一下 */
+  .about-tools li:hover .lucide-calculator path,
+  .about-tools li:hover .lucide-calculator line:last-of-type { animation: ic-key-press 500ms ease-in-out; }
+  .about-tools li:hover .lucide-calculator :nth-child(n + 6) { animation-delay: 120ms; }
+  .about-tools li:hover .lucide-calculator :nth-child(n + 8) { animation-delay: 240ms; }
+  /* AI 顧問：天線晃一下、眼睛眨一下 */
+  .about-tools li:hover .lucide-bot path:first-child { transform-origin: 100% 100%; animation: ic-antenna 700ms ease-in-out; }
+  .about-tools li:hover .lucide-bot path:nth-child(n + 5) { transform-origin: 50% 50%; animation: ic-blink 400ms 150ms ease-in-out; }
+  /* 居住人格診斷：大星星轉 90 度帶回彈，小星星閃一下 */
+  .about-tools li:hover .lucide-sparkles path:first-child { transform-origin: 50% 50%; animation: ic-sparkle 700ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .about-tools li:hover .lucide-sparkles path:nth-child(n + 2),
+  .about-tools li:hover .lucide-sparkles circle { animation: ic-twinkle 600ms 120ms ease-in-out; }
+}
+@keyframes ic-key-turn { 0% { transform: none; } 45% { transform: rotate(-28deg); } 75% { transform: rotate(6deg); } 100% { transform: none; } }
+@keyframes ic-door { 0%, 100% { transform: none; } 40%, 60% { transform: scaleX(0.25); } }
+@keyframes ic-trend { 0% { transform: none; } 45% { transform: translate(1.5px, -1.5px); } 100% { transform: none; } }
+@keyframes ic-magnify { 0%, 100% { transform: none; } 25% { transform: translate(1.5px, -1px); } 50% { transform: translate(2.5px, 1px); } 75% { transform: translate(0.5px, 1.5px); } }
+@keyframes ic-nod { 0%, 100% { transform: none; } 25% { transform: rotate(-10deg); } 60% { transform: rotate(7deg); } }
+@keyframes ic-pen { 0%, 100% { transform: none; } 35% { transform: rotate(-14deg); } 70% { transform: rotate(5deg); } }
+@keyframes ic-peek { 0% { transform: none; } 45% { transform: translateX(2px); } 100% { transform: none; } }
+@keyframes ic-clock { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes ic-scan { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes ic-key-press { 0%, 100% { opacity: 1; } 40% { opacity: 0.15; } }
+@keyframes ic-antenna { 0%, 100% { transform: none; } 30% { transform: rotate(-18deg); } 65% { transform: rotate(10deg); } }
+@keyframes ic-blink { 0%, 100% { transform: none; } 50% { transform: scaleY(0.15); } }
+@keyframes ic-sparkle { from { transform: rotate(0deg); } to { transform: rotate(90deg); } }
+@keyframes ic-twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.1; } }
