@@ -2593,13 +2593,6 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     font-size: 20px;
     color: #66736C;
   }
-  .chapter-body {
-    animation: chapter-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  @keyframes chapter-in {
-    from { opacity: 0; transform: translateX(18px); }
-    to { opacity: 1; transform: none; }
-  }
   /* 章節裡的卡片網格放寬：桌機一排 4 張 */
   .chapter-body .xl\:grid-cols-3 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2668,9 +2661,6 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     .stage-copy {
       transition: none;
     }
-    .chapter-body {
-      animation: none;
-    }
     .stage-progress-fill {
       animation: none;
       transform: scaleX(1);
@@ -2714,7 +2704,7 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
     border: 1px solid rgba(26, 42, 34, 0.14);
-    transition: opacity 450ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1), left 500ms cubic-bezier(0.22, 1, 0.36, 1), right 500ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    transition: opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), left 320ms cubic-bezier(0.22, 1, 0.36, 1), right 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
   }
   html[data-stage-left="collapsed"] .desk-sheet {
     left: calc(var(--stage-handle) + 8px);
@@ -2728,7 +2718,7 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     transform: translateX(6vw);
     pointer-events: none;
     visibility: hidden;
-    transition: opacity 450ms ease, transform 550ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 550ms;
+    transition: opacity 220ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 320ms;
   }
   /* 分頁列由左側選單取代；Threads 只在 Threads 頁顯示，分頁內容只在分頁顯示 */
   .desk-sheet #primary-nav {
@@ -6998,4 +6988,26 @@ button.ui-switch-large:focus-visible {
   textarea {
     font-size: 16px !important;
   }
+}
+
+/* ---- 全站轉場（分類與時間見 src/lib/motion.ts）----
+   章節、子主題、問卷步驟的左右滑進由 motion.ts 用 Web Animations 做；這裡放純 CSS 的部分。 */
+/* 展開明細：內容往下微微展開 */
+.reveal-in {
+  animation: reveal-in 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+/* 章節內容左右滑進的 12px 不要撐出橫向捲軸（手機、平板） */
+.chapter-main {
+  overflow-x: clip;
+}
+/* 章節進度條：換色時漸變，不是一格一格跳 */
+.chapter-progress-segs > span {
+  transition: background-color 180ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-in { animation: none; }
+  .chapter-progress-segs > span { transition: none; }
 }

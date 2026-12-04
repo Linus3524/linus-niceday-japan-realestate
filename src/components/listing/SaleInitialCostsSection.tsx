@@ -65,7 +65,7 @@ export function SaleInitialCostsSection({ model }: SaleInitialCostsSectionProps)
 
       {/* 項目逐筆拆解表格。同租賃那張表：手機上用左右滑動看完整，不把欄位擠成一個字一行。 */}
       {showSaleCostsDetails && (
-        <div className="mt-4 overflow-x-auto border border-[#DDE3DF]">
+        <div className="reveal-in mt-4 overflow-x-auto border border-[#DDE3DF]">
           <table className="w-full min-w-[720px] text-left text-xs">
             <thead className={informationStyle.tableHead}>
               <tr>

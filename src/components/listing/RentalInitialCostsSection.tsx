@@ -51,7 +51,7 @@ export function RentalInitialCostsSection({ model }: RentalInitialCostsSectionPr
 
       {/* 項目逐筆拆解明細表格 */}
       {showInitialCostDetails && (
-        <div className="space-y-2">
+        <div className="reveal-in space-y-2">
           {/* 備註原本在窄螢幕整欄隱藏、改成表格下方的條列，結果金額與說明被拆到兩個地方看。
                           改成永遠留在同一列，表格給最小寬度讓手機用左右滑的看完整。 */}
           <div className="overflow-x-auto border border-[#DDE3DF]">

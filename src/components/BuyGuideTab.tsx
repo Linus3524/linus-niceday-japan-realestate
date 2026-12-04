@@ -1,5 +1,6 @@
 import { ArrowLeftRight, ArrowRight, FileSignature, Lightbulb, Receipt, ReceiptText, Route, Search, Smile, X } from "lucide-react";
 import { motion } from "motion/react";
+import { paneMotion } from "../lib/motion";
 import { useEffect, useState } from "react";
 import {
 buyHouseCashSteps, buyHouseLoanSteps,
@@ -162,10 +163,7 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
   return (
             <motion.div
               key="buyHouse"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              {...paneMotion}
               className="space-y-8"
               id="pane-buy-house"
             >

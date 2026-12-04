@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { useOrderedSwap } from "../../lib/motion";
 
 // 桌機知識頁的「章節左右翻頁」版型，整頁剛好填滿內容面板的高度：
 //   左欄：指南名稱、章節目錄（含一句說明）、搜尋框
@@ -36,6 +37,9 @@ export function ChapterPager({
   const next = index < chapters.length - 1 ? chapters[index + 1] : null;
   const num = (i: number) => String(i + 1).padStart(2, "0");
   const isPreface = index === 0;
+
+  // 章節翻頁：往後從右滑進、往回從左滑進（手機、平板、桌機都一樣）
+  useOrderedSwap(index, () => (bodyRef.current ? [bodyRef.current] : null));
 
   const layoutRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);

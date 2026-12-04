@@ -1,5 +1,6 @@
 import { ExternalLink, Send } from "lucide-react";
 import { motion } from "motion/react";
+import { paneMotion } from "../lib/motion";
 import { useEffect, useMemo, useRef } from "react";
 import { linusContact } from "../data/rentGuideData";
 import { formatMessageText } from "../lib/format";
@@ -81,10 +82,7 @@ export function ChatTab(props: ChatTabProps) {
   return (
             <motion.div
               key="chat"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              {...paneMotion}
               className="space-y-6"
               id="pane-chat"
             >

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Camera, Check, Clock, FileUp, Loader2, Plus, X } from "lucide-react";
+import { useOrderedSwap } from "../lib/motion";
 import { inputClass, LINE_URL } from "../findHome/FormFields";
 import { prepareUpload, uploadName } from "../lib/moushikomi/compress";
 import { AddressInput, DobInput, PhoneInput } from "./AddressDobInputs";
@@ -224,6 +225,9 @@ export function MoushikomiApp() {
   const [unknown, setUnknown] = useState<Record<string, boolean>>({});
   const [docLater, setDocLater] = useState<Record<string, boolean>>({});
   const [step, setStep] = useState(0);
+  // 下一步從右滑進、上一步從左滑進
+  const stepRef = useRef<HTMLDivElement>(null);
+  useOrderedSwap(step, () => (stepRef.current ? [stepRef.current] : null));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [uploading, setUploading] = useState<Record<string, number>>({});
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -470,7 +474,7 @@ export function MoushikomiApp() {
         <div className="flex justify-between text-[12px] text-[#66736C]"><span>{title}</span><span className="font-jost">{step + 1} / {total}</span></div>
       </div>
 
-      <div className="space-y-6 border border-[#DDE3DF] bg-white p-4 sm:p-5">
+      <div className="space-y-6 border border-[#DDE3DF] bg-white p-4 sm:p-5" ref={stepRef}>
         <div className="space-y-1">
           <h2 className="font-serif text-[20px] font-bold">{title}</h2>
           {current?.intro && <p className="text-[13px] leading-relaxed text-[#3F5147]">{current.intro}</p>}

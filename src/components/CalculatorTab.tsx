@@ -13,6 +13,7 @@ import { GuidedRentForm } from './calculator/GuidedRentForm';
 import { FindHomeHandoffCta } from './calculator/FindHomeHandoffCta';
 
 import { motion } from "motion/react";
+import { paneMotion } from "../lib/motion";
 
 import type { CalculatorTabProps } from '../lib/calculator/types';
 
@@ -41,10 +42,7 @@ export function CalculatorTab(props: CalculatorTabProps) {
   return (
             <motion.div
               key="calculator"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              {...paneMotion}
               className="space-y-8 font-sans"
               id="pane-calculator"
             >
