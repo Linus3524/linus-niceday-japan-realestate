@@ -39,7 +39,11 @@ export function ChapterPager({
   const isPreface = index === 0;
 
   // 章節翻頁：往後從右滑進、往回從左滑進（手機、平板、桌機都一樣）
-  useOrderedSwap(index, () => (bodyRef.current ? [bodyRef.current] : null));
+  const headRef = useRef<HTMLElement>(null);
+  useOrderedSwap(index, () => [
+    ...(headRef.current ? headRef.current.querySelectorAll(".chapter-kicker, .chapter-title, .chapter-en") : []),
+    ...(bodyRef.current ? [bodyRef.current] : []),
+  ]);
 
   const layoutRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLOListElement>(null);
@@ -83,7 +87,7 @@ export function ChapterPager({
       </aside>
 
       <div className="chapter-main">
-        <header className="chapter-head">
+        <header className="chapter-head" ref={headRef}>
           <span className="chapter-ghost" aria-hidden="true">{guideEn}</span>
           <span className="chapter-kicker">{num(index)}</span>
           <h2 className="chapter-title">{current.label}</h2>

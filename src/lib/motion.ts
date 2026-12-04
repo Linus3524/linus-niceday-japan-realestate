@@ -1,34 +1,45 @@
-// 全站轉場的共用設定：短、不擋操作，使用者系統開「減少動態效果」時一律不動。
+// 全站轉場的共用設定：短、不擋操作。使用者系統開「減少動態效果」時不位移，只淡入。
 //
 // 分類（index.css「全站轉場」那段有對應的 CSS）：
-//   1. 分頁切換（主選單：租屋、買房、試算…）：淡入淡出，舊頁很快淡出（80ms）、新頁 180ms 淡入，不讓畫面空白太久。
+//   1. 分頁切換（主選單：租屋、買房、試算…）：舊頁直接換掉，新頁 260ms 淡入並輕微上浮。
 //   2. 章節／子主題翻頁（章節列、上一章下一章、流程的子主題、問卷步驟）：有前後順序，
-//      往後翻從右邊滑進、往回翻從左邊滑進，位移只有 12px，220ms。
-//   3. 展開收合（區塊箭頭、費用明細）：內容往下微微展開 180ms。
+//      往後翻從右邊滑進、往回翻從左邊滑進，位移 16px，260ms。
+//   3. 展開收合（區塊箭頭、費用明細）：內容往下微微展開 200ms。
+//   所有動畫都等新內容畫出來之後才開始（animateIn），內容很重時也不會被吃掉變硬切。
 //   4. 彈出視窗（名詞解釋）：背景淡入＋視窗輕微放大，原本就有。
 import { useLayoutEffect, useRef, type RefObject } from "react";
 
-export const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
-const EASE_OUT_ARRAY = [0.22, 1, 0.36, 1] as const;
+export const EASE_OUT = "cubic-bezier(0.25, 0.1, 0.25, 1)";
 
-/** 主分頁：給 motion.div 展開用 */
-export const paneMotion = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.18, ease: EASE_OUT_ARRAY } },
-  exit: { opacity: 0, transition: { duration: 0.08, ease: "linear" as const } },
-};
+/** 主分頁：轉場改由 App 在新頁畫出來之後才播（見 animateIn），motion.div 本身不再做淡入 */
+export const paneMotion = { initial: false } as const;
 
 export const prefersReducedMotion = () =>
   typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-/** 有順序的內容翻頁：dir 1＝往後（從右滑進），-1＝往回（從左滑進），0＝原地淡入（展開） */
-export function animateIn(elements: Iterable<Element>, dir: 1 | -1 | 0, duration = 220) {
-  if (prefersReducedMotion()) return;
-  const from = dir === 0 ? "translateY(-4px)" : `translateX(${dir * 12}px)`;
-  for (const el of elements) {
-    if (!(el instanceof HTMLElement) || typeof el.animate !== "function") continue;
-    el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration, easing: EASE_OUT });
-  }
+type Direction = 1 | -1 | 0 | "fade";
+/**
+ * 播放進場動畫。
+ * 新內容第一次繪製常要 100～300ms（內容多的章節、費用試算），如果動畫跟著 React 一起開始，
+ * 等畫面真的出現時動畫早就播完，看起來就是「硬切」。所以先把內容藏著（透明），
+ * 等瀏覽器把新內容畫出來之後的下一格才開始播，整段動畫都看得到。
+ *   1＝往後（從右滑進）、-1＝往回（從左滑進）、0＝展開（往下微展）、"fade"＝分頁淡入（輕微上浮）
+ */
+export function animateIn(elements: Iterable<Element>, dir: Direction, duration = 260) {
+  const targets = [...elements].filter((el): el is HTMLElement => el instanceof HTMLElement && typeof el.animate === "function");
+  if (!targets.length) return;
+  // 系統開「減少動態效果」：不位移，只保留淡入（淡入不算動態，不會讓人暈）
+  const from = prefersReducedMotion()
+    ? "none"
+    : dir === "fade" ? "translateY(8px)" : dir === 0 ? "translateY(-4px)" : `translateX(${dir * 16}px)`;
+  const held = targets.map((el) => el.animate([{ opacity: 0, transform: from }], { duration: 1000, fill: "forwards" }));
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      held.forEach((a) => a.cancel());
+      for (const el of targets)
+        el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration, easing: EASE_OUT });
+    }),
+  );
 }
 
 /** 某個元素後面的兄弟元素（子主題列、區塊標題底下的內容） */
@@ -63,6 +74,6 @@ export function useRevealAfter(open: boolean | undefined, ref: RefObject<Element
   useLayoutEffect(() => {
     const was = previous.current;
     previous.current = open;
-    if (open && was === false) animateIn(followingSiblings(ref.current), 0, 180);
+    if (open && was === false) animateIn(followingSiblings(ref.current), 0, 200);
   }, [open, ref]);
 }
