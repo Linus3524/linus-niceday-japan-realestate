@@ -71,6 +71,39 @@ await test("房源雷達暫停時：收件不建立搜尋、Mac 拿不到工作�
   }
 });
 
+await test("工作台拉需求：雷達暫停也拿得到、只有綽號與需求、不含聯絡方式、要金鑰", async () => {
+  setLeadBackendForTests(new MemoryBackend());
+  setLeadRadarEnabledForTests(false);
+  const originalKey = process.env.LINUS_RADAR_WORKER_KEY;
+  const key = "test-only-radar-worker-key-000000000";
+  process.env.LINUS_RADAR_WORKER_KEY = key;
+  try {
+    const form = validInput();
+    form.requirement.areas = "目黑區、東京方便的地方";
+    const submission = await submitLead(validateSubmission(form).value!, { source: "direct", idempotencyKey: "lead-sync" });
+    const denied = mockRes();
+    await leadsHandler({ method: "GET", query: { task: "lead-sync" }, headers: { authorization: "Bearer wrong" } }, denied);
+    assert.equal(denied.statusCode, 401);
+    const res = mockRes();
+    await leadsHandler({ method: "GET", query: { task: "lead-sync" }, headers: { authorization: "Bearer " + key } }, res);
+    assert.equal(res.body.leads.length, 1);
+    const lead = res.body.leads[0];
+    assert.equal(lead.refCode, submission.refCode);
+    assert.equal(lead.nickname, submission.lead.nickname);
+    assert.deepEqual(lead.criteria.regions, ["東京都目黒区"]);
+    assert.ok(lead.unresolved.length >= 1, "認不出的地點要回報");
+    const text = JSON.stringify(lead);
+    assert.ok(!text.includes(submission.lead.contact!.value), "不能帶出聯絡方式");
+    assert.equal("contact" in lead, false);
+    assert.equal(submission.lead.radar, undefined, "拉需求不建立雷達搜尋");
+  } finally {
+    if (originalKey === undefined) delete process.env.LINUS_RADAR_WORKER_KEY;
+    else process.env.LINUS_RADAR_WORKER_KEY = originalKey;
+    setLeadRadarEnabledForTests(null);
+    setLeadBackendForTests(null);
+  }
+});
+
 await test("房源雷達：收件排隊、只交接搜尋條件、舊結果不可覆蓋修改後條件", async () => {
   setLeadBackendForTests(new MemoryBackend());
   setLeadRadarEnabledForTests(true);

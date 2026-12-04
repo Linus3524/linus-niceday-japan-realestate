@@ -2,11 +2,11 @@ import { isBuyRequirement, type AnyFindHomeSubmission, type AnyRequirement } fro
 import { Redis } from "@upstash/redis";
 import { createHash, randomBytes } from "crypto";
 import {
-  CONTACT_RETENTION_DAYS, LEAD_STATUSES, computeDimensions, diffRequirement, toSummary,
+  CONTACT_RETENTION_DAYS, LEAD_STATUSES, computeDimensions, diffRequirement, requirementLines, toSummary,
   type ContactEvent, type Feasibility, type Lead, type LeadStatus, type LeadSummary, type LeadTag, type Level,
 } from "./findHome/lead.js";
 import { PRIVACY_POLICY_VERSION, type Decision, type LeadSource } from "./findHome/schema.js";
-import { leadRadarEnabled, planLeadRadar, radarWorkerPayload, type RadarResult } from "./findHome/radar.js";
+import { applicantProfile, leadRadarEnabled, planLeadRadar, radarWorkerPayload, type RadarResult } from "./findHome/radar.js";
 
 /**
  * 客戶需求（找房問卷）的儲存。
@@ -324,6 +324,38 @@ export async function pendingLeadRadar() {
     }
     if (pending.length >= 10 || ids.length < batchSize) return pending.slice(0, 10);
   }
+}
+
+/**
+ * 給 Mac 工作台建立客人案件用：只有綽號與需求，不含聯絡方式。
+ * 條件是「建議值」，Mac 端由人調整後才搜尋；這裡不建立任何搜尋。
+ */
+export function leadSyncPayload(lead: Lead) {
+  const plan = planLeadRadar(lead.requirement, undefined, true);
+  const applicant = applicantProfile(lead.requirement);
+  return {
+    leadId: lead.id,
+    refCode: lead.refCode,
+    nickname: lead.nickname.slice(0, 40),
+    dealType: lead.dealType,
+    status: lead.admin.status,
+    createdAt: lead.createdAt,
+    updatedAt: lead.updatedAt,
+    criteria: plan.criteria,
+    review: plan.review,
+    unresolved: plan.unresolved ?? [],
+    areasText: lead.requirement.areas.slice(0, 300),
+    lines: requirementLines(lead.requirement),
+    ...(applicant ? { applicant } : {}),
+  };
+}
+
+/** 最近的客人需求（不含已結案、已成交、無法聯絡、暫停），最多 limit 筆。 */
+export async function leadsForSync(limit = 50) {
+  const db = store();
+  const ids = await db.zrevrange(INDEX, Math.min(limit * 2, 200));
+  const docs = await db.mget<Lead>(ids.map(id => DOC + id));
+  return docs.filter((lead): lead is Lead => Boolean(lead) && radarActive(lead!)).slice(0, limit).map(leadSyncPayload);
 }
 
 export async function saveLeadRadarResult(id: string, revision: string, result: RadarResult) {
