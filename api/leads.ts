@@ -13,7 +13,7 @@ import {
   removeContact, setNotifyStatus, tryAcquirePurgeLock, type AdminPatch,
 } from "../src/lib/leadStore.js";
 import { leadNotifyConfigured, sendLeadEmail } from "../src/lib/leadNotify.js";
-import { pendingLeadRadar, queueLeadRadar, radarWorkerOnline, saveLeadRadarResult } from "../src/lib/leadStore.js";
+import { leadsForSync, pendingLeadRadar, queueLeadRadar, radarWorkerOnline, saveLeadRadarResult } from "../src/lib/leadStore.js";
 import { leadRadarEnabled } from "../src/lib/findHome/radar.js";
 import { readRadarResult } from "../src/lib/radarWorkerRequest.js";
 
@@ -134,6 +134,21 @@ function toCsv(leads: Lead[]) {
 export default async function handler(req: any, res: any) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("X-Robots-Tag", "noindex");
+
+  // Mac 工作台拉客人需求建案件（只有綽號與需求，不含聯絡方式；不建立搜尋）。
+  if (req.query?.task === "lead-sync") {
+    const secret = process.env.LINUS_RADAR_WORKER_KEY;
+    if (!secret || secret.length < 32 || !safeEqual(String(req.headers?.authorization || ""), `Bearer ${secret}`)) {
+      return res.status(401).json({ error: "Unauthorized." });
+    }
+    if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed." });
+    if (!leadStoreConfigured()) return res.status(503).json({ error: "Lead storage is not configured." });
+    try {
+      return res.json({ leads: await leadsForSync() });
+    } catch {
+      return res.status(503).json({ error: "Lead storage unavailable." });
+    }
+  }
 
   if (req.query?.task === "radar-worker") {
     const secret = process.env.LINUS_RADAR_WORKER_KEY;
