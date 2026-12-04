@@ -7,7 +7,7 @@ MousePointerClick,
 Smile,
 Sparkles
 } from "lucide-react";
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, MotionConfig } from "motion/react";
 import { FormEvent, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
 import { BuyGuideTab } from "./components/BuyGuideTab";
 import { CalculatorTab } from "./components/CalculatorTab";
@@ -1178,6 +1178,8 @@ export default function App() {
 
       {/* Main Content Area */}
       <main className="scroll-mt-[108px] flex-grow max-w-6xl w-full mx-auto px-4 py-8" id="main-content">
+        {/* 減少動態效果：跟著使用者系統設定 */}
+        <MotionConfig reducedMotion="user">
         <AnimatePresence mode="wait">
           
           {activeTab === "cards" && (
@@ -1251,6 +1253,7 @@ export default function App() {
           )}
 
         </AnimatePresence>
+        </MotionConfig>
       </main>
 
       {renderFooter("app-footer")}

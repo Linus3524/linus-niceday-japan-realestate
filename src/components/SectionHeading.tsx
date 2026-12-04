@@ -1,5 +1,6 @@
 import { ChevronDown, LucideIcon } from "lucide-react";
-import { ReactNode } from "react";
+import { ReactNode, useRef } from "react";
+import { useRevealAfter } from "../lib/motion";
 
 interface SectionHeadingProps {
   /** 左側圖示，統一使用 lucide 圖示、統一尺寸與品牌綠 */
@@ -24,6 +25,9 @@ interface SectionHeadingProps {
 export function SectionHeading({ icon: Icon, title, description, action, open, onToggle }: SectionHeadingProps) {
   const collapsible = typeof onToggle === "function";
   const collapsed = collapsible && open === false;
+  const rootRef = useRef<HTMLDivElement>(null);
+  // 打開時，標題底下的內容微微往下展開，不是一下子冒出來
+  useRevealAfter(collapsible ? open : undefined, rootRef);
 
   const heading = (
     <>
@@ -48,6 +52,7 @@ export function SectionHeading({ icon: Icon, title, description, action, open, o
     // 手機版用 grid：箭頭固定在標題右側的第二欄，不會被擠到自己一行（會多虛高一截）；
     // 右側控制項才另起一列。桌機版切回 flex 一列排完，順序為 標題 → 控制項 → 箭頭。
     <div
+      ref={rootRef}
       className={`grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-3 md:flex md:items-center md:justify-between ${
         // 收合時不留分隔線與下方間距，卡片才不會只剩標題卻還有一大塊白
         collapsed ? "" : "mb-3 border-b border-[#DDE3DF] pb-3"

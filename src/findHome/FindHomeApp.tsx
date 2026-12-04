@@ -9,6 +9,7 @@ import { requirementLines, requirementText } from "../lib/findHome/lead";
 import { writeCalculatorHandoff } from "../lib/findHome/handoff";
 import { FIND_HOME_DRAFT_KEY, emptyFindHomeForm, newIdempotencyKey, type FindHomeDraft, type FindHomeFormState } from "../lib/findHome/draft";
 import { trackAction } from "../lib/trackView";
+import { useOrderedSwap } from "../lib/motion";
 import {
   ADJUSTABLE_OPTIONS, FIELD_STEP, IF_NOT_FOUND_OPTIONS,
   AGE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, MIN_AREA_OPTIONS, GENDER_OPTIONS, LAYOUT_OPTIONS, LIMITS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, MUST_HAVE_OPTIONS, STRUCTURE_OPTIONS, WALK_OPTIONS, ON_MATCH_OPTIONS, OTHER_AGENTS_OPTIONS, REASON_OPTIONS,
@@ -125,6 +126,9 @@ export function FindHomeApp() {
   const restored = useMemo(loadDraft, []);
   const [form, setForm] = useState<FormState>(() => restored?.form ?? emptyForm());
   const [step, setStep] = useState<StepId>(() => restored?.step ?? 1);
+  // 下一步從右滑進、上一步從左滑進
+  const stepRef = useRef<HTMLDivElement>(null);
+  useOrderedSwap(step, () => (stepRef.current ? [stepRef.current] : null));
   const [idempotencyKey] = useState(() => restored?.idempotencyKey ?? newKey());
   const [startedAt] = useState(() => restored?.startedAt ?? Date.now());
   const [showResume, setShowResume] = useState(Boolean(restored && (restored.step > 1 || restored.form.requirement.areas)));
@@ -270,7 +274,7 @@ export function FindHomeApp() {
         </div>
         <p className="mb-5 text-[12px] text-[#66736C]"><span className="font-jost">{step} / 4</span>　{STEP_TITLES[step]}</p>
 
-        <div className="space-y-7 border border-[#DDE3DF] bg-white p-4 sm:p-6">
+        <div className="space-y-7 border border-[#DDE3DF] bg-white p-4 sm:p-6" ref={stepRef}>
           {step === 1 && (
             <>
               <Field id="gender" label="性別" hint="部分房東對入住者有條件，Linus 會先幫你確認。" error={errors.gender}>

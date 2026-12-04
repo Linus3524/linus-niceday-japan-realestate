@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { motion } from "motion/react";
+import { paneMotion } from "../lib/motion";
 import { trackAction } from "../lib/trackView";
 import { CalendarX, Check, Smile, ClipboardList, Clock, Copy, Building, Home, Mail, MapPin, MessageCircle, MousePointerClick, Phone, QrCode, Train } from "lucide-react";
 import { linusContact } from "../data/rentGuideData";
@@ -44,10 +45,7 @@ export function ContactTab(props: ContactTabProps) {
   return (
             <motion.div
               key="contact"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              {...paneMotion}
               className="space-y-8"
               id="pane-contact"
             >

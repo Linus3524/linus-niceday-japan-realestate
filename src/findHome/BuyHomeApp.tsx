@@ -33,6 +33,7 @@ import {
 } from "../lib/findHome/schema";
 import { requirementLines, requirementText } from "../lib/findHome/lead";
 import { trackAction } from "../lib/trackView";
+import { useOrderedSwap } from "../lib/motion";
 const TITLES = {
   1: "個人資訊與購屋計畫",
   2: "購屋預算與物件條件",
@@ -43,6 +44,9 @@ export function BuyHomeApp() {
   const restored = useMemo(loadBuyDraft, []);
   const [form, setForm] = useState(restored.form);
   const [step, setStep] = useState<StepId>(restored.step);
+  // 下一步從右滑進、上一步從左滑進
+  const stepRef = useRef<HTMLDivElement>(null);
+  useOrderedSwap(step, () => (stepRef.current ? [stepRef.current] : null));
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -233,7 +237,7 @@ export function BuyHomeApp() {
         <p className="mb-5 text-[12px] text-[#66736C]">
           <span className="font-jost">{step} / 4</span>　{TITLES[step]}
         </p>
-        <div className="space-y-7 border border-[#DDE3DF] bg-white p-4 sm:p-6">
+        <div className="space-y-7 border border-[#DDE3DF] bg-white p-4 sm:p-6" ref={stepRef}>
           {(step === 1 || step === 2) && (
             <BuyStepFields
               step={step}

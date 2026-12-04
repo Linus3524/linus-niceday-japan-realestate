@@ -1,5 +1,6 @@
 import { ArrowRight, FileText, KeyRound, Lightbulb, ListChecks, Search, Signpost, X } from "lucide-react";
 import { motion } from "motion/react";
+import { paneMotion } from "../lib/motion";
 import { useEffect, useState } from "react";
 import { InitialFeeItem, ProcessStep, QAItem, SpecialTermItem } from "../data/rentGuideData";
 import {
@@ -116,10 +117,7 @@ export function RentGuideTab(props: RentGuideTabProps) {
   return (
             <motion.div
               key="cards"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.15 }}
+              {...paneMotion}
               className="space-y-8"
               id="pane-cards"
             >
