@@ -9,7 +9,7 @@
 //   4. 彈出視窗（名詞解釋）：背景淡入＋視窗輕微放大，原本就有。
 import { useLayoutEffect, useRef, type RefObject } from "react";
 
-export const EASE_OUT = "cubic-bezier(0.25, 0.1, 0.25, 1)";
+export const EASE_OUT = "cubic-bezier(0.2, 0.6, 0.35, 1)";
 
 /** 主分頁：轉場改由 App 在新頁畫出來之後才播（見 animateIn），motion.div 本身不再做淡入 */
 export const paneMotion = { initial: false } as const;
@@ -32,12 +32,19 @@ export function animateIn(elements: Iterable<Element>, dir: Direction, duration 
   const from = prefersReducedMotion()
     ? "none"
     : dir === "fade" ? "translateY(8px)" : dir === 0 ? "translateY(-4px)" : `translateX(${dir * 16}px)`;
-  const held = targets.map((el) => el.animate([{ opacity: 0, transform: from }], { duration: 1000, fill: "forwards" }));
+  // 用行內樣式先藏起來：在第一次繪製之前就生效，新內容不會先完整閃一下再消失
+  for (const el of targets) {
+    el.style.opacity = "0";
+    if (from !== "none") el.style.transform = from;
+  }
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      held.forEach((a) => a.cancel());
-      for (const el of targets)
+      for (const el of targets) {
+        // 先掛上動畫（第一格就是透明），再拿掉行內樣式，中間不會有任何一格露出來
         el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: "none" }], { duration, easing: EASE_OUT });
+        el.style.opacity = "";
+        el.style.transform = "";
+      }
     }),
   );
 }
