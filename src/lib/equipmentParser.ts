@@ -21,23 +21,34 @@ interface EquipmentRule {
   note?: string;
 }
 
+/** 翻成中文後屬於核心加分設備（打綠勾）的字樣；AI 翻譯的英文圖紙也用這條判斷 */
+const HIGHLIGHT_ZH = /分離|免治|暖風|追焚|電梯|宅配|防盜|門禁|自動門|衣帽間|中島|洗碗|地暖|免震|制震|大規模修繕|雙層降噪天花板|獨立洗面|家具家電/i;
+
 const EQUIPMENT_RULES: EquipmentRule[] = [
+  // 0. 附家具家電（放最前面，避免被冰箱、床等單項規則先吃掉）
+  {
+    pattern: /家具家電付|家具・家電付|家電家具付|家具付|家具家電つき|家具(?:・)?家電完備|^(?:fully\s+)?furnished(?:\s+apartment)?$/i,
+    category: "室內舒適",
+    nameZh: "附家具家電",
+    highlight: true,
+    note: "入住不必另外添購家具家電",
+  },
   // 1. 衛浴水洗
   {
-    pattern: /バス・トイレ別|バストイレ別|BT別|B・T別|セパレート/i,
+    pattern: /バス・トイレ別|バストイレ別|BT別|B・T別|セパレート|separate\s+(?:bath(?:room)?\s*(?:and|&)\s*toilet|toilet)/i,
     category: "衛浴水洗",
     nameZh: "乾濕分離",
     highlight: true,
     note: "浴室與廁所各自獨立",
   },
   {
-    pattern: /独立洗面台|洗面所独立|シャンプードレッサー|洗面化粧台|洗面台/i,
+    pattern: /独立洗面台|洗面所独立|シャンプードレッサー|洗面化粧台|洗面台|(?:independent|separate)\s+wash\s*basin|vanity/i,
     category: "衛浴水洗",
     nameZh: "獨立洗面化妝台",
     highlight: true,
   },
   {
-    pattern: /温水洗浄便座|ウォシュレット|洗浄機能付暖房便座|暖房便座|シャワートイレ/i,
+    pattern: /温水洗浄便座|ウォシュレット|洗浄機能付暖房便座|暖房便座|シャワートイレ|washlet|bidet|(?:warm[- ]water|heated)\s+toilet\s+seat/i,
     category: "衛浴水洗",
     nameZh: "免治馬桶",
     highlight: true,
@@ -248,13 +259,13 @@ const EQUIPMENT_RULES: EquipmentRule[] = [
 
   // 4. 大樓公設與便利
   {
-    pattern: /宅配ボックス|宅配BOX|宅配ロッカー/i,
+    pattern: /宅配ボックス|宅配BOX|宅配ロッカー|delivery\s+(?:box|locker)/i,
     category: "大樓公設",
     nameZh: "宅配箱",
     highlight: true,
   },
   {
-    pattern: /エレベーター|エレベータ|EV/i,
+    pattern: /エレベーター|エレベータ|EV|elevator/i,
     category: "大樓公設",
     nameZh: "大樓電梯",
     highlight: true,
@@ -894,7 +905,7 @@ function translateJapaneseEquipmentFallback(raw: string): {
   // 乾淨剔除日文假名殘留
   translated = translated.replace(/[（(].*?[）)]/g, "").replace(/[\u3040-\u30ff]/g, "").trim();
 
-  const isHighlight = /分離|免治|暖風|追焚|電梯|宅配|防盜|門禁|衣帽間|中島|洗碗|地暖|免震|制震|大規模修繕|雙層降噪天花板/i.test(translated);
+  const isHighlight = HIGHLIGHT_ZH.test(translated);
 
   const category: ParsedEquipmentItem["category"] =
     /廚|瓦斯|爐|洗碗|中島|吧檯|粉碎/i.test(translated) ? "廚房烹飪"
@@ -1005,7 +1016,7 @@ export function parseEquipmentList(
       }
       const aiZh = aiMap.get(normalizeKey(token));
       const fallback = aiZh
-        ? { nameZh: aiZh, category: "其他設備" as ParsedEquipmentItem["category"], highlight: undefined }
+        ? { nameZh: aiZh, category: "其他設備" as ParsedEquipmentItem["category"], highlight: HIGHLIGHT_ZH.test(aiZh) || undefined }
         : translateJapaneseEquipmentFallback(token);
       if (!seenKeys.has(fallback.nameZh)) {
         seenKeys.add(fallback.nameZh);
