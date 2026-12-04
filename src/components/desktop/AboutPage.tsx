@@ -2,6 +2,7 @@ import { ThemeContactPortrait } from "../ThemeContactPortrait";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Bot, Calculator, Clock, FileSearch, House, KeyRound, Languages, PenTool, ScanText, Sparkles, TrendingUp, UsersRound, type LucideIcon } from "lucide-react";
 import { useScrollReveal } from "../../lib/reveal";
+import { CountUp } from "../CountUp";
 import { linusContact } from "../../data/rentGuideData";
 import { trackAction } from "../../lib/trackView";
 import type { AppTab } from "../../lib/uiTypes";
@@ -49,12 +50,18 @@ const STEPS = [
   { title: "簽約到入住／交屋", body: "契約與費用逐項說明，入住後的手續也會提醒。" },
 ];
 
+// Threads 追蹤人數（手動更新；2026-12 約 4,700）
+const THREADS_FOLLOWERS = 4700;
+// 訪客數沿用首屏的六位數補零格式（000,000），累加時寬度不會跳
+const formatVisitors = (n: number) => n.toLocaleString("en-US", { minimumIntegerDigits: 6, useGrouping: true });
+
 // 左欄名片：頭像點一下翻面成 LINE QR，下方加好友、複製 ID（與首屏聯絡卡同一套互動），最後是兩個數字。
 function AboutProfile({ visitorDisplay, scene }: { visitorDisplay: string; scene: string }) {
   const [showQr, setShowQr] = useState(false);
   const [copied, setCopied] = useState(false);
   const avatarRef = useRef<HTMLButtonElement>(null);
   const qrTouchedRef = useRef(false);
+  const visitorNumber = /^[\d,]+$/.test(visitorDisplay) ? Number(visitorDisplay.replace(/,/g, "")) : null;
 
   // 新版頭像獨立記錄，避免隱藏的舊版聯絡卡先消耗示範次數。
   useEffect(() => {
@@ -121,8 +128,9 @@ function AboutProfile({ visitorDisplay, scene }: { visitorDisplay: string; scene
         }}
       >{copied ? "已複製 LINE ID" : `LINE ID ${linusContact.lineId}・複製`}</button>
       <div className="about-numbers">
-        <span><strong>{visitorDisplay}</strong>網站累計訪客</span>
-        <span><strong>4,500+</strong>Threads 追蹤</span>
+        {/* 數字累加：捲進畫面從 0 累加上來，見 CountUp */}
+        <span><CountUp value={visitorNumber} format={formatVisitors} fallback={visitorDisplay} />網站累計訪客</span>
+        <span><CountUp value={THREADS_FOLLOWERS} suffix="+" />Threads 追蹤</span>
       </div>
     </aside>
   );
