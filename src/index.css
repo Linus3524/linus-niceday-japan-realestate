@@ -2884,16 +2884,18 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 24px;
     border-top: 1px solid #DDE3DF;
   }
   .about-numbers span {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 8px;
+    padding: 4px 8px;
     font-family: var(--font-sans);
     font-size: 12px;
+    letter-spacing: 0.08em;
     color: #66736C;
   }
   .about-numbers span + span { border-left: 1px solid #DDE3DF; }
@@ -6445,16 +6447,18 @@ button.ui-switch-large:focus-visible {
     display: grid;
     grid-template-columns: 1fr 1fr;
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 24px;
     border-top: 1px solid #DDE3DF;
   }
   .about-numbers span {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 4px;
+    gap: 10px;
+    padding: 6px 12px;
     font-family: var(--font-sans);
     font-size: 12px;
+    letter-spacing: 0.08em;
     color: #66736C;
   }
   .about-numbers span + span { border-left: 1px solid #DDE3DF; }
@@ -7083,33 +7087,25 @@ span.soft-line {
   .tw-ch.has-caret::after { animation: none; }
 }
 
-/* 首頁「關於 Linus」的圖示微動畫：滑鼠移到卡片／列上，圖示底色亮起，並做符合意思的小動作。
-   只在有滑鼠的裝置播；系統開「減少動態效果」時只亮底色、不動。
+/* 首頁「關於 Linus」的圖示微動畫：滑鼠移到卡片／列上，圖示做符合意思的小動作（不加底色方塊）。
+   只在有滑鼠的裝置播；系統開「減少動態效果」時不動。
    SVG 內個別元素要 transform-box: fill-box，transform-origin 才會以那個元素自己的框為準。 */
 .about-card-icon,
 .about-reason-icon,
 .about-tool-icon {
   overflow: visible;
-  transition: background-color 200ms ease, box-shadow 200ms ease;
 }
 .about-card-icon *,
 .about-reason-icon *,
 .about-tool-icon * {
   transform-box: fill-box;
 }
-@media (hover: hover) and (pointer: fine) {
-  .about-card:hover .about-card-icon,
-  .about-reasons li:hover .about-reason-icon,
-  .about-tools li:hover .about-tool-icon {
-    background-color: #e6f6f1;
-    box-shadow: 0 0 0 6px #e6f6f1;
-  }
-}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* 租屋：鑰匙插進去轉一下 */
   .about-card:hover .lucide-key-round { transform-origin: 20% 80%; animation: ic-key-turn 700ms cubic-bezier(0.33, 1, 0.68, 1); }
-  /* 買房自住：門往內開再關上 */
-  .about-card:hover .lucide-house path:first-child { transform-origin: 0% 50%; animation: ic-door 800ms ease-in-out; }
+  /* 買房自住：房子輕輕跳一下，門口的燈亮起再暗下（不壓扁門） */
+  .about-card:hover .lucide-house { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
+  .about-card:hover .lucide-house path:first-child { fill: currentColor; fill-opacity: 0; animation: ic-door-light 900ms ease-in-out; }
   /* 投資置產：趨勢線往右上衝一下 */
   .about-card:hover .lucide-trending-up path { animation: ic-trend 650ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 圖紙健檢：放大鏡在紙上繞一圈 */
@@ -7141,7 +7137,7 @@ span.soft-line {
   .about-tools li:hover .lucide-sparkles circle { animation: ic-twinkle 600ms 120ms ease-in-out; }
 }
 @keyframes ic-key-turn { 0% { transform: none; } 45% { transform: rotate(-28deg); } 75% { transform: rotate(6deg); } 100% { transform: none; } }
-@keyframes ic-door { 0%, 100% { transform: none; } 40%, 60% { transform: scaleX(0.25); } }
+@keyframes ic-door-light { 0%, 100% { fill-opacity: 0; } 35%, 65% { fill-opacity: 0.35; } }
 @keyframes ic-trend { 0% { transform: none; } 45% { transform: translate(1.5px, -1.5px); } 100% { transform: none; } }
 @keyframes ic-magnify { 0%, 100% { transform: none; } 25% { transform: translate(1.5px, -1px); } 50% { transform: translate(2.5px, 1px); } 75% { transform: translate(0.5px, 1.5px); } }
 @keyframes ic-nod { 0%, 100% { transform: none; } 25% { transform: rotate(-10deg); } 60% { transform: rotate(7deg); } }
@@ -7250,7 +7246,7 @@ body svg.lucide * { transform-box: fill-box; }
   body :hover > svg.lucide.lucide-key-round:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *),
   body :hover > span > svg.lucide.lucide-key-round:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) { transform-origin: 20% 80%; animation: ic-key-turn 700ms cubic-bezier(0.33, 1, 0.68, 1); }
   body :hover > svg.lucide.lucide-house:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path:first-child,
-  body :hover > span > svg.lucide.lucide-house:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path:first-child { transform-origin: 0% 50%; animation: ic-door 800ms ease-in-out; }
+  body :hover > span > svg.lucide.lucide-house:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path:first-child { fill: currentColor; fill-opacity: 0; animation: ic-door-light 900ms ease-in-out; }
   body :hover > svg.lucide.lucide-file-text:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path:nth-child(n + 3),
   body :hover > span > svg.lucide.lucide-file-text:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path:nth-child(n + 3) { transform-origin: 0% 50%; animation: ic-scan 500ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
   body :hover > svg.lucide.lucide-file-text:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path:nth-child(4),
@@ -7362,24 +7358,16 @@ body svg.lucide * { transform-box: fill-box; }
 }
 @keyframes ic-flip-y { 0%, 100% { transform: none; } 50% { transform: scaleY(-1); } }
 
-/* 數字累加（首頁名片的訪客數、Threads 追蹤）：等寬數字，下方細進度條跟著數字同步填滿，顏色跟數字一樣用場景主題色 */
+/* 數字累加（首頁名片的訪客數、Threads 追蹤）：等寬數字，累加時寬度不抖動。
+   字級跟著這一列的寬度縮放：手機名片（約 280px）維持 30px；電腦版、平板橫放的窄名片（約 220px）縮到 24px，
+   數字和中間分隔線之間才留得出空白，不會擠在一起。 */
+.about-numbers {
+  container-type: inline-size;
+}
+.about-numbers strong.count-up {
+  font-size: clamp(24px, 11cqi, 30px);
+}
 .about-numbers .count-up {
   font-variant-numeric: tabular-nums lining-nums;
   transition: opacity 450ms ease, color 1.2s ease;
-}
-.about-numbers .count-up-bar {
-  display: block;
-  width: 64px;
-  height: 2px;
-  margin: 2px 0 4px;
-  background: #DDE3DF;
-  overflow: hidden;
-  transition: opacity 450ms ease;
-}
-.about-numbers .count-up-bar b {
-  display: block;
-  height: 100%;
-  background: var(--hero-accent, #00A174);
-  transform: scaleX(1);
-  transform-origin: left center;
 }

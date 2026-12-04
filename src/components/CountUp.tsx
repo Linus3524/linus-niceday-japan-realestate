@@ -1,9 +1,9 @@
 // 數字累加（Number Counter）：捲進畫面時從 0 快速累加到目標數字，越接近終點越慢（power3.out），
-// 下方細進度條同步填滿；停留一下後淡出，再從 0 重來。只在畫面上時循環，捲走就停在最終數字。
+// 停留一下後淡出，再從 0 重來。只在畫面上時循環，捲走就停在最終數字。
 //
-// 不跳閃：layout effect 在第一次繪製前就把數字寫成 0、進度條歸零，不會先看到最終數字再跳回 0。
-// 數字直接寫進 DOM（不經過 React 重繪），每格只改一段文字和一個 transform。
-// 系統開「減少動態效果」：直接顯示最終數字、進度條全滿，不累加不循環。
+// 不跳閃：layout effect 在第一次繪製前就把數字寫成 0，不會先看到最終數字再跳回 0。
+// 數字直接寫進 DOM（不經過 React 重繪），每格只改一段文字。
+// 系統開「減少動態效果」：直接顯示最終數字，不累加不循環。
 import { useLayoutEffect, useRef } from "react";
 import { prefersReducedMotion } from "../lib/motion";
 
@@ -25,17 +25,15 @@ export function CountUp({
   fallback?: string;
 }) {
   const numRef = useRef<HTMLElement>(null);
-  const barRef = useRef<HTMLElement>(null);
   const final = value === null ? fallback : format(value) + suffix;
 
   useLayoutEffect(() => {
-    const num = numRef.current, bar = barRef.current;
-    if (!num || !bar || value === null) return;
+    const num = numRef.current;
+    if (!num || value === null) return;
     const show = (p: number) => {
       num.textContent = format(Math.round(value * p)) + suffix;
-      bar.style.transform = `scaleX(${p})`;
     };
-    const fade = (o: string) => { num.style.opacity = o; bar.parentElement!.style.opacity = o; };
+    const fade = (o: string) => { num.style.opacity = o; };
     if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
       show(1);
       return;
@@ -88,7 +86,6 @@ export function CountUp({
     <>
       <strong className="count-up" ref={numRef} aria-hidden={value !== null}>{final}</strong>
       {value !== null && <em className="sr-only">{final}</em>}
-      <i className="count-up-bar" aria-hidden="true"><b ref={barRef} /></i>
     </>
   );
 }
