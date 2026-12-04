@@ -324,6 +324,9 @@ export function FindHomeApp() {
               )}
               <Field id="areas" label="想住哪裡？" hint="地區、路線或車站都可以，例如：中野、高圓寺、中央線。" error={errors.areas}>
                 <input className={inputClass} maxLength={LIMITS.areas} value={r.areas} onChange={e => setReq({ areas: e.target.value })} placeholder="例：中野、中央線沿線" />
+                {/(?:分鐘|分钟|分以內|車程|车程|開車|开车|有車|有车|經過|经过|可達|可达)/.test(r.areas) && (
+                  <p className="mt-1.5 text-xs text-[#92400e]">這裡請寫地區、路線或車站名稱（例如：澀谷、山手線、五反田站）。通勤時間或開車距離寫在下面的「通勤地點」，我們會幫你算。</p>
+                )}
               </Field>
               <Field id="commuteTarget" label="通勤地點" optional hint="公司、學校或最近的車站，Linus 會幫你看通勤時間。">
                 <input className={inputClass} maxLength={LIMITS.commuteTarget} value={r.commuteTarget} onChange={e => setReq({ commuteTarget: e.target.value })} placeholder="例：新宿站、早稻田大學" />

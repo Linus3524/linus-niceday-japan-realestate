@@ -117,6 +117,16 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
   const review: string[] = [];
   const unresolved: string[] = [];
   for (const raw of areaFragments(requirement.areas)) {
+    // 「京王線沿線（最遠到府中）」：整條路線先查，括號裡的範圍留給人限縮車站
+    const lineScope = raw.normalize("NFKC").trim().match(/^(.{1,24}?線)(?:沿線|沿い|一帶|一带)?\s*(?:\((.{1,40})\))?$/);
+    if (lineScope) {
+      const line = cleanPlace(lineScope[1]);
+      if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9・]{1,24}線$/u.test(line)) {
+        routes.add(line);
+        if (lineScope[2]) review.push(`${line}：客人寫「${lineScope[2]}」，這輪先查整條線，請在工作台限縮車站。`);
+        continue;
+      }
+    }
     const place = cleanPlace(raw);
     if (!place) continue; // 只有「附近也可以」「皆可」之類的填充字，不算地點
     const pref = normalizeRentPrefecture(place);
