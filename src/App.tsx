@@ -7,10 +7,10 @@ MousePointerClick,
 Smile,
 Sparkles
 } from "lucide-react";
-import { AnimatePresence, MotionConfig } from "motion/react";
-import { FormEvent, Suspense, lazy, useEffect, useRef, useState, type ReactNode } from "react";
+import { MotionConfig } from "motion/react";
+import { FormEvent, Suspense, lazy, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { animateIn } from "./lib/motion";
 import { BuyGuideTab } from "./components/BuyGuideTab";
-import { CalculatorTab } from "./components/CalculatorTab";
 import { ChatTab } from "./components/ChatTab";
 import { ThemeContactPortrait } from "./components/ThemeContactPortrait";
 import { AboutPage } from "./components/desktop/AboutPage";
@@ -22,7 +22,6 @@ import { ContactTab } from "./components/ContactTab";
 import HeaderInfoBar from "./components/HeaderInfoBar";
 import { PolicyPage, PolicyPageId } from "./components/PolicyPage";
 import { RentGuideTab } from "./components/RentGuideTab";
-import { SharedListingPage } from "./components/SharedListingPage";
 import { TermModal } from "./components/TermModal";
 import { ThreadsCarousel } from "./components/ThreadsCarousel";
 import type { BuyModifierId } from "./data/buyHouseData";
@@ -91,6 +90,11 @@ const DESK_PAGE_HEADS: Partial<Record<StagePage, { en: string; title: string; gh
 const MOBILE_DOCK_BUTTON = new URL("../assets/hero/UI按鈕.png", import.meta.url).href;
 // 後台（網站統計＋客戶需求）延遲載入：一般訪客不會用到，不必跟著首頁一起下載。
 const AdminShell = lazy(() => import("./components/admin/AdminShell"));
+// 費用試算／圖紙分析帶著約 10MB 的行情、交通、治安資料，首頁用不到：拆成獨立檔案，
+// 首頁載完、瀏覽器空閒時再預先下載，首頁第一下點擊不會被這包資料拖慢。
+const loadCalculator = () => import("./components/CalculatorTab");
+const CalculatorTab = lazy(() => loadCalculator().then((m) => ({ default: m.CalculatorTab })));
+const SharedListingPage = lazy(() => import("./components/SharedListingPage").then((m) => ({ default: m.SharedListingPage })));
 const isAdminHash = (hash = window.location.hash) => hash === "#admin" || hash.startsWith("#admin/");
 const POLICY_HASHES: PolicyPageId[] = ["site-policy", "privacy", "disclaimer", "cookie"];
 
@@ -590,6 +594,18 @@ export default function App() {
   }, []);
 
   // Keep the tab navigation visible and move to the selected content, not the site header.
+  // 首頁載完、空閒時預先下載費用試算，點進去時已經準備好
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 2500));
+    idle(() => { void loadCalculator(); });
+  }, []);
+  // 換主分頁：新頁畫出來之後才淡入（輕微上浮），內容多的分頁也看得到轉場
+  const firstPane = useRef(true);
+  useLayoutEffect(() => {
+    if (firstPane.current) { firstPane.current = false; return; }
+    const main = document.getElementById("main-content");
+    if (main) animateIn(main.children, "fade");
+  }, [activeTab]);
   const handleTabChange = (tab: AppTab) => {
     setIsMobileHome(false);
     setActiveTab(tab);
@@ -841,7 +857,7 @@ export default function App() {
   }
 
   if (sharedListingId) {
-    return <SharedListingPage shareId={sharedListingId} onBack={returnHome} />;
+    return <Suspense fallback={<div className="min-h-screen" />}><SharedListingPage shareId={sharedListingId} onBack={returnHome} /></Suspense>;
   }
 
   if (policyPage) {
@@ -1180,7 +1196,6 @@ export default function App() {
       <main className="scroll-mt-[108px] flex-grow max-w-6xl w-full mx-auto px-4 py-8" id="main-content">
         {/* 減少動態效果：跟著使用者系統設定 */}
         <MotionConfig reducedMotion="user">
-        <AnimatePresence mode="wait">
           
           {activeTab === "cards" && (
             <RentGuideTab
@@ -1212,6 +1227,7 @@ export default function App() {
           )}
 
           {activeTab === "calculator" && (
+            <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
             <CalculatorTab
               calcMode={calcMode}
               setCalcMode={setCalcMode}
@@ -1228,6 +1244,7 @@ export default function App() {
               handleTabChange={handleTabChange}
               handleSendMessage={handleSendMessage}
             />
+            </Suspense>
           )}
 
           {activeTab === "chat" && (
@@ -1252,7 +1269,6 @@ export default function App() {
             />
           )}
 
-        </AnimatePresence>
         </MotionConfig>
       </main>
 
