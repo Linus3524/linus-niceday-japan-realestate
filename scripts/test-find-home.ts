@@ -184,6 +184,12 @@ await test("房源雷達：部分地點可辨識就先查已辨識範圍，全�
 
   assert.equal(planLeadRadar({ ...rent, rentMaxMan: 0 }).status, "review", "沒有有效預算不排隊");
   assert.equal(planLeadRadar({ ...rent, areas: "目黑區" }).unresolved, undefined);
+  // 「X線沿線（最遠到Y）」：整條路線先查，範圍留給人限縮
+  const sara = planLeadRadar({ ...rent, areas: "京王線沿線（最遠到府中）、小田急線（最遠到新百合丘）、東急田園都市線" });
+  assert.deepEqual([...sara.criteria.routes].sort(), ["京王線", "小田急線", "東急田園都市線"].sort());
+  assert.equal(sara.unresolved, undefined);
+  assert.ok(sara.review.some((r) => r.includes("京王線") && r.includes("最遠到府中")));
+  assert.deepEqual(planLeadRadar({ ...rent, areas: "京濱東北線沿線" }).criteria.routes, ["京浜東北線"]);
 
   const buy = validateBuySubmission({
     dealType: "buy", nickname: "測試", contact: { channel: "line", value: "radar_buy" }, contactTimes: [], privacyAck: true,
