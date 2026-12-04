@@ -26,6 +26,7 @@ export function buildListingPriceVerdict(
   const hasIndependentWashbasin = /独立洗面|洗面化粧台|洗面所独立|シャンプードレッサー|洗面台/.test(allNotes);
   const hasCornerUnit = /角部屋|角住戸|2面採光|二面採光|3面採光|三面採光/.test(allNotes);
   const hasBathroomDryer = /浴室乾燥|浴室暖房/.test(allNotes);
+  const furnishing = detectFurnishing(allNotes);
   const hasDeliveryBox = /宅配box|宅配ボックス|宅配ロッカー|宅配ｂｏｘ/.test(allNotes);
   const rawStructure = `${context?.structure || ""}`
     .replace(/[Ａ-Ｚａ-ｚ]/g, s => String.fromCharCode(s.charCodeAt(0) - 0xFEE0))
@@ -392,6 +393,23 @@ export function buildListingPriceVerdict(
     });
   }
 
+  // 家具家電：找房需求的預算估算算 +¥20,000，這裡依房型給等值月額，換成相對行情中位的百分比（最多 +20%）
+  if (furnishing) {
+    const family = /^ldk[123]$/.test(context?.roomType || "");
+    const monthlyYen = furnishing === "full" ? (family ? 20000 : 15000) : 5000;
+    const ratePercent = Math.min(20, Number(((monthlyYen / Math.max(1, range.median)) * 100).toFixed(1)));
+    factors.push({
+      label: furnishing === "full" ? "附家具家電" : "附部分家電",
+      ratePercent,
+      monthlyYen,
+      note: furnishing === "full"
+        ? `附床、桌椅與冰箱等家具家電，入住不必另外添購，約等於每月 ${monthlyYen.toLocaleString()} 円`
+        : `附冰箱、微波爐等部分家電，約等於每月 ${monthlyYen.toLocaleString()} 円`,
+      level: furnishing === "full" ? 3 : 1,
+      category: "amenity",
+    });
+  }
+
   const positiveFactorsSumPercent = Number(
     factors.filter(f => f.ratePercent > 0).reduce((s, f) => s + f.ratePercent, 0).toFixed(1)
   );
@@ -473,4 +491,18 @@ export function buildListingPriceVerdict(
     detail: `${marketText}${rawNote}月額負擔超出同等條件行情甚多。除非有特定不可替代之偏好（如特殊景觀或高品質裝潢），整體 CP 值偏低；建議優先多比較周邊同級房源。`,
     ...shared,
   };
+}
+
+const FURNITURE = [/ベッド|\bbed\b/, /デスク|\bdesk\b|学習机/, /チェア|椅子|\bchair\b/, /ソファ|\bsofa\b/, /テーブル|\btable\b/, /カーテン|curtain/];
+const APPLIANCES = [/冷蔵庫|refrigerator|fridge/, /洗濯機(?!置)|washing machine/, /電子レンジ|microwave/, /炊飯器|rice cooker/, /ケトル|kettle/, /掃除機|vacuum/, /ドライヤー|hair dryer/];
+
+/** 圖紙上的家具家電：全套（家具＋家電）、部分家電，或沒有。allNotes 已 NFKC＋小寫。 */
+export function detectFurnishing(allNotes: string): "full" | "partial" | null {
+  if (/unfurnished|家具家電なし|家具なし|家具・家電なし|家電なし/.test(allNotes)) return null;
+  if (/furnished|家具家電付|家具・家電付|家具付|家具家電つき|家電家具付|家具・家電完備|家具家電完備/.test(allNotes)) return "full";
+  const furniture = FURNITURE.filter(r => r.test(allNotes)).length;
+  const appliances = APPLIANCES.filter(r => r.test(allNotes)).length;
+  if (furniture >= 2 && appliances >= 2) return "full";
+  if (appliances >= 2) return "partial";
+  return null;
 }
