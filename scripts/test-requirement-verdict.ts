@@ -817,6 +817,29 @@ const scenarios: Array<{ name: string; run: () => void }> = [
     }
   },
   {
+    name: "附家具家電要算到加成，沒附或只有洗衣機位置不算",
+    run: () => {
+      const range: RequestedRentRange = { low: 65_000, median: 70_000, high: 76_000, sampleCount: 1, basis: "測試區", segments: [], spread: false };
+      const factor = (facilities: string, roomType?: string) =>
+        buildListingPriceVerdict(77_000, range, { facilities, roomType }).factors?.find(f => /家具|家電/.test(f.label));
+      // オリオンパレス 203 圖紙（英文）：Furnished＋床、桌椅、冰箱、微波爐
+      const orion = factor("Furnished, Air conditioner, Refrigerator, Bed, Washer space, IH stove, TV, Microwave, Kettle, Desk, Chair, Power strip, Hair dryer");
+      assert.equal(orion?.label, "附家具家電");
+      assert.equal(orion?.monthlyYen, 15_000);
+      assert.equal(orion?.ratePercent, 20); // 15,000 ÷ 70,000 ≈ 21.4%，上限 20%
+      assert.equal(factor("家具家電付、エアコン")?.label, "附家具家電");
+      assert.equal(factor("ベッド,デスク,冷蔵庫,電子レンジ")?.label, "附家具家電");
+      assert.equal(factor("冷蔵庫、洗濯機、電子レンジ")?.label, "附部分家電");
+      assert.equal(factor("家具家電付", "ldk1")?.monthlyYen, 20_000);
+      assert.equal(factor("洗濯機置場、エアコン、TVモニタ付インターホン"), undefined);
+      assert.equal(factor("Unfurnished, Washer space"), undefined);
+      assert.equal(factor("家具なし、冷蔵庫"), undefined);
+      // 加了家具家電，オリオンパレスの 7.7 萬不應再被判偏高
+      const v = buildListingPriceVerdict(77_000, range, { facilities: "Furnished, Bed, Desk, Refrigerator, Microwave" });
+      assert.doesNotMatch(v.status, /偏高/, `${v.status} ${v.headline}`);
+    }
+  },
+  {
     name: "租金判定只用一個標準：條件折減後超出就不能標合理",
     run: () => {
       const range: RequestedRentRange = { low: 90_000, median: 100_000, high: 110_000, sampleCount: 1, basis: "測試區", segments: [], spread: false };

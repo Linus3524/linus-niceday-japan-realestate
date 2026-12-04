@@ -76,6 +76,13 @@ export function parseYenAmount(text: unknown): number | null {
     return Number.isFinite(value) && value > 0 ? value : null;
   }
 
+  // 英文圖紙寫「¥77,000 / month」「JPY 77,000」：貨幣符號在前面
+  const symbolMatch = cleaned.match(/(?:[¥￥]|jpy)\s*(\d{2,10}(?:\.\d+)?)/i);
+  if (symbolMatch) {
+    const value = Math.round(Number(symbolMatch[1]));
+    return Number.isFinite(value) && value > 0 ? value : null;
+  }
+
   // 純數字格式且必須大於等於 1000 円，避免「70」或「1」被誤判為 70 円。
   // 同上，允許小數尾巴（「92000.00」這種無單位的匯出格式）。
   const plainMatch = cleaned.match(/^(\d{4,10}(?:\.\d+)?)$/);
@@ -94,7 +101,7 @@ export function parseNonNegativeYenAmount(value: unknown): number | null {
   }
   if (typeof value !== "string") return null;
   const cleaned = toHalfWidth(value).replace(/,/g, "").trim();
-  if (/^(?:0|0円|なし|無し|免税|非課税)$/i.test(cleaned)) return 0;
+  if (/^(?:0|0円|なし|無し|免税|非課税|none|free)$/i.test(cleaned)) return 0;
   return parseYenAmount(cleaned);
 }
 

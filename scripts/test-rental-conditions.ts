@@ -306,6 +306,9 @@ console.log("Month-unit (ヶ/ヵ/ケ/カ/か/個 月) normalization tests passed
 // 圖紙明明載明 92,000 円礼金，報告卻顯示「未載明」且完全不計入初期費用試算。
 assert.equal(parseYenAmount("92000.00円"), 92000, "小數點金額須完整解析");
 assert.equal(parseYenAmount("92000.00"), 92000, "無單位的小數點金額亦同");
+assert.equal(parseYenAmount("¥77,000 / month"), 77000, "英文圖紙的 ¥ 金額要能解析");
+assert.equal(parseYenAmount("JPY 77,000"), 77000, "JPY 前綴金額");
+assert.equal(parseYenAmount("5%"), null, "百分比不可當金額");
 assert.equal(parseMonthsOrYen("92000.00円", 92000), 92000, "礼金欄的小數點金額須換算");
 // 既有行為不得退化：萬円、千分位、百分比與過小的數字。
 assert.equal(parseYenAmount("11.4万円"), 114000, "萬円的小數仍按萬計");
