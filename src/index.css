@@ -7361,3 +7361,25 @@ body svg.lucide * { transform-box: fill-box; }
   body :hover > span > svg.lucide.lucide-mail:not(.lucide-chevron-down, .lucide-chevron-up, .lucide-chevron-left, .lucide-chevron-right, .lucide-x, .lucide-plus, .lucide-minus, .lucide-loader, .lucide-loader-circle, .lucide-refresh-cw, .lucide-arrow-up-down, [class*="translate"], [class*="rotate"], [class*="animate-"]):not(.about-page *, button.ui-switch-large *, .buy-journey-route-button *) path { transform-origin: 50% 0%; animation: ic-flip-y 600ms ease-in-out; }
 }
 @keyframes ic-flip-y { 0%, 100% { transform: none; } 50% { transform: scaleY(-1); } }
+
+/* 數字累加（首頁名片的訪客數、Threads 追蹤）：等寬數字，下方細進度條跟著數字同步填滿，顏色跟數字一樣用場景主題色 */
+.about-numbers .count-up {
+  font-variant-numeric: tabular-nums lining-nums;
+  transition: opacity 450ms ease, color 1.2s ease;
+}
+.about-numbers .count-up-bar {
+  display: block;
+  width: 64px;
+  height: 2px;
+  margin: 2px 0 4px;
+  background: #DDE3DF;
+  overflow: hidden;
+  transition: opacity 450ms ease;
+}
+.about-numbers .count-up-bar b {
+  display: block;
+  height: 100%;
+  background: var(--hero-accent, #00A174);
+  transform: scaleX(1);
+  transform-origin: left center;
+}
