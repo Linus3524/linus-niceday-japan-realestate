@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { describeWeather } from "../lib/weather";
 
 // 左上資訊列:令和年號 + 年月日(星期) + 即時時鐘 + 東京天氣氣溫(全部以東京 JST 為準)
 const TZ = "Asia/Tokyo";
@@ -29,17 +30,6 @@ const shortTimeFmt = new Intl.DateTimeFormat("ja-JP", {
   timeZone: TZ,
 });
 
-// Open-Meteo WMO 天氣代碼 → 日文描述
-const WMO: Record<number, string> = {
-  0: "快晴", 1: "晴れ", 2: "晴れ時々曇り", 3: "曇り",
-  45: "霧", 48: "霧氷", 51: "霧雨", 53: "霧雨", 55: "霧雨",
-  56: "着氷性の霧雨", 57: "着氷性の霧雨",
-  61: "小雨", 63: "雨", 65: "大雨", 66: "着氷性の雨", 67: "着氷性の雨",
-  71: "小雪", 73: "雪", 75: "大雪", 77: "霧雪",
-  80: "にわか雨", 81: "にわか雨", 82: "激しいにわか雨",
-  85: "にわか雪", 86: "にわか雪",
-  95: "雷雨", 96: "雷雨(雹)", 99: "激しい雷雨",
-};
 
 export default function HeaderInfoBar({ variant = "header" }: { variant?: "header" | "hero" }) {
   const [dateTime, setDateTime] = useState(() => {
@@ -73,7 +63,7 @@ export default function HeaderInfoBar({ variant = "header" }: { variant?: "heade
         const data = await res.json();
         if (!cancelled && data?.current_weather) {
           const temp = Math.round(data.current_weather.temperature);
-          const desc = WMO[data.current_weather.weathercode] ?? "—";
+          const { desc } = describeWeather(data.current_weather.weathercode);
           setWeather(`東京 · ${temp}℃ ${desc}`);
         }
       } catch {

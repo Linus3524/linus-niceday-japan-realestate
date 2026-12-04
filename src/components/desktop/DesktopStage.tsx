@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { softLine } from "../../lib/motion";
 import { TypewriterSlogan } from "../TypewriterSlogan";
+import { describeWeather } from "../../lib/weather";
 import type { AppTab } from "../../lib/uiTypes";
 import { toRoman } from "../../lib/roman";
 
@@ -37,13 +38,6 @@ const FORMATTERS: Record<CityKey, ReturnType<typeof makeFormatters>> = {
   taipei: makeFormatters(CITIES.taipei.tz),
 };
 
-// Open-Meteo WMO 天氣代碼 → 日文描述（與 HeaderInfoBar 同一套）
-const WMO: Record<number, string> = {
-  0: "快晴", 1: "晴れ", 2: "晴れ時々曇り", 3: "曇り", 45: "霧", 48: "霧氷",
-  51: "霧雨", 53: "霧雨", 55: "霧雨", 61: "小雨", 63: "雨", 65: "大雨",
-  71: "小雪", 73: "雪", 75: "大雪", 80: "にわか雨", 81: "にわか雨", 82: "激しいにわか雨",
-  95: "雷雨", 96: "雷雨(雹)", 99: "激しい雷雨",
-};
 
 const MENU: Array<{ id: AppTab; label: string; en: string }> = [
   { id: "cards", label: "租屋指南", en: "Rent" },
@@ -98,7 +92,7 @@ function cityTime(now: Date, city: CityKey) {
 }
 
 function useCityWeather(city: CityKey) {
-  const [weather, setWeather] = useState<{ temp: number; desc: string } | null>(null);
+  const [weather, setWeather] = useState<{ temp: number; code: number; isDay: boolean } | null>(null);
   useEffect(() => {
     let cancelled = false;
     const { lat, lon, tz } = CITIES[city];
@@ -110,7 +104,8 @@ function useCityWeather(city: CityKey) {
         );
         const data = await res.json();
         if (!cancelled && data?.current_weather) {
-          setWeather({ temp: Math.round(data.current_weather.temperature), desc: WMO[data.current_weather.weathercode] ?? "—" });
+          const cw = data.current_weather;
+          setWeather({ temp: Math.round(cw.temperature), code: cw.weathercode, isDay: cw.is_day !== 0 });
         }
       } catch {
         // 天氣只是點綴，抓不到就不顯示
@@ -192,6 +187,7 @@ export function DesktopStage({
   const now = cityTime(nowDate, city);
   const other = cityTime(nowDate, otherCity);
   const weather = useCityWeather(city);
+  const wx = weather ? describeWeather(weather.code, weather.isDay) : null;
   const scene = scenes[current];
   const count = scenes.length;
 
@@ -370,7 +366,15 @@ export function DesktopStage({
           <div key={`wx-${city}`} className="stage-weather stage-swap-in">
             <span className="stage-weather-place">{CITIES[city].en}</span>
             <span className="stage-weather-temp">{weather ? `${weather.temp}℃` : "--℃"}</span>
-            {weather && <span className="stage-weather-desc">{weather.desc}</span>}
+            {wx && (
+              <>
+                {/* 天氣圖示放在英文地名下面；滑鼠移到天氣區塊會做符合天氣的小動作 */}
+                <span className={`stage-weather-icon wx--${wx.kind}`} aria-hidden="true">
+                  <wx.Icon size={22} strokeWidth={1.5} />
+                </span>
+                <span className="stage-weather-desc">{wx.desc}</span>
+              </>
+            )}
           </div>
         </div>
       </aside>
