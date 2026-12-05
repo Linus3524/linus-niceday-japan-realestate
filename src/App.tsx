@@ -83,7 +83,7 @@ const HERO_ROTATE_MS = 15000;
 // icon 沿用原本各頁介紹卡的圖示
 const DESK_PAGE_HEADS: Partial<Record<StagePage, { en: string; title: string; ghost: string; icon: ReactNode }>> = {
   calculator: { en: "Calculate", title: "費用試算與圖紙分析", ghost: "Calc", icon: <Calculator /> },
-  chat: { en: "Ask AI", title: "24 小時 AI 顧問", ghost: "Chat", icon: <span className="material-symbols-rounded">smart_toy</span> },
+  chat: { en: "Ask AI", title: "24 小時 AI 顧問", ghost: "Chat", icon: <span className="material-symbols-rounded ms--smart_toy">smart_toy</span> },
   contact: { en: "Contact", title: "聯絡 Linus", ghost: "Contact", icon: <Smile /> },
   threads: { en: "Threads", title: "在 Threads，繼續住好日", ghost: "Threads", icon: <MessageCircle /> },
   quiz: { en: "Quiz", title: "東京居住人格診斷", ghost: "Quiz", icon: <Sparkles /> },

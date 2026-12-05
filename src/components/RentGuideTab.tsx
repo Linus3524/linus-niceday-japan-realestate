@@ -133,7 +133,7 @@ export function RentGuideTab(props: RentGuideTabProps) {
                   <>
                     <div className="bg-[#F5F8F6] p-4 border border-[#DDE3DF] hover:border-[#00a174] transition-colors">
                       <h4 className="font-bold text-[#00a174] flex items-center gap-2 text-sm">
-                        <span className="material-symbols-rounded shrink-0 select-none text-[18px] leading-none" aria-hidden="true">calculate</span>
+                        <span className="material-symbols-rounded ms--calculate shrink-0 select-none text-[18px] leading-none" aria-hidden="true">calculate</span>
                         <span>需要估算理想房租預算嗎？</span>
                       </h4>
                       <p className="text-xs text-[#3F5147] mt-1">
@@ -149,7 +149,7 @@ export function RentGuideTab(props: RentGuideTabProps) {
 
                     <div className="bg-[#F5F8F6] p-4 border border-[#DDE3DF] hover:border-[#00a174] transition-colors">
                       <h4 className="font-bold text-[#00a174] flex items-center gap-2 text-sm">
-                        <span className="material-symbols-rounded shrink-0 select-none text-[18px] leading-none" aria-hidden="true">smart_toy</span>
+                        <span className="material-symbols-rounded ms--smart_toy shrink-0 select-none text-[18px] leading-none" aria-hidden="true">smart_toy</span>
                         <span>有疑難雜症想直接問 AI 嗎？</span>
                       </h4>
                       <p className="text-xs text-[#3F5147] mt-1">
@@ -337,7 +337,7 @@ export function RentGuideTab(props: RentGuideTabProps) {
                         <p className="preface-feature-text">「東京居住人格診斷」用 12 道生活情境題，從你喜歡的街景、通勤習慣到假日怎麼過，找出最適合你的東京生活圈。剛來日本、還不知道該從哪裡找房的人，可以先從這裡開始。</p>
                         <a className="preface-feature-btn" href={QUIZ_URL} onClick={openQuizInline}>開始測驗 →</a>
                       </div>
-                    } guideEn="Rent" guideLabel="租屋指南" guideIcon={<span className="material-symbols-rounded">key</span>} chapters={RENT_CHAPTERS} active={chapter} onChange={setChapter}>{inner}</ChapterPager>
+                    } guideEn="Rent" guideLabel="租屋指南" guideIcon={<span className="material-symbols-rounded ms--key">key</span>} chapters={RENT_CHAPTERS} active={chapter} onChange={setChapter}>{inner}</ChapterPager>
                   : inner;
               })()}
             </motion.div>

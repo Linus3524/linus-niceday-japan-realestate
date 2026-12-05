@@ -7177,71 +7177,71 @@ span.soft-line {
 
 /* 分頁圖示微動畫：章節子主題分頁、費用試算模式切換、買房指南的大型切換鈕與交易步驟圓圈。
    滑鼠移上去時分頁本身底色已經會亮起（ui-switch-large／步驟圓圈原有樣式），這裡讓圖示做符合意思的小動作。
-   已選中的分頁不播；只在有滑鼠的裝置播；減少動態效果時不動。 */
+   已選中的分頁滑過也會播；只在有滑鼠的裝置播；減少動態效果時不動。 */
 :is(button.ui-switch-large, .buy-journey-route-button) svg { overflow: visible; }
 :is(button.ui-switch-large, .buy-journey-route-button) svg * { transform-box: fill-box; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   /* 申請流程：兩個勾依序打上 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-list-checks path:nth-child(n + 4) { transform-origin: 0% 50%; animation: ic-scan 450ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-list-checks path:nth-child(5) { animation-delay: 120ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-list-checks path:nth-child(n + 4) { transform-origin: 0% 50%; animation: ic-scan 450ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-list-checks path:nth-child(5) { animation-delay: 120ms; }
   /* 文件：內文一行行寫出來 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-file-text path:nth-child(n + 3) { transform-origin: 0% 50%; animation: ic-scan 500ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-file-text path:nth-child(4) { animation-delay: 90ms; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-file-text path:nth-child(5) { animation-delay: 180ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-file-text path:nth-child(n + 3) { transform-origin: 0% 50%; animation: ic-scan 500ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-file-text path:nth-child(4) { animation-delay: 90ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-file-text path:nth-child(5) { animation-delay: 180ms; }
   /* 申請方式：路標牌左右晃 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-signpost path:nth-child(3) { transform-origin: 50% 0%; animation: ic-nod 700ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-signpost path:nth-child(3) { transform-origin: 50% 0%; animation: ic-nod 700ms ease-in-out; }
   /* 簽約交屋／交屋：鑰匙轉一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-key-round { transform-origin: 20% 80%; animation: ic-key-turn 700ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-key-round { transform-origin: 20% 80%; animation: ic-key-turn 700ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 實務提醒：燈泡亮一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-lightbulb path:first-child { animation: ic-bulb 800ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-lightbulb path:first-child { animation: ic-bulb 800ms ease-in-out; }
   /* 台日差異：上下兩個箭頭往各自方向推一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-arrow-left-right path:nth-child(-n + 2) { animation: ic-push-left 600ms cubic-bezier(0.33, 1, 0.68, 1); }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-arrow-left-right path:nth-child(n + 3) { animation: ic-push-right 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-arrow-left-right path:nth-child(-n + 2) { animation: ic-push-left 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-arrow-left-right path:nth-child(n + 3) { animation: ic-push-right 600ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 交易流程：路線從起點畫到終點 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-route path { stroke-dasharray: 60; animation: ic-draw 800ms cubic-bezier(0.65, 0, 0.35, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-route path { stroke-dasharray: 60; animation: ic-draw 800ms cubic-bezier(0.65, 0, 0.35, 1); }
   /* 簽約文件：筆寫一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-file-pen-line path:nth-child(2) { animation: ic-write 700ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-file-pen-line path:nth-child(2) { animation: ic-write 700ms ease-in-out; }
   /* 稅務與持有成本：錢的符號跳一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-receipt path:nth-child(n + 2) { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-receipt path:nth-child(n + 2) { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 租屋預算健檢：按鍵依序亮一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-calculator :is(path, line:last-of-type) { animation: ic-key-press 500ms ease-in-out; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-calculator :nth-child(n + 6) { animation-delay: 120ms; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-calculator :nth-child(n + 8) { animation-delay: 240ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-calculator :is(path, line:last-of-type) { animation: ic-key-press 500ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-calculator :nth-child(n + 6) { animation-delay: 120ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-calculator :nth-child(n + 8) { animation-delay: 240ms; }
   /* 銀行／買房資金：柱子由下往上立起 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-landmark path:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6)) { transform-origin: 50% 100%; animation: ic-rise 550ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-landmark path:nth-child(3) { animation-delay: 60ms; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-landmark path:nth-child(4) { animation-delay: 120ms; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-landmark path:nth-child(6) { animation-delay: 180ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-landmark path:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6)) { transform-origin: 50% 100%; animation: ic-rise 550ms cubic-bezier(0.33, 1, 0.68, 1) backwards; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-landmark path:nth-child(3) { animation-delay: 60ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-landmark path:nth-child(4) { animation-delay: 120ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-landmark path:nth-child(6) { animation-delay: 180ms; }
   /* 圖紙分析：放大鏡在紙上繞一圈 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-file-search :is(path:nth-child(3), circle) { animation: ic-magnify 900ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-file-search :is(path:nth-child(3), circle) { animation: ic-magnify 900ms ease-in-out; }
   /* 目標：靶心跳一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-target circle:last-child { transform-origin: 50% 50%; animation: ic-pulse 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-target circle:last-child { transform-origin: 50% 50%; animation: ic-pulse 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
   /* 找物件：放大鏡繞一圈 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-search { animation: ic-magnify 900ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-search { animation: ic-magnify 900ms ease-in-out; }
   /* 用印：印章蓋下去 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-stamp path:nth-child(-n + 2) { animation: ic-stamp 650ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-stamp path:nth-child(-n + 2) { animation: ic-stamp 650ms ease-in-out; }
   /* 付款：中間的硬幣翻一面 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-banknote circle { transform-origin: 50% 50%; animation: ic-flip 600ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-banknote circle { transform-origin: 50% 50%; animation: ic-flip 600ms ease-in-out; }
   /* 物件／旅館業：窗戶的燈亮一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-building-2 path:nth-child(-n + 2) { animation: ic-key-press 600ms ease-in-out; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-building-2 path:nth-child(2) { animation-delay: 120ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-building-2 path:nth-child(-n + 2) { animation: ic-key-press 600ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-building-2 path:nth-child(2) { animation-delay: 120ms; }
   /* 在留卡：照片裡的人跳一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-id-card :is(path:nth-child(3), circle) { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-id-card :is(path:nth-child(3), circle) { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 海外買方：地球轉一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-earth path { animation: ic-spin-globe 800ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-earth path { animation: ic-spin-globe 800ms ease-in-out; }
   /* 民宿：地標掉下來插上 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-map-pin { transform-origin: 50% 100%; animation: ic-drop 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-map-pin { transform-origin: 50% 100%; animation: ic-drop 600ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 取得時：箭頭往下落 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-arrow-down-to-line path:nth-child(-n + 2) { animation: ic-down 550ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-arrow-down-to-line path:nth-child(-n + 2) { animation: ic-down 550ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 每年：日曆上的日子依序亮 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-calendar-days path:nth-child(n + 5) { animation: ic-key-press 450ms ease-in-out; }
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-calendar-days path:nth-child(n + 8) { animation-delay: 110ms; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-calendar-days path:nth-child(n + 5) { animation: ic-key-press 450ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-calendar-days path:nth-child(n + 8) { animation-delay: 110ms; }
   /* 持有中：錢包晃一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-wallet { transform-origin: 50% 100%; animation: ic-nod 650ms ease-in-out; }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-wallet { transform-origin: 50% 100%; animation: ic-nod 650ms ease-in-out; }
   /* 出售時：箭頭往右上衝 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-arrow-up-right path { animation: ic-trend 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-arrow-up-right path { animation: ic-trend 600ms cubic-bezier(0.33, 1, 0.68, 1); }
   /* 大型切換鈕右邊的箭頭：往前推一下 */
-  :is(button.ui-switch-large, .buy-journey-route-button):hover:not(.is-active, [aria-current], [aria-pressed="true"]) .lucide-arrow-right { animation: ic-push-right 600ms cubic-bezier(0.33, 1, 0.68, 1); }
+  :is(button.ui-switch-large, .buy-journey-route-button):hover .lucide-arrow-right { animation: ic-push-right 600ms cubic-bezier(0.33, 1, 0.68, 1); }
 }
 @keyframes ic-bulb { 0%, 100% { fill: currentColor; fill-opacity: 0; } 45% { fill: currentColor; fill-opacity: 0.35; } }
 @keyframes ic-push-left { 0%, 100% { transform: none; } 40% { transform: translateX(-2.5px); } }
@@ -7468,4 +7468,19 @@ body svg.lucide * { transform-box: fill-box; }
 }
 @media (prefers-reduced-motion: reduce) {
   .about-page .about-step-no, .about-page .about-step-no strong { transition: color 1.2s ease; }
+}
+
+/* Material Symbols 字型圖示（AI 顧問機器人、試算機、租屋鑰匙、買房房仲）也做 hover 微動畫。
+   字型圖示是一整個字，只能整顆動；用 ms--圖示名 的 class 分辨是哪一個（CSS 看不到字的內容）。
+   滑過圖示所在的那一行或那一張卡（父層或祖父層）就播；只在有滑鼠的裝置播，減少動態效果時不動。 */
+.material-symbols-rounded[class*="ms--"] { transform-origin: 50% 60%; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* AI 顧問：機器人歪頭 */
+  :is(:hover > .ms--smart_toy, :hover > * > .ms--smart_toy) { transform-origin: 50% 100%; animation: ic-nod 700ms ease-in-out; }
+  /* 試算：按一下計算機 */
+  :is(:hover > .ms--calculate, :hover > * > .ms--calculate) { animation: ic-stamp 600ms ease-in-out; }
+  /* 租屋指南：鑰匙轉一下 */
+  :is(:hover > .ms--key, :hover > * > .ms--key) { animation: ic-key-turn 700ms cubic-bezier(0.33, 1, 0.68, 1); }
+  /* 買房置產：房仲跳一下 */
+  :is(:hover > .ms--real_estate_agent, :hover > * > .ms--real_estate_agent) { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
 }

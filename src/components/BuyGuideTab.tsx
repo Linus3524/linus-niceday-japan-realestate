@@ -179,7 +179,7 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
                   <>
                     <div className="bg-[#F5F8F6] p-4 border border-[#DDE3DF] hover:border-[#00a174] transition-colors">
                       <h4 className="font-bold text-[#00a174] flex items-center gap-2 text-sm">
-                        <span className="material-symbols-rounded shrink-0 select-none text-[18px] leading-none" aria-hidden="true">smart_toy</span>
+                        <span className="material-symbols-rounded ms--smart_toy shrink-0 select-none text-[18px] leading-none" aria-hidden="true">smart_toy</span>
                         <span>需要為您評估買房方案或試算嗎？</span>
                       </h4>
                       <p className="text-xs text-[#3F5147] mt-1">
@@ -449,7 +449,7 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
                         <p className="preface-feature-text">用「買房資金試算」估算頭期款、貸款與每月負擔；已經看中物件的話，上傳販售圖紙做「圖紙健檢」，一次看懂開價合不合理。</p>
                         <button type="button" className="preface-feature-btn" onClick={() => handleTabChange("calculator")}>前往試算與圖紙健檢 →</button>
                       </div>
-                    } guideEn="Buy" guideLabel="買房置產" guideIcon={<span className="material-symbols-rounded">real_estate_agent</span>} chapters={BUY_CHAPTERS} active={chapter} onChange={setChapter}>{inner}</ChapterPager>
+                    } guideEn="Buy" guideLabel="買房置產" guideIcon={<span className="material-symbols-rounded ms--real_estate_agent">real_estate_agent</span>} chapters={BUY_CHAPTERS} active={chapter} onChange={setChapter}>{inner}</ChapterPager>
                   : inner;
               })()}
             </motion.div>
