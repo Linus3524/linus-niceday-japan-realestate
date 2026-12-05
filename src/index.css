@@ -7175,6 +7175,18 @@ span.soft-line {
 @keyframes ic-sparkle { from { transform: rotate(0deg); } to { transform: rotate(90deg); } }
 @keyframes ic-twinkle { 0%, 100% { opacity: 1; } 45% { opacity: 0.1; } }
 
+/* 租屋前言的櫻花輕輕綻放一次。 */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  #cards-preface:hover .rent-preface-sakura {
+    animation: rent-preface-bloom 720ms ease-in-out;
+  }
+}
+@keyframes rent-preface-bloom {
+  22% { transform: rotate(-12deg) scale(0.88); }
+  58% { transform: rotate(9deg) scale(1.13); }
+  100% { transform: none; }
+}
+
 /* 分頁圖示微動畫：章節子主題分頁、費用試算模式切換、買房指南的大型切換鈕與交易步驟圓圈。
    滑鼠移上去時分頁本身底色已經會亮起（ui-switch-large／步驟圓圈原有樣式），這裡讓圖示做符合意思的小動作。
    已選中的分頁滑過也會播；只在有滑鼠的裝置播；減少動態效果時不動。 */

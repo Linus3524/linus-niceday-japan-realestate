@@ -127,7 +127,18 @@ export function RentGuideTab(props: RentGuideTabProps) {
               {(!pagerOn || chapter === "intro") && (
               <PageIntroCard
                 id="cards-preface"
-                icon="key"
+                icon={
+                  <svg className="rent-preface-sakura h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
+                    {[0, 72, 144, 216, 288].map(angle => (
+                      <path
+                        key={angle}
+                        d="M12 10.7C8.9 9 8.2 5.7 10.6 2.7L12 4.3l1.4-1.6C15.8 5.7 15.1 9 12 10.7Z"
+                        transform={`rotate(${angle} 12 12)`}
+                      />
+                    ))}
+                    <circle cx="12" cy="12" r="0.8" fill="currentColor" stroke="none" />
+                  </svg>
+                }
                 title="致所有來日本打拼的人"
                 actions={
                   <>
