@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>找房搜尋：手動設定條件 改版前後草圖</title>
+<style>
+:root{--ink:#1a2a22;--muted:#56665d;--brand:#00a174;--action:#007759;--soft:#f0faf6;--line:#dde3df;--control:#c9d2cd;--paper:#f5f8f6;--amber:#854d0e;--amber-bg:#fef9c3}
+*{box-sizing:border-box;border-radius:0!important}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.6 "Noto Sans TC","PingFang TC","Hiragino Sans",system-ui,sans-serif}
+header{padding:28px 32px 8px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:22px}
+header p{margin:6px 0 16px;color:var(--muted)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:24px 32px 48px;align-items:start}
+@media (max-width:1000px){.wrap{grid-template-columns:1fr}}
+.col h2{font-size:15px;margin:0 0 4px}
+.col .sub{color:var(--muted);font-size:12px;margin:0 0 12px}
+.panel{border:1px solid var(--line);background:#fff;padding:16px}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border:1px solid var(--control);color:var(--muted);margin-left:6px}
+.tag.plat{border-color:var(--brand);color:var(--action);background:var(--soft)}
+.tag.local{border-color:#e8c96b;color:var(--amber);background:var(--amber-bg)}
+.tag.none{border-color:#e5a3a0;color:#b42318;background:#fdf1f0}
+.grp{border:1px solid var(--line);margin-top:10px}
+.grp>.t{padding:8px 12px;background:var(--paper);font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+.grp>.b{padding:10px 12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.f{font-size:12px;color:var(--muted)}
+.f .box{margin-top:3px;height:30px;border:1px solid var(--control);background:#fff;display:flex;align-items:center;padding:0 8px;color:#8a9590;font-size:12px}
+.feat{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding:10px 12px}
+.feat .f .box{height:26px}
+.note{font-size:11px;color:var(--muted);padding:0 12px 10px}
+.q{margin-top:14px}
+.q .lab{font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.q .lab small{font-weight:400;color:var(--muted);font-size:11px}
+.seg{display:flex;margin-top:6px;border:1px solid var(--control)}
+.seg span{flex:1;text-align:center;padding:8px 0;font-size:12px;font-weight:700;color:#3f5147;border-left:1px solid var(--line)}
+.seg span:first-child{border-left:0}
+.seg span.on{background:var(--soft);color:var(--brand);box-shadow:inset 0 -2px 0 var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--control);padding:6px 10px;font-size:12px;font-weight:700;color:#3f5147;background:#fff}
+.chip.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+.input{margin-top:6px;height:40px;border:1px solid var(--control);display:flex;align-items:center;padding:0 10px;font-weight:700}
+.input .u{margin-left:auto;color:var(--muted);font-size:12px}
+.from{font-size:11px;color:var(--action);margin-top:4px}
+.more{margin-top:16px;border:1px solid var(--line);padding:10px 12px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;color:#3f5147}
+.btn{margin-top:16px;background:var(--brand);color:#fff;text-align:center;font-weight:700;padding:12px 0}
+.client{display:flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--paper);padding:8px 12px;font-size:12px}
+.client b{font-size:13px}
+.client .chg{margin-left:auto;color:var(--action);font-weight:700}
+.stat{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.stat div{padding:8px 10px;border-left:1px solid var(--line);font-size:11px;color:var(--muted)}
+.stat div:first-child{border-left:0}
+.stat strong{display:block;font-size:20px;color:var(--ink);font-family:Jost,sans-serif}
+.legend{display:flex;gap:4px;flex-wrap:wrap;font-size:12px;color:var(--muted);align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>找房搜尋：手動設定條件 改版前後草圖</h1>
+  <p>工作台 <code>radar-criteria-fields.tsx</code>。草圖只示意版面與流程，文字與數字以企劃書為準。</p>
+  <div class="legend">標示：<span class="tag plat">平台篩</span>搜尋時直接送給平台 <span class="tag local">本機比對</span>抓回後比對，資料不全會列待確認 <span class="tag none">沒作用</span>目前永遠是待確認</div>
+</header>
+
+<div class="wrap">
+  <!-- 改版前 -->
+  <section class="col">
+    <h2>改版前（現況）</h2>
+    <p class="sub">約 55 個輸入、11 組上下限；常用設備不在選單裡，少用的反而有</p>
+    <div class="panel">
+      <div class="grp"><div class="t">基本</div><div class="b">
+        <div class="f">交易類型<div class="box">租賃 ▾</div></div>
+        <div class="f">建物名稱（可留空）<div class="box"></div></div>
+      </div></div>
+      <div class="grp"><div class="t">地點</div><div class="b">
+        <div class="f">地區<div class="box">＋新增</div></div>
+        <div class="f">路線／車站<div class="box">＋新增</div></div>
+      </div></div>
+      <div class="grp"><div class="t">價格與每月費用 <span class="tag">已設定 0 項</span></div><div class="b">
+        <div class="f">租金下限（円）<div class="box">不限／留空</div></div>
+        <div class="f">租金上限（円）☑含管理費<div class="box">不限／留空</div></div>
+        <div class="f">管理費上限（円／月）<div class="box">不限／留空</div></div>
+        <div class="f">每月總支出上限（円）<div class="box">不限／留空</div></div>
+      </div></div>
+      <div class="grp"><div class="t">物件與建物條件</div><div class="b">
+        <div class="f">物件種別<div class="box">賃貸マンション、一戸建て</div></div>
+        <div class="f">間取り（自由輸入）<div class="box">1K、1DK、1LDK…</div></div>
+        <div class="f">面積下限（㎡）<div class="box">不限／留空</div></div>
+        <div class="f">面積上限（㎡）<div class="box">不限／留空</div></div>
+        <div class="f">步行上限（分鐘）<div class="box">不限／留空</div></div>
+        <div class="f">最低樓層<div class="box">不限／留空</div></div>
+        <div class="f">最高樓層<div class="box">不限／留空</div></div>
+        <div class="f">屋齡上限（年）<div class="box">不限／留空</div></div>
+        <div class="f">最早完工年月<div class="box">----年--月</div></div>
+        <div class="f">正式LDK房間數下限<div class="box">不限／留空</div></div>
+        <div class="f">通勤目的地（車站）<div class="box"></div></div>
+      </div></div>
+      <div class="grp"><div class="t">依間取り設定不同面積門檻（9 格）</div><div class="b">
+        <div class="f">1R 最低面積<div class="box">不限</div></div><div class="f">1K 最低面積<div class="box">不限</div></div>
+        <div class="f">1DK …<div class="box">不限</div></div><div class="f">… 4LDK<div class="box">不限</div></div>
+      </div></div>
+      <div class="grp"><div class="t">租賃費用、契約及入居條件</div><div class="b">
+        <div class="f">敷金上限（月）<div class="box"></div></div>
+        <div class="f">礼金上限（月）<div class="box"></div></div>
+        <div class="f">仲介手数料上限（月）<div class="box"></div></div>
+        <div class="f">フリーレント下限（月）<div class="box"></div></div>
+        <div class="f">借家契約<div class="box">不限 ▾</div></div>
+        <div class="f">保証会社<div class="box"></div></div>
+        <div class="f">最晚入居日<div class="box">年/月/日</div></div>
+        <div class="f">AD下限（內部）＋單位<div class="box">％ ▾</div></div>
+      </div></div>
+      <div class="grp"><div class="t">設施與生活需求：必須／偏好／排除（16 項 × 4 種）</div>
+        <div class="feat">
+          <div class="f">電梯<div class="box">不限 ▾</div></div><div class="f">陽台<div class="box">不限 ▾</div></div>
+          <div class="f">オートロック<div class="box">不限 ▾</div></div><div class="f">宅配ボックス<div class="box">不限 ▾</div></div>
+          <div class="f">24時間ゴミ出し<div class="box">不限 ▾</div></div><div class="f">實際室內照片<div class="box">不限 ▾</div></div>
+          <div class="f">設計師宅<div class="box">不限 ▾</div></div><div class="f">清水模<div class="box">不限 ▾</div></div>
+          <div class="f">… 另 8 項<div class="box">不限 ▾</div></div><div class="f">其他必須／偏好／排除<div class="box">以、分隔</div></div>
+        </div>
+        <div class="note">客人最常要的「家具家電、免費網路、室內洗衣機、都市瓦斯」不在這 16 項裡，只能手打。</div>
+      </div>
+      <div class="grp"><div class="t">其他備註</div><div class="b"><div class="f" style="grid-column:span 2"><div class="box" style="height:48px"></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- 改版後 -->
+  <section class="col">
+    <h2>改版後（建議）</h2>
+    <p class="sub">主畫面 9 題，選客人就從問卷帶入；平台不能篩的收進「更多條件」</p>
+    <div class="panel">
+      <div class="client"><b>幫誰找：○○ 先生／小姐</b>（問卷帶入，可直接改）<span class="chg">換客人／臨時條件</span></div>
+
+      <div class="q"><div class="lab"><span>地點 <span class="tag plat">平台篩</span></span><small>區名或站名都可以打</small></div>
+        <div class="chips"><span class="chip on">中野區 ✕</span><span class="chip on">高円寺駅 ✕</span><span class="chip">＋ 新增</span></div></div>
+
+      <div class="q"><div class="lab"><span>租金上限（含管理費） <span class="tag plat">平台篩</span></span></div>
+        <div class="input">90,000<span class="u">円</span></div>
+        <div class="chips"><span class="chip">7 萬</span><span class="chip">8 萬</span><span class="chip on">9 萬</span><span class="chip">10 萬</span><span class="chip">12 萬</span><span class="chip">15 萬</span></div>
+        <div class="from">來自問卷：每月 9 萬內（含管理費）</div></div>
+
+      <div class="q"><div class="lab"><span>格局 <span class="tag plat">平台篩</span></span><small>可複選</small></div>
+        <div class="seg"><span>1R</span><span class="on">1K</span><span class="on">1DK</span><span>1LDK</span><span>2LDK</span><span>3LDK+</span></div></div>
+
+      <div class="q"><div class="lab"><span>面積 <span class="tag plat">平台篩</span></span></div>
+        <div class="seg"><span class="on">不限</span><span>20㎡↑</span><span>25㎡↑</span><span>30㎡↑</span><span>40㎡↑</span></div></div>
+
+      <div class="q"><div class="lab"><span>徒步到車站 <span class="tag plat">平台篩</span></span></div>
+        <div class="seg"><span>不限</span><span>5 分</span><span class="on">10 分</span><span>15 分</span><span>20 分</span></div></div>
+
+      <div class="q"><div class="lab"><span>屋齡 <span class="tag plat">平台篩</span></span></div>
+        <div class="seg"><span class="on">不限</span><span>5 年</span><span>10 年</span><span>20 年</span><span>30 年</span></div></div>
+
+      <div class="q"><div class="lab"><span>敷金（押金） <span class="tag local">本機比對</span></span><small>問卷勾「免押金」會帶入「なし」</small></div>
+        <div class="seg"><span class="on">不限</span><span>なし</span><span>1ヶ月以內</span><span>2ヶ月以內</span></div></div>
+
+      <div class="q"><div class="lab"><span>礼金（禮金） <span class="tag local">本機比對</span></span><small>問卷勾「免禮金」會帶入「なし」</small></div>
+        <div class="seg"><span>不限</span><span class="on">なし</span><span>1ヶ月以內</span><span>2ヶ月以內</span></div>
+        <div class="from">來自問卷：免禮金</div></div>
+
+      <div class="q"><div class="lab"><span>一定要有</span><small>勾了＝必須；平台沒寫的會列待確認，不會直接刷掉</small></div>
+        <div class="chips">
+          <span class="chip on">2 樓以上</span><span class="chip on">オートロック</span><span class="chip">ペット可</span>
+          <span class="chip on">家具家電</span><span class="chip">免費網路</span><span class="chip">室內洗衣機</span>
+          <span class="chip">都市瓦斯</span><span class="chip">陽台</span><span class="chip">電梯</span><span class="chip on">免治馬桶</span><span class="chip">乾濕分離</span><span class="chip">獨立洗面台</span>
+        </div></div>
+
+      <div class="q"><div class="lab"><span>最晚入居日</span><small>可入居日解析修好後才開放</small></div>
+        <div class="seg"><span>1 個月內</span><span class="on">2 個月內</span><span>3 個月內</span><span>不急</span><span>指定日期</span></div></div>
+
+      <div class="more"><span>▸ 更多條件<span class="tag local">本機比對</span></span><span>建物名稱・租金下限・面積上限・依格局面積・最高樓層・物件種別・借家契約・保証会社・其他設備・偏好／排除</span></div>
+      <div class="more"><span>▸ 內部業務</span><span>AD 下限</span></div>
+
+      <div class="btn">搜尋 ITANDI・ATBB・いえらぶ</div>
+
+      <div class="stat">
+        <div><strong>55 → 21</strong>主畫面輸入數</div>
+        <div><strong>11 → 1</strong>要自己填數字的上下限（其餘改單選）</div>
+        <div><strong>64 → 12</strong>設備選擇（16 項×4 種 → 12 個開關）</div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
