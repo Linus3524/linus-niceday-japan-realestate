@@ -926,11 +926,18 @@ h1[lang="ja"], h2[lang="ja"], h3[lang="ja"], h4[lang="ja"], h5[lang="ja"], h6[la
   background: var(--color-bg-off);
   border-left: 1px solid var(--color-line);
 }
+/* 捲軸顏色跟著四組場景換色（橘子綠／檸檬藍／蘋果綠／葡萄橘）。
+   頁面本身的捲軸屬於 <html>，看不到 .footer-theme-- 上的變數，所以用 :has() 把場景色掛在 <html> 上；
+   桌機內容面板的捲軸也繼承同一個變數。 */
+:root { --scroll-accent: #00A174; }
+:root:has(.footer-theme--lemon) { --scroll-accent: #0099FF; }
+:root:has(.footer-theme--apple) { --scroll-accent: #327509; }
+:root:has(.footer-theme--grape) { --scroll-accent: #FF6A00; }
 ::-webkit-scrollbar-thumb {
-  background: var(--color-primary-soft);
+  background: color-mix(in srgb, var(--scroll-accent) 38%, white);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
+  background: var(--scroll-accent);
 }
 
 /* ===== 桌機分頁列:沿用手機 dock 的語彙(和紙底、罫線、短線 active) ===== */
