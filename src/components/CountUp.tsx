@@ -1,23 +1,27 @@
-// 數字累加（Number Counter）：捲進畫面時從 0 快速累加到目標數字，越接近終點越慢（power3.out），
-// 停留一下後淡出，再從 0 重來。只在畫面上時循環，捲走就停在最終數字。
+// 數字累加（Number Counter）：捲進畫面時從 0 快速累加到目標數字，越接近終點越慢（power3.out）。
+// 每次載入網頁只播一次：播過之後（包括切換分頁再回到首頁）都直接顯示最終數字，重新整理才會再播。
+// 播到一半捲走，就直接停在最終數字，也算播過。
 //
 // 不跳閃：layout effect 在第一次繪製前就把數字寫成 0，不會先看到最終數字再跳回 0。
 // 數字直接寫進 DOM（不經過 React 重繪），每格只改一段文字。
-// 系統開「減少動態效果」：直接顯示最終數字，不累加不循環。
+// 系統開「減少動態效果」：直接顯示最終數字，不累加。
 import { useLayoutEffect, useRef } from "react";
 import { prefersReducedMotion } from "../lib/motion";
 
 const COUNT_MS = 2000;
-const HOLD_MS = 2600;
-const FADE_MS = 450;
 const power3Out = (t: number) => 1 - Math.pow(1 - t, 3);
+/** 這次載入已經播過的數字（模組層級，元件重新掛載也記得；重新整理就清空） */
+const played = new Set<string>();
 
 export function CountUp({
+  id,
   value,
   format = n => n.toLocaleString("en-US"),
   suffix = "",
   fallback = "—",
 }: {
+  /** 用來記住「這次載入播過了沒」的名字，每個數字各取一個 */
+  id: string;
   /** 目標數字；null 表示還沒拿到（顯示 fallback，不播動畫） */
   value: number | null;
   format?: (n: number) => string;
@@ -33,54 +37,35 @@ export function CountUp({
     const show = (p: number) => {
       num.textContent = format(Math.round(value * p)) + suffix;
     };
-    const fade = (o: string) => { num.style.opacity = o; };
-    if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+    if (played.has(id) || prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
       show(1);
       return;
     }
     show(0); // 第一次繪製前就歸零
 
-    let frame = 0, timer = 0, running = false, start = 0;
+    let frame = 0, start = 0;
     const tick = (now: number) => {
       if (!start) start = now;
       const t = Math.min(1, (now - start) / COUNT_MS);
       show(power3Out(t));
       if (t < 1) frame = requestAnimationFrame(tick);
-      else timer = window.setTimeout(fadeOut, HOLD_MS);
-    };
-    const run = () => {
-      start = 0;
-      fade("1");
-      frame = requestAnimationFrame(tick);
-    };
-    const fadeOut = () => {
-      fade("0");
-      timer = window.setTimeout(() => { show(0); if (running) run(); }, FADE_MS);
-    };
-    const stop = () => {
-      running = false;
-      cancelAnimationFrame(frame);
-      window.clearTimeout(timer);
-      fade("1");
-      show(1); // 捲走時停在最終數字
     };
     const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !running) {
-        running = true;
-        show(0);
-        run();
-      } else if (!entry.isIntersecting && running) {
-        stop();
-      }
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      played.add(id);
+      frame = requestAnimationFrame(tick);
     }, { threshold: 0.6 });
     observer.observe(num);
     return () => {
       observer.disconnect();
-      stop();
+      cancelAnimationFrame(frame);
+      // 播到一半被卸載（換分頁）就算播過；還沒捲到的下次照樣會播
+      show(played.has(id) ? 1 : 0);
     };
     // format 每次 render 都是新的函式，只看數字與後綴
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, suffix]);
+  }, [id, value, suffix]);
 
   return (
     <>

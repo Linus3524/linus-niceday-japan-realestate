@@ -128,9 +128,9 @@ function AboutProfile({ visitorDisplay, scene }: { visitorDisplay: string; scene
         }}
       >{copied ? "已複製 LINE ID" : `LINE ID ${linusContact.lineId}・複製`}</button>
       <div className="about-numbers">
-        {/* 數字累加：捲進畫面從 0 累加上來，見 CountUp */}
-        <span><CountUp value={visitorNumber} format={formatVisitors} fallback={visitorDisplay} />網站累計訪客</span>
-        <span><CountUp value={THREADS_FOLLOWERS} suffix="+" />Threads 追蹤</span>
+        {/* 數字累加：捲進畫面從 0 累加上來，每次載入只播一次，見 CountUp */}
+        <span><CountUp id="visitors" value={visitorNumber} format={formatVisitors} fallback={visitorDisplay} />網站累計訪客</span>
+        <span><CountUp id="threads" value={THREADS_FOLLOWERS} suffix="+" />Threads 追蹤</span>
       </div>
     </aside>
   );
