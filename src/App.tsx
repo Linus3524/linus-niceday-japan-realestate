@@ -900,6 +900,11 @@ export default function App() {
                   聯絡信箱
                 </a>
               </div>
+              <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-sans text-xs font-semibold footer-ink md:justify-end" aria-label="文字版指南">
+                <a href="/rent" className="transition-colors footer-link">租屋指南</a>
+                <a href="/buy" className="transition-colors footer-link">買房指南</a>
+                <a href="/articles" className="transition-colors footer-link">精選文章</a>
+              </nav>
               <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2 font-sans text-xs font-semibold footer-secondary" aria-label="網站政策">
                 <a href="#site-policy" className="transition-colors footer-link">網站使用條款</a>
                 <a href="#privacy" className="transition-colors footer-link">隱私權政策</a>
