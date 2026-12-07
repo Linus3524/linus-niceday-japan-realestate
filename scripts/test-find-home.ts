@@ -174,6 +174,12 @@ await test("房源雷達：部分地點可辨識就先查已辨識範圍，全�
   assert.equal(partial.criteria.maxMonthly, 100000, "租房以含管理費月額上限換算万円");
   assert.doesNotMatch(JSON.stringify(partial.criteria), /公司/, "未辨識片段不能被當成搜尋範圍送到 Mac");
 
+  const at = new Date("2027-01-30T15:00:00Z"); // January 31 in Tokyo.
+  assert.equal(planLeadRadar({ ...rent, moveIn: "1m" }, undefined, false, at).criteria.moveInBy, "2027-02-28");
+  assert.equal(planLeadRadar({ ...rent, moveIn: "2m" }, undefined, false, at).criteria.moveInBy, "2027-03-31");
+  assert.equal(planLeadRadar({ ...rent, moveIn: "3m" }, undefined, false, at).criteria.moveInBy, "2027-04-30");
+  assert.equal(planLeadRadar({ ...rent, moveIn: "flexible" }, undefined, false, at).criteria.moveInBy, undefined);
+
   const station = planLeadRadar({ ...rent, areas: "田町駅附近" });
   assert.deepEqual([station.criteria.stations, station.criteria.regions], [["田町"], []], "車站不能默默變成整個行政區");
 

@@ -109,6 +109,15 @@ const BARE_PREFS = new Map([
   ["大阪", "大阪府"], ["京都", "京都府"], ["福岡", "福岡県"], ["愛知", "愛知県"], ["兵庫", "兵庫県"],
 ]);
 
+function monthDeadline(at: Date, months: number) {
+  const localDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit" }).format(at);
+  const [year, month, day] = localDate.split("-").map(Number);
+  const target = new Date(Date.UTC(year, month - 1 + months, 1));
+  const monthEnd = new Date(Date.UTC(year, month + months, 0)).getUTCDate();
+  target.setUTCDate(Math.min(day, monthEnd));
+  return target.toISOString().slice(0, 10);
+}
+
 export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, force = false, at = new Date()): LeadRadar {
   const buy = isBuyRequirement(requirement);
   const regions = new Set<string>();
@@ -187,6 +196,8 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
   } else {
     criteria.maxMonthly = criteria.maxPrice;
     if (requirement.moveIn === "date") criteria.moveInBy = requirement.moveInDate;
+    else if (requirement.moveIn === "1m" || requirement.moveIn === "2m" || requirement.moveIn === "3m")
+      criteria.moveInBy = monthDeadline(at, Number(requirement.moveIn[0]));
     if (requirement.commuteTarget?.trim()) review.push("通勤目的地留在官網，可用物件健檢查路線。");
     if (requirement.initialCostMaxMan) review.push("初期費用上限需依實際費目核對。");
     if (requirement.occupants > 1) review.push("入住人數與契約條件需核對。");
