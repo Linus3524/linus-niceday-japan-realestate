@@ -73,6 +73,54 @@
       "destination": "/find-home.html"
     },
     {
+      "source": "/rent",
+      "destination": "/rent/index.html"
+    },
+    {
+      "source": "/rent/",
+      "destination": "/rent/index.html"
+    },
+    {
+      "source": "/rent/:slug([A-Za-z0-9_-]+)",
+      "destination": "/rent/:slug/index.html"
+    },
+    {
+      "source": "/rent/:slug([A-Za-z0-9_-]+)/",
+      "destination": "/rent/:slug/index.html"
+    },
+    {
+      "source": "/buy",
+      "destination": "/buy/index.html"
+    },
+    {
+      "source": "/buy/",
+      "destination": "/buy/index.html"
+    },
+    {
+      "source": "/buy/:slug([A-Za-z0-9_-]+)",
+      "destination": "/buy/:slug/index.html"
+    },
+    {
+      "source": "/buy/:slug([A-Za-z0-9_-]+)/",
+      "destination": "/buy/:slug/index.html"
+    },
+    {
+      "source": "/articles",
+      "destination": "/articles/index.html"
+    },
+    {
+      "source": "/articles/",
+      "destination": "/articles/index.html"
+    },
+    {
+      "source": "/articles/:slug([A-Za-z0-9_-]+)",
+      "destination": "/articles/:slug/index.html"
+    },
+    {
+      "source": "/articles/:slug([A-Za-z0-9_-]+)/",
+      "destination": "/articles/:slug/index.html"
+    },
+    {
       "source": "/quiz/api/:path*",
       "destination": "https://tokyo-living-persona.vercel.app/api/:path*"
     }

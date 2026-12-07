@@ -9,7 +9,7 @@
     "dev:logs": "bash scripts/dev-server.sh logs",
     "dev:stop": "bash scripts/dev-server.sh stop",
     "dev:status": "bash scripts/dev-server.sh status",
-    "build": "npm run pdfjs:assets && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
+    "build": "npm run pdfjs:assets && vite build && tsx scripts/build-seo-pages.ts dist && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
     "start": "node dist/server.cjs",
     "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
