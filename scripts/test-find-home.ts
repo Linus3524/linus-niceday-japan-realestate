@@ -201,6 +201,12 @@ await test("房源雷達：部分地點可辨識就先查已辨識範圍，全�
   assert.equal(sara.unresolved, undefined);
   assert.ok(sara.review.some((r) => r.includes("京王線") && r.includes("最遠到府中")));
   assert.deepEqual(planLeadRadar({ ...rent, areas: "京濱東北線沿線" }).criteria.routes, ["京浜東北線"]);
+  // 括號裡的「、」是補充說明，不能把地點切開；括號前面認得出來就先查
+  const ashin = planLeadRadar({ ...rent, areas: "練馬區(方便到池袋、新宿的地方都可)" });
+  assert.deepEqual(ashin.criteria.regions, ["東京都練馬区"]);
+  assert.equal(ashin.unresolved, undefined, "括號內的說明不算認不出的地點");
+  assert.ok(ashin.review.some((r) => r.includes("練馬区") && r.includes("方便到池袋、新宿")));
+  assert.deepEqual(planLeadRadar({ ...rent, areas: "公司附近(走路10分)、目黑區" }).unresolved, ["公司附近(走路10分)"], "括號前面認不出時整段標出來");
 
   const buy = validateBuySubmission({
     dealType: "buy", nickname: "測試", contact: { channel: "line", value: "radar_buy" }, contactTimes: [], privacyAck: true,

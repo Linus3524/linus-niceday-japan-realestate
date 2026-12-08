@@ -82,12 +82,25 @@ const kinds: Record<string, string> = { condo: "中古マンション", house: "
 const wards = /^(千代田|中央|港|新宿|文京|台東|墨田|江東|品川|目黒|大田|世田谷|渋谷|中野|杉並|豊島|北|荒川|板橋|練馬|足立|葛飾|江戸川)区$/;
 
 /** 客人常寫「池袋車站或鄰近區域」「東京中央區為主」「千代田區 中央區」：先切開再去掉填充字。 */
+/** 切成一個個地點；括號裡是客人的補充說明（例如「練馬區(方便到池袋、新宿)」），不在括號裡面切。 */
 export function areaFragments(text: string) {
-  return text
-    .normalize("NFKC")
-    .split(/[、,，。；;／/\n\s]+|或者?|以及|及/)
-    .map((x) => x.trim())
-    .filter(Boolean);
+  const SEP = /[、,，。；;／/\n\s]|或者?|以及|及/y;
+  const out: string[] = [];
+  const src = text.normalize("NFKC");
+  let depth = 0, cur = "";
+  for (let i = 0; i < src.length;) {
+    const ch = src[i];
+    if (ch === "(" || ch === "[") depth++;
+    else if ((ch === ")" || ch === "]") && depth > 0) depth--;
+    if (depth === 0) {
+      SEP.lastIndex = i;
+      const m = SEP.exec(src);
+      if (m) { out.push(cur); cur = ""; i += m[0].length; continue; }
+    }
+    cur += ch; i++;
+  }
+  out.push(cur);
+  return out.map((x) => x.trim()).filter(Boolean);
 }
 const FILLER = /(?:為主|为主|為佳|尤佳|優先|优先|也可以|也可|皆可|都可以|都可|附近[區区]?|周邊|周边|周辺|[鄰隣邻]近(?:[區区]域)?|近[鄰隣]|一[帶帯带]|[區区]域|[地][區区]|左右|沿線|沿线|等)$/;
 function stripFiller(text: string) {
@@ -125,6 +138,22 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
   const stations = new Set<string>();
   const review: string[] = [];
   const unresolved: string[] = [];
+  /** 認得出來就加進市區／路線／車站，回傳 true。 */
+  const addPlace = (place: string) => {
+    const pref = normalizeRentPrefecture(place);
+    const station = toJapaneseStationName(place);
+    if (/^(?:東京23区|東京市部)$/.test(place)) regions.add(place);
+    else if (pref && /[都道府県]$/.test(place)) regions.add(pref);
+    else if (BARE_PREFS.has(place)) regions.add(BARE_PREFS.get(place)!);
+    else if (wards.test(place)) regions.add("東京都" + place);
+    else if (wards.test(place + "区")) regions.add("東京都" + place + "区");
+    else if (/^(?:東京都|北海道|.{2,4}[県府])[^\s\d]{1,16}[区市町村]$/.test(place)) regions.add(place);
+    else if (/^(?:横浜|川崎)市$/.test(place)) regions.add("神奈川県" + place);
+    else if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9・]{1,24}線$/u.test(place)) routes.add(place);
+    else if (isGraphStation(station)) stations.add(station);
+    else return false;
+    return true;
+  };
   for (const raw of areaFragments(requirement.areas)) {
     // 「京王線沿線（最遠到府中）」：整條路線先查，括號裡的範圍留給人限縮車站
     const lineScope = raw.normalize("NFKC").trim().match(/^(.{1,24}?線)(?:沿線|沿い|一帶|一带)?\s*(?:\((.{1,40})\))?$/);
@@ -138,18 +167,17 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
     }
     const place = cleanPlace(raw);
     if (!place) continue; // 只有「附近也可以」「皆可」之類的填充字，不算地點
-    const pref = normalizeRentPrefecture(place);
-    const station = toJapaneseStationName(place);
-    if (/^(?:東京23区|東京市部)$/.test(place)) regions.add(place);
-    else if (pref && /[都道府県]$/.test(place)) regions.add(pref);
-    else if (BARE_PREFS.has(place)) regions.add(BARE_PREFS.get(place)!);
-    else if (wards.test(place)) regions.add("東京都" + place);
-    else if (wards.test(place + "区")) regions.add("東京都" + place + "区");
-    else if (/^(?:東京都|北海道|.{2,4}[県府])[^\s\d]{1,16}[区市町村]$/.test(place)) regions.add(place);
-    else if (/^(?:横浜|川崎)市$/.test(place)) regions.add("神奈川県" + place);
-    else if (/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z0-9・]{1,24}線$/u.test(place)) routes.add(place);
-    else if (isGraphStation(station)) stations.add(station);
-    else if (!unresolved.includes(raw)) unresolved.push(raw);
+    if (addPlace(place)) continue;
+    // 「練馬區(方便到池袋、新宿的地方都可)」：括號前面認得出來就先查，括號裡的話留給人看
+    const noted = raw.normalize("NFKC").trim().match(/^([^()]{1,30}?)\s*\(([^()]{1,80})\)\s*([^()]{0,20})$/);
+    if (noted) {
+      const base = cleanPlace(noted[1] + noted[3]) || cleanPlace(noted[1]);
+      if (base && addPlace(base)) {
+        review.push(`${base}：客人補充「${noted[2]}」，請確認範圍。`);
+        continue;
+      }
+    }
+    if (!unresolved.includes(raw)) unresolved.push(raw);
   }
   const located = regions.size + routes.size + stations.size > 0;
   const quoted = unresolved.map(x => `「${x}」`).join("、");
