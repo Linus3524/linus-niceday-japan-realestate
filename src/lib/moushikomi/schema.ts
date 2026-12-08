@@ -93,11 +93,13 @@ const WH_JOB_OPTIONS: Option[] = [
   { id: "no", label: "無打工", ja: "就業なし" },
   { id: "offer", label: "已有內定", ja: "内定あり（入社予定）" },
   { id: "yes", label: "打工中", ja: "就業中" },
+  { id: "school", label: "在上學（語言學校等）", ja: "在学中" },
 ];
 /** 海外審查的打工度假／J-Find：人還沒到日本，只問有沒有內定（id 跟上面共用，後面的分支照舊）。 */
 const WH_JOB_OVERSEAS_OPTIONS: Option[] = [
   { id: "no", label: "無內定", ja: "内定なし" },
   { id: "offer", label: "有內定", ja: "内定あり（入社予定）" },
+  { id: "school", label: "有入學許可書", ja: "入学予定（入学許可あり）" },
 ];
 const whJobOptions = (x: FormValues) => (v(x, "where") === "overseas" ? WH_JOB_OVERSEAS_OPTIONS : WH_JOB_OPTIONS);
 /** 其他簽證的種類；etc 要再填簽證名稱。 */
@@ -153,8 +155,9 @@ export const is = {
   other: (x: FormValues) => v(x, "identity") === "other",
   whNoJob: (x: FormValues) => v(x, "identity") === "wh" && v(x, "whJob") === "no",
   whJob: (x: FormValues) => v(x, "identity") === "wh" && ["yes", "offer"].includes(v(x, "whJob")),
-  /** 填學校表單：留學生。 */
-  school: (x: FormValues) => v(x, "identity") === "student",
+  whSchool: (x: FormValues) => v(x, "identity") === "wh" && v(x, "whJob") === "school",
+  /** 填學校表單：留學生，或打工度假在上學／海外有入學許可書。 */
+  school: (x: FormValues) => v(x, "identity") === "student" || (v(x, "identity") === "wh" && v(x, "whJob") === "school"),
   corporate: (x: FormValues) => v(x, "identity") === "corporate",
   overseas: (x: FormValues) => v(x, "where") === "overseas",
   /** 海外審查的工作簽證都還沒入職，不用再問工作狀態。 */
@@ -164,7 +167,7 @@ export const is = {
   company: (x: FormValues) => ["worker", "corporate"].includes(v(x, "identity")) || (v(x, "identity") === "wh" && ["yes", "offer"].includes(v(x, "whJob"))),
   living: (x: FormValues) => Boolean(v(x, "cohab")) && v(x, "cohab") !== "alone",
   /** 收入欄改問「家人每月寄來的生活費」。 */
-  allowance: (x: FormValues) => v(x, "identity") === "student" || (v(x, "identity") === "wh" && v(x, "whJob") === "no"),
+  allowance: (x: FormValues) => v(x, "identity") === "student" || (v(x, "identity") === "wh" && ["no", "school"].includes(v(x, "whJob"))),
 };
 
 // ── 地址 ──────────────────────────────────────────────────
@@ -292,7 +295,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     // 子選項：選了大類後，接在那張卡片底下出現。海外審查的工作簽證都還沒入職，不用再問工作狀態。
     ...(is.worker(x) && !is.overseas(x) ? [{ id: "workerStatus", label: "工作狀態", ja: "就業状況", type: "chips", req: "req", parent: "identity", options: WORKER_STATUS_OPTIONS } as FieldDef] : []),
     ...(is.student(x) ? [{ id: "schoolType", label: "學校類型", ja: "学校種別", type: "chips", req: "req", parent: "identity", options: SCHOOL_TYPE_OPTIONS } as FieldDef] : []),
-    ...(is.wh(x) ? [{ id: "whJob", label: is.overseas(x) ? "有沒有內定" : "打工狀態", ja: "就業状況", type: "chips", req: "req", parent: "identity", options: whJobOptions(x) } as FieldDef] : []),
+    ...(is.wh(x) ? [{ id: "whJob", label: is.overseas(x) ? "內定／入學" : "打工／上學", ja: "就業・就学状況", type: "chips", req: "req", parent: "identity", options: whJobOptions(x) } as FieldDef] : []),
     ...(is.other(x) ? [{ id: "otherVisa", label: "簽證種類", ja: "在留資格", type: "chips", req: "req", parent: "identity", options: OTHER_VISA_OPTIONS } as FieldDef] : []),
     ...(is.other(x) && v(x, "otherVisa") === "etc" ? [{ id: "otherVisaNote", label: "簽證名稱", ja: "在留資格（その他）", type: "text", req: "req", parent: "identity", placeholder: "例：文化活動、教授" } as FieldDef] : []),
     { id: "permanent", label: "我有永住權（永住者）", ja: "永住者", type: "check", req: "opt", hint: "已經拿到永住的話請勾選。" },
@@ -410,7 +413,7 @@ export const DOC_IDS: Record<string, string> = {
   "新公司僱傭條件通知書或內定書": "newOffer",
   "銀行財力或餘額證明": "bank",
   "家人海外送金證明": "remit",
-  "入學通知書": "admission",
+  "入學許可書": "admission",
   "學生證": "studentId",
   "日本保險證正反面": "insurance",
   "已有的薪資明細": "pay",
@@ -481,6 +484,12 @@ export function docsFor(x: FormValues): DocDef[] {
     d.push(is.overseas(x) ? { id: "passport", label: "護照照片頁", required: true } : { id: "zairyu", label: "在留卡正反面", required: true });
     if (!is.overseas(x)) d.push({ id: "passport", label: "護照照片頁", required: true });
     d.push({ id: "visaDoc", label: EXTRA_DOCS.visaDoc, required: false }, { id: "incomeDoc", label: EXTRA_DOCS.incomeDoc, required: false });
+  }
+  // 打工度假／J-Find 在上學：官網那欄沒有，表單自己補上學校的證明。
+  if (is.whSchool(x)) {
+    d.push(is.overseas(x)
+      ? { id: "admission", label: "入學許可書", required: true, hint: "讓審查方知道你來日本後在哪裡上學。" }
+      : { id: "studentId", label: "學生證", required: false, hint: "也可以用學校開的在學證明。" });
   }
   if (is.living(x)) d.push({ id: "coId", label: EXTRA_DOCS.coId, required: true }, { id: "coIncomeDoc", label: EXTRA_DOCS.coIncomeDoc, required: false });
   return d;

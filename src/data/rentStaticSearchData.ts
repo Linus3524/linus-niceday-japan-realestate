@@ -23,7 +23,7 @@ export const overseasScreeningDocuments: ScreeningDocumentProfile[] = [
   },
   {
     profile: "留學簽證",
-    documents: ["護照照片頁", "在留資格認定書（COE）", "入學通知書", "銀行財力或餘額證明*1"],
+    documents: ["護照照片頁", "在留資格認定書（COE）", "入學許可書", "銀行財力或餘額證明*1"],
     availability: "一般",
     notes: [
       "※1 銀行財力或餘額證明：建議餘額約需租金 15 個月份以上，可提供留學生本人或是雙親的證明。可接受形式包含：網銀截圖＋存摺封面副本、銀行正式申請的餘額證明、活期帳戶月結單。"

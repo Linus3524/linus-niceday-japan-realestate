@@ -38,17 +38,21 @@ assert.ok(ids({ identity: "wh", whJob: "yes" }).includes("jobYears"), "打工度
 assert.ok(ids({ identity: "wh", whJob: "offer" }).includes("startDate") && !ids({ identity: "wh", whJob: "offer" }).includes("jobYears"), "打工度假還沒入職問入職日");
 assert.equal(findField({ identity: "wh", whJob: "offer" }, "income").label, "新公司預定月薪（稅前）");
 assert.equal(findField({ identity: "wh", whJob: "no" }, "income").label, "家人每月從海外寄來的生活費", "打工度假無打工問生活費");
-assert.equal(cleanForm({ identity: "wh", whJob: "school" }, {}).values.whJob, undefined, "舊的「在上學」選項已拿掉，舊草稿會要求重選");
 // 子選項：選了大類才出現，畫面上接在身份卡片底下（parent: identity）。
 assert.equal(findField({ identity: "student" }, "schoolType").parent, "identity", "學校類型移到身份頁");
 assert.equal(stepsFor({ identity: "student" })[0].fields.some(f => f.id === "schoolType"), true);
 assert.ok(!stepsFor({ identity: "student" })[2].fields.some(f => f.id === "schoolType"), "學校頁不再重複問學校類型");
 assert.equal(findField({ identity: "worker" }, "workerStatus").parent, "identity");
-assert.equal(findField({ identity: "wh" }, "whJob").options!.map(o => o.label).join("、"), "無打工、已有內定、打工中");
-assert.equal(findField({ identity: "wh", where: "overseas" }, "whJob").options!.map(o => o.label).join("、"), "無內定、有內定", "海外審查只問有沒有內定");
+assert.equal(findField({ identity: "wh" }, "whJob").options!.map(o => o.label).join("、"), "無打工、已有內定、打工中、在上學（語言學校等）");
+assert.equal(findField({ identity: "wh", where: "overseas" }, "whJob").options!.map(o => o.label).join("、"), "無內定、有內定、有入學許可書", "海外審查問內定或入學");
 assert.equal(cleanForm({ identity: "wh", where: "overseas", whJob: "yes" }, {}).values.whJob, undefined, "海外不能選打工中");
 assert.ok(stepsFor({ identity: "wh", where: "overseas", whJob: "no" })[2].skip, "海外無內定跳過公司");
 assert.ok(ids({ identity: "wh", where: "overseas", whJob: "offer" }).includes("startDate"), "海外有內定填公司與入職日");
+assert.equal(stepsFor({ identity: "wh", whJob: "school" })[2].title, "學校資訊", "打工度假在上學填學校");
+assert.equal(findField({ identity: "wh", whJob: "school" }, "income").label, "家人每月從海外寄來的生活費", "打工度假在上學問生活費");
+assert.ok(docIds({ identity: "wh", whJob: "school", where: "japan" }).includes("studentId"), "在日打工度假在上學附學生證");
+assert.ok(docIds({ identity: "wh", whJob: "school", where: "overseas" }).includes("admission"), "海外打工度假附入學許可書");
+assert.equal(stepsFor({ identity: "wh", where: "overseas", whJob: "school" })[2].title, "學校資訊", "海外有入學許可書填學校");
 assert.ok(ids({ identity: "other" }).includes("otherVisa") && !ids({ identity: "other" }).includes("otherVisaNote"), "其他簽證要選種類");
 assert.ok(ids({ identity: "other", otherVisa: "etc" }).includes("otherVisaNote"), "選其他要填簽證名稱");
 assert.ok(!ids({ identity: "worker" }).includes("otherVisa"));
