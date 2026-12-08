@@ -261,16 +261,17 @@ const rentRaw = {
     reasons: [],
     residence: "japan",
     visaType: "日本籍",
+    nationality: "日本",
     areas: "中野",
     occupants: 1,
     layouts: ["1K"],
     rentIdealMan: 10,
     rentMaxMan: 12,
-    mustHaves: [],
-    top3: [],
+    mustHaves: ["elevator"],
+    top3: ["elevator"],
     adjustable: ["area"],
   },
-  decision: { onMatch: "view-first" },
+  decision: { onMatch: "view-first", applicationRoutes: ["general"] },
 };
 const rental = validateSubmission(rentRaw).value!;
 let rentId = "";
