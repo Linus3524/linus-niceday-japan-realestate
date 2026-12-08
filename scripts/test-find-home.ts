@@ -301,14 +301,17 @@ await test("簽證種類必填；其他要自填；海外要國籍；日籍與�
   const pet = validInput();
   pet.requirement.mustHaves = [...pet.requirement.mustHaves, "pets"];
   const petErr = validateSubmission(pet).errors!;
-  assert.ok(petErr.petKinds && petErr.petCount, "勾可養寵物要選種類和數量");
-  Object.assign(pet.requirement, { petKinds: ["small-dog", "bogus"], petCount: 2 });
+  assert.ok(petErr.petKinds, "勾可養寵物要選種類");
+  Object.assign(pet.requirement, { petKinds: ["cat", "small-dog", "other", "bogus"], petCounts: { cat: 1 } });
+  const half = validateSubmission(pet).errors!;
+  assert.ok(half.petCounts && half.petOther, "每一種都要選隻數；選其他要填是什麼動物");
+  Object.assign(pet.requirement, { petCounts: { cat: 1, "small-dog": 2, other: 1 }, petOther: "兔子" });
   const petOk = validateSubmission(pet);
   assert.equal(petOk.ok, true);
-  assert.deepEqual([petOk.value!.requirement.petKinds, petOk.value!.requirement.petCount], [["small-dog"], 2]);
-  assert.ok(requirementLines(petOk.value!.requirement).includes("寵物：小型犬・2 隻"));
+  assert.deepEqual(petOk.value!.requirement.petCounts, { cat: 1, "small-dog": 2, other: 1 });
+  assert.ok(requirementLines(petOk.value!.requirement).includes("寵物：貓 1 隻、小型犬 2 隻、其他（兔子）1 隻"));
   const noPet = validInput();
-  Object.assign(noPet.requirement, { petKinds: ["cat"], petCount: 1 });
+  Object.assign(noPet.requirement, { petKinds: ["cat"], petCounts: { cat: 1 } });
   assert.equal(validateSubmission(noPet).value!.requirement.petKinds, undefined, "沒勾可養寵物就不存寵物資料");
   assert.deepEqual(validateDecision({ onMatch: "apply-asap" }).errors, {}, "買房問卷與後台修改不要求申請方式");
   // 後台修改舊資料（沒有簽證種類）不會被擋
@@ -462,7 +465,7 @@ await test("費用試算條件 → 問卷草稿：可直接通過第 2 步驗證
   assert.equal(req.residence, "japan");
   assert.equal(req.visaType, "留學");
   // 帶入的欄位要能通過問卷驗證（第 2 步只差「可以調整」「最不能妥協」「寵物種類與數量」由客人自己選）
-  const step2 = validateRequirement({ ...req, adjustable: ["budget"], top3: ["autolock"], petKinds: ["cat"], petCount: 1 }, 2);
+  const step2 = validateRequirement({ ...req, adjustable: ["budget"], top3: ["autolock"], petKinds: ["cat"], petCounts: { cat: 1 } }, 2);
   assert.deepEqual(step2.errors, {});
 });
 

@@ -404,7 +404,7 @@ export function FindHomeApp() {
                   onToggle={id => {
                     const mustHaves = toggle(r.mustHaves, id);
                     // 取消「可養寵物」時，寵物的細節一起清掉
-                    const pets = mustHaves.includes("pets") ? {} : { petKinds: undefined, petCount: undefined };
+                    const pets = mustHaves.includes("pets") ? {} : { petKinds: undefined, petCounts: undefined, petOther: undefined };
                     setReq({ mustHaves, top3: r.top3.filter(item => mustHaves.includes(item)), ...pets });
                   }}
                 />
@@ -412,11 +412,34 @@ export function FindHomeApp() {
               {r.mustHaves.includes("pets") && (
                 <div className="space-y-4 border-l-[3px] border-[#00A174] pl-4">
                   <Field id="petKinds" label="養的是什麼寵物？" hint="可複選。很多可養寵物的房子只限小型犬或不可養貓，先知道才找得準。" error={errors.petKinds}>
-                    <Chips options={PET_KIND_OPTIONS} selected={r.petKinds ?? []} onToggle={id => setReq({ petKinds: toggle(r.petKinds ?? [], id) })} />
+                    <Chips options={PET_KIND_OPTIONS} selected={r.petKinds ?? []} onToggle={id => {
+                      const petKinds = toggle(r.petKinds ?? [], id);
+                      // 取消某一種時，那一種的隻數也清掉
+                      const petCounts = Object.fromEntries(Object.entries(r.petCounts ?? {}).filter(([kind]) => petKinds.includes(kind)));
+                      setReq({ petKinds, petCounts, ...(petKinds.includes("other") ? {} : { petOther: undefined }) });
+                    }} />
                   </Field>
-                  <Field id="petCount" label="幾隻？" error={errors.petCount}>
-                    <Chips options={PET_COUNT_OPTIONS} selected={r.petCount ? [String(r.petCount)] : []} onToggle={id => setReq({ petCount: Number(id) })} />
-                  </Field>
+                  {(r.petKinds ?? []).includes("other") && (
+                    <Field id="petOther" label="是什麼動物？" error={errors.petOther}>
+                      <input id="petOther" value={r.petOther ?? ""} maxLength={LIMITS.petOther} placeholder="例：兔子、倉鼠、鳥" onChange={e => setReq({ petOther: e.target.value })} className={inputClass} />
+                    </Field>
+                  )}
+                  {(r.petKinds ?? []).length > 0 && (
+                    <Field id="petCounts" label="各幾隻？" error={errors.petCounts}>
+                      <div className="space-y-2">
+                        {PET_KIND_OPTIONS.filter(kind => (r.petKinds ?? []).includes(kind.id)).map(kind => (
+                          <div key={kind.id} className="flex flex-wrap items-center gap-3">
+                            <span className="w-16 shrink-0 text-[14px] text-[#3F5147]">{kind.id === "other" ? (r.petOther?.trim() || "其他") : kind.label}</span>
+                            <Chips
+                              options={PET_COUNT_OPTIONS}
+                              selected={r.petCounts?.[kind.id] ? [String(r.petCounts[kind.id])] : []}
+                              onToggle={id => setReq({ petCounts: { ...(r.petCounts ?? {}), [kind.id]: Number(id) } })}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </Field>
+                  )}
                 </div>
               )}
               {r.mustHaves.length > 0 && (

@@ -124,6 +124,14 @@ export const PET_COUNT_OPTIONS = [
   { id: "3", label: "3 隻以上" },
 ] as const satisfies readonly Option[];
 export type PetKind = Ids<typeof PET_KIND_OPTIONS>;
+/** 「貓 1 隻、小型犬 2 隻、其他（兔子）1 隻」 */
+export function petSummary(r: { petKinds?: readonly string[]; petCounts?: Partial<Record<string, number>>; petOther?: string }) {
+  return (r.petKinds ?? []).map(kind => {
+    const name = kind === "other" ? `其他${r.petOther ? `（${r.petOther}）` : ""}` : PET_KIND_OPTIONS.find(o => o.id === kind)?.label ?? kind;
+    const n = r.petCounts?.[kind];
+    return n ? `${name}${kind === "other" && r.petOther ? "" : " "}${PET_COUNT_OPTIONS.find(o => o.id === String(n))?.label ?? n + " 隻"}` : name;
+  }).join("、");
+}
 
 export const MUST_HAVE_LABEL_OPTIONS: readonly Option[] = [...MUST_HAVE_OPTIONS, ...LEGACY_MUST_HAVE_OPTIONS];
 
@@ -254,7 +262,9 @@ export interface Requirement {
   top3: MustHave[];
   adjustable: Adjustable[];
   petKinds?: PetKind[]; // 勾「可養寵物」時必填
-  petCount?: number; // 1～3（3 = 3 隻以上）
+  /** 每一種各幾隻：1～3（3 = 3 隻以上）。 */
+  petCounts?: Partial<Record<PetKind, number>>;
+  petOther?: string; // 選「其他」時必填：是什麼動物
 }
 
 export interface Decision {
@@ -288,6 +298,7 @@ export const LIMITS = {
   commuteTarget: 120,
   reasonOther: 80,
   visaTypeOther: 40,
+  petOther: 30,
   nationality: 30,
   note: 500,
   contact: 100,
@@ -469,9 +480,19 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
       const petKinds = pickMany(PET_KIND_OPTIONS, input?.petKinds);
       if (petKinds.length) value.petKinds = petKinds;
       else if (!lenient) errors.petKinds = "請選寵物種類。";
-      const petCount = toNumber(input?.petCount);
-      if (petCount !== null && PET_COUNT_OPTIONS.some(option => option.id === String(petCount))) value.petCount = petCount;
-      else if (!lenient) errors.petCount = "請選幾隻。";
+      // 每一種各問幾隻（貓 1 隻、小型犬 2 隻…）
+      const counts: Partial<Record<PetKind, number>> = {};
+      for (const kind of petKinds) {
+        const n = toNumber(input?.petCounts?.[kind]);
+        if (n !== null && PET_COUNT_OPTIONS.some(option => option.id === String(n))) counts[kind] = n;
+      }
+      if (petKinds.length && Object.keys(counts).length) value.petCounts = counts;
+      if (!lenient && petKinds.some(kind => !counts[kind])) errors.petCounts = "請選每一種各幾隻。";
+      if (petKinds.includes("other")) {
+        const other = cleanText(input?.petOther, LIMITS.petOther);
+        if (other) value.petOther = other;
+        else if (!lenient) errors.petOther = "請填是什麼動物。";
+      }
     }
     if (!lenient && mustHaves.length === 0) errors.mustHaves = "請至少選一項想要的條件。";
     else if (!lenient && value.top3.length === 0) errors.top3 = "請至少選一項最不能妥協的條件。";
@@ -536,7 +557,7 @@ export function validateSubmission(input: any): { ok: boolean; value?: FindHomeS
 /** 欄位屬於哪一步：後端回傳錯誤時，前端跳回第一個有錯的步驟。 */
 export const FIELD_STEP: Record<string, StepId> = {
   gender: 1, ageRange: 1, moveIn: 1, moveInDate: 1, residence: 1, visaType: 1, visaTypeOther: 1, nationality: 1, entryDate: 1, visa: 1, areas: 1, occupants: 1, layouts: 1, minAreaSqm: 1,
-  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2, mustHaves: 2, top3: 2, petKinds: 2, petCount: 2,
+  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2, mustHaves: 2, top3: 2, petKinds: 2, petCounts: 2, petOther: 2,
   onMatch: 3, applicationRoutes: 3,
   nickname: 4, contact: 4, privacyAck: 4,
 };

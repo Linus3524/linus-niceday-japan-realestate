@@ -14,7 +14,7 @@ export interface FindHomeFormState {
     residence?: string; entryDate?: string; visa?: string; visaType?: string; visaTypeOther?: string; nationality?: string;
     areas: string; commuteTarget: string; occupants: number; layouts: string[]; minAreaSqm: string;
     rentIdealMan: string; rentMaxMan: string; initialCostMaxMan: string; walkMaxMin?: string; ageMaxYears?: string; structure?: string;
-    mustHaves: string[]; top3: string[]; adjustable: string[]; petKinds?: string[]; petCount?: number;
+    mustHaves: string[]; top3: string[]; adjustable: string[]; petKinds?: string[]; petCounts?: Record<string, number>; petOther?: string;
   };
   decision: { onMatch?: string; applicationRoutes?: string[]; ifNotFound?: string; otherAgents?: string; note: string };
   nickname: string;
