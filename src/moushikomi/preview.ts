@@ -41,14 +41,14 @@ export const PREVIEW_PRESETS: { id: string; label: string; values: FormValues; u
     unknown: { capital: true },
   },
   {
-    id: "worker", label: "入職三個月以上・與伴侶同住・養狗",
+    id: "worker", label: "入職三個月以上・與伴侶同住・養一狗一貓",
     values: { ...common, identity: "worker", workerStatus: "over3", income: "32 萬円",
       orgName: "株式会社テックサンプル", orgAddressRegion: "jp", orgAddressZip: "1066108", orgAddressPref: "東京都", orgAddressCity: "港区", orgAddressTown: "六本木 6-10-1", orgAddressBldg: "六本木ヒルズ森タワー 20F",
       orgPhone: "03-5555-6666", capital: "5,000 萬円", industry: "IT", employment: "full", dept: "開發部", jobDesc: "軟體工程師", jobYears: "2 年 4 個月",
       cohab: "partner", coNameEn: "LIN MEIHUA", coNationality: "台灣", coNameKanji: "林美華", coKana: "リン ビカ", coBirthday: "1999-11-11", coGender: "f",
       coPhone: "+81 90-7777-8888", coEmail: "", coAddressRegion: "jp", coAddressZip: "1640001", coAddressPref: "東京都", coAddressCity: "中野区", coAddressTown: "中野 3-4-5", coAddressBldg: "中野ハイツ 201",
       coHousing: "rent", coRent: "68,000 円", coYearsAt: "1 年", coYearsJp: "1 年", coCompany: "株式会社サンプル商事", coIncome: "25 萬円",
-      pet: "yes", petKind: "dog", petBreed: "玩具貴賓", petCount: "1 隻", petHeight: "28", petLength: "35", petWeight: "4.5", petNeutered: "1" },
+      pet: "yes", petCount: "2", pet1Kind: "dog", pet1Breed: "玩具貴賓", pet1Height: "28", pet1Length: "35", pet1Weight: "4.5", pet1Neutered: "1", pet2Kind: "cat", pet2Breed: "米克斯", pet2Height: "25", pet2Length: "40", pet2Weight: "3.8" },
   },
   {
     id: "offer", label: "工作簽證・海外審查",

@@ -146,6 +146,14 @@ const PET_OPTIONS: Option[] = [
   { id: "none", label: "沒有", ja: "なし" },
   { id: "yes", label: "有，要一起住", ja: "あり" },
 ];
+const PET_COUNT_OPTIONS: Option[] = [
+  { id: "1", label: "1 隻" }, { id: "2", label: "2 隻" }, { id: "3", label: "3 隻" },
+];
+/** 選了幾隻就問幾隻（最多 3 隻）；還沒選先不展開每隻的欄位。 */
+function petIndexes(x: FormValues): number[] {
+  const n = Number(v(x, "petCount"));
+  return n >= 1 && n <= 3 ? Array.from({ length: n }, (_, i) => i + 1) : [];
+}
 const PET_KIND_OPTIONS: Option[] = [
   { id: "dog", label: "狗", ja: "犬" },
   { id: "cat", label: "貓", ja: "猫" },
@@ -175,7 +183,7 @@ export const is = {
   changing: (x: FormValues) => v(x, "identity") === "worker" && v(x, "where") !== "overseas" && v(x, "workerStatus") === "changing",
   company: (x: FormValues) => ["worker", "corporate"].includes(v(x, "identity")) || (v(x, "identity") === "wh" && ["yes", "offer"].includes(v(x, "whJob"))),
   pet: (x: FormValues) => v(x, "pet") === "yes",
-  dog: (x: FormValues) => v(x, "pet") === "yes" && v(x, "petKind") === "dog",
+  dog: (x: FormValues) => v(x, "pet") === "yes" && petIndexes(x).some(i => v(x, `pet${i}Kind`) === "dog"),
   living: (x: FormValues) => Boolean(v(x, "cohab")) && v(x, "cohab") !== "alone",
   /** 收入欄改問「家人每月寄來的生活費」。 */
   allowance: (x: FormValues) => v(x, "identity") === "student" || (v(x, "identity") === "wh" && ["no", "school"].includes(v(x, "whJob"))),
@@ -385,15 +393,22 @@ export function stepsFor(x: FormValues): StepDef[] {
     // 寵物：大部分人點「沒有」就過；有才在卡片底下展開。申込書一定會問種類、頭數、大小。
     { id: "pet", label: "有沒有要一起住的寵物？", ja: "ペット", type: "chips", req: "req", options: PET_OPTIONS },
     ...(is.pet(x) ? [
-      { id: "petKind", label: "種類", ja: "種類", type: "chips", req: "req", parent: "pet", options: PET_KIND_OPTIONS } as FieldDef,
-      ...(v(x, "petKind") === "other" ? [{ id: "petKindOther", label: "是什麼動物", ja: "種類（その他）", type: "text", req: "req", parent: "pet", placeholder: "例：兔子、鳥" } as FieldDef] : []),
-      { id: "petBreed", label: "品種", ja: "品種", type: "text", req: "req", parent: "pet", placeholder: "例：玩具貴賓、米克斯" } as FieldDef,
-      { id: "petCount", label: "數量", ja: "頭数", type: "text", req: "req", parent: "pet", placeholder: "例：1 隻", max: 20 } as FieldDef,
-      { id: "petHeight", label: "身高（cm）", ja: "体高（cm）", type: "text", req: "req", parent: "pet", placeholder: "例：28", hint: "站著時從地面量到肩膀。", max: 20 } as FieldDef,
-      { id: "petLength", label: "體長（cm）", ja: "体長（cm）", type: "text", req: "req", parent: "pet", placeholder: "例：35", hint: "從胸前量到屁股（不含尾巴）。", max: 20 } as FieldDef,
-      { id: "petWeight", label: "體重（kg）", ja: "体重（kg）", type: "text", req: "req", parent: "pet", placeholder: "例：4.5", max: 20 } as FieldDef,
-      { id: "petNeutered", label: "已經結紮（去勢・避妊）", ja: "去勢・避妊済", type: "check", req: "opt", parent: "pet", hint: "有結紮的話，後面上傳文件要附證明。" } as FieldDef,
-      { id: "petNote", label: "補充", ja: "ペット備考", type: "textarea", req: "opt", parent: "pet", placeholder: "兩隻以上的話，請把每一隻的品種、身高、體長、體重寫在這裡。", max: LONG_MAX } as FieldDef,
+      { id: "petCount", label: "幾隻？", ja: "頭数", type: "chips", req: "req", parent: "pet", options: PET_COUNT_OPTIONS } as FieldDef,
+      ...petIndexes(x).flatMap(i => {
+        // 兩隻以上每一隻標「第 n 隻」，一隻就不用
+        const n = petIndexes(x).length > 1 ? `第 ${i} 隻・` : "";
+        const nj = petIndexes(x).length > 1 ? `${i}頭目・` : "";
+        return [
+          { id: `pet${i}Kind`, label: `${n}種類`, ja: `${nj}種類`, type: "chips", req: "req", parent: "pet", options: PET_KIND_OPTIONS } as FieldDef,
+          ...(v(x, `pet${i}Kind`) === "other" ? [{ id: `pet${i}KindOther`, label: `${n}是什麼動物`, ja: `${nj}種類（その他）`, type: "text", req: "req", parent: "pet", placeholder: "例：兔子、鳥" } as FieldDef] : []),
+          { id: `pet${i}Breed`, label: `${n}品種`, ja: `${nj}品種`, type: "text", req: "req", parent: "pet", placeholder: "例：玩具貴賓、米克斯" } as FieldDef,
+          { id: `pet${i}Height`, label: `${n}身高（cm）`, ja: `${nj}体高（cm）`, type: "text", req: "req", parent: "pet", placeholder: "例：28", hint: i === 1 ? "站著時從地面量到肩膀。" : undefined, max: 20 } as FieldDef,
+          { id: `pet${i}Length`, label: `${n}體長（cm）`, ja: `${nj}体長（cm）`, type: "text", req: "req", parent: "pet", placeholder: "例：35", hint: i === 1 ? "從胸前量到屁股（不含尾巴）。" : undefined, max: 20 } as FieldDef,
+          { id: `pet${i}Weight`, label: `${n}體重（kg）`, ja: `${nj}体重（kg）`, type: "text", req: "req", parent: "pet", placeholder: "例：4.5", max: 20 } as FieldDef,
+          { id: `pet${i}Neutered`, label: `${n}已經結紮（去勢・避妊）`, ja: `${nj}去勢・避妊済`, type: "check", req: "opt", parent: "pet" } as FieldDef,
+        ];
+      }),
+      { id: "petNote", label: "補充", ja: "ペット備考", type: "textarea", req: "opt", parent: "pet", placeholder: "有其他要說明的再寫。", max: LONG_MAX } as FieldDef,
     ] : []),
   ];
 
@@ -530,21 +545,21 @@ export function docsFor(x: FormValues): DocDef[] {
       // 人還在海外：日本的注射濟證、犬鑑札要入境後才辦，先交入境檢疫用的文件。
       d.push({ id: "petImport", label: EXTRA_DOCS.petImport, required: true, hint: "帶寵物入境日本要準備的文件，例如：",
         points: ["狂犬病疫苗接種證明（2 次以上）", "狂犬病抗體檢測結果", "晶片號碼證明", "動物檢疫所的事前通知受理書（有的話）"] });
-    } else if (is.dog(x)) {
-      d.push(
-        { id: "petRabies", label: EXTRA_DOCS.petRabies, required: true, hint: "今年度的注射證明（區役所或獸醫院發的）。" },
+    } else {
+      if (is.dog(x)) d.push(
+        { id: "petRabies", label: EXTRA_DOCS.petRabies, required: true, hint: "今年度的注射證明（區役所或獸醫院發的）；兩隻狗以上每隻都附。" },
         { id: "petLicense", label: EXTRA_DOCS.petLicense, required: true },
       );
-    } else {
-      d.push({ id: "petChip", label: EXTRA_DOCS.petChip, required: false, hint: "有植入晶片的話附上。" });
+      // 狗以外的寵物（貓等）：有晶片的話附上
+      if (petIndexes(x).some(i => v(x, `pet${i}Kind`) && v(x, `pet${i}Kind`) !== "dog"))
+        d.push({ id: "petChip", label: EXTRA_DOCS.petChip, required: false, hint: "有植入晶片的話附上。" });
     }
-    if (v(x, "petNeutered") === "1") d.push({ id: "petNeuter", label: EXTRA_DOCS.petNeuter, required: true, hint: "獸醫院開的結紮證明或病歷。" });
   }
   return d;
 }
 
 /** 決定文件清單所需的欄位：之後回來補傳時，只把這幾個欄位給前端（不回傳個資）。 */
-export const DOC_KEYS = ["identity", "workerStatus", "whJob", "where", "cohab", "rent", "pet", "petKind", "petNeutered"] as const;
+export const DOC_KEYS = ["identity", "workerStatus", "whJob", "where", "cohab", "rent", "pet", "petCount", "pet1Kind", "pet2Kind", "pet3Kind"] as const;
 
 export type FieldErrors = Record<string, string>;
 

@@ -78,7 +78,11 @@ function CheckRow({ checked, onChange, children, id }: { checked: boolean; onCha
 
 /** under：選中那一項底下要接著出現的子選項（例如工作簽證 → 工作狀態）。 */
 function ChoiceChips({ options, value, onPick, stack, label, under }: { options: Option[]; value: string; onPick: (id: string) => void; stack?: boolean; label: string; under?: ReactNode }) {
+  // 橫排的選項：子欄位放在整排選項下面，不然會跟按鈕擠在同一排、把按鈕撐得很長
+  const nest = (body: ReactNode) => <div className="mb-1 ml-3 space-y-4 border-l-[3px] border-[#00A174] py-1 pl-3.5 sm:ml-4">{body}</div>;
+  const picked = options.some(option => option.id === value);
   return (
+    <>
     <div role="radiogroup" aria-label={label} className={stack ? "grid gap-2" : "flex flex-wrap gap-2"}>
       {options.map(option => {
         const on = value === option.id;
@@ -94,11 +98,13 @@ function ChoiceChips({ options, value, onPick, stack, label, under }: { options:
             {option.label}
             {option.note && <span className="block text-[12px] font-normal text-[#66736C]">{option.note}</span>}
           </button>
-          {on && under && <div className="mb-1 ml-3 space-y-4 border-l-[3px] border-[#00A174] py-1 pl-3.5 sm:ml-4">{under}</div>}
+          {stack && on && under && nest(under)}
           </Fragment>
         );
       })}
     </div>
+    {!stack && picked && under && <div className="mt-3">{nest(under)}</div>}
+    </>
   );
 }
 

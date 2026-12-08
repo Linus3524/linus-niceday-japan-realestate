@@ -83,15 +83,19 @@ assert.equal(bankDoc.footnote, "留學生可以用自己或父母的。");
 assert.ok(docIds({ identity: "worker", workerStatus: "under3", cohab: "partner" }).includes("coId"));
 // 寵物：沒有就不展開；有才問細節、加文件
 assert.equal(findField({}, "pet").req, "req", "寵物有無必選");
-assert.ok(!ids({ pet: "none" }).includes("petBreed"), "沒有寵物不展開");
-for (const id of ["petKind", "petBreed", "petCount", "petHeight", "petLength", "petWeight", "petNeutered"]) assert.ok(ids({ pet: "yes" }).includes(id), `有寵物要問 ${id}`);
-assert.equal(findField({ pet: "yes" }, "petBreed").parent, "pet", "寵物細節接在「有」底下");
-const petDog = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petKind: "dog" });
-assert.ok(["petPhoto", "petRabies", "petLicense"].every(id => petDog.includes(id)) && !petDog.includes("petNeuter"), "在日養狗：近照、注射濟證、犬鑑札");
-assert.ok(docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petKind: "dog", petNeutered: "1" }).includes("petNeuter"), "有結紮要附證明");
-const petCat = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petKind: "cat" });
+assert.ok(!ids({ pet: "none" }).includes("pet1Breed"), "沒有寵物不展開");
+assert.ok(ids({ pet: "yes" }).includes("petCount") && !ids({ pet: "yes" }).includes("pet1Kind"), "先問幾隻");
+for (const id of ["pet1Kind", "pet1Breed", "pet1Height", "pet1Length", "pet1Weight", "pet1Neutered", "pet2Kind", "pet2Weight"]) assert.ok(ids({ pet: "yes", petCount: "2" }).includes(id), `兩隻要分別問 ${id}`);
+assert.ok(!ids({ pet: "yes", petCount: "2" }).includes("pet3Kind"), "兩隻不問第三隻");
+assert.equal(findField({ pet: "yes", petCount: "1" }, "pet1Breed").parent, "pet", "寵物細節接在「有」底下");
+const petDog = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petCount: "1", pet1Kind: "dog" });
+assert.ok(["petPhoto", "petRabies", "petLicense"].every(id => petDog.includes(id)) && !petDog.includes("petChip"), "在日養狗：近照、注射濟證、犬鑑札");
+assert.ok(!docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petCount: "1", pet1Kind: "dog", pet1Neutered: "1" }).includes("petNeuter"), "有結紮不用附證明");
+const petCat = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petCount: "1", pet1Kind: "cat" });
 assert.ok(petCat.includes("petChip") && !petCat.includes("petRabies"), "貓不用狂犬病注射濟證");
-const petAbroad = docIds({ identity: "worker", where: "overseas", pet: "yes", petKind: "dog" });
+const petMix = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petCount: "2", pet1Kind: "dog", pet2Kind: "cat" });
+assert.ok(petMix.includes("petRabies") && petMix.includes("petChip"), "一狗一貓兩種都要");
+const petAbroad = docIds({ identity: "worker", where: "overseas", pet: "yes", petCount: "1", pet1Kind: "dog" });
 assert.ok(petAbroad.includes("petImport") && !petAbroad.includes("petRabies"), "海外審查交入境用狂犬病文件");
 assert.ok(!docIds({ identity: "worker", workerStatus: "over3", pet: "none" }).some(id => id.startsWith("pet")), "沒寵物沒有寵物文件");
 
