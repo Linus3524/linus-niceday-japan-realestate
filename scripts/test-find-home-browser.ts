@@ -268,17 +268,21 @@ try {
   await choice("moveIn", "1 個月內");
   await choice("residence", "日本");
   await choice("visaType", "日本籍");
+  await page.locator("#field-nationality input").fill("日本");
   await choice("layouts", "1K");
   assert.equal(await page.locator("#field-areas input").inputValue(), "池袋");
   await next();
   await page.locator("#rent-ideal").fill("10");
   await page.locator("#rent-max").fill("12");
+  await choice("mustHaves", "電梯");
+  await choice("top3", "電梯");
   await choice("adjustable", "擴大地區");
   await next();
   await page
     .locator("#field-onMatch")
     .getByRole("radio", { name: "希望先看房（內見）" })
     .click();
+  await page.locator("#field-applicationRoutes button").filter({ hasText: "一般申請" }).first().click();
   await next();
   await page.getByPlaceholder("例：小林").fill("UI 租客");
   await page.getByPlaceholder("你的 LINE ID").fill("ui_flow_person");
