@@ -1425,13 +1425,13 @@ export const minpakuRules: MinpakuRuleItem[] = [
   },
   {
     district: "新宿區",
-    rules: "住居專用地域：僅週五正午～週一正午可營業（平日禁）。其他商業用途地域無平日禁令。",
+    rules: "住居專用地域：僅週五正午～週一正午可營業（平日禁）。其他商業用途地域無平日禁令。【規劃中】區於 2026/9 公布方針：住居系地域、準工業地域及文教地區原則禁止民泊（家主同居型等例外，年 120 天）；商業系地域由 180 天縮減為 120 天，既有設施在施行 2 年後也適用。預計 2027/2 送區議會、目標 2027/6 施行，尚未定案。",
     daysLimit: "住居專用地域主要可於週五正午～週一正午營業，仍受 180 天／年上限；其他區域最多 180 天／年",
     areaLimit: "第一、二種低層住居專用地域及第一、二種中高層住居專用地域",
     managerReq: "需於提出申報 7 天前，以書面向鄰近居民周知。",
     verification: "official",
     sourceUrl: "https://www.city.shinjuku.lg.jp/kenkou/eisei03_002086.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "墨田區",
@@ -1441,17 +1441,17 @@ export const minpakuRules: MinpakuRuleItem[] = [
     managerReq: "申報前須辦理周邊住民說明；適用常駐例外時，管理者須位於申報住宅內、同棟、同一基地或相鄰建物。",
     verification: "official",
     sourceUrl: "https://www.city.sumida.lg.jp/kenko_fukushi/eisei/juutaku_syukuhaku/kunotorikumi/kiseikentou.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "台東區",
-    rules: "2026/10/1 起受理的新申報，家主居住型與家主不在型在全區均不得於平日營業，僅能在星期六、日、國定假日及年末年初營業。2026/9/30 前已受理的既有設施不適用這項新限制。",
+    rules: "2026/10/1 起受理的新申報，家主居住型與家主不在型在全區均不得於平日營業，僅能在星期六、日、國定假日及年末年初營業。2026/9/30 前已受理的既有設施不適用這項新限制。另外，2027/1/1 起的新申報，在第一、二種中高層住居專用地域及第一、二種文教地區全年不得營業（ゼロ日規制）。",
     daysLimit: "2026/10/1 起的新申報限星期六、日、國定假日及年末年初，並受 180 天／年上限；既有設施適用原規定",
-    areaLimit: "全區；新限制適用於 2026/10/1 起受理的新申報",
+    areaLimit: "全區；新限制適用於 2026/10/1 起受理的新申報；2027/1/1 起，第一、二種中高層住居專用地域及第一、二種文教地區的新申報全年禁止",
     managerReq: "申報前至少 15 天向周邊住民及學校等周知，並依區規定建立管理體制。",
     verification: "official",
     sourceUrl: "https://www.city.taito.lg.jp/kenchiku/jutaku/eisei/jutakulaw/minpanku20180613_003.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "江東區",
@@ -1475,23 +1475,23 @@ export const minpakuRules: MinpakuRuleItem[] = [
   },
   {
     district: "豐島區",
-    rules: "目前尚未實施區域與營業期間限制。2026/12/16 起，全區每年僅可在春假 3/15～4/10、暑假 7/1～8/31、冬假 12/15～1/14 營業；其中住居專用地域、住居地域、準工業地域及文教地區將全年禁止。",
-    daysLimit: "目前依中央上限最多 180 天／年；2026/12/16 起，全區縮減為春、夏、冬假合計 120 天／年",
-    areaLimit: "2026/12/16 起，住居專用地域、住居地域、準工業地域及文教地區全年禁止，約占豐島區 70％",
-    managerReq: "目前已要求舉辦周邊住民事前說明會；海外居住的事業者須指定日本國內代理人，並辦理町會加入協議及相關申報附件。",
+    rules: "2026/12/16 起實施區域與期間限制：全區每年僅可在春假 3/15～4/10、暑假 7/1～8/31、冬假 12/15～1/14 營業，既有設施也適用；住居專用地域、住居地域、準工業地域及文教地區不得新設。12/15 前送件但 12/16 以後才受理者，也適用新規定。",
+    daysLimit: "2026/12/16 起全區縮減為春、夏、冬假合計約 120 天／年",
+    areaLimit: "住居專用地域、住居地域、準工業地域及文教地區不得新設，約占豐島區 70％",
+    managerReq: "須舉辦周邊住民事前說明會；海外居住的事業者須指定日本國內代理人，並辦理町會加入協議及相關申報附件。",
     verification: "official",
-    sourceUrl: "https://www.city.toshima.lg.jp/214/kurashi/ese/kankyoese/minpaku/kaisei.html",
-    verifiedAt: "2026-07-20"
+    sourceUrl: "https://www.city.toshima.lg.jp/214/kurashi/ese/kankyoese/minpaku.html",
+    verifiedAt: "2026-12-08"
   },
   {
     district: "大田區",
-    rules: "家主不在型在指定用途地域、特別用途地區、流通業務地區及部分地區計畫範圍受區域限制；新申報且位於中小學校用地周邊 100 公尺內者，週一正午至週五正午不得實施。家主居住型原則上不適用這些區域與期間限制。",
+    rules: "家主不在型在指定用途地域、特別用途地區、流通業務地區及部分地區計畫範圍受區域限制；新申報且位於中小學校用地周邊 100 公尺內者，週一正午至週五正午不得實施。家主居住型原則上不適用這些區域與期間限制。【審議中】2026/11/26 送區議會的條例案：住居專用地域等（含家主居住型）及中小學周邊 100 公尺內不得新設，並須以攝影機等記錄住客出入；預定 2027/4/1 施行，新區域限制只適用之後的申報。",
     daysLimit: "最多 180 天／年；另依家主是否不在、用途地域與學校周邊條件限制",
     areaLimit: "指定住居專用地域、工業地域、文教／特別業務地區、流通業務地區及部分地區計畫範圍",
     managerReq: "2026/4 起，住宅宿泊事業的緊急駆け付け、垃圾處理、周邊說明與標識等管理要求已加強。大田區特區民泊另有獨立的認定條件與手續。",
     verification: "official",
     sourceUrl: "https://www.city.ota.tokyo.jp/seikatsu/hoken/eisei/riyoubiyou/minpaku_shinpou.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "澀谷區",
@@ -1501,27 +1501,27 @@ export const minpakuRules: MinpakuRuleItem[] = [
     managerReq: "2026/7/1 起的新申報須在申報 60 日前完成周邊住民等事前周知；限制例外限個人、管理居室 5 室以下，且符合家主居住或近鄰自主管理條件。",
     verification: "official",
     sourceUrl: "https://www.city.shibuya.tokyo.jp/kenko/eisei/kankyo/minpaku.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "世田谷區",
-    rules: "住居專用地域原則上於週一正午至週六正午不得營業；國定假日正午至翌日正午可營業。",
+    rules: "住居專用地域原則上於週一正午至週六正午不得營業；國定假日正午至翌日正午可營業。【規劃中】區於 2026/10 發布更嚴格的改正素案：住居專用地域原則禁止新設，家主居住型等僅限週六日與假日、年 120 天；家主不在型須裝設防犯攝影機。目標 2027/4 施行，尚未定案。",
     daysLimit: "住居專用地域主要可於週六正午～週一正午及國定假日營業；其他區域最多 180 天／年",
     areaLimit: "住居專用地域",
     managerReq: "申報前須依世田谷區手引完成消防等事前諮詢與必要紀錄，並依區指引建立管理與廢棄物處理安排。",
     verification: "official",
     sourceUrl: "https://www.city.setagaya.lg.jp/02245/3247.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "文京區",
-    rules: "住居專用地域、住居地域、準工業地域及文教地區：週日正午至週五正午不得實施；其他用途地域無額外週間禁令。",
-    daysLimit: "受限區域僅週五正午～週日正午可營業；其他區域最多 180 天／年",
-    areaLimit: "住居專用地域、住居地域、準工業地域及文教地區",
+    rules: "住居專用地域、住居地域、準工業地域及文教地區：週日正午至週五正午不得實施；其他用途地域無額外週間禁令。區議會 2026/10/7 通過改正，2027/1/7 起的新申報，限制區域擴大到全區（含商業地域），平日不得營業；之前已申報者不適用。",
+    daysLimit: "受限區域僅週五正午～週日正午可營業；其他區域最多 180 天／年；2027/1/7 起的新申報全區僅週末可營業",
+    areaLimit: "住居專用地域、住居地域、準工業地域及文教地區；2027/1/7 起的新申報擴大為全區",
     managerReq: "須事前以書面向周邊住民說明。",
     verification: "official",
-    sourceUrl: "https://www.city.bunkyo.lg.jp/b026/p003114/index.html",
-    verifiedAt: "2026-07-20"
+    sourceUrl: "https://www.city.bunkyo.lg.jp/b026/p007632.html",
+    verifiedAt: "2026-12-08"
   },
   {
     district: "品川區",
@@ -1535,13 +1535,13 @@ export const minpakuRules: MinpakuRuleItem[] = [
   },
   {
     district: "中野區",
-    rules: "住居專用地域僅可於星期五、六、日及國定假日營業；符合家主同居型條件者，可向中野區申請許可後於平日營業。",
+    rules: "住居專用地域僅可於星期五、六、日及國定假日營業；符合家主同居型條件者，可向中野區申請許可後於平日營業。區議會 2026/10/16 通過改正（2027/4/1 施行）：限制區域增加第一、二種住居地域與準工業地域，限制區域全年不得營業，新申報僅限區長許可的家主同居型；2027/3/31 前的申報不溯及。（區網頁尚未更新，依業界整理，以區公告為準）",
     daysLimit: "受限區域限星期五、六、日及國定假日；其他區域最多 180 天／年",
     areaLimit: "住居專用地域",
     managerReq: "申報 7 日前須完成書面周知；限制區域內的家主不在型還須在鄰近區設施舉辦周邊住民說明會。",
     verification: "official",
     sourceUrl: "https://www.city.tokyo-nakano.lg.jp/kenko_hukushi/pet-eisei/kankyoueisei/jyutakusyukuhaku.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "杉並區",
@@ -1555,13 +1555,13 @@ export const minpakuRules: MinpakuRuleItem[] = [
   },
   {
     district: "北區",
-    rules: "目前尚無北區條例設定的區域或營業期間限制，依住宅宿泊事業法每年最多 180 天。北區正在推進新的住宅宿泊事業條例，正式公布與施行前仍適用現行規則。",
-    daysLimit: "目前最多 180 天／年",
-    areaLimit: "目前無區域限制",
+    rules: "目前尚無區域或營業期間限制，依住宅宿泊事業法每年最多 180 天。區議會 2026/10/7 通過新條例，事前周知、本人確認等規定已於 2026/11/7 施行；據業界整理，2027/1/7 起的新申報，家主不在型在住居系地域將全年不得營業（之前已申報者不適用），細節以北區公告為準。",
+    daysLimit: "目前最多 180 天／年；2027/1/7 起的新申報，家主不在型在住居系地域預計全年禁止",
+    areaLimit: "目前無區域限制；2027/1/7 起預計限制住居系地域的家主不在型",
     managerReq: "開始前須向周邊住民等進行書面事前說明並保存周知紀錄；另須依北區指南辦理安全、衛生、垃圾及管理事項。",
     verification: "official",
-    sourceUrl: "https://www.city.kita.lg.jp/socialcare-health/hygiene/1008979/1008980/1008989/1008992.html",
-    verifiedAt: "2026-07-20"
+    sourceUrl: "https://www.city.kita.lg.jp/socialcare-health/hygiene/1008979/1008980/1008989/1008990.html",
+    verifiedAt: "2026-12-08"
   },
   {
     district: "荒川區",
@@ -1575,13 +1575,13 @@ export const minpakuRules: MinpakuRuleItem[] = [
   },
   {
     district: "板橋區",
-    rules: "住居專用地域於週日正午至週五正午不得營業，國定假日前日正午至翌日正午為例外；家主居住型等能即時處理苦情的型態不受此限制。",
+    rules: "住居專用地域於週日正午至週五正午不得營業，國定假日前日正午至翌日正午為例外；家主居住型等能即時處理苦情的型態不受此限制。【審議中】2026/11/26 送區議會的條例案：限制區域擴大到全區（週日正午～週五正午），只有管理業者等就近、可即時處理苦情者例外；預定 2027/4/1 施行，既有申報有過渡措施。",
     daysLimit: "受限區域僅週五正午～週日正午可營業；其他區域最多 180 天／年",
     areaLimit: "住居專用地域",
     managerReq: "須向鄰里周知說明。",
     verification: "official",
     sourceUrl: "https://www.city.itabashi.tokyo.jp/kenko/eisei/kankyo/ryokan/1003882.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "練馬區",
@@ -1595,13 +1595,13 @@ export const minpakuRules: MinpakuRuleItem[] = [
   },
   {
     district: "足立區",
-    rules: "住居專用地域於週一正午至週五正午不得實施；週末及例假日可營業，另於 12/31 正午至 1/3 正午禁止。",
+    rules: "住居專用地域於週一正午至週五正午不得實施；週末及例假日可營業，另於 12/31 正午至 1/3 正午禁止。【規劃中】改正素案意見募集至 2026/12/15：住居專用地域不論管理型態全年不可營業；其他區域僅在業者等常駐時可營業至 180 天；既有設施不溯及。預計 2027/7 施行，尚未定案。",
     daysLimit: "受限區域依週間、例假日及年末年初限制；其他區域最多 180 天／年",
     areaLimit: "住居專用地域",
     managerReq: "須向鄰里周知說明。",
     verification: "official",
     sourceUrl: "https://www.city.adachi.tokyo.jp/sekatsuese/minpakujourei.html",
-    verifiedAt: "2026-07-20"
+    verifiedAt: "2026-12-08"
   },
   {
     district: "葛飾區",

@@ -41,7 +41,7 @@ export function BuyLodgingSection({ isBuySearchActive, buyCategory, toggleMinpak
                       </div>
                       <div className="border-b border-[#FDE047] bg-[#FEF9C3] p-4 sm:border-b-0 sm:border-r">
                         <p className="font-bold text-[#854D0E]">重要提醒</p>
-                        <p className="mt-1 font-medium leading-relaxed text-[#854D0E]">家主居住型與不在型，適用規則可能不同。</p>
+                        <p className="mt-1 font-medium leading-relaxed text-[#854D0E]">家主居住型與不在型，適用規則可能不同。2026/7 國土交通省等通知允許各區把民泊限到全年 0 天，多區正在加嚴，標「規劃中／審議中」的尚未定案。</p>
                       </div>
                     </div>
 
