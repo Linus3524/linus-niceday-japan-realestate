@@ -374,6 +374,12 @@ function buyPages(): Page[] {
     crumbs: [BUY_CRUMB, { name: "費用與稅務", path: "/buy/costs" }],
     lastmod: reviewed,
   });
+  // 銀行條件分兩層：銀行公開條件（附來源與查核日）＋實務上（房仲與客戶經驗）
+  const bankArticle = (b: (typeof japaneseBanks)[number]) =>
+    `<article class="bank"><h3>${esc(b.name)}</h3><p class="tag">${esc(b.rate)}</p>` +
+    `<h4>銀行公開條件（查核 ${esc(b.verifiedAt)}）</h4>${fields(b.official.map((f) => [f.label, f.value] as [string, string]))}` +
+    `<h4>實務上（房仲與客戶經驗，銀行沒有公開）</h4>${b.practiceNote ? `<p>${esc(b.practiceNote)}，有標年份的是之後查到的案例。</p>` : ""}<ul>${b.practice.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` +
+    `<p>來源：${b.sources.map((x) => (x.url ? `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>` : esc(x.label))).join("・")}</p></article>`;
   pages.push({
     path: "/buy/loans",
     title: `外國人在日本買房貸款條件：台灣銀行與日本銀行比較｜${BRAND}`,
@@ -381,14 +387,8 @@ function buyPages(): Page[] {
     h1: "在日本買房的貸款條件",
     lead: "能不能核貸、可貸成數，依申請人與物件個別審查為準。以下為各銀行公開或實務上的一般條件。",
     body:
-      section("台灣的銀行（日本不動產擔保貸款）", taiwaneseBanks.map((b) => `<article class="bank"><h3>${esc(b.name)}</h3>${fields([
-        ["貸款對象", b.object], ["年齡限制", b.ageLimit], ["收入與資產", b.incomeAsset], ["簽約要求", b.signingReq], ["租金帳戶", b.rentAccount],
-        ["物件條件", b.propertyReq], ["地區限制", b.areaLimit], ["貸款額度", b.amountLimit], ["貸款年限", b.termLimit], ["利率", b.interestRate],
-        ["還款方式", b.repayment], ["提前還款", b.prepayFee],
-      ])}${b.others?.length ? `<ul>${b.others.map((o) => `<li>${esc(o)}</li>`).join("")}</ul>` : ""}${verified(b.verification, b.sourceUrl, b.verifiedAt)}</article>`).join("")) +
-      section("日本的銀行", japaneseBanks.map((b) => `<article class="bank"><h3>${esc(b.name)}</h3>${fields([
-        ["利率", b.rate], ["簽證條件", b.visaReq], ["年資", b.workYears], ["收入條件", b.incomeReq], ["貸款額度", b.amountLimit], ["自備款", b.downPayment], ["年齡限制", b.ageLimit],
-      ])}${b.note ? `<p>${esc(b.note)}</p>` : ""}${verified(b.verification, b.sourceUrl, b.verifiedAt)}</article>`).join("")) +
+      section("台灣的銀行（日本不動產擔保貸款）", `<p>台系東京分行多數沒有公開個人房貸條件，數字多是房仲與業界轉述，一律以分行書面為準。</p>` + taiwaneseBanks.map(bankArticle).join("")) +
+      section("日本的銀行", japaneseBanks.map(bankArticle).join("")) +
       pager("/buy/loans"),
     crumbs: [BUY_CRUMB, { name: "在日貸款條件", path: "/buy/loans" }],
     lastmod: reviewed,

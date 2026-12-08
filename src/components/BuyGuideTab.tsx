@@ -114,12 +114,12 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
     ...taiwaneseBanks.map(bank => ({
       category: "海外買方融資",
       title: bank.name,
-      text: Object.values(bank).flat().join(" ")
+      text: [bank.rate, ...bank.official.map(f => `${f.label} ${f.value}`), ...bank.practice].join(" ")
     })),
     ...japaneseBanks.map(bank => ({
       category: "在日工作者融資",
       title: bank.name,
-      text: Object.values(bank).flat().join(" ")
+      text: [bank.rate, ...bank.official.map(f => `${f.label} ${f.value}`), ...bank.practice].join(" ")
     })),
     ...minpakuRules.map(rule => ({
       category: "東京都民泊法規",

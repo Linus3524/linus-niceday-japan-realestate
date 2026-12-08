@@ -5,7 +5,7 @@ taiwaneseBanks
 } from "../../data/buyHouseData";
 import { SectionHeading } from "../SectionHeading";
 import { BuyLoanDesk } from "./BuyFinanceDesk";
-import { AdviceNote } from "../AdviceNote";
+import { BankLayers } from "./BankLayers";
 
 interface Props {
   isBuySearchActive: boolean;
@@ -23,6 +23,7 @@ export function BuyLoanSection({ isBuySearchActive, buyCategory, toggleBank, exp
                       description="非在日居住也能貸！精選台系銀行日本分行融資條件，掌握成數、利率與門檻。"
                     />
 
+                    <p className="text-xs leading-relaxed text-[#66736C]">台系東京分行多數沒有公開個人房貸條件，下面的數字多是房仲與業界轉述，一律以分行書面為準。</p>
                     <div className="space-y-5">
                       {taiwaneseBanks.map((bank, bIdx) => (
                         <div key={bIdx} className="border border-[#DDE3DF] hover:border-[#00a174] bg-white transition-all duration-300 hover:shadow-colored-soft overflow-hidden">
@@ -34,57 +35,13 @@ export function BuyLoanSection({ isBuySearchActive, buyCategory, toggleBank, exp
                           >
                             <h4 className="font-extrabold text-base md:text-lg leading-tight font-serif text-[#1A2A22]">{bank.name}</h4>
                             <span className="flex items-center gap-3">
-                              <span className="bg-[#00a174] text-white px-2.5 py-1 text-xs font-bold font-sans">利率約 {bank.interestRate}</span>
+                              <span className="bg-[#00a174] text-white px-2.5 py-1 text-xs font-bold font-sans">{bank.rate}</span>
                               <span className="text-xs font-bold font-sans text-[#66736C]">{expandedBanks.has(`overseas-${bIdx}`) ? "收合" : "查看條件"}</span>
                               <ChevronDown className={`h-4 w-4 text-[#66736C] transition-transform ${expandedBanks.has(`overseas-${bIdx}`) ? "rotate-180" : ""}`} />
                             </span>
                           </button>
 
-                          {expandedBanks.has(`overseas-${bIdx}`) && (<>
-                          <div className="grid grid-cols-1 sm:grid-cols-3 border-b border-[#DDE3DF] font-sans">
-                            <div className="p-4 bg-[#F5F8F6] border-b sm:border-b-0 sm:border-r border-[#DDE3DF]">
-                              <p className="text-[10px] font-bold tracking-wide text-[#66736C]">申貸對象</p>
-                              <p className="mt-1 text-xs font-semibold leading-relaxed text-[#1A2A22]">{bank.object}</p>
-                            </div>
-                            <div className="p-4 border-b sm:border-b-0 sm:border-r border-[#DDE3DF]">
-                              <p className="text-[10px] font-bold tracking-wide text-[#66736C]">起貸金額／最高成數</p>
-                              <p className="mt-1 text-xs font-semibold leading-relaxed text-[#00a174]">{bank.amountLimit}</p>
-                            </div>
-                            <div className="p-4 bg-[#F5F8F6]">
-                              <p className="text-[10px] font-bold tracking-wide text-[#66736C]">最長貸款期限</p>
-                              <p className="mt-1 text-xs font-semibold leading-relaxed text-[#1A2A22]">{bank.termLimit}</p>
-                            </div>
-                          </div>
-
-                          <div className="p-5 grid grid-cols-1 lg:grid-cols-2 gap-5 font-sans text-xs">
-                            <div className="border border-[#DDE3DF]">
-                              <p className="bg-[#F5F8F6] px-3 py-2 font-bold text-[#1A2A22]">申請人條件</p>
-                              <dl className="divide-y divide-[#ECEFEC]">
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">年齡</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.ageLimit}</dd></div>
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">收入／資產</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.incomeAsset}</dd></div>
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">對保／開戶</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.signingReq}</dd></div>
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">還款／租金帳戶</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.rentAccount}</dd></div>
-                              </dl>
-                            </div>
-                            <div className="border border-[#DDE3DF]">
-                              <p className="bg-[#F5F8F6] px-3 py-2 font-bold text-[#1A2A22]">物件與貸款條件</p>
-                              <dl className="divide-y divide-[#ECEFEC]">
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">物件／屋齡</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.propertyReq}</dd></div>
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">承作區域</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.areaLimit}</dd></div>
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">還款方式</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.repayment}</dd></div>
-                                <div className="px-3 py-2.5"><dt className="font-bold text-[#00a174]">提前清償費</dt><dd className="mt-1 leading-relaxed text-[#3F5147]">{bank.prepayFee}</dd></div>
-                              </dl>
-                            </div>
-                          </div>
-
-                          <AdviceNote className="m-4">
-                            <ul>
-                            {bank.others.map((other, oIdx) => (
-                              <li key={oIdx}>{other}</li>
-                            ))}
-                            </ul>
-                          </AdviceNote>
-                          </>)}
+                          {expandedBanks.has(`overseas-${bIdx}`) && <div className="p-4"><BankLayers bank={bank} /></div>}
                         </div>
                       ))}
                     </div>
@@ -118,26 +75,7 @@ export function BuyLoanSection({ isBuySearchActive, buyCategory, toggleBank, exp
                           </button>
 
                           {expandedBanks.has(`japan-${idx}`) && (
-                          <div className="border-t border-[#C9D2CD] p-5 pt-4 md:min-h-[420px] xl:min-h-[470px]">
-                            <div className="space-y-2 text-xs text-[#3F5147]">
-                              <p><strong>在留簽證：</strong>{bank.visaReq}</p>
-                              <p><strong>工作年資：</strong>{bank.workYears}</p>
-                              <p><strong>年收入門檻：</strong>{bank.incomeReq}</p>
-                              <p><strong>放貸成數：</strong>{bank.downPayment}</p>
-                              <p><strong>放貸額度：</strong>{bank.amountLimit}</p>
-                              <p><strong>年齡限制：</strong>{bank.ageLimit}</p>
-                            </div>
-                            <AdviceNote className="mt-4" compact>
-                            <ul>
-                            {bank.note.split('\n').filter(line => line.trim()).map((line, lIdx) => {
-                              const cleanedLine = line.replace(/^[•·\-\s\*\u2022\u00b7]+/, '').trim();
-                              return (
-                                <li key={lIdx}>{cleanedLine}</li>
-                              );
-                            })}
-                            </ul>
-                            </AdviceNote>
-                          </div>
+                          <div className="border-t border-[#C9D2CD] p-4"><BankLayers bank={bank} /></div>
                           )}
                         </article>
                       ))}

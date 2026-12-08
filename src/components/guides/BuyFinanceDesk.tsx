@@ -3,6 +3,7 @@ import { ArrowRight, Building2, ClipboardCheck, Globe2, Landmark, MapPin, Search
 import { japaneseBanks, taiwaneseBanks, minpakuRules } from "../../data/buyHouseData";
 import { AdviceNote } from "../AdviceNote";
 import { RyokanPermitDesk } from "./RyokanPermitDesk";
+import { BankLayers } from "./BankLayers";
 
 function Facts({ items }: { items: [string, string][] }) {
   return <dl className="finance-facts">{items.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>;
@@ -27,7 +28,8 @@ export function BuyLoanDesk() {
   const japanBank = japaneseBanks[japanIndex];
   const overseasBank = taiwaneseBanks[overseasIndex];
   const selectedIndex = overseas ? overseasIndex : japanIndex;
-  const banks = overseas ? taiwaneseBanks.map(b => ({ name: b.name, rate: b.interestRate })) : japaneseBanks;
+  const banks = overseas ? taiwaneseBanks : japaneseBanks;
+  const selectedBank = overseas ? overseasBank : japanBank;
   const selectedName = overseas ? overseasBank.name : japanBank.name;
   return <div className="finance-desk">
     <div className="finance-intro"><span>找到適合自己的貸款路徑</span><p>先依居住與工作狀況選擇，再逐家比較資格、資金與物件條件。</p></div>
@@ -38,16 +40,8 @@ export function BuyLoanDesk() {
     <div className="finance-workspace">
       <nav className="finance-bank-list" aria-label="選擇銀行"><p className="finance-eyebrow">金融機構 <span>{banks.length} 家方案</span></p>{banks.map((bank, index) => <button key={bank.name} type="button" aria-pressed={selectedIndex === index} onClick={() => overseas ? setOverseasIndex(index) : setJapanIndex(index)}><strong>{bank.name}</strong><small>{bank.rate}</small><ArrowRight aria-hidden="true" /></button>)}</nav>
       <section className="finance-bank-detail" aria-label={`${selectedName}融資條件`}>
-        <header><span className="finance-eyebrow">{overseas ? "海外買方融資" : "在日工作者融資"}</span><h3>{selectedName}</h3><p className="finance-rate">{overseas ? overseasBank.interestRate : japanBank.rate}</p><small>利率與審核條件請以銀行最新公告及個別審查為準。</small></header>
-        {overseas ? <>
-          <div className="finance-keyfacts"><Facts items={[["申貸對象", overseasBank.object], ["起貸金額／最高成數", overseasBank.amountLimit], ["最長貸款期限", overseasBank.termLimit]]} /></div>
-          <div className="finance-detail-grid"><section><h4><ClipboardCheck />申請人條件</h4><Facts items={[["年齡", overseasBank.ageLimit], ["收入／資產", overseasBank.incomeAsset], ["對保／開戶", overseasBank.signingReq], ["還款／租金帳戶", overseasBank.rentAccount]]} /></section><section><h4><Building2 />物件與貸款</h4><Facts items={[["物件／屋齡", overseasBank.propertyReq], ["承作區域", overseasBank.areaLimit], ["還款方式", overseasBank.repayment], ["提前清償費", overseasBank.prepayFee]]} /></section></div>
-          <Notes items={overseasBank.others} />
-        </> : <>
-          <div className="finance-keyfacts"><Facts items={[["年收入門檻", japanBank.incomeReq], ["自備款／成數", japanBank.downPayment], ["貸款額度", japanBank.amountLimit]]} /></div>
-          <section className="finance-eligibility"><h4><ClipboardCheck />申請資格與審查條件</h4><Facts items={[["在留資格", japanBank.visaReq], ["工作年資", japanBank.workYears], ["年齡／其他限制", japanBank.ageLimit]]} /></section>
-          <Notes items={japanBank.note.split("\n").filter(line => line.trim())} />
-        </>}
+        <header><span className="finance-eyebrow">{overseas ? "海外買方融資" : "在日工作者融資"}</span><h3>{selectedName}</h3><p className="finance-rate">{selectedBank.rate}</p><small>{overseas ? "台系東京分行多數沒有公開個人房貸條件，數字多是房仲與業界轉述，一律以分行書面為準。" : "利率與審核條件請以銀行最新公告及個別審查為準。"}</small></header>
+        <BankLayers bank={selectedBank} />
       </section>
     </div>
   </div>;

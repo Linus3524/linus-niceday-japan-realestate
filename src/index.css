@@ -7496,3 +7496,25 @@ body svg.lucide * { transform-box: fill-box; }
   /* 買房置產：房仲跳一下 */
   :is(:hover > .ms--real_estate_agent, :hover > * > .ms--real_estate_agent) { animation: ic-hop 500ms cubic-bezier(0.33, 1, 0.68, 1); }
 }
+
+/* 銀行條件兩層：銀行公開條件／實務上（房仲與客戶經驗） */
+.bank-layers { display: grid; gap: 16px; font-family: var(--font-sans); }
+.bank-layers h5 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 10px; font-size: 13px; font-weight: 700; color: #1A2A22; }
+.bank-layers h5 small { font-size: 11px; font-weight: 500; color: #66736C; }
+.bank-official { border: 1px solid #DDE3DF; border-top: 2px solid var(--color-primary); background: #fff; padding: 14px 16px; }
+.bank-official dl { margin: 0; }
+.bank-official dl > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid #ECEFEC; }
+.bank-official dt { font-size: 12px; font-weight: 700; color: var(--color-primary); line-height: 1.8; }
+.bank-official dd { margin: 0; font-size: 12.5px; line-height: 1.85; color: #3F5147; overflow-wrap: anywhere; }
+.bank-sources { margin-top: -4px; font-size: 11px; line-height: 1.9; color: #66736C; }
+.bank-sources a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 2px; }
+.bank-practice { border: 1px solid #CCE9DE; background: #F0FAF6; padding: 14px 16px; }
+.bank-practice-note { margin: -4px 0 8px; font-size: 11px; line-height: 1.8; color: #66736C; }
+.bank-practice ul { list-style: none; margin: 0; padding: 0; }
+.bank-practice li { position: relative; padding: 7px 0 7px 14px; font-size: 12.5px; line-height: 1.85; color: #3F5147; border-top: 1px solid #DCEFE7; }
+.bank-practice li:first-child { border-top: 0; }
+.bank-practice li::before { content: ""; position: absolute; left: 2px; top: 16px; width: 5px; height: 5px; background: var(--color-primary); }
+.bank-practice li strong { color: #1A2A22; }
+@media (max-width: 480px) {
+  .bank-official dl > div { grid-template-columns: 1fr; gap: 2px; }
+}
