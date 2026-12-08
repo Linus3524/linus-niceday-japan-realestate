@@ -546,7 +546,7 @@ export function docsFor(x: FormValues): DocDef[] {
     if (is.overseas(x)) {
       // 人還在海外：日本的注射濟證、犬鑑札要入境後才辦，先交入境檢疫用的文件。
       d.push({ id: "petImport", label: EXTRA_DOCS.petImport, required: true, hint: "帶寵物入境日本要準備的文件，例如：",
-        points: ["狂犬病疫苗接種證明（2 次以上）", "狂犬病抗體檢測結果", "晶片號碼證明", "動物檢疫所的事前通知受理書（有的話）"] });
+        points: ["狂犬病疫苗接種證明（2 次以上）", "狂犬病抗體檢測結果", "晶片號碼證明"] });
     } else {
       // 狗跟其他寵物都有時，文件名稱前面標是哪一隻的，才不會看起來重複
       const others = [...new Set(petIndexes(x).map(i => v(x, `pet${i}Kind`)).filter(k => k && k !== "dog")
