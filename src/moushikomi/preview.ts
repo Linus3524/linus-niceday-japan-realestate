@@ -34,9 +34,11 @@ export const PREVIEW_PRESETS: { id: string; label: string; values: FormValues; u
       AddressRegion: "overseas", AddressOverseas: "台中市西屯區台灣大道三段 99 號", yearsInJapan: "" },
   },
   {
-    id: "whSchool", label: "打工度假／J-Find・在上學",
-    values: { ...common, identity: "wh", whJob: "school", where: "japan", rent: "70000", income: "每月 12 萬円", schoolType: "lang", orgName: "東京日本語学校",
-      orgAddressRegion: "jp", orgAddressZip: "1690075", orgAddressPref: "東京都", orgAddressCity: "新宿区", orgAddressTown: "高田馬場 1-2-3", orgPhone: "03-3333-4444" },
+    id: "whOffer", label: "打工度假／J-Find・已有內定",
+    values: { ...common, identity: "wh", whJob: "offer", where: "japan", income: "25 萬円",
+      orgName: "株式会社カフェサンプル", orgAddressRegion: "jp", orgAddressZip: "1500001", orgAddressPref: "東京都", orgAddressCity: "渋谷区", orgAddressTown: "神宮前 1-2-3",
+      orgPhone: "03-3333-4444", capital: "", industry: "餐飲", employment: "part", jobDesc: "咖啡店店員", startDate: "2027-01-15" },
+    unknown: { capital: true },
   },
   {
     id: "worker", label: "入職三個月以上・與伴侶同住",
@@ -64,6 +66,10 @@ export const PREVIEW_PRESETS: { id: string; label: string; values: FormValues; u
       guPhone: "+81 90-5555-1234", guEmail: "tanaka@example.com",
       guAddressRegion: "jp", guAddressZip: "1530064", guAddressPref: "東京都", guAddressCity: "目黒区", guAddressTown: "下目黒 1-2-3", guAddressBldg: "一戶建",
       guHousing: "own", guYearsAt: "12 年", guYearsJp: "", guIncome: "80 萬円" },
+  },
+  {
+    id: "other", label: "其他簽證・家族滯在",
+    values: { ...common, identity: "other", otherVisa: "family", income: "配偶收入 35 萬円" },
   },
 ];
 

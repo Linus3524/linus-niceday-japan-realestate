@@ -37,9 +37,19 @@ assert.equal(stepsFor({ identity: "wh", whJob: "no" })[2].skip !== undefined, tr
 assert.ok(ids({ identity: "wh", whJob: "yes" }).includes("jobYears"), "打工度假在工作問年資");
 assert.ok(ids({ identity: "wh", whJob: "offer" }).includes("startDate") && !ids({ identity: "wh", whJob: "offer" }).includes("jobYears"), "打工度假還沒入職問入職日");
 assert.equal(findField({ identity: "wh", whJob: "offer" }, "income").label, "新公司預定月薪（稅前）");
-assert.ok(ids({ identity: "wh", whJob: "school" }).includes("schoolType") && !ids({ identity: "wh", whJob: "school" }).includes("capital"), "打工度假在上學填學校");
-assert.equal(stepsFor({ identity: "wh", whJob: "school" })[2].ja, "学校");
-assert.equal(findField({ identity: "wh", whJob: "school" }, "income").label, "家人每月從海外寄來的生活費");
+assert.equal(findField({ identity: "wh", whJob: "no" }, "income").label, "家人每月從海外寄來的生活費", "打工度假無打工問生活費");
+assert.equal(cleanForm({ identity: "wh", whJob: "school" }, {}).values.whJob, undefined, "舊的「在上學」選項已拿掉，舊草稿會要求重選");
+// 子選項：選了大類才出現，畫面上接在身份卡片底下（parent: identity）。
+assert.equal(findField({ identity: "student" }, "schoolType").parent, "identity", "學校類型移到身份頁");
+assert.equal(stepsFor({ identity: "student" })[0].fields.some(f => f.id === "schoolType"), true);
+assert.ok(!stepsFor({ identity: "student" })[2].fields.some(f => f.id === "schoolType"), "學校頁不再重複問學校類型");
+assert.equal(findField({ identity: "worker" }, "workerStatus").parent, "identity");
+assert.equal(findField({ identity: "wh" }, "whJob").options!.map(o => o.label).join("、"), "無打工、已有內定、打工中");
+assert.ok(ids({ identity: "other" }).includes("otherVisa") && !ids({ identity: "other" }).includes("otherVisaNote"), "其他簽證要選種類");
+assert.ok(ids({ identity: "other", otherVisa: "etc" }).includes("otherVisaNote"), "選其他要填簽證名稱");
+assert.ok(!ids({ identity: "worker" }).includes("otherVisa"));
+assert.equal(findField({}, "permanent").type, "check", "身份頁有永住勾選");
+assert.match(findField({}, "where").options!.find(o => o.id === "japan")!.note!, /或日籍/);
 assert.ok(!ids({ identity: "student", where: "overseas" }).includes("yearsInJapan"), "人在海外不問來日年數");
 assert.ok(ids({ identity: "student" }).includes("rent") && !ids({ identity: "worker", workerStatus: "over3" }).includes("rent"));
 assert.equal(stepsFor({ identity: "student" })[1].fields.find(f => f.id === "income")!.label, "家人每月從海外寄來的生活費");
@@ -53,9 +63,6 @@ assert.deepEqual(docIds({ identity: "worker", workerStatus: "over3", where: "jap
 assert.deepEqual(docIds({ identity: "worker", workerStatus: "changing", where: "japan" }), ["zairyu", "passport", "newOffer", "oldPay", "bank", "remit"]);
 assert.deepEqual(docIds({ identity: "worker", where: "overseas" }), ["passport", "coe", "offer", "bank", "remit"]);
 assert.deepEqual(docIds({ identity: "wh", whJob: "no", where: "overseas" }), ["passport", "visaSticker", "bank", "offer"]);
-assert.deepEqual(docIds({ identity: "wh", whJob: "school", where: "overseas" }), ["passport", "visaSticker", "bank", "offer", "admission"]);
-assert.deepEqual(docIds({ identity: "wh", whJob: "school", where: "japan" }), ["passport", "zairyu", "bank", "offer", "studentId"]);
-assert.equal(docsFor({ identity: "wh", whJob: "school", where: "japan" }).find(d => d.id === "studentId")!.required, false);
 assert.deepEqual(docIds({ identity: "corporate", where: "japan" }), ["corpRegistry", "corpFinancials", "corpSeal", "repSeal", "residentId", "employeeId", "corpProfile"]);
 const workerDocs = docsFor({ identity: "worker", workerStatus: "over3", where: "japan" });
 assert.equal(workerDocs.find(d => d.id === "bank")!.required, false, "上班族財力證明非必備");
@@ -130,6 +137,9 @@ assert.match(sheet, /生年月日：2001年4月5日/);
 assert.match(sheet, /現住所：〒164-0001 東京都中野区中野 1-2-3 中野ハイツ 201/);
 assert.match(sheet, /■ 緊急連絡先（日本）\nなし（要相談）/);
 assert.match(sheet, /■ 同居人\nなし（単身入居）/);
+assert.match(sheet, /身分：留学ビザ／日本語学校／日本在住/, "學校類型併進申込区分");
+assert.match(toJapaneseSheet(cleanForm({ ...student, permanent: "1" }, studentUnknown), "AP-TEST"), /身分：留学ビザ／日本語学校／永住者／/, "有永住會寫進申込区分");
+assert.match(toJapaneseSheet(cleanForm({ identity: "other", otherVisa: "etc", otherVisaNote: "文化活動", where: "japan" }, {}), "AP-T"), /身分：その他／文化活動／日本在住/);
 
 // ── API 流程 ───────────────────────────────────────────────
 type Res = { code: number; data: any; headers: Record<string, string> };

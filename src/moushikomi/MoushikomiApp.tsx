@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, Camera, Check, Clock, FileUp, Loader2, Plus, X } from "lucide-react";
 import { useOrderedSwap } from "../lib/motion";
 import { inputClass, LINE_URL } from "../findHome/FormFields";
@@ -76,14 +76,15 @@ function CheckRow({ checked, onChange, children, id }: { checked: boolean; onCha
   );
 }
 
-function ChoiceChips({ options, value, onPick, stack, label }: { options: Option[]; value: string; onPick: (id: string) => void; stack?: boolean; label: string }) {
+/** under：選中那一項底下要接著出現的子選項（例如工作簽證 → 工作狀態）。 */
+function ChoiceChips({ options, value, onPick, stack, label, under }: { options: Option[]; value: string; onPick: (id: string) => void; stack?: boolean; label: string; under?: ReactNode }) {
   return (
     <div role="radiogroup" aria-label={label} className={stack ? "grid gap-2" : "flex flex-wrap gap-2"}>
       {options.map(option => {
         const on = value === option.id;
         return (
+          <Fragment key={option.id}>
           <button
-            key={option.id}
             type="button"
             role="radio"
             aria-checked={on}
@@ -93,15 +94,19 @@ function ChoiceChips({ options, value, onPick, stack, label }: { options: Option
             {option.label}
             {option.note && <span className="block text-[12px] font-normal text-[#66736C]">{option.note}</span>}
           </button>
+          {on && under && <div className="mb-1 ml-3 space-y-4 border-l-[3px] border-[#00A174] py-1 pl-3.5 sm:ml-4">{under}</div>}
+          </Fragment>
         );
       })}
     </div>
   );
 }
 
-function FieldInput({ field, values, unknown, error, onValue, onUnknown }: {
+function FieldInput({ field, values, unknown, error, onValue, onUnknown, children }: {
   field: FieldDef; values: FormValues; unknown: Record<string, boolean>; error?: string;
   onValue: (id: string, value: string) => void; onUnknown: (id: string, on: boolean) => void;
+  /** 子選項（parent 指向這一格的欄位），顯示在選中的卡片底下。 */
+  children?: ReactNode;
 }) {
   const value = values[field.id] ?? "";
   if (field.type === "check") {
@@ -117,7 +122,7 @@ function FieldInput({ field, values, unknown, error, onValue, onUnknown }: {
   if (field.type === "dob") control = <DobInput id={field.id} value={value} onChange={v => onValue(field.id, v)} invalid={Boolean(error)} />;
   else if (field.type === "mobile") control = <PhoneInput field={field} values={values} value={value} onChange={v => onValue(field.id, v)} invalid={Boolean(error)} />;
   else if (field.type === "address") control = <AddressInput field={field} values={values} disabled={unk} onValue={onValue} invalid={Boolean(error)} />;
-  else if (field.type === "chips") control = <ChoiceChips options={field.options || []} value={value} onPick={id => onValue(field.id, id)} stack={field.stack} label={field.label} />;
+  else if (field.type === "chips") control = <ChoiceChips options={field.options || []} value={value} onPick={id => onValue(field.id, id)} stack={field.stack} label={field.label} under={children} />;
   else if (field.type === "textarea") control = (
     <textarea id={`in-${field.id}`} value={value} disabled={unk} rows={2} maxLength={300} placeholder={field.placeholder}
       onChange={e => onValue(field.id, e.target.value)}
@@ -482,9 +487,14 @@ export function MoushikomiApp() {
 
         {current && (current.skip
           ? <p className="border-l-[3px] border-[#00A174] bg-[#F0FAF6] px-3 py-2.5 text-[13px]">{current.skip}</p>
-          : current.fields.map(field => (
-            <FieldInput key={field.id} field={field} values={values} unknown={unknown} error={errors[field.id]} onValue={setValue} onUnknown={setUnknownFlag} />
-          )))}
+          : current.fields.filter(field => !field.parent).map(field => {
+            const subs = current.fields.filter(sub => sub.parent === field.id);
+            return (
+              <FieldInput key={field.id} field={field} values={values} unknown={unknown} error={errors[field.id]} onValue={setValue} onUnknown={setUnknownFlag}>
+                {subs.length ? subs.map(sub => <FieldInput key={sub.id} field={sub} values={values} unknown={unknown} error={errors[sub.id]} onValue={setValue} onUnknown={setUnknownFlag} />) : undefined}
+              </FieldInput>
+            );
+          }))}
 
         {step === DOCS_STEP && (
           <div className="space-y-4">
