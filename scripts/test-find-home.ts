@@ -7,9 +7,14 @@ import { computeDimensions, diffRequirement, requirementPrompt, requirementText 
 import { buildLeadEmail } from "../src/lib/leadNotify";
 import { criteriaToFindHomeDraft, requirementToCriteria, takeCalculatorHandoff } from "../src/lib/findHome/calculatorBridge";
 import { writeCalculatorHandoff } from "../src/lib/findHome/handoff";
-import { APPLICATION_ROUTE_OPTIONS, CONTACT_CHANNEL_OPTIONS, VISA_TYPE_OPTIONS, normalizeContact, normalizeLeadSource, validateRequirement, validateSubmission } from "../src/lib/findHome/schema";
+import { APPLICATION_ROUTE_OPTIONS, CONTACT_CHANNEL_OPTIONS, REASON_LABEL_OPTIONS, REASON_OPTIONS, VISA_TYPE_OPTIONS, labelsOf, normalizeContact, normalizeLeadSource, validateRequirement, validateSubmission } from "../src/lib/findHome/schema";
 import { RENT_VISA_OPTIONS } from "../src/lib/calculator/options";
 import { applicationRoutes } from "../src/data/rentStaticSearchData";
+
+// 搬家原因：同居→轉職、先看看→轉勤，想住更好排在轉勤後面；舊紀錄的「同居」「先看看」後台照樣顯示中文
+assert.equal(REASON_OPTIONS.map(o => o.label).join("、"), "租約到期、通勤通學、赴日、轉職、轉勤、想住更好、其他");
+assert.equal(labelsOf(REASON_LABEL_OPTIONS, ["living-together", "just-looking"]), "同居、先看看");
+assert.deepEqual(validateRequirement({ reasons: ["just-looking", "transfer"] }, 1, true).value.reasons, ["transfer"], "新問卷不能再選舊選項");
 import {
   MemoryBackend, deleteLead, getLead, listLeads, patchLead, purgeExpiredContacts, removeContact, setLeadBackendForTests, submitLead,
 } from "../src/lib/leadStore";

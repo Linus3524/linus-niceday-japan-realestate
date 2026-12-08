@@ -3,7 +3,7 @@ import { BUY_REQUIREMENT_FIELDS, computeBuyDimensions } from "./buyLead.js";
 import type { LeadRadar } from "./radar.js";
 import {
   ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, STRUCTURE_OPTIONS,
-  OTHER_AGENTS_OPTIONS, REASON_OPTIONS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, labelsOf,
+  OTHER_AGENTS_OPTIONS, REASON_LABEL_OPTIONS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, labelsOf,
   type ContactChannel, type ContactTime, type Decision, type LeadSource, type Requirement,
 } from "./schema.js";
 
@@ -226,7 +226,7 @@ export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; format
   { key: "gender", label: "性別", format: r => (r.gender ? labelOf(GENDER_OPTIONS, r.gender) : "—") },
   { key: "ageRange", label: "年齡層", format: r => (r.ageRange ? labelOf(AGE_RANGE_OPTIONS, r.ageRange) : "—") },
   { key: "moveIn", label: "入住時間", format: r => (r.moveIn === "date" ? `指定 ${r.moveInDate ?? "—"}` : labelOf(MOVE_IN_OPTIONS, r.moveIn)) },
-  { key: "reasons", label: "搬家原因", format: r => labelsOf(REASON_OPTIONS, r.reasons) + (r.reasonOther ? `（${r.reasonOther}）` : "") },
+  { key: "reasons", label: "搬家原因", format: r => labelsOf(REASON_LABEL_OPTIONS, r.reasons) + (r.reasonOther ? `（${r.reasonOther}）` : "") },
   { key: "residence", label: "目前住在", format: r => labelOf(RESIDENCE_OPTIONS, r.residence) },
   { key: "visaType", label: "簽證種類", format: r => (r.visaType ? (r.visaType === "other" ? `其他（${r.visaTypeOther || "—"}）` : labelOf(VISA_TYPE_OPTIONS, r.visaType)) : "—") },
   { key: "nationality", label: "國籍", format: r => r.nationality || "—" },

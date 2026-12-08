@@ -25,11 +25,17 @@ export const REASON_OPTIONS = [
   { id: "lease-end", label: "租約到期" },
   { id: "commute", label: "通勤通學" },
   { id: "moving-to-japan", label: "赴日" },
-  { id: "living-together", label: "同居" },
+  { id: "job-change", label: "轉職" },
+  { id: "transfer", label: "轉勤" },
   { id: "upgrade", label: "想住更好" },
-  { id: "just-looking", label: "先看看" },
   { id: "other", label: "其他" },
 ] as const satisfies readonly Option[];
+/** 2026-12-08 拿掉的選項：新問卷不能再選，只留著讓舊紀錄在後台照樣顯示中文。 */
+export const LEGACY_REASON_OPTIONS = [
+  { id: "living-together", label: "同居" },
+  { id: "just-looking", label: "先看看" },
+] as const satisfies readonly Option[];
+export const REASON_LABEL_OPTIONS: readonly Option[] = [...REASON_OPTIONS, ...LEGACY_REASON_OPTIONS];
 
 export const RESIDENCE_OPTIONS = [
   { id: "japan", label: "日本" },
