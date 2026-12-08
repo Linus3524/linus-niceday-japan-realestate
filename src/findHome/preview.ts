@@ -13,7 +13,7 @@ function base(): FindHomeFormState {
     ...f,
     requirement: {
       ...f.requirement,
-      gender: "female", ageRange: "20s", moveIn: "2m", reasons: ["commute"],
+      gender: "female", ageRange: "20s", nationality: "台灣", moveIn: "2m", reasons: ["commute"],
       areas: "中野、高圓寺、中央線", commuteTarget: "新宿站", occupants: 1, layouts: ["1K", "1DK"], minAreaSqm: "20",
       rentIdealMan: "8", rentMaxMan: "9.5", initialCostMaxMan: "40", walkMaxMin: "10", ageMaxYears: "20", structure: "non-wood",
       mustHaves: ["second-floor", "separate-bath", "autolock"], top3: ["second-floor", "separate-bath"], adjustable: ["age", "walk"],

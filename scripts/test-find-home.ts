@@ -7,7 +7,7 @@ import { computeDimensions, diffRequirement, requirementPrompt, requirementText 
 import { buildLeadEmail } from "../src/lib/leadNotify";
 import { criteriaToFindHomeDraft, requirementToCriteria, takeCalculatorHandoff } from "../src/lib/findHome/calculatorBridge";
 import { writeCalculatorHandoff } from "../src/lib/findHome/handoff";
-import { APPLICATION_ROUTE_OPTIONS, CONTACT_CHANNEL_OPTIONS, REASON_LABEL_OPTIONS, REASON_OPTIONS, VISA_TYPE_OPTIONS, labelsOf, normalizeContact, normalizeLeadSource, validateRequirement, validateSubmission } from "../src/lib/findHome/schema";
+import { APPLICATION_ROUTE_OPTIONS, CONTACT_CHANNEL_OPTIONS, REASON_LABEL_OPTIONS, REASON_OPTIONS, VISA_TYPE_OPTIONS, labelsOf, validateDecision, normalizeContact, normalizeLeadSource, validateRequirement, validateSubmission } from "../src/lib/findHome/schema";
 import { RENT_VISA_OPTIONS } from "../src/lib/calculator/options";
 import { applicationRoutes } from "../src/data/rentStaticSearchData";
 
@@ -274,11 +274,24 @@ await test("簽證種類必填；其他要自填；海外要國籍；日籍與�
   result = validateSubmission(input);
   assert.equal(result.ok, true);
   assert.equal(result.value!.requirement.visa, undefined);
-  // 在日本：不問國籍
+  // 國籍一律必填（人在日本也要填）
   const japan = validInput();
   japan.requirement.residence = "japan";
   delete (japan.requirement as any).nationality;
+  assert.ok(validateSubmission(japan).errors!.nationality, "在日本也要填國籍");
+  japan.requirement.nationality = "台灣";
   assert.equal(validateSubmission(japan).ok, true);
+  // 可接受的申請方式、最不能妥協的條件都必填
+  const noRoutes = validInput();
+  noRoutes.decision.applicationRoutes = [];
+  assert.ok(validateSubmission(noRoutes).errors!.applicationRoutes, "申請方式必填");
+  const noTop = validInput();
+  noTop.requirement.top3 = [];
+  assert.ok(validateSubmission(noTop).errors!.top3, "最不能妥協必填");
+  const noMust = validInput();
+  noMust.requirement.mustHaves = []; noMust.requirement.top3 = [];
+  assert.ok(validateSubmission(noMust).errors!.mustHaves, "想要的條件至少一項");
+  assert.deepEqual(validateDecision({ onMatch: "apply-asap" }).errors, {}, "買房問卷與後台修改不要求申請方式");
   // 後台修改舊資料（沒有簽證種類）不會被擋
   const old = validInput().requirement as any;
   delete old.visaType; delete old.nationality;
@@ -429,8 +442,8 @@ await test("費用試算條件 → 問卷草稿：可直接通過第 2 步驗證
   assert.deepEqual(req.mustHaves.sort(), ["autolock", "pets", "second-floor"]);
   assert.equal(req.residence, "japan");
   assert.equal(req.visaType, "留學");
-  // 帶入的欄位要能通過問卷驗證（第 2 步只差「可以調整」由客人自己選）
-  const step2 = validateRequirement({ ...req, adjustable: ["budget"] }, 2);
+  // 帶入的欄位要能通過問卷驗證（第 2 步只差「可以調整」「最不能妥協」由客人自己選）
+  const step2 = validateRequirement({ ...req, adjustable: ["budget"], top3: ["autolock"] }, 2);
   assert.deepEqual(step2.errors, {});
 });
 

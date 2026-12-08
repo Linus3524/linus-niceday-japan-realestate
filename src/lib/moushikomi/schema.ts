@@ -94,6 +94,12 @@ const WH_JOB_OPTIONS: Option[] = [
   { id: "offer", label: "已有內定", ja: "内定あり（入社予定）" },
   { id: "yes", label: "打工中", ja: "就業中" },
 ];
+/** 海外審查的打工度假／J-Find：人還沒到日本，只問有沒有內定（id 跟上面共用，後面的分支照舊）。 */
+const WH_JOB_OVERSEAS_OPTIONS: Option[] = [
+  { id: "no", label: "無內定", ja: "内定なし" },
+  { id: "offer", label: "有內定", ja: "内定あり（入社予定）" },
+];
+const whJobOptions = (x: FormValues) => (v(x, "where") === "overseas" ? WH_JOB_OVERSEAS_OPTIONS : WH_JOB_OPTIONS);
 /** 其他簽證的種類；etc 要再填簽證名稱。 */
 const OTHER_VISA_OPTIONS: Option[] = [
   { id: "family", label: "家族滯在", ja: "家族滞在" },
@@ -286,7 +292,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     // 子選項：選了大類後，接在那張卡片底下出現。海外審查的工作簽證都還沒入職，不用再問工作狀態。
     ...(is.worker(x) && !is.overseas(x) ? [{ id: "workerStatus", label: "工作狀態", ja: "就業状況", type: "chips", req: "req", parent: "identity", options: WORKER_STATUS_OPTIONS } as FieldDef] : []),
     ...(is.student(x) ? [{ id: "schoolType", label: "學校類型", ja: "学校種別", type: "chips", req: "req", parent: "identity", options: SCHOOL_TYPE_OPTIONS } as FieldDef] : []),
-    ...(is.wh(x) ? [{ id: "whJob", label: "打工狀態", ja: "就業状況", type: "chips", req: "req", parent: "identity", options: WH_JOB_OPTIONS } as FieldDef] : []),
+    ...(is.wh(x) ? [{ id: "whJob", label: is.overseas(x) ? "有沒有內定" : "打工狀態", ja: "就業状況", type: "chips", req: "req", parent: "identity", options: whJobOptions(x) } as FieldDef] : []),
     ...(is.other(x) ? [{ id: "otherVisa", label: "簽證種類", ja: "在留資格", type: "chips", req: "req", parent: "identity", options: OTHER_VISA_OPTIONS } as FieldDef] : []),
     ...(is.other(x) && v(x, "otherVisa") === "etc" ? [{ id: "otherVisaNote", label: "簽證名稱", ja: "在留資格（その他）", type: "text", req: "req", parent: "identity", placeholder: "例：文化活動、教授" } as FieldDef] : []),
     { id: "permanent", label: "我有永住權（永住者）", ja: "永住者", type: "check", req: "opt", hint: "已經拿到永住的話請勾選。" },
@@ -380,7 +386,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     {
       id: "org", title: orgTitle, ja: is.school(x) ? "学校" : "勤務先", fields: is.whNoJob(x) ? [] : orgFields,
       intro: is.other(x) ? "有在工作或上學的話再填，沒有可以直接下一步。" : is.changing(x) ? "請填要去的新公司。" : undefined,
-      skip: is.whNoJob(x) ? "打工度假／J-Find 目前沒有打工，這一步不用填，直接下一步。" : undefined,
+      skip: is.whNoJob(x) ? (is.overseas(x) ? "打工度假／J-Find 還沒有內定，這一步不用填，直接下一步。" : "打工度假／J-Find 目前沒有打工，這一步不用填，直接下一步。") : undefined,
     },
     ...(is.corporate(x) ? [{ id: "guarantor", title: "連帶保證人", ja: "連帯保証人", intro: "法人契約需要一位連帶保證人，請照對方的護照或在留卡填寫。", fields: guarantor } as StepDef] : []),
     { id: "jp", title: "在日緊急聯絡人", ja: "緊急連絡先（日本）", intro: "有日本朋友優先填日本人；沒有的話，填在日本的親戚、朋友或同學也可以。", fields: jpContact },
@@ -621,7 +627,7 @@ function subLabels(values: FormValues, lang: "zh" | "ja"): string[] {
   };
   if (is.worker(values)) return [pick(WORKER_STATUS_OPTIONS, values.workerStatus)];
   if (is.student(values)) return [pick(SCHOOL_TYPE_OPTIONS, values.schoolType)];
-  if (is.wh(values)) return [pick(WH_JOB_OPTIONS, values.whJob)];
+  if (is.wh(values)) return [pick(whJobOptions(values), values.whJob)];
   if (is.other(values)) return [values.otherVisa === "etc" ? (values.otherVisaNote ?? "").trim() : pick(OTHER_VISA_OPTIONS, values.otherVisa)];
   return [];
 }

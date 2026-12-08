@@ -165,7 +165,7 @@ export function FindHomeApp() {
 
   const validateStep = (target: StepId): FieldErrors => {
     if (target === 1 || target === 2) return validateRequirement(r, target).errors;
-    if (target === 3) return validateDecision(d).errors;
+    if (target === 3) return validateDecision(d, true, true).errors;
     return validateContactStep(form).errors;
   };
 
@@ -332,11 +332,11 @@ export function FindHomeApp() {
                   </div>
                 )}
               </Field>
+              <Field id="nationality" label="國籍" error={errors.nationality}>
+                <input className={inputClass} maxLength={LIMITS.nationality} value={r.nationality || ""} onChange={e => setReq({ nationality: e.target.value })} placeholder="例：台灣" />
+              </Field>
               {r.residence === "overseas" && (
                 <div className="space-y-6 border-l-2 border-[#00A174] pl-3">
-                  <Field id="nationality" label="國籍" error={errors.nationality}>
-                    <input className={inputClass} maxLength={LIMITS.nationality} value={r.nationality || ""} onChange={e => setReq({ nationality: e.target.value })} placeholder="例：台灣" />
-                  </Field>
                   <Field id="entryDate" label="預計入境日期" hint="大概的日期也可以。海外入住的審查條件跟入境時間有關。" error={errors.entryDate}>
                     <input type="date" className={inputClass} value={r.entryDate || ""} onChange={e => setReq({ entryDate: e.target.value })} />
                   </Field>
@@ -397,7 +397,7 @@ export function FindHomeApp() {
               <Field id="structure" label="建築結構" hint="怕吵或在意隔音，建議選非木造以上。">
                 <SelectBox id="structure" value={r.structure || "any"} options={STRUCTURE_OPTIONS} onChange={v => setReq({ structure: v })} />
               </Field>
-              <Field id="mustHaves" label="想要的條件" optional hint="可複選。">
+              <Field id="mustHaves" label="想要的條件" hint="可複選。" error={errors.mustHaves}>
                 <Chips
                   options={MUST_HAVE_OPTIONS}
                   selected={r.mustHaves}
@@ -408,7 +408,7 @@ export function FindHomeApp() {
                 />
               </Field>
               {r.mustHaves.length > 0 && (
-                <Field id="top3" label="其中最不能妥協的 3 項" optional hint={`已選 ${r.top3.length} / 3。照重要順序點選。`}>
+                <Field id="top3" label="其中最不能妥協的 3 項" hint={`至少選 1 項，最多 3 項（已選 ${r.top3.length} / 3）。照重要順序點選。`} error={errors.top3}>
                   <div className="flex flex-wrap gap-2">
                     {r.mustHaves.map(id => {
                       const order = r.top3.indexOf(id);
@@ -448,7 +448,7 @@ export function FindHomeApp() {
               <Field id="onMatch" label="找到符合主要條件的房子時，你會？" error={errors.onMatch}>
                 <OptionList options={ON_MATCH_OPTIONS} value={d.onMatch} onChange={id => setDec({ onMatch: id })} />
               </Field>
-              <Field id="applicationRoutes" label="可以接受哪些申請方式？" optional hint="可複選。租金合理、地段好的熱門物件，多半在前租客退租前就以「先行契約」租出；只接受一般申請，能選的房子會少很多。不確定可以先跳過，Linus 會再說明。">
+              <Field id="applicationRoutes" label="可以接受哪些申請方式？" hint="可複選。租金合理、地段好的熱門物件，多半在前租客退租前就以「先行契約」租出；只接受一般申請，能選的房子會少很多。點選項可以看說明，不確定的地方 Linus 會再跟你確認。" error={errors.applicationRoutes}>
                 <ApplicationRoutePicker selected={d.applicationRoutes || []} onToggle={id => setDec({ applicationRoutes: toggle(d.applicationRoutes || [], id) })} />
               </Field>
               <Field id="ifNotFound" label="如果一個月內還找不到？" optional>

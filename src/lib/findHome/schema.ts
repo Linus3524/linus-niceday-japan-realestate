@@ -413,10 +413,10 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
       if (other) value.visaTypeOther = other;
       else if (!lenient) errors.visaTypeOther = "請填寫簽證種類。";
     }
+    const nationality = cleanText(input?.nationality, LIMITS.nationality);
+    if (nationality) value.nationality = nationality;
+    else if (!lenient) errors.nationality = "請填寫國籍。";
     if (residence === "overseas") {
-      const nationality = cleanText(input?.nationality, LIMITS.nationality);
-      if (nationality) value.nationality = nationality;
-      else if (!lenient) errors.nationality = "請填寫國籍。";
       if (isValidDate(input?.entryDate)) value.entryDate = input.entryDate;
       else if (!lenient || input?.entryDate) errors.entryDate = "請選擇預計入境日期（大概的日期也可以）。";
       if (!value.visaType || !NO_VISA_PROCESS.includes(value.visaType)) {
@@ -449,18 +449,22 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
     if (age !== null && AGE_OPTIONS.some(option => option.id === String(age)) && age > 0) value.ageMaxYears = age;
     if (has(STRUCTURE_OPTIONS, input?.structure) && input.structure !== "any") value.structure = input.structure;
     if (adjustable.length === 0) errors.adjustable = "請至少選一項；都不想調整就選「維持原條件」。";
+    if (!lenient && mustHaves.length === 0) errors.mustHaves = "請至少選一項想要的條件。";
+    else if (!lenient && value.top3.length === 0) errors.top3 = "請至少選一項最不能妥協的條件。";
   }
 
   return { value, errors };
 }
 
-export function validateDecision(input: any, check = true): { value: Decision; errors: FieldErrors } {
+/** requireRoutes：租房問卷要求至少選一種申請方式（買房問卷、後台修改不要求）。 */
+export function validateDecision(input: any, check = true, requireRoutes = false): { value: Decision; errors: FieldErrors } {
   const errors: FieldErrors = {};
   const value: Decision = { onMatch: input?.onMatch };
   if (!check) return { value, errors };
   if (!has(ON_MATCH_OPTIONS, input?.onMatch)) errors.onMatch = "請選擇找到合適物件時的打算。";
   const routes = pickMany(APPLICATION_ROUTE_OPTIONS, input?.applicationRoutes);
   if (routes.length) value.applicationRoutes = routes;
+  else if (requireRoutes) errors.applicationRoutes = "請至少選一種可以接受的申請方式。";
   if (has(IF_NOT_FOUND_OPTIONS, input?.ifNotFound)) value.ifNotFound = input.ifNotFound;
   if (has(OTHER_AGENTS_OPTIONS, input?.otherAgents)) value.otherAgents = input.otherAgents;
   const note = cleanMultiline(input?.note, LIMITS.note);
@@ -490,7 +494,7 @@ export function validateContactStep(input: any): {
 /** 整份問卷一次驗證（後端用；前端送出前也跑一次）。 */
 export function validateSubmission(input: any): { ok: boolean; value?: FindHomeSubmission; errors?: FieldErrors } {
   const requirement = validateRequirement(input?.requirement);
-  const decision = validateDecision(input?.decision);
+  const decision = validateDecision(input?.decision, true, true);
   const contact = validateContactStep(input);
   const errors = { ...requirement.errors, ...decision.errors, ...contact.errors };
   if (Object.keys(errors).length > 0) return { ok: false, errors };
@@ -508,8 +512,8 @@ export function validateSubmission(input: any): { ok: boolean; value?: FindHomeS
 /** 欄位屬於哪一步：後端回傳錯誤時，前端跳回第一個有錯的步驟。 */
 export const FIELD_STEP: Record<string, StepId> = {
   gender: 1, ageRange: 1, moveIn: 1, moveInDate: 1, residence: 1, visaType: 1, visaTypeOther: 1, nationality: 1, entryDate: 1, visa: 1, areas: 1, occupants: 1, layouts: 1, minAreaSqm: 1,
-  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2,
-  onMatch: 3,
+  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2, mustHaves: 2, top3: 2,
+  onMatch: 3, applicationRoutes: 3,
   nickname: 4, contact: 4, privacyAck: 4,
 };
 
