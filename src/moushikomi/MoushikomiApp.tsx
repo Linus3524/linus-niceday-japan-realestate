@@ -108,6 +108,17 @@ function ChoiceChips({ options, value, onPick, stack, label, under }: { options:
   );
 }
 
+/** 把 row 相同的相鄰欄位併成一組，排成一行。 */
+function groupRows(fields: FieldDef[]): FieldDef[][] {
+  const out: FieldDef[][] = [];
+  for (const field of fields) {
+    const last = out[out.length - 1];
+    if (field.row && last && last[0].row === field.row) last.push(field);
+    else out.push([field]);
+  }
+  return out;
+}
+
 function FieldInput({ field, values, unknown, error, onValue, onUnknown, children }: {
   field: FieldDef; values: FormValues; unknown: Record<string, boolean>; error?: string;
   onValue: (id: string, value: string) => void; onUnknown: (id: string, on: boolean) => void;
@@ -497,7 +508,14 @@ export function MoushikomiApp() {
             const subs = current.fields.filter(sub => sub.parent === field.id);
             return (
               <FieldInput key={field.id} field={field} values={values} unknown={unknown} error={errors[field.id]} onValue={setValue} onUnknown={setUnknownFlag}>
-                {subs.length ? subs.map(sub => <FieldInput key={sub.id} field={sub} values={values} unknown={unknown} error={errors[sub.id]} onValue={setValue} onUnknown={setUnknownFlag} />) : undefined}
+                {subs.length ? groupRows(subs).map(group => group.length === 1
+                  ? <FieldInput key={group[0].id} field={group[0]} values={values} unknown={unknown} error={errors[group[0].id]} onValue={setValue} onUnknown={setUnknownFlag} />
+                  : <div key={group[0].id} className="space-y-1.5">
+                      <div className="grid grid-cols-3 gap-2">
+                        {group.map(sub => <FieldInput key={sub.id} field={{ ...sub, hint: undefined }} values={values} unknown={unknown} error={errors[sub.id]} onValue={setValue} onUnknown={setUnknownFlag} />)}
+                      </div>
+                      {group.map(sub => sub.hint).filter(Boolean).map(hint => <p key={hint} className="text-[12px] leading-relaxed text-[#66736C]">{hint}</p>)}
+                    </div>) : undefined}
               </FieldInput>
             );
           }))}

@@ -19,6 +19,8 @@ export interface Option { id: string; label: string; ja?: string; note?: string 
 
 export interface FieldDef {
   id: string;
+  /** 同一個 row 值的相鄰欄位排成一行（例：寵物的身高、體長、體重）。 */
+  row?: string;
   label: string;
   /** 日文申込書上的項目名稱。 */
   ja: string;
@@ -402,9 +404,9 @@ export function stepsFor(x: FormValues): StepDef[] {
           { id: `pet${i}Kind`, label: `${n}種類`, ja: `${nj}種類`, type: "chips", req: "req", parent: "pet", options: PET_KIND_OPTIONS } as FieldDef,
           ...(v(x, `pet${i}Kind`) === "other" ? [{ id: `pet${i}KindOther`, label: `${n}是什麼動物`, ja: `${nj}種類（その他）`, type: "text", req: "req", parent: "pet", placeholder: "例：兔子、鳥" } as FieldDef] : []),
           { id: `pet${i}Breed`, label: `${n}品種`, ja: `${nj}品種`, type: "text", req: "req", parent: "pet", placeholder: "例：玩具貴賓、米克斯" } as FieldDef,
-          { id: `pet${i}Height`, label: `${n}身高（cm）`, ja: `${nj}体高（cm）`, type: "text", req: "req", parent: "pet", placeholder: "例：28", hint: i === 1 ? "站著時從地面量到肩膀。" : undefined, max: 20 } as FieldDef,
-          { id: `pet${i}Length`, label: `${n}體長（cm）`, ja: `${nj}体長（cm）`, type: "text", req: "req", parent: "pet", placeholder: "例：35", hint: i === 1 ? "從胸前量到屁股（不含尾巴）。" : undefined, max: 20 } as FieldDef,
-          { id: `pet${i}Weight`, label: `${n}體重（kg）`, ja: `${nj}体重（kg）`, type: "text", req: "req", parent: "pet", placeholder: "例：4.5", max: 20 } as FieldDef,
+          { id: `pet${i}Height`, row: `pet${i}Size`, label: "身高 cm", ja: `${nj}体高（cm）`, type: "text", req: "req", parent: "pet", placeholder: "28", hint: i === 1 ? "身高：站著從地面量到肩膀；體長：從胸前量到屁股（不含尾巴）。" : undefined, max: 20 } as FieldDef,
+          { id: `pet${i}Length`, row: `pet${i}Size`, label: "體長 cm", ja: `${nj}体長（cm）`, type: "text", req: "req", parent: "pet", placeholder: "35", max: 20 } as FieldDef,
+          { id: `pet${i}Weight`, row: `pet${i}Size`, label: "體重 kg", ja: `${nj}体重（kg）`, type: "text", req: "req", parent: "pet", placeholder: "4.5", max: 20 } as FieldDef,
           { id: `pet${i}Neutered`, label: `${n}已經結紮（去勢・避妊）`, ja: `${nj}去勢・避妊済`, type: "check", req: "opt", parent: "pet" } as FieldDef,
         ];
       }),
