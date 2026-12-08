@@ -13,7 +13,7 @@ import { trackAction } from "../lib/trackView";
 import { useOrderedSwap } from "../lib/motion";
 import {
   ADJUSTABLE_OPTIONS, FIELD_STEP, IF_NOT_FOUND_OPTIONS,
-  AGE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, MIN_AREA_OPTIONS, GENDER_OPTIONS, LAYOUT_OPTIONS, LIMITS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, MUST_HAVE_OPTIONS, STRUCTURE_OPTIONS, WALK_OPTIONS, ON_MATCH_OPTIONS, OTHER_AGENTS_OPTIONS, REASON_OPTIONS,
+  AGE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, MIN_AREA_OPTIONS, GENDER_OPTIONS, LAYOUT_OPTIONS, LIMITS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, MUST_HAVE_OPTIONS, PET_COUNT_OPTIONS, PET_KIND_OPTIONS, STRUCTURE_OPTIONS, WALK_OPTIONS, ON_MATCH_OPTIONS, OTHER_AGENTS_OPTIONS, REASON_OPTIONS,
   NO_VISA_PROCESS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, validateContactStep, validateDecision, validateRequirement,
   type ContactChannel, type FieldErrors, type Option, type Requirement, type StepId,
 } from "../lib/findHome/schema";
@@ -403,10 +403,22 @@ export function FindHomeApp() {
                   selected={r.mustHaves}
                   onToggle={id => {
                     const mustHaves = toggle(r.mustHaves, id);
-                    setReq({ mustHaves, top3: r.top3.filter(item => mustHaves.includes(item)) });
+                    // 取消「可養寵物」時，寵物的細節一起清掉
+                    const pets = mustHaves.includes("pets") ? {} : { petKinds: undefined, petCount: undefined };
+                    setReq({ mustHaves, top3: r.top3.filter(item => mustHaves.includes(item)), ...pets });
                   }}
                 />
               </Field>
+              {r.mustHaves.includes("pets") && (
+                <div className="space-y-4 border-l-[3px] border-[#00A174] pl-4">
+                  <Field id="petKinds" label="養的是什麼寵物？" hint="可複選。很多可養寵物的房子只限小型犬或不可養貓，先知道才找得準。" error={errors.petKinds}>
+                    <Chips options={PET_KIND_OPTIONS} selected={r.petKinds ?? []} onToggle={id => setReq({ petKinds: toggle(r.petKinds ?? [], id) })} />
+                  </Field>
+                  <Field id="petCount" label="幾隻？" error={errors.petCount}>
+                    <Chips options={PET_COUNT_OPTIONS} selected={r.petCount ? [String(r.petCount)] : []} onToggle={id => setReq({ petCount: Number(id) })} />
+                  </Field>
+                </div>
+              )}
               {r.mustHaves.length > 0 && (
                 <Field id="top3" label="其中最不能妥協的 3 項" hint={`至少選 1 項，最多 3 項（已選 ${r.top3.length} / 3）。照重要順序點選。`} error={errors.top3}>
                   <div className="flex flex-wrap gap-2">

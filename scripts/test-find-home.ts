@@ -3,7 +3,7 @@
  *   npm run test:find-home
  */
 import assert from "node:assert/strict";
-import { computeDimensions, diffRequirement, requirementPrompt, requirementText } from "../src/lib/findHome/lead";
+import { computeDimensions, diffRequirement, requirementLines, requirementPrompt, requirementText } from "../src/lib/findHome/lead";
 import { buildLeadEmail } from "../src/lib/leadNotify";
 import { criteriaToFindHomeDraft, requirementToCriteria, takeCalculatorHandoff } from "../src/lib/findHome/calculatorBridge";
 import { writeCalculatorHandoff } from "../src/lib/findHome/handoff";
@@ -297,6 +297,19 @@ await test("簽證種類必填；其他要自填；海外要國籍；日籍與�
   const noMust = validInput();
   noMust.requirement.mustHaves = []; noMust.requirement.top3 = [];
   assert.ok(validateSubmission(noMust).errors!.mustHaves, "想要的條件至少一項");
+  // 勾「可養寵物」才問種類、數量，而且必填
+  const pet = validInput();
+  pet.requirement.mustHaves = [...pet.requirement.mustHaves, "pets"];
+  const petErr = validateSubmission(pet).errors!;
+  assert.ok(petErr.petKinds && petErr.petCount, "勾可養寵物要選種類和數量");
+  Object.assign(pet.requirement, { petKinds: ["small-dog", "bogus"], petCount: 2 });
+  const petOk = validateSubmission(pet);
+  assert.equal(petOk.ok, true);
+  assert.deepEqual([petOk.value!.requirement.petKinds, petOk.value!.requirement.petCount], [["small-dog"], 2]);
+  assert.ok(requirementLines(petOk.value!.requirement).includes("寵物：小型犬・2 隻"));
+  const noPet = validInput();
+  Object.assign(noPet.requirement, { petKinds: ["cat"], petCount: 1 });
+  assert.equal(validateSubmission(noPet).value!.requirement.petKinds, undefined, "沒勾可養寵物就不存寵物資料");
   assert.deepEqual(validateDecision({ onMatch: "apply-asap" }).errors, {}, "買房問卷與後台修改不要求申請方式");
   // 後台修改舊資料（沒有簽證種類）不會被擋
   const old = validInput().requirement as any;
@@ -448,8 +461,8 @@ await test("費用試算條件 → 問卷草稿：可直接通過第 2 步驗證
   assert.deepEqual(req.mustHaves.sort(), ["autolock", "pets", "second-floor"]);
   assert.equal(req.residence, "japan");
   assert.equal(req.visaType, "留學");
-  // 帶入的欄位要能通過問卷驗證（第 2 步只差「可以調整」「最不能妥協」由客人自己選）
-  const step2 = validateRequirement({ ...req, adjustable: ["budget"], top3: ["autolock"] }, 2);
+  // 帶入的欄位要能通過問卷驗證（第 2 步只差「可以調整」「最不能妥協」「寵物種類與數量」由客人自己選）
+  const step2 = validateRequirement({ ...req, adjustable: ["budget"], top3: ["autolock"], petKinds: ["cat"], petCount: 1 }, 2);
   assert.deepEqual(step2.errors, {});
 });
 

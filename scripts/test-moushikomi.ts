@@ -81,6 +81,19 @@ assert.match(bankDoc.hint!, /約需 128 萬円/);
 assert.ok(bankDoc.points!.some(point => /需顯示戶名跟帳號/.test(point)), "財力證明形式條列");
 assert.equal(bankDoc.footnote, "留學生可以用自己或父母的。");
 assert.ok(docIds({ identity: "worker", workerStatus: "under3", cohab: "partner" }).includes("coId"));
+// 寵物：沒有就不展開；有才問細節、加文件
+assert.equal(findField({}, "pet").req, "req", "寵物有無必選");
+assert.ok(!ids({ pet: "none" }).includes("petBreed"), "沒有寵物不展開");
+for (const id of ["petKind", "petBreed", "petCount", "petHeight", "petLength", "petWeight", "petNeutered"]) assert.ok(ids({ pet: "yes" }).includes(id), `有寵物要問 ${id}`);
+assert.equal(findField({ pet: "yes" }, "petBreed").parent, "pet", "寵物細節接在「有」底下");
+const petDog = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petKind: "dog" });
+assert.ok(["petPhoto", "petRabies", "petLicense"].every(id => petDog.includes(id)) && !petDog.includes("petNeuter"), "在日養狗：近照、注射濟證、犬鑑札");
+assert.ok(docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petKind: "dog", petNeutered: "1" }).includes("petNeuter"), "有結紮要附證明");
+const petCat = docIds({ identity: "worker", workerStatus: "over3", pet: "yes", petKind: "cat" });
+assert.ok(petCat.includes("petChip") && !petCat.includes("petRabies"), "貓不用狂犬病注射濟證");
+const petAbroad = docIds({ identity: "worker", where: "overseas", pet: "yes", petKind: "dog" });
+assert.ok(petAbroad.includes("petImport") && !petAbroad.includes("petRabies"), "海外審查交入境用狂犬病文件");
+assert.ok(!docIds({ identity: "worker", workerStatus: "over3", pet: "none" }).some(id => id.startsWith("pet")), "沒寵物沒有寵物文件");
 
 // 切換身份後，舊身份的欄位不會被存下來。
 const switched = cleanForm({ identity: "student", capital: "1000萬", schoolType: "lang", NameEn: "wang" }, { capital: true });
@@ -98,7 +111,7 @@ const student: FormValues = {
   schoolType: "lang", orgName: "東京日本語学校",
   jpNone: "1",
   homeNameEn: "WANG DAMING", homeBirthday: "1970-01-01", homeGender: "m", homeRelation: "father", homePhone: "+886 912-345-678", homeEmail: "dad@example.com", homeNationality: "台灣", homeAddressOverseas: "台北市大安區忠孝東路四段 1 號",
-  cohab: "alone", docTiming: "now",
+  cohab: "alone", pet: "none", docTiming: "now",
 };
 const studentUnknown = { Kana: true, orgAddress: true, orgPhone: true, homeKana: true };
 assert.deepEqual(validateForm(cleanForm(student, studentUnknown)), {}, "留學生完整資料應該通過");

@@ -1,5 +1,5 @@
 import { isBuyRequirement, BUY_MUST_HAVE_OPTIONS, type AnyRequirement } from "./buySchema.js";
-import { MUST_HAVE_LABEL_OPTIONS } from "./schema.js";
+import { MUST_HAVE_LABEL_OPTIONS, PET_COUNT_OPTIONS, PET_KIND_OPTIONS } from "./schema.js";
 import { toJapanesePlaceName, toJapaneseStationName } from "../transit.js";
 import { isGraphStation } from "../localTransitRoute.js";
 import { normalizeRentPrefecture } from "../rentLocations.js";
@@ -185,6 +185,12 @@ export function planLeadRadar(requirement: AnyRequirement, old?: LeadRadar, forc
     ? `希望地點${quoted}無法辨識，請改成正式市區、路線或車站名稱後再搜尋。`
     : "請補上可查詢的地點。");
   else if (unresolved.length) review.push(`本輪先查已辨識範圍；${quoted}無法辨識，沒有包含在這輪搜尋，結果不代表完整需求。`);
+  // 可養寵物的房子常限種類、大小、數量，搜尋只能篩「ペット可」，細節留給人確認
+  if (!buy && requirement.petKinds?.length) {
+    const kinds = requirement.petKinds.map(id => PET_KIND_OPTIONS.find(o => o.id === id)?.label ?? id).join("、");
+    const count = PET_COUNT_OPTIONS.find(o => o.id === String(requirement.petCount))?.label;
+    review.push(`客人養${kinds}${count ? `・${count}` : ""}，請確認物件的寵物限制（種類、大小、數量）。`);
+  }
 
   const criteria: RadarCriteria = {
     mode: buy ? "sale" : "rent",

@@ -142,6 +142,15 @@ export const COHAB_OPTIONS: Option[] = [
   { id: "family", label: "家人", ja: "家族" }, { id: "partner", label: "男女朋友", ja: "婚約者・恋人" },
   { id: "other", label: "其他", ja: "その他" },
 ];
+const PET_OPTIONS: Option[] = [
+  { id: "none", label: "沒有", ja: "なし" },
+  { id: "yes", label: "有，要一起住", ja: "あり" },
+];
+const PET_KIND_OPTIONS: Option[] = [
+  { id: "dog", label: "狗", ja: "犬" },
+  { id: "cat", label: "貓", ja: "猫" },
+  { id: "other", label: "其他", ja: "その他" },
+];
 export const DOC_TIMING_OPTIONS: Option[] = [
   { id: "now", label: "現在上傳", note: "決定要申請了，先給可以最快送審" },
   { id: "later", label: "先看清單準備，之後再給", note: "還在考慮也沒關係，決定申請時用同一個連結回來上傳" },
@@ -165,6 +174,8 @@ export const is = {
     || (v(x, "identity") === "wh" && v(x, "whJob") === "offer"),
   changing: (x: FormValues) => v(x, "identity") === "worker" && v(x, "where") !== "overseas" && v(x, "workerStatus") === "changing",
   company: (x: FormValues) => ["worker", "corporate"].includes(v(x, "identity")) || (v(x, "identity") === "wh" && ["yes", "offer"].includes(v(x, "whJob"))),
+  pet: (x: FormValues) => v(x, "pet") === "yes",
+  dog: (x: FormValues) => v(x, "pet") === "yes" && v(x, "petKind") === "dog",
   living: (x: FormValues) => Boolean(v(x, "cohab")) && v(x, "cohab") !== "alone",
   /** 收入欄改問「家人每月寄來的生活費」。 */
   allowance: (x: FormValues) => v(x, "identity") === "student" || (v(x, "identity") === "wh" && ["no", "school"].includes(v(x, "whJob"))),
@@ -371,6 +382,19 @@ export function stepsFor(x: FormValues): StepDef[] {
       { id: "coCompanyPhone", label: "公司電話", ja: "勤務先電話番号", type: "tel", req: "opt" } as FieldDef,
       { id: "coIncome", label: "每月收入", ja: "月収", type: "text", req: "opt" } as FieldDef,
     ] : []),
+    // 寵物：大部分人點「沒有」就過；有才在卡片底下展開。申込書一定會問種類、頭數、大小。
+    { id: "pet", label: "有沒有要一起住的寵物？", ja: "ペット", type: "chips", req: "req", options: PET_OPTIONS },
+    ...(is.pet(x) ? [
+      { id: "petKind", label: "種類", ja: "種類", type: "chips", req: "req", parent: "pet", options: PET_KIND_OPTIONS } as FieldDef,
+      ...(v(x, "petKind") === "other" ? [{ id: "petKindOther", label: "是什麼動物", ja: "種類（その他）", type: "text", req: "req", parent: "pet", placeholder: "例：兔子、鳥" } as FieldDef] : []),
+      { id: "petBreed", label: "品種", ja: "品種", type: "text", req: "req", parent: "pet", placeholder: "例：玩具貴賓、米克斯" } as FieldDef,
+      { id: "petCount", label: "數量", ja: "頭数", type: "text", req: "req", parent: "pet", placeholder: "例：1 隻", max: 20 } as FieldDef,
+      { id: "petHeight", label: "身高（cm）", ja: "体高（cm）", type: "text", req: "req", parent: "pet", placeholder: "例：28", hint: "站著時從地面量到肩膀。", max: 20 } as FieldDef,
+      { id: "petLength", label: "體長（cm）", ja: "体長（cm）", type: "text", req: "req", parent: "pet", placeholder: "例：35", hint: "從胸前量到屁股（不含尾巴）。", max: 20 } as FieldDef,
+      { id: "petWeight", label: "體重（kg）", ja: "体重（kg）", type: "text", req: "req", parent: "pet", placeholder: "例：4.5", max: 20 } as FieldDef,
+      { id: "petNeutered", label: "已經結紮（去勢・避妊）", ja: "去勢・避妊済", type: "check", req: "opt", parent: "pet", hint: "有結紮的話，後面上傳文件要附證明。" } as FieldDef,
+      { id: "petNote", label: "補充", ja: "ペット備考", type: "textarea", req: "opt", parent: "pet", placeholder: "兩隻以上的話，請把每一隻的品種、身高、體長、體重寫在這裡。", max: LONG_MAX } as FieldDef,
+    ] : []),
   ];
 
   // 法人契約：連帶保證人，欄位跟申請人資料一樣（另加跟申請人的關係）。
@@ -394,7 +418,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     ...(is.corporate(x) ? [{ id: "guarantor", title: "連帶保證人", ja: "連帯保証人", intro: "法人契約需要一位連帶保證人，請照對方的護照或在留卡填寫。", fields: guarantor } as StepDef] : []),
     { id: "jp", title: "在日緊急聯絡人", ja: "緊急連絡先（日本）", intro: "有日本朋友優先填日本人；沒有的話，填在日本的親戚、朋友或同學也可以。", fields: jpContact },
     { id: "home", title: "母國緊急聯絡人", ja: "緊急連絡先（母国）", intro: "以父母為主，其次是祖父母、兄弟姊妹。", fields: person("home", { jaRole: "", noKanji: true, relation: HOME_RELATION, ccDefault: "886", addrDefault: "overseas", nationality: true, kanaHelp: true }) },
-    { id: "cohab", title: "同居人", ja: "同居人", intro: "一個人住選「自己住」就好。", fields: cohab },
+    { id: "cohab", title: "同居人與寵物", ja: "同居人・ペット", intro: "一個人住選「自己住」就好；沒有寵物選「沒有」。", fields: cohab },
   ];
 }
 
@@ -429,7 +453,15 @@ export const DOC_IDS: Record<string, string> = {
   "公司簡介或官網資料": "corpProfile",
 };
 /** 表單自己加的文件（官網表格沒有）。 */
-const EXTRA_DOCS = { visaDoc: "簽證相關文件", incomeDoc: "收入或財力證明", coId: "同居人的在留卡或護照照片頁", coIncomeDoc: "同居人的收入證明" };
+const EXTRA_DOCS = {
+  visaDoc: "簽證相關文件", incomeDoc: "收入或財力證明", coId: "同居人的在留卡或護照照片頁", coIncomeDoc: "同居人的收入證明",
+  petPhoto: "寵物近照（全身）",
+  petRabies: "狂犬病預防注射濟證（狂犬病予防注射済証）",
+  petLicense: "犬鑑札（畜犬登記證明）或晶片登記證明",
+  petChip: "晶片登記證明",
+  petNeuter: "去勢・避妊證明",
+  petImport: "入境時的狂犬病抗體與疫苗文件",
+};
 export const ALL_DOC_IDS = new Set([...Object.values(DOC_IDS), ...Object.keys(EXTRA_DOCS)]);
 
 /** 依審查地點與身份，找出官網表格的那一欄。 */
@@ -492,11 +524,27 @@ export function docsFor(x: FormValues): DocDef[] {
       : { id: "studentId", label: "學生證", required: false, hint: "也可以用學校開的在學證明。" });
   }
   if (is.living(x)) d.push({ id: "coId", label: EXTRA_DOCS.coId, required: true }, { id: "coIncomeDoc", label: EXTRA_DOCS.coIncomeDoc, required: false });
+  if (is.pet(x)) {
+    d.push({ id: "petPhoto", label: EXTRA_DOCS.petPhoto, required: true, hint: "看得出體型的全身照；兩隻以上每隻都拍。" });
+    if (is.overseas(x)) {
+      // 人還在海外：日本的注射濟證、犬鑑札要入境後才辦，先交入境檢疫用的文件。
+      d.push({ id: "petImport", label: EXTRA_DOCS.petImport, required: true, hint: "帶寵物入境日本要準備的文件，例如：",
+        points: ["狂犬病疫苗接種證明（2 次以上）", "狂犬病抗體檢測結果", "晶片號碼證明", "動物檢疫所的事前通知受理書（有的話）"] });
+    } else if (is.dog(x)) {
+      d.push(
+        { id: "petRabies", label: EXTRA_DOCS.petRabies, required: true, hint: "今年度的注射證明（區役所或獸醫院發的）。" },
+        { id: "petLicense", label: EXTRA_DOCS.petLicense, required: true },
+      );
+    } else {
+      d.push({ id: "petChip", label: EXTRA_DOCS.petChip, required: false, hint: "有植入晶片的話附上。" });
+    }
+    if (v(x, "petNeutered") === "1") d.push({ id: "petNeuter", label: EXTRA_DOCS.petNeuter, required: true, hint: "獸醫院開的結紮證明或病歷。" });
+  }
   return d;
 }
 
 /** 決定文件清單所需的欄位：之後回來補傳時，只把這幾個欄位給前端（不回傳個資）。 */
-export const DOC_KEYS = ["identity", "workerStatus", "whJob", "where", "cohab", "rent"] as const;
+export const DOC_KEYS = ["identity", "workerStatus", "whJob", "where", "cohab", "rent", "pet", "petKind", "petNeutered"] as const;
 
 export type FieldErrors = Record<string, string>;
 

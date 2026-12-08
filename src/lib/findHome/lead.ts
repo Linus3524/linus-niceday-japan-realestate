@@ -2,7 +2,7 @@ import { isBuyRequirement, BUY_LAYOUT_OPTIONS, BUY_ON_MATCH_OPTIONS, BUY_TIMING_
 import { BUY_REQUIREMENT_FIELDS, computeBuyDimensions } from "./buyLead.js";
 import type { LeadRadar } from "./radar.js";
 import {
-  ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, STRUCTURE_OPTIONS,
+  ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, PET_COUNT_OPTIONS, PET_KIND_OPTIONS, STRUCTURE_OPTIONS,
   OTHER_AGENTS_OPTIONS, REASON_LABEL_OPTIONS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, labelsOf,
   type ContactChannel, type ContactTime, type Decision, type LeadSource, type Requirement,
 } from "./schema.js";
@@ -245,6 +245,7 @@ export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; format
   { key: "initialCostMaxMan", label: "初期費用上限", format: r => yen(r.initialCostMaxMan) },
   { key: "mustHaves", label: "想要的條件", format: r => labelsOf(MUST_HAVE_LABEL_OPTIONS, r.mustHaves) },
   { key: "top3", label: "最不能妥協", format: r => labelsOf(MUST_HAVE_LABEL_OPTIONS, r.top3) },
+  { key: "petKinds", label: "寵物", format: r => (r.petKinds?.length ? labelsOf(PET_KIND_OPTIONS, r.petKinds) + (r.petCount ? `・${labelOf(PET_COUNT_OPTIONS, String(r.petCount))}` : "") : "—") },
   { key: "adjustable", label: "可以調整", format: r => labelsOf(ADJUSTABLE_OPTIONS, r.adjustable) },
 ];
 

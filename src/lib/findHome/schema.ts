@@ -111,6 +111,20 @@ export const LEGACY_MUST_HAVE_OPTIONS = [
   { id: "near-station", label: "車站 10 分內" },
   { id: "newer-building", label: "屋齡 20 年內" },
 ] as const satisfies readonly Option[];
+/** 勾了「可養寵物」才問：種類決定能找的房子（很多只限小型犬或不可養貓）。 */
+export const PET_KIND_OPTIONS = [
+  { id: "cat", label: "貓" },
+  { id: "small-dog", label: "小型犬" },
+  { id: "large-dog", label: "中大型犬" },
+  { id: "other", label: "其他" },
+] as const satisfies readonly Option[];
+export const PET_COUNT_OPTIONS = [
+  { id: "1", label: "1 隻" },
+  { id: "2", label: "2 隻" },
+  { id: "3", label: "3 隻以上" },
+] as const satisfies readonly Option[];
+export type PetKind = Ids<typeof PET_KIND_OPTIONS>;
+
 export const MUST_HAVE_LABEL_OPTIONS: readonly Option[] = [...MUST_HAVE_OPTIONS, ...LEGACY_MUST_HAVE_OPTIONS];
 
 /** 徒步到車站（分鐘上限，0 = 不限）。 */
@@ -239,6 +253,8 @@ export interface Requirement {
   mustHaves: MustHave[];
   top3: MustHave[];
   adjustable: Adjustable[];
+  petKinds?: PetKind[]; // 勾「可養寵物」時必填
+  petCount?: number; // 1～3（3 = 3 隻以上）
 }
 
 export interface Decision {
@@ -449,6 +465,14 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
     if (age !== null && AGE_OPTIONS.some(option => option.id === String(age)) && age > 0) value.ageMaxYears = age;
     if (has(STRUCTURE_OPTIONS, input?.structure) && input.structure !== "any") value.structure = input.structure;
     if (adjustable.length === 0) errors.adjustable = "請至少選一項；都不想調整就選「維持原條件」。";
+    if (mustHaves.includes("pets" as MustHave)) {
+      const petKinds = pickMany(PET_KIND_OPTIONS, input?.petKinds);
+      if (petKinds.length) value.petKinds = petKinds;
+      else if (!lenient) errors.petKinds = "請選寵物種類。";
+      const petCount = toNumber(input?.petCount);
+      if (petCount !== null && PET_COUNT_OPTIONS.some(option => option.id === String(petCount))) value.petCount = petCount;
+      else if (!lenient) errors.petCount = "請選幾隻。";
+    }
     if (!lenient && mustHaves.length === 0) errors.mustHaves = "請至少選一項想要的條件。";
     else if (!lenient && value.top3.length === 0) errors.top3 = "請至少選一項最不能妥協的條件。";
   }
@@ -512,7 +536,7 @@ export function validateSubmission(input: any): { ok: boolean; value?: FindHomeS
 /** 欄位屬於哪一步：後端回傳錯誤時，前端跳回第一個有錯的步驟。 */
 export const FIELD_STEP: Record<string, StepId> = {
   gender: 1, ageRange: 1, moveIn: 1, moveInDate: 1, residence: 1, visaType: 1, visaTypeOther: 1, nationality: 1, entryDate: 1, visa: 1, areas: 1, occupants: 1, layouts: 1, minAreaSqm: 1,
-  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2, mustHaves: 2, top3: 2,
+  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2, mustHaves: 2, top3: 2, petKinds: 2, petCount: 2,
   onMatch: 3, applicationRoutes: 3,
   nickname: 4, contact: 4, privacyAck: 4,
 };
