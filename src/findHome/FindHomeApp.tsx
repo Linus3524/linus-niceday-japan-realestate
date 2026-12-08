@@ -2,6 +2,7 @@ import { Field, Chips, OptionList, inputClass, ManInput, SelectBox, LineButton, 
 import { QuestionnaireSwitch } from "./QuestionnaireSwitch";
 import { isBuyRequirement, type AnyRequirement } from "../lib/findHome/buySchema";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { isPreview, PREVIEW_PRESETS } from "./preview";
 import { ArrowLeft, Check, CircleHelp, Minus, Plus, QrCode, X } from "lucide-react";
 import { applicationRoutes } from "../data/rentStaticSearchData";
 import { linusContact } from "../data/rentGuideData";
@@ -123,8 +124,11 @@ function ApplicationRoutePicker({ selected, onToggle }: { selected: string[]; on
 // ───────────────────────── 主畫面 ─────────────────────────
 
 export function FindHomeApp() {
-  const restored = useMemo(loadDraft, []);
-  const [form, setForm] = useState<FormState>(() => restored?.form ?? emptyForm());
+  // 預覽模式（#preview）：假資料、可跳頁、送出只模擬；不讀也不存客人的草稿
+  const preview = useMemo(isPreview, []);
+  const [presetId, setPresetId] = useState(PREVIEW_PRESETS[0].id);
+  const restored = useMemo(() => (preview ? null : loadDraft()), [preview]);
+  const [form, setForm] = useState<FormState>(() => (preview ? PREVIEW_PRESETS[0].form() : restored?.form ?? emptyForm()));
   const [step, setStep] = useState<StepId>(() => restored?.step ?? 1);
   // 下一步從右滑進、上一步從左滑進
   const stepRef = useRef<HTMLDivElement>(null);
@@ -142,8 +146,8 @@ export function FindHomeApp() {
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!refCode) saveDraft({ form, step, idempotencyKey, startedAt, ...(prefilledFromCalculator ? { prefilledFrom: "calculator" as const } : {}) });
-  }, [form, step, idempotencyKey, startedAt, refCode, prefilledFromCalculator]);
+    if (!refCode && !preview) saveDraft({ form, step, idempotencyKey, startedAt, ...(prefilledFromCalculator ? { prefilledFrom: "calculator" as const } : {}) });
+  }, [form, step, idempotencyKey, startedAt, refCode, prefilledFromCalculator, preview]);
 
   const r = form.requirement;
   const d = form.decision;
@@ -169,7 +173,7 @@ export function FindHomeApp() {
     const stepErrors = validateStep(step);
     setErrors(stepErrors);
     if (Object.keys(stepErrors).length) return scrollToError(stepErrors);
-    if (step === 1) trackAction("find-home-start");
+    if (step === 1 && !preview) trackAction("find-home-start");
     setStep(prev => (prev + 1) as StepId);
     window.scrollTo({ top: 0 });
   };
@@ -189,6 +193,7 @@ export function FindHomeApp() {
       setErrors(allErrors);
       return scrollToError(allErrors);
     }
+    if (preview) { setRefCode("FH-DEMO"); window.scrollTo({ top: 0 }); return; }
     setSubmitting(true);
     setSubmitError(null);
     try {
@@ -228,10 +233,24 @@ export function FindHomeApp() {
     setShowResume(false);
   };
 
+  const applyPreset = (id: string) => {
+    const preset = PREVIEW_PRESETS.find(p => p.id === id) ?? PREVIEW_PRESETS[0];
+    setPresetId(preset.id);
+    setForm(preset.form());
+    setErrors({});
+  };
+  const previewBar = preview ? (
+    <FindHomePreviewBar presetId={presetId} onPreset={applyPreset} step={refCode ? 0 : step}
+      onStep={n => { setRefCode(null); setErrors({}); setStep(n); window.scrollTo({ top: 0 }); }}
+      onDone={() => { setRefCode("FH-DEMO"); window.scrollTo({ top: 0 }); }} />
+  ) : null;
+
   if (refCode) {
     const requirement = validateRequirement(form.requirement, undefined, true).value;
     const decision = validateDecision(form.decision).value;
     return (
+      <>
+      {previewBar && <div className="mx-auto max-w-[560px] px-4 pt-4">{previewBar}</div>}
       <SuccessView
         refCode={refCode}
         nickname={form.nickname}
@@ -240,6 +259,7 @@ export function FindHomeApp() {
         copyText={requirementText(refCode, requirement, decision)}
         requirement={requirement}
       />
+      </>
     );
   }
 
@@ -254,6 +274,7 @@ export function FindHomeApp() {
       </header>
 
       <main className="mx-auto max-w-[560px] px-4 pb-32 pt-5" ref={topRef}>
+        {previewBar}
         <QuestionnaireSwitch selected="rent" />
         {step === 1 && (
           <div className="mb-5 space-y-2">
@@ -467,6 +488,23 @@ export function FindHomeApp() {
           )}
         </div>
       </footer>
+    </div>
+  );
+}
+
+/** 預覽工具列：只在 #preview 出現，客人看不到。 */
+function FindHomePreviewBar({ presetId, onPreset, step, onStep, onDone }: {
+  presetId: string; onPreset: (id: string) => void; step: number; onStep: (n: StepId) => void; onDone: () => void;
+}) {
+  const chip = (on: boolean) => `border px-2 py-1 text-[12px] ${on ? "border-[#1A2A22] bg-[#1A2A22] text-white" : "border-[#DDE3DF] bg-white text-[#3F5147]"}`;
+  return (
+    <div className="mb-4 space-y-2 border border-dashed border-[#B7C0BB] bg-white p-3">
+      <p className="text-[12px] font-bold text-[#8A5A00]">預覽模式：資料都是假的，不會送出。這個灰框客人看不到。</p>
+      <div className="flex flex-wrap gap-1.5">{PREVIEW_PRESETS.map(p => <button key={p.id} type="button" onClick={() => onPreset(p.id)} className={chip(p.id === presetId)}>{p.label}</button>)}</div>
+      <div className="flex flex-wrap gap-1.5">
+        {([1, 2, 3, 4] as StepId[]).map(n => <button key={n} type="button" onClick={() => onStep(n)} className={chip(n === step)}>{n} {STEP_TITLES[n]}</button>)}
+        <button type="button" onClick={onDone} className={chip(step === 0)}>送出後畫面</button>
+      </div>
     </div>
   );
 }
