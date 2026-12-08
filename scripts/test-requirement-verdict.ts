@@ -459,7 +459,7 @@ const scenarios: Array<{ name: string; run: () => void }> = [
       const visaAxis = result.axes.find(a => a.key === "visa")!;
       assert.equal(visaAxis.status, "需調整");
       assert.ok(visaAxis.supplyImpact >= 5);
-      assert.ok(visaAxis.drivers.some(d => d.includes("存款餘額證明")));
+      assert.ok(visaAxis.drivers.some(d => d.includes("銀行餘額證明")));
       assert.ok(visaAxis.nextStep?.includes("購買赴日機票"));
     }
   },

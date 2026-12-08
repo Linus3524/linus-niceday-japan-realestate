@@ -589,7 +589,7 @@ export const VISA_COPY: Record<VisaCategory, { headline: string; drivers: string
   workingHoliday: {
     headline: "打工度假／J-Find 可申請長期租賃，但需篩選接受該簽證的管理公司。",
     drivers: [
-      "若尚未在日找到工作，審查通常需準備存款餘額證明（財力證明）",
+      "若尚未在日找到工作，審查通常需準備銀行餘額證明（財力證明）",
       "市場上接受的長期物件較少，需提前由仲介鎖定可申請的物件"
     ]
   },
@@ -626,7 +626,7 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
   if (isOverseas) {
     if (category === "workingHoliday") {
       drivers.push("打工度假／J-Find＋海外審查為高難度組合：需挑選少數接受 1～2 年短簽且支援跨國送審之物業");
-      drivers.push("審查通常嚴格要求租金 12～15 個月以上之存款餘額證明");
+      drivers.push("審查通常嚴格要求租金 12～15 個月以上之銀行餘額證明");
     } else if (category === "student") {
       drivers.push("留學生海外跨國審查：需挑選接受未入境留學生之管理公司，必備入學許可與 COE");
     } else if (category === "longTerm") {
@@ -643,12 +643,12 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
       : "補上在留資格與剩餘期間。";
   } else if (category === "workingHoliday") {
     nextStep = isOverseas
-      ? "提前準備 15 個月租金以上的存款餘額證明，並務必在租屋審查通過後再購買赴日機票。"
-      : "提前準備存款證明（預金殘高證明），方便仲介快速鎖定可申請的長期物件。";
+      ? "提前準備 15 個月租金以上的銀行餘額證明，並務必在租屋審查通過後再購買赴日機票。"
+      : "提前準備銀行餘額證明（預金殘高證明），方便仲介快速鎖定可申請的長期物件。";
   } else if (category === "student" && isOverseas) {
     nextStep = "提早取得入學許可書與 COE，由顧問鎖定留學生友善之海外審查房源。";
   } else if (isOverseas) {
-    nextStep = "建議提早由顧問直接鎖定支援海外審查之物件，並備妥護照、在留資格認定書（COE）與財力文件。";
+    nextStep = "建議提早由顧問直接鎖定支援海外審查之物件，並備妥護照、在留資格認定證明書（COE）與財力文件。";
   }
 
   const overseasImpact = !isOverseas ? 0 : category === "longTerm" ? 1 : category === "workingHoliday" ? 3 : 2;
