@@ -86,7 +86,7 @@ export const LAYOUT_OPTIONS = [
   { id: "2LDK+", label: "2LDK 以上" },
 ] as const satisfies readonly Option[];
 
-/** 想要的條件：和費用試算的設備項目一致（中文），另加室內洗衣機、朝南。 */
+/** 想要的條件：和費用試算的設備項目一致（中文），另加室內洗衣機放置區、朝南。 */
 export const MUST_HAVE_OPTIONS = [
   { id: "second-floor", label: "2 樓以上" },
   { id: "pets", label: "可養寵物" },
@@ -102,7 +102,7 @@ export const MUST_HAVE_OPTIONS = [
   { id: "balcony", label: "附陽台" },
   { id: "two-burner", label: "爐具 2 口以上" },
   { id: "city-gas", label: "都市瓦斯" },
-  { id: "indoor-washer", label: "室內洗衣機" },
+  { id: "indoor-washer", label: "室內洗衣機放置區" },
   { id: "south-facing", label: "朝南" },
 ] as const satisfies readonly Option[];
 

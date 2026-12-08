@@ -676,7 +676,7 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
     else if (intent === "negated") (enriched as any)[field] = false;
   }
   // 問卷提供、但沒有專屬欄位的條件仍須保留，避免模型漏填 otherNeeds。
-  for (const [pattern, label] of [[/室[內内]洗衣[機机]|室内洗濯機/, "室內洗衣機"], [/朝南|南向[き]?/, "朝南"]] as const) {
+  for (const [pattern, label] of [[/室[內内]洗衣[機机]|室内洗濯機/, "室內洗衣機放置區"], [/朝南|南向[き]?/, "朝南"]] as const) {
     if (mentionIntent(prompt, pattern) === "required" && !(enriched.otherNeeds || []).some(need => pattern.test(need))) {
       enriched.otherNeeds = [...(enriched.otherNeeds || []), label];
     }

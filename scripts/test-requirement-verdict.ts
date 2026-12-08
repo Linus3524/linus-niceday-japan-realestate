@@ -69,12 +69,12 @@ const scenarios: Array<{ name: string; run: () => void }> = [
       assert.equal(criteria.stations?.includes("山手"), false);
       assert.equal(criteria.districts?.includes("橫濱市中區"), false);
       assert.ok(criteria.otherNeeds?.includes("朝南"));
-      assert.ok(criteria.otherNeeds?.includes("室內洗衣機"));
+      assert.ok(criteria.otherNeeds?.includes("室內洗衣機放置區"));
       const station = enrichRentCriteriaFromPrompt({ ...base, district: null, stations: [] }, "期望車站：山手站");
       assert.ok(station.stations?.includes("山手"), "真的指定山手站時仍要辨識");
       const negated = enrichRentCriteriaFromPrompt(base, "不需要朝南，不需要室內洗衣機");
       assert.equal(negated.otherNeeds?.includes("朝南") || false, false);
-      assert.equal(negated.otherNeeds?.includes("室內洗衣機") || false, false);
+      assert.equal(negated.otherNeeds?.includes("室內洗衣機放置區") || false, false);
     }
   },
   {
