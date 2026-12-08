@@ -51,11 +51,12 @@ export const PREVIEW_PRESETS: { id: string; label: string; values: FormValues; u
       pet: "yes", petCount: "2", pet1Kind: "dog", pet1Breed: "玩具貴賓", pet1Height: "28", pet1Length: "35", pet1Weight: "4.5", pet1Neutered: "1", pet2Kind: "cat", pet2Breed: "米克斯", pet2Height: "25", pet2Length: "40", pet2Weight: "3.8" },
   },
   {
-    id: "offer", label: "工作簽證・海外審查",
+    id: "offer", label: "工作簽證・海外審查・養狗",
     values: { ...common, identity: "worker", workerStatus: "offer", where: "overseas", income: "28 萬円",
       AddressRegion: "overseas", AddressOverseas: "高雄市苓雅區四維三路 2 號", yearsInJapan: "",
       orgName: "株式会社ネクスト", orgAddressRegion: "jp", orgAddressZip: "5300001", orgAddressPref: "大阪府", orgAddressCity: "大阪市北区", orgAddressTown: "梅田 2-2-2", orgAddressBldg: "梅田センタービル 8F",
-      orgPhone: "06-1234-5678", capital: "", industry: "貿易", employment: "full", jobDesc: "業務", startDate: "2027-04-01" },
+      orgPhone: "06-1234-5678", capital: "", industry: "貿易", employment: "full", jobDesc: "業務", startDate: "2027-04-01",
+      pet: "yes", petCount: "1", pet1Kind: "dog", pet1Breed: "柴犬", pet1Height: "38", pet1Length: "45", pet1Weight: "9", pet1Neutered: "1" },
     unknown: { capital: true },
   },
   {

@@ -548,13 +548,17 @@ export function docsFor(x: FormValues): DocDef[] {
       d.push({ id: "petImport", label: EXTRA_DOCS.petImport, required: true, hint: "帶寵物入境日本要準備的文件，例如：",
         points: ["狂犬病疫苗接種證明（2 次以上）", "狂犬病抗體檢測結果", "晶片號碼證明", "動物檢疫所的事前通知受理書（有的話）"] });
     } else {
+      // 狗跟其他寵物都有時，文件名稱前面標是哪一隻的，才不會看起來重複
+      const others = [...new Set(petIndexes(x).map(i => v(x, `pet${i}Kind`)).filter(k => k && k !== "dog")
+        .map(k => k === "other" ? "" : PET_KIND_OPTIONS.find(o => o.id === k)?.label || ""))];
+      const otherName = others.length === 1 && others[0] ? others[0] : "狗以外的寵物";
+      const mixed = is.dog(x) && others.length > 0;
       if (is.dog(x)) d.push(
-        { id: "petRabies", label: EXTRA_DOCS.petRabies, required: true, hint: "今年度的注射證明（區役所或獸醫院發的）；兩隻狗以上每隻都附。" },
-        { id: "petLicense", label: EXTRA_DOCS.petLicense, required: true },
+        { id: "petRabies", label: (mixed ? "狗的" : "") + EXTRA_DOCS.petRabies, required: true, hint: "今年度的注射證明（區役所或獸醫院發的）；兩隻狗以上每隻都附。" },
+        { id: "petLicense", label: (mixed ? "狗的" : "") + EXTRA_DOCS.petLicense, required: true },
       );
-      // 狗以外的寵物（貓等）：有晶片的話附上
-      if (petIndexes(x).some(i => v(x, `pet${i}Kind`) && v(x, `pet${i}Kind`) !== "dog"))
-        d.push({ id: "petChip", label: EXTRA_DOCS.petChip, required: false, hint: "有植入晶片的話附上。" });
+      if (others.length)
+        d.push({ id: "petChip", label: `${otherName}的晶片登記證明`, required: false, hint: `${otherName}有植入晶片的話附上；沒有就不用。` });
     }
   }
   return d;
