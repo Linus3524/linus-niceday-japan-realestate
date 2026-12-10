@@ -372,14 +372,14 @@ export function MoushikomiApp() {
     if (index < steps.length) return validateStep(steps[index], values, unknown);
     if (index === DOCS_STEP) {
       const found: FieldErrors = {};
-      if (!values.docTiming) found.docTiming = "請選一個";
+      if (!values.docTiming) found.docTiming = "請選擇一項";
       else if (values.docTiming === "now") {
-        for (const doc of docs) if (doc.required && !filesFor(doc.id).length && !docLater[doc.id]) found[`doc:${doc.id}`] = "請上傳，或勾「之後再補」";
+        for (const doc of docs) if (doc.required && !filesFor(doc.id).length && !docLater[doc.id]) found[`doc:${doc.id}`] = "請先上傳文件，或勾選「之後再補」";
       }
       return found;
     }
     const found: FieldErrors = {};
-    if (!shareConsent || !privacyAck) found.consent = "兩個都要勾選才能送出";
+    if (!shareConsent || !privacyAck) found.consent = "兩個項目都勾選後就能送出";
     return found;
   }
 
@@ -422,13 +422,13 @@ export function MoushikomiApp() {
     try {
       const state = await api(token, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "docs-done" }) });
       setServer(state);
-      setDocsNotice(state.notified ? "已經通知 Linus，謝謝！" : "目前沒有新上傳的檔案。");
+      setDocsNotice(state.notified ? "已經通知 Linus，謝謝您！" : "目前還沒有新上傳的檔案喔。");
     } catch (error: any) { setDocsNotice(error.message); }
   }
 
-  if (loadError === "missing") return <Notice title="這是專屬的申請連結">請打開 Linus 用 LINE 傳給你的完整連結（網址最後面有一串英數字）。</Notice>;
-  if (loadError === "invalid") return <Notice title="這個連結已經失效">可能已經結案或超過保存期限。需要重新填寫的話，請向 Linus 索取新的連結。</Notice>;
-  if (loadError) return <Notice title="暫時連不上">{loadError}<br />請稍後重新整理，或直接用 LINE 聯絡 Linus。</Notice>;
+  if (loadError === "missing") return <Notice title="這是專屬的申請連結">請從我用 LINE 傳給您的完整連結開啟（網址最後會有一串英數字）。</Notice>;
+  if (loadError === "invalid") return <Notice title="這個連結已經失效">可能已經結案或超過保存期限；若還需要填寫，請在 LINE 跟我要一個新連結。</Notice>;
+  if (loadError) return <Notice title="暫時連不上">{loadError}<br />請稍後重新整理，或直接用 LINE 聯絡我。</Notice>;
   if (!server) return <Shell><div className="flex items-center gap-2 py-16 text-[14px] text-[#66736C]"><Loader2 className="h-4 w-4 animate-spin" />載入中…</div></Shell>;
 
   const previewBar = preview ? (
@@ -446,14 +446,14 @@ export function MoushikomiApp() {
         {previewBar}
         <div className="space-y-5">
           <div className="space-y-2 border border-[#DDE3DF] bg-white p-5">
-            <p className="text-[12px] font-bold tracking-[0.12em] text-[#00A174]">{justSubmitted ? "已收到你的申請資料" : "申請資料已送出"}</p>
+            <p className="text-[12px] font-bold tracking-[0.12em] text-[#00A174]">{justSubmitted ? "已收到您的申請資料" : "申請資料已送出"}</p>
             <p className="font-jost text-[28px] tracking-[0.08em]">{server.refCode}</p>
-            <p className="text-[14px] leading-relaxed text-[#3F5147]">請把這組參考碼用 LINE 傳給 Linus，Linus 會照這份資料幫你送審。資料要修改的話，也請直接在 LINE 告訴 Linus。</p>
+            <p className="text-[14px] leading-relaxed text-[#3F5147]">謝謝您填寫完畢！請把這組參考碼傳到 LINE 給我，接下來我會照這份資料幫您整理送件；如果有地方想修改，直接在 LINE 告訴我就好。</p>
           </div>
           <div className="space-y-3">
             <h2 className="font-serif text-[18px] font-bold">{missing.length ? "文件準備好了就從這裡上傳" : "已上傳的文件"}</h2>
             <p className="text-[13px] leading-relaxed text-[#3F5147]">
-              {missing.length ? `還有 ${missing.length} 份必交文件。之後隨時用同一個連結回來上傳，傳好按最下面的按鈕通知 Linus。` : "必交文件都齊了。要補其他檔案也可以在這裡上傳。"}
+              {missing.length ? `還有 ${missing.length} 份文件待補。準備好後隨時打開同一個連結回來上傳，傳完按最下面的按鈕通知我就可以了。` : "必要文件都齊了，如果要補充其他檔案也可以在這裡上傳。"}
             </p>
             <UploadTips />
             {uploadError && <p className="text-[13px] font-bold text-[#B42318]" role="alert">{uploadError}</p>}
@@ -488,7 +488,7 @@ export function MoushikomiApp() {
       {step === 0 && (
         <div className="mb-5 space-y-2">
           <h1 className="font-serif text-[22px] font-bold leading-snug">租屋申請資料</h1>
-          <p className="text-[13px] leading-relaxed text-[#3F5147]">照順序一格一格填，大約 10 分鐘。</p>
+          <p className="text-[13px] leading-relaxed text-[#3F5147]">依序填寫大約需要 10 分鐘，不確定的欄位都可以先勾「不知道」或之後再補。</p>
         </div>
       )}
       <div className="mb-4 space-y-1.5" aria-label={`第 ${step + 1} 步，共 ${total} 步`}>
@@ -567,8 +567,8 @@ export function MoushikomiApp() {
       </div>
       {/* 草稿存在客人這個瀏覽器裡：換手機或換瀏覽器（例如 LINE 內建瀏覽器換成 Safari）就看不到。 */}
       <p className="mt-3 text-center text-[12px] leading-relaxed text-[#8A9590]">
-        填到一半關掉也不會遺失，已填的內容會自動存在這個瀏覽器。<br />
-        之後請用同一台手機或電腦、同一個瀏覽器打開這個連結接著填。
+        填到一半關掉也沒關係，已填內容會自動記在這個瀏覽器裡；<br />
+        之後用同一台裝置和瀏覽器打開這個連結就能接著填。
       </p>
     </Shell>
   );
@@ -609,10 +609,10 @@ function DocHint({ doc }: { doc: DocDef }) {
 function UploadTips({ showLater }: { showLater?: boolean }) {
   return (
     <div className="border border-[#FDE047] bg-[#FEF9C3] px-3 py-2.5 text-[#854D0E]">
-      <p className="mb-1.5 text-[13px] font-bold">上傳前注意</p>
+      <p className="mb-1.5 text-[13px] font-bold">拍照與上傳小提醒</p>
       <ul className="space-y-1.5 text-[12.5px] leading-relaxed">
-        <li className="flex gap-2"><Camera className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>四邊四角都要入鏡，不要有手指、不要反光。沒有掃描機，在光線充足的地方用手機拍就可以。</span></li>
-        {showLater && <li className="flex gap-2"><Clock className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>缺一兩份沒關係，先勾「之後再補」送出；等資料齊了才申請，房子很容易被別人搶走。</span></li>}
+        <li className="flex gap-2"><Camera className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>沒有掃描機沒關係，在光線明亮的地方用手機拍就可以，記得讓文件四個角完整入鏡、避免反光或遮到字。</span></li>
+        {showLater && <li className="flex gap-2"><Clock className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>手上如果還缺一兩份文件，可以先勾「之後再補」送出，早點卡位比較不會錯失喜歡的房子。</span></li>}
       </ul>
     </div>
   );
@@ -625,7 +625,7 @@ function Summary({ steps, values, unknown, docs, docTiming, filesFor, docLater, 
   const form = { values, unknown };
   return (
     <div className="space-y-3">
-      <p className="text-[13px] text-[#3F5147]">送出前請再看一次，有錯可以按「修改」回去改。</p>
+      <p className="text-[13px] text-[#3F5147]">送出前可以快速核對一次，有需要調整的地方點右側「修改」就能回去改。</p>
       {steps.map((step, index) => (
         <section key={step.id} className="border border-[#DDE3DF]">
           <h3 className="flex items-center justify-between bg-[#F5F8F6] px-3 py-2 text-[13px] font-bold">
@@ -637,7 +637,7 @@ function Summary({ steps, values, unknown, docs, docTiming, filesFor, docLater, 
               return (
                 <div key={f.id} className="contents">
                   <dt className="text-[#66736C] sm:whitespace-nowrap">{f.type === "check" ? "備註" : f.label}</dt>
-                  <dd className={`break-words ${(f.req === "unk" && unknown[f.id]) || (empty && f.req !== "opt") ? "text-[#B42318]" : ""}`}>
+                  <dd className={`break-words ${empty && f.req !== "opt" ? "text-[#B42318]" : f.req === "unk" && unknown[f.id] ? "text-[#854D0E]" : ""}`}>
                     {f.type === "check" ? f.label : empty && f.req !== "opt" ? "未填" : displayValue(f, form)}
                   </dd>
                 </div>
@@ -654,7 +654,7 @@ function Summary({ steps, values, unknown, docs, docTiming, filesFor, docLater, 
             return (
               <div key={doc.id} className="contents">
                 <dt className="text-[#66736C] sm:whitespace-nowrap">{doc.label}</dt>
-                <dd className={!count && (doc.required || docLater[doc.id]) ? "text-[#B42318]" : ""}>{count ? `${count} 個檔案` : docLater[doc.id] ? "之後再補" : doc.required ? "未上傳" : "—"}</dd>
+                <dd className={!count && docLater[doc.id] ? "text-[#854D0E]" : !count && doc.required ? "text-[#B42318]" : ""}>{count ? `${count} 個檔案` : docLater[doc.id] ? "之後再補" : doc.required ? "未上傳" : "—"}</dd>
               </div>
             );
           })}

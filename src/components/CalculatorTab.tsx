@@ -151,7 +151,7 @@ export function CalculatorTab(props: CalculatorTabProps) {
                                 <MapPin className="h-5 w-5 text-[#00a174]" />
                               </div>
                               <p className="mb-2 font-bold text-[#1A2A22]">分析後會依符合度列出合適車站</p>
-                              <p className="text-xs leading-relaxed text-[#8A9590] font-sans">包含地區／車站、估算中心值、合理波動區間，以及與預算的落差。</p>
+                              <p className="text-xs leading-relaxed text-[#8A9590] font-sans">包含地區／車站、預估月租與常見區間，以及和您預算的落差。</p>
                             </div>
                           </div>
                         ) : (

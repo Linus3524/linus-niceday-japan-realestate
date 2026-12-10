@@ -81,18 +81,18 @@ export function BuyStepFields({
         <Field
           id="ageRange"
           label="年齡層"
-          hint="只需選年齡層，不用填出生日期。"
+          hint="選大概的年齡區間即可。"
           error={errors.ageRange}
         >
           {one("ageRange", AGE_RANGE_OPTIONS)}
         </Field>
-        <Field id="residence" label="你現在住在" error={errors.residence}>
+        <Field id="residence" label="您現在住在" error={errors.residence}>
           {one("residence", RESIDENCE_OPTIONS)}
         </Field>
         <Field
           id="visaType"
-          label="你的日本簽證種類"
-          hint="協助確認購屋及貸款諮詢方向；其他身分或沒有日本簽證請選「其他」。"
+          label="您的日本簽證種類"
+          hint="用來幫您評估購屋與貸款方向；沒有日本簽證或其他身分請選「其他」。"
           error={errors.visaType}
         >
           {one("visaType", BUY_VISA_OPTIONS)}
@@ -141,7 +141,7 @@ export function BuyStepFields({
               id="ownFundsMan"
               label="預計可投入的自有資金"
               optional
-              hint="只填大概的購屋資金，不用提供收入或帳戶資料。"
+              hint="填個大概數字就好，方便一起抓預算方向。"
               error={errors.ownFundsMan}
             >
               <ManInput
@@ -153,11 +153,11 @@ export function BuyStepFields({
               />
             </Field>
             <p className="text-[12px] leading-relaxed text-[#66736C]">
-              Linus 會先和你確認資金與貸款諮詢方向，實際貸款條件由銀行審查。
+              我會先依這個方向幫您整理可諮詢的銀行，實際條件再由銀行端確認。
             </p>
           </div>
         )}
-        <Field id="viewing" label="你打算怎麼看房？" error={errors.viewing}>
+        <Field id="viewing" label="您打算怎麼看房？" error={errors.viewing}>
           {one("viewing", BUY_VIEWING_OPTIONS)}
         </Field>
         {r.viewing && r.viewing !== "online" && (
@@ -206,7 +206,7 @@ export function BuyStepFields({
       <Field
         id="budgetIdealMan"
         label="購屋預算（總價，單位萬円）"
-        hint="這裡填購屋總價，不是每月還款金額。"
+        hint="以購屋總價估算即可（例如 5,000 萬円）。"
         error={errors.budgetIdealMan || errors.budgetMaxMan}
       >
         <div className="grid grid-cols-2 gap-2">
@@ -252,7 +252,7 @@ export function BuyStepFields({
         id="areas"
         label="希望購買的地區、路線或車站"
         error={errors.areas}
-        hint="還沒決定地點，可以填「未定」，Linus 會再和你討論。"
+        hint="還沒決定地點的話可以先填「未定」，之後再一起討論。"
       >
         <input
           aria-label="希望購買的地區、路線或車站"
@@ -332,7 +332,7 @@ export function BuyStepFields({
         id="mustHaves"
         label={rules.landOnly ? "對土地的要求" : "其他物件要求"}
         optional
-        hint="可複選，選項會隨物件類型調整；切換類型時會清除不適用的條件。"
+        hint="可複選，選項會依上面挑選的物件類型自動調整。"
       >
         {multiple("mustHaves", rules.options)}
       </Field>

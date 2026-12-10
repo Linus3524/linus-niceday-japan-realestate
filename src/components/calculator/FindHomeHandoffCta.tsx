@@ -21,7 +21,7 @@ export function FindHomeHandoffCta({ criteria }: { criteria: RentSearchCriteria 
   return (
     <section className="mt-4 border-2 border-[#00A174] bg-white p-4" aria-labelledby="calc-find-home-cta">
       <h4 id="calc-find-home-cta" className="text-sm font-bold text-[#1A2A22]">還在找房？把這些條件交給 Linus</h4>
-      <p className="mt-1 text-xs leading-relaxed text-[#66736C]">剛才選的地區、預算、格局和設備會自動帶進找房問卷，補上入住時間和聯絡方式就能送出，Linus 會主動聯絡你。</p>
+      <p className="mt-1 text-xs leading-relaxed text-[#66736C]">剛才選的地區、預算、格局和設備會自動帶進找房問卷，補上入住時間和聯絡方式就能送出，我會主動聯絡您。</p>
       <button
         type="button"
         onClick={handoff}

@@ -118,7 +118,7 @@ export function BuyProcessSection({ topic, isBuySearchActive, buyCategory, isSte
                     <SectionHeading
                       icon={FileText}
                       title={signingDocuments.title}
-                      description="清單式整理台日身分必備文件！按身分與付款方式超前部署，過戶登記不卡關。"
+                      description="依居住身分與付款方式整理簽約和過戶常備文件，提早準備比較不會手忙腳亂。"
                       open={isStepOpen("documents")}
                       onToggle={() => toggleStep("documents")}
                     />

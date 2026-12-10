@@ -123,7 +123,7 @@ export function ListingHealthCheck({ sharedId }: ListingHealthCheckProps = {}) {
         </p>
       ) : (
         <p className="mb-4 text-sm leading-relaxed text-[#3F5147]">
-          請上傳仲介提供的物件廣告或圖紙（支援圖片或 PDF）。系統將自動辨識租賃或買賣，為您產出完整的客觀分析報告。
+          上傳仲介提供的物件圖紙（圖片或 PDF 都可以），會自動分辨租賃或買賣，幫您整理行情、費用與需要注意的地方。
         </p>
       )}
 
@@ -228,7 +228,7 @@ export function ListingHealthCheck({ sharedId }: ListingHealthCheckProps = {}) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <span className="inline-flex items-center gap-1 bg-[#E6F6F1] px-2 py-0.5 text-[10px] font-bold text-[#00A174]">
-                    <CheckCircle2 className="h-3 w-3" /> 圖紙已就緒
+                    <CheckCircle2 className="h-3 w-3" /> 已選好圖紙
                   </span>
                   <span className="text-[11px] text-[#66736C]">{formatFileSize(file.size)}</span>
                 </div>
@@ -236,7 +236,7 @@ export function ListingHealthCheck({ sharedId }: ListingHealthCheckProps = {}) {
                   {file.name}
                 </p>
                 <p className="text-[11px] text-[#66736C]">
-                  AI 智慧自動辨識（自動區分租賃或買賣分析）
+                  會自動判斷為租賃或買賣圖紙
                 </p>
               </div>
             </div>
@@ -275,7 +275,7 @@ export function ListingHealthCheck({ sharedId }: ListingHealthCheckProps = {}) {
                 </>
               )}
             </button>
-            <p className="mt-2 text-center text-[10px] text-[#66736C] font-sans">為維護服務品質與防範濫用，同一使用者每 10 分鐘最多健檢 3 次。</p>
+            <p className="mt-2 text-center text-[10px] text-[#66736C] font-sans">每份圖紙分析需要一點時間，每 10 分鐘內最多可分析 3 份。</p>
           </div>
         </div>
       )}
@@ -535,7 +535,7 @@ export function ListingHealthCheck({ sharedId }: ListingHealthCheckProps = {}) {
                     <span>重要特約與法務事項</span>
                   </div>
                   <span className="text-[10px] text-[#66736C]">
-                    彙整圖紙刊載之重點特約與條款，簽約前請詳閱重要事項說明
+                    整理圖紙上寫出的特約與條款，簽約前再對照正式說明確認即可
                   </span>
                 </div>
 
@@ -572,7 +572,7 @@ export function ListingHealthCheck({ sharedId }: ListingHealthCheckProps = {}) {
               </span>
             </div>
             <p className="text-xs leading-relaxed text-[#66736C]">
-              輸入公司、學校地址、知名地標或車站（繁體字、簡體字或俗稱均可自動優化辨識），精算從本物件「出家門到抵達目的地」的全程門到門耗時與轉乘次數。
+              輸入公司、學校地址、地標或車站（中、日文或常見簡稱都可以），幫您算從這間房子出門到目的地的總通勤時間與轉乘次數。
             </p>
             <div className="flex flex-col gap-2 sm:flex-row">
               <input
@@ -651,7 +651,7 @@ function ListingCommuteResultSection({ commute }: { commute: ListingCommuteResul
           <div className="mb-4">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <p className="text-[11px] font-bold text-[#3F5147]">
-                系統推薦路線（共 {routeOptions.length} 條・轉乘最少優先）
+                建議路線（共 {routeOptions.length} 條・以轉乘最少優先）
               </p>
               <span className="text-[10px] text-[#66736C]">可點選切換不同路線方案</span>
             </div>
@@ -704,7 +704,7 @@ function ListingCommuteResultSection({ commute }: { commute: ListingCommuteResul
                     {throughCount > 0 && (
                       <div
                         className="mt-1.5 inline-flex items-center gap-1 bg-[#E6F6F1] px-1.5 py-0.5 text-[10px] font-bold text-[#00A174]"
-                        title={`這條路線有 ${throughCount} 次換線是直通運轉，通常坐在原車不必下車換月台（實際是否直通仍以當班車種為準）`}
+                        title={`這條路線有 ${throughCount} 次換線是直通運轉，通常坐在原車不必下車換月台（實際依當班列車車種為準）`}
                       >
                         直通・{throughCount} 次換線不需下車
                       </div>
@@ -751,7 +751,7 @@ function ListingCommuteResultSection({ commute }: { commute: ListingCommuteResul
               : `出門步行至車站 ${commute.originWalkMinutes} 分 ＋ 站間交通 ${activeOption ? activeOption.transitMinutes : commute.transitMinutes} 分（含候車與轉乘等待）`}
             {commute.destinationWalkMinutes > 0 && ` ＋ 下車後步行 ${commute.destinationWalkMinutes} 分`}
           </p>
-          <p className="mt-1 text-[11px] leading-relaxed text-[#66736C]">目的地定位：{commute.destinationAddress}</p>
+          <p className="mt-1 text-[11px] leading-relaxed text-[#66736C]">目的地：{commute.destinationAddress}</p>
           {commute.destinationResolutionNote && (
             <p className="mt-1 text-[11px] font-bold leading-relaxed text-[#D97706]">{commute.destinationResolutionNote}</p>
           )}

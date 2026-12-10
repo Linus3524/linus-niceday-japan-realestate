@@ -278,12 +278,12 @@ export function DesktopStage({
         </h1>
         {/* 副標與自介沿用原本首圖的文案 */}
         <div className="stage-readable">
-        <h2 {...softLine(3, "stage-subtitle")}>台灣人仲介帶你看懂日本租屋、買房與置產。</h2>
+        <h2 {...softLine(3, "stage-subtitle")}>台灣人仲介帶您看懂日本租屋、買房與置產。</h2>
         <div className="stage-intro">
-          <p {...softLine(4)}>我是 Linus，在東京從事不動產仲介，也是一名來自台灣的平面設計師。</p>
-          <p {...softLine(5)}>分享日本租屋、買房、貸款與生活資訊，提供 24 小時 AI 顧問及線上諮詢。</p>
-          <p {...softLine(6)}>從找房到安居，希望成為你在日本最值得信賴的夥伴。</p>
-          <p {...softLine(7)}>LINUS 住好日，一起在日本住好日！</p>
+          <p {...softLine(4)}>我是 Linus，在東京擔任不動產仲介，也是一位來自台灣的平面設計師。</p>
+          <p {...softLine(5)}>這裡整理了日本租屋、買房、貸款與生活實務，也有 24 小時 AI 顧問和線上試算工具。</p>
+          <p {...softLine(6)}>從看懂第一張圖紙到順利入住，希望能成為您在日本找房時安心依靠的夥伴。</p>
+          <p {...softLine(7)}>LINUS 住好日，一起在日本住好日。</p>
         </div>
         {/* 沿用原本首圖的標示列：分隔線寬度跟著這一行 */}
         <div {...softLine(8, "stage-meta")}>

@@ -119,7 +119,7 @@ export function BuyBudgetPanel({ model }: BuyBudgetPanelProps) {
       </div>
 
       <div className="mt-4 border border-[#DDE3DF] bg-[#F2FBF7] p-3 text-xs leading-relaxed text-[#3F5147]">
-        這個結果只回答「資金上大致負擔得起多少」，尚未計入管理費、修繕積立金、固定資產稅與個別銀行審查。地區行情與物件條件可在下方進階工具繼續比較。
+        這裡先幫您抓出資金上大致能負擔的總價區間；管理費、修繕積立金與固定資產稅會另外算在持有成本裡，地區行情也可以在下方繼續比較。
       </div>
     </div>
   </div>);

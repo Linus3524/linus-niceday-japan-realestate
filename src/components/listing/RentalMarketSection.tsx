@@ -38,7 +38,7 @@ export function RentalMarketSection({ model }: RentalMarketSectionProps) {
             <span>租金行情診斷</span>
           </div>
           <span className="text-[10px] text-[#66736C]">
-            綜合總賃料、站距、屋齡與設備規格評定
+            依每月總租金、站距、屋齡與設備條件綜合評估
           </span>
         </div>
 
@@ -78,8 +78,8 @@ export function RentalMarketSection({ model }: RentalMarketSectionProps) {
                 {result.range.sizeAdjustment && (
                   <p className="w-full text-[11px] leading-relaxed text-[#66736C]">
                     {result.range.sizeAdjustment.direction === "oversize"
-                      ? `一般 ${result.range.sizeAdjustment.layoutLabel} 約 ${result.range.sizeAdjustment.layoutTypicalAreaSqm}㎡（同區中位 ${formatYen(result.range.sizeAdjustment.layoutMedian)}），本案面積明顯較大，改依面積換算；房間數較同面積格局少，已扣 ${Math.abs(result.range.sizeAdjustment.layoutAdjustPercent)}%。`
-                      : `一般 ${result.range.sizeAdjustment.layoutLabel} 約 ${result.range.sizeAdjustment.layoutTypicalAreaSqm}㎡（同區中位 ${formatYen(result.range.sizeAdjustment.layoutMedian)}），本案面積明顯較小，改依面積換算。`}
+                      ? `一般 ${result.range.sizeAdjustment.layoutLabel} 約 ${result.range.sizeAdjustment.layoutTypicalAreaSqm}㎡（同區中位 ${formatYen(result.range.sizeAdjustment.layoutMedian)}），這間空間明顯較大，因此改按面積換算行情，並考量房間數較少微調了 ${Math.abs(result.range.sizeAdjustment.layoutAdjustPercent)}%。`
+                      : `一般 ${result.range.sizeAdjustment.layoutLabel} 約 ${result.range.sizeAdjustment.layoutTypicalAreaSqm}㎡（同區中位 ${formatYen(result.range.sizeAdjustment.layoutMedian)}），這間面積明顯較小，因此改按面積換算行情。`}
                   </p>
                 )}
               </div>
@@ -111,7 +111,7 @@ export function RentalMarketSection({ model }: RentalMarketSectionProps) {
                     條件與規格折溢價
                   </span>
                   <span className="text-[10px] text-[#66736C]">
-                    綜合地點、屋齡、樓層、結構與設備因子拆解
+                    依地點、屋齡、樓層、結構與設備逐項拆解
                   </span>
                 </div>
 
@@ -245,12 +245,9 @@ export function RentalMarketSection({ model }: RentalMarketSectionProps) {
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-bold text-[#1A2A22]">條件加總與租金對照</span>
-                            <span className="border border-[#9EE2CF] bg-[#E6F6F1] px-1.5 py-0.5 text-[9px] font-bold text-[#00A174]">
-                              加總驗證
-                            </span>
                           </div>
                           <span className="text-[10px] text-[#66736C]">
-                            同區刊登中位數基準 ＋ 實務規格折溢價交叉驗算
+                            同區行情基準加上本案條件的綜合比較
                           </span>
                         </div>
 
@@ -310,7 +307,7 @@ export function RentalMarketSection({ model }: RentalMarketSectionProps) {
                             }`}>
                             <div>
                               <div className="flex items-center justify-between gap-1">
-                                <span className="text-[10px] text-[#66736C]">租金定價合理性剖析</span>
+                                <span className="text-[10px] text-[#66736C]">租金綜合觀察</span>
                                 <span className={`px-1.5 py-0.5 border text-[9px] font-bold ${isWellSupported
                                     ? "border-[#9EE2CF] bg-[#E6F6F1] text-[#00A174]"
                                     : isOverpriced

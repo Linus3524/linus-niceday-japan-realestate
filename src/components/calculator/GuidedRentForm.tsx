@@ -260,7 +260,7 @@ export function GuidedRentForm({ model }: GuidedRentFormProps) {
           className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#00A174] px-5 font-sans text-sm font-bold text-white transition-colors hover:bg-[#008F67] disabled:bg-[#AEB8B2]"
         >
           {analysisLoading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Calculator className="h-4 w-4" />}
-          {analysisLoading ? "正在對標市場與計算路線…" : aiResult ? "依目前條件重新分析" : "AI 分析可行性與推薦車站"}
+          {analysisLoading ? "正在比對市場行情與計算路線…" : aiResult ? "依目前條件重新分析" : "AI 分析可行性與推薦車站"}
         </button>
         <p className="text-[10px] leading-relaxed text-[#66736C]">
           不必另外輸入需求；以上選項會直接用來判斷預算落差、供給難度與適合搜尋的車站。

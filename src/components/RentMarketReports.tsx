@@ -227,7 +227,7 @@ function Report({ item, criteria, index, expanded, onToggle, onApply }: {
             <p lang="ja" className="font-jp font-medium text-[10px] text-[#8A9590] mt-0.5">{item.lines.map(toJapaneseLineName).join("・") || `${toJapanesePlaceName(item.region)}行政区行情`}</p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <div className="text-right"><div className="font-mono font-bold text-lg text-[#00a174]">{yen(item.estimate)}</div><div className="text-[10px] text-[#8A9590]">月租中心值</div></div>
+            <div className="text-right"><div className="font-mono font-bold text-lg text-[#00a174]">{yen(item.estimate)}</div><div className="text-[10px] text-[#8A9590]">預估月租</div></div>
             <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
           </div>
         </div>
@@ -452,7 +452,7 @@ export function RentMarketReports({ recommendations, criteria, onApply }: Props)
           <div className="font-sans">
             <h3 className="text-sm font-bold text-[#1A2A22]">預算內替代方向</h3>
             <p className="mt-0.5 text-[10px] leading-relaxed text-[#66736C]">
-              你指定的範圍內沒有預算內車站。以下不在指定範圍內，是系統另外找到、預算內的方向，供你比較。
+              您原本挑選的區域目前較難找到預算內的車站，以下整理了鄰近且符合預算的方向，供您參考比較。
             </p>
           </div>
           {alternatives.map((item, index) => {
@@ -473,7 +473,7 @@ export function RentMarketReports({ recommendations, criteria, onApply }: Props)
       )}
       {/* 共通說明全站只出現這一次；卡片內不再重複同樣的免責文字。 */}
       <p className="border-t border-[#DDE3DF] pt-3 font-sans text-[9px] leading-relaxed text-[#8A9590]">
-        以上為行政區／車站層級的租金推估與趨勢，非即時空室資料。圖表呈現的是規格差異的方向性，實際物件仍依募集條件為準。
+        以上是依各區近期租金整理的參考趨勢，並非即時空房列表；實際租金與條件會依當下招租物件而定。
       </p>
     </div>
   );

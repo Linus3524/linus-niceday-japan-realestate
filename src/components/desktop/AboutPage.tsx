@@ -15,35 +15,35 @@ import { QUIZ_URL, openQuizInline } from "../../lib/quizUrl";
 const SERVICES: Array<{ no: string; en: string; icon: LucideIcon; title: string; who: string; what: string; tab: AppTab }> = [
   {
     no: "01", icon: KeyRound, en: "Rent", title: "日本租屋", tab: "cards",
-    who: "留學、打工度假／J-Find、工作簽，或人還在台灣、尚未入境的你",
+    who: "留學、打工度假／J-Find、工作簽，或人還在台灣、尚未入境的您",
     what: "整理需求、配對公開與未公開房源、確認外國人審查條件，陪同內見、申請到簽約入住。",
   },
   {
     no: "02", icon: House, en: "Buy", title: "買房自住", tab: "buyHouse",
-    who: "長期在日本工作、打算定居的你",
-    what: "比較區域與物件、圖紙健檢、試算貸款與持有成本，陪你從看房一路到交屋。",
+    who: "長期在日本工作、打算定居的您",
+    what: "比較區域與物件、圖紙健檢、試算貸款與持有成本，陪您從看房一路到交屋。",
   },
   {
     no: "03", icon: TrendingUp, en: "Invest", title: "投資置產", tab: "buyHouse",
-    who: "人在台灣、想在日本配置資產的你",
+    who: "人在台灣、想在日本配置資產的您",
     what: "行情與投報率分析、出租管理規劃，稅務與持有成本一次說清楚。",
   },
   {
     no: "04", icon: FileSearch, en: "Check", title: "圖紙健檢", tab: "calculator",
-    who: "已經看中物件、想知道條件合不合理的你",
+    who: "已經看中物件、想知道條件合不合理的您",
     what: "上傳圖紙，先由工具看租金行情、初期費用、通勤與治安，再由我補上實務意見。",
   },
 ];
 
 const REASONS: Array<{ icon: LucideIcon; title: string; body: string }> = [
   { icon: Languages, title: "中文一對一，條件不漏聽", body: "從需求整理、和管理公司溝通到簽約內容，全程中文說明，日文契約的細節一條一條講清楚。" },
-  { icon: PenTool, title: "設計師的眼睛，幫你看懂圖紙", body: "四年多的平面設計經驗，讓我習慣把資訊整理清楚：格局、動線、採光與隱藏費用，重點都會標出來。" },
+  { icon: PenTool, title: "設計師的眼睛，幫您看懂圖紙", body: "四年多的平面設計經驗，讓我習慣把資訊整理清楚：格局、動線、採光與隱藏費用，重點都會標出來。" },
   { icon: UsersRound, title: "台灣人最懂台灣人", body: "我也是從台灣留學生開始在日本生活，知道第一次租房的不安，也知道台灣人在日本租屋買房的優勢。" },
-  { icon: Clock, title: "24 小時工具先幫你查", body: "這個網站是我自己設計打造的：預算試算、圖紙分析、AI 顧問，半夜想到問題也能先查。" },
+  { icon: Clock, title: "24 小時工具先幫您查", body: "這個網站是我自己設計打造的：預算試算、圖紙分析、AI 顧問，半夜想到問題也能先查。" },
 ];
 
 const STEPS = [
-  { title: "加 LINE／WeChat 聊聊", body: "先說說你的入住時間、預算與身分。" },
+  { title: "加 LINE／WeChat 聊聊", body: "先說說您的入住時間、預算與身分。" },
   { title: "填寫需求問卷", body: "在留資格、地區、格局與預算，一次整理好。" },
   { title: "配對與審查確認", body: "篩選物件，同時確認外國人是否能申請。" },
   { title: "內見與申請", body: "可以實際看房，也能視訊或代看後再申請。" },
@@ -181,7 +181,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
         </div>
       </section>
 
-      <Section en="What I can do" title="我能幫你什麼">
+      <Section en="What I can do" title="我能幫您什麼">
         <div className="about-services">
           {SERVICES.map(s => (
             <article key={s.no} className="about-card" data-reveal>
@@ -189,7 +189,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
               <h3 className="about-card-title">{s.title}</h3>
               <p className="about-card-label">適合誰</p>
               <p className="about-card-text">{s.who}</p>
-              <p className="about-card-label">我會幫你做什麼</p>
+              <p className="about-card-label">我會幫您做什麼</p>
               <p className="about-card-text">{s.what}</p>
               <button type="button" className="about-card-link" onClick={() => onNavigate(s.tab)}>看相關內容 →</button>
             </article>
@@ -242,7 +242,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
           </li>
           <li data-reveal>
             <Sparkles className="about-tool-icon" aria-hidden="true" />
-            <div><h3>東京居住人格診斷</h3><p>12 題測出最適合你的東京生活圈。</p></div>
+            <div><h3>東京居住人格診斷</h3><p>12 題測出最適合您的東京生活圈。</p></div>
             <a className="about-tool-link" href={QUIZ_URL} onClick={openQuizInline}>開始測驗 →</a>
           </li>
         </ul>

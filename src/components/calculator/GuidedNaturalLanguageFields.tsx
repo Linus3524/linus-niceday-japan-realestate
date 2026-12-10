@@ -15,8 +15,8 @@ export function GuidedNaturalLanguageFields({ aiPrompt, setAiPrompt, analyzeNatu
           說出理想生活，找到真住得起的選擇
         </h3>
         <div className="mb-5 space-y-3 text-sm leading-relaxed text-[#3F5147] font-sans">
-          <p>告訴我們您的預算、通勤地點與理想條件，我們會整理適合的地區與車站，並估算合理的租金範圍。</p>
-          <p>當條件與預算出現落差，也會清楚指出可以調整的方向，協助您在理想、通勤與負擔能力之間，找到最適合自己的平衡。</p>
+          <p>告訴我您的預算、通勤地點與理想條件，我會幫您整理適合的地區與車站，並估算合理的租金範圍。</p>
+          <p>當條件與預算有落差時，也會直接指出可以調整的方向，幫您在理想、通勤與預算之間找到最舒服的平衡。</p>
         </div>
         <textarea
           value={aiPrompt}
@@ -34,7 +34,7 @@ export function GuidedNaturalLanguageFields({ aiPrompt, setAiPrompt, analyzeNatu
             className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-[#00A174] px-5 text-sm font-bold text-white transition-colors hover:bg-[#008F67] disabled:cursor-not-allowed disabled:opacity-45 font-sans"
           >
             {aiInputLoading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <Calculator className="h-4 w-4" />}
-            {aiInputLoading ? "正在對標市場與計算路線…" : aiResult ? "依目前條件重新分析" : "AI 分析可行性與推薦車站"}
+            {aiInputLoading ? "正在比對市場行情與計算路線…" : aiResult ? "依目前條件重新分析" : "AI 分析可行性與推薦車站"}
           </button>
           <button
             type="button"
@@ -44,7 +44,7 @@ export function GuidedNaturalLanguageFields({ aiPrompt, setAiPrompt, analyzeNatu
             套用範例
           </button>
         </div>
-        <p className="mt-2 text-[9px] text-[#66736C] font-sans">為保護分析服務額度，同一使用者每 10 分鐘最多分析 3 次。</p>
+        <p className="mt-2 text-[9px] text-[#66736C] font-sans">每次分析需要幾秒鐘，每 10 分鐘內最多可分析 3 次。</p>
         {aiInputError && <p className="mt-3 border border-[#FCA5A5] bg-[#FEE2E2] p-3 text-xs text-[#B13818] font-sans">{aiInputError}</p>}
         {aiResult && <RequirementAssessment criteria={aiResult.criteria} recommendations={aiResult.recommendations} />}
       </div></>);

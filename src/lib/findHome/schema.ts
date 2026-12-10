@@ -375,9 +375,9 @@ export const CONTACT_PLACEHOLDER: Record<ContactChannel, string> = {
 };
 
 export const CONTACT_ERROR: Record<ContactChannel, string> = {
-  line: "LINE ID 格式不對，請填英數字（3–40 字）。",
-  wechat: "WeChat ID 格式不對，請填英數字（3–40 字）。",
-  email: "Email 格式不對，請再檢查一次。",
+  line: "請確認一下 LINE ID（需為 3–40 碼英數字）。",
+  wechat: "請確認一下 WeChat ID（需為 3–40 碼英數字）。",
+  email: "Email 格式看起來不太對，請再檢查一下。",
   whatsapp: "請填含國碼的電話號碼，例如 +886 912 345 678。",
 };
 
@@ -465,9 +465,9 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
   if (check(2)) {
     if (rentIdeal === null || rentIdeal <= 0 || rentIdeal > LIMITS.maxRentMan) errors.rentIdealMan = "請填理想月租（萬円）。";
     if (rentMax === null || rentMax <= 0 || rentMax > LIMITS.maxRentMan) errors.rentMaxMan = "請填最高月租（萬円）。";
-    if (rentIdeal !== null && rentMax !== null && rentMax > 0 && rentIdeal > rentMax) errors.rentMaxMan = "最高月租不能低於理想月租。";
+    if (rentIdeal !== null && rentMax !== null && rentMax > 0 && rentIdeal > rentMax) errors.rentMaxMan = "最高月租需要大於或等於理想月租喔。";
     if (initialCost !== null) {
-      if (initialCost <= 0 || initialCost > 1000) errors.initialCostMaxMan = "初期費用請填 1–1000 萬円，或留空。";
+      if (initialCost <= 0 || initialCost > 1000) errors.initialCostMaxMan = "初期費用請填 1–1000 萬円之間，或先留空。";
       else value.initialCostMaxMan = initialCost;
     }
     const walk = toNumber(input?.walkMaxMin);
@@ -475,7 +475,7 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
     const age = toNumber(input?.ageMaxYears);
     if (age !== null && AGE_OPTIONS.some(option => option.id === String(age)) && age > 0) value.ageMaxYears = age;
     if (has(STRUCTURE_OPTIONS, input?.structure) && input.structure !== "any") value.structure = input.structure;
-    if (adjustable.length === 0) errors.adjustable = "請至少選一項；都不想調整就選「維持原條件」。";
+    if (adjustable.length === 0) errors.adjustable = "請至少選一項；若都不想調整可以選「維持原條件」。";
     if (mustHaves.includes("pets" as MustHave)) {
       const petKinds = pickMany(PET_KIND_OPTIONS, input?.petKinds);
       if (petKinds.length) value.petKinds = petKinds;
@@ -529,7 +529,7 @@ export function validateContactStep(input: any): {
   if (!contactValue) {
     errors.contact = cleanText(input?.contact?.value, LIMITS.contact) ? CONTACT_ERROR[channel] : "請留下一種聯絡方式。";
   }
-  if (input?.privacyAck !== true) errors.privacyAck = "請先勾選同意，Linus 才能用這些資料聯絡你。";
+  if (input?.privacyAck !== true) errors.privacyAck = "請先勾選同意，我才能透過這些資料聯絡您。";
   return {
     value: { nickname, contact: { channel, value: contactValue }, contactTimes: pickMany(CONTACT_TIME_OPTIONS, input?.contactTimes) },
     errors,

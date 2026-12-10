@@ -28,7 +28,7 @@ import {
 
 const DRAFT_KEY = FIND_HOME_DRAFT_KEY;
 const LINE_URL = `https://line.me/ti/p/~${linusContact.lineId}`;
-const STEP_TITLES: Record<StepId, string> = { 1: "找房基本資訊", 2: "預算與條件", 3: "找房進度", 4: "怎麼聯絡你" };
+const STEP_TITLES: Record<StepId, string> = { 1: "找房基本資訊", 2: "預算與條件", 3: "找房進度", 4: "怎麼聯絡您" };
 
 type FormState = FindHomeFormState;
 type Draft = FindHomeDraft;
@@ -217,9 +217,9 @@ export function FindHomeApp() {
         setErrors(serverErrors);
         return scrollToError(serverErrors);
       }
-      setSubmitError(body.error || "系統暫時無法收件。");
+      setSubmitError(body.error || "目前暫時無法收件，請稍後再試。");
     } catch {
-      setSubmitError("網路連線中斷，沒有送出。");
+      setSubmitError("網路好像中斷了，這次沒有送出。");
     } finally {
       setSubmitting(false);
     }
@@ -278,14 +278,14 @@ export function FindHomeApp() {
         <QuestionnaireSwitch selected="rent" />
         {step === 1 && (
           <div className="mb-5 space-y-2">
-            <h1 className="font-serif text-[22px] font-bold leading-snug">告訴我你的日本租房需求，<br />讓 Linus 協助確認方向</h1>
-            <p className="text-[13px] leading-relaxed text-[#3F5147]">約 3 分鐘，用綽號也可以。填完 Linus 會主動聯絡你；不想填，也可以按右上角直接加 LINE。</p>
+            <h1 className="font-serif text-[22px] font-bold leading-snug">告訴我您的日本租房需求，<br />讓我幫您確認方向</h1>
+            <p className="text-[13px] leading-relaxed text-[#3F5147]">約 3 分鐘，用綽號也可以。填完後我會主動聯絡您；如果習慣直接聊，也可以按右上角加 LINE。</p>
           </div>
         )}
 
         {showResume && (
           <div className="mb-4 flex items-center justify-between gap-3 border border-[#DDE3DF] bg-white px-3.5 py-2.5 text-[12px] text-[#3F5147]">
-            <span>{prefilledFromCalculator ? "已帶入你在費用試算選的條件，請確認並補上其他題目。" : "已幫你接著上次填寫的內容。"}</span>
+            <span>{prefilledFromCalculator ? "已帶入您在費用試算選的條件，再補上其他題目就可以了。" : "已幫您接著上次填寫的內容。"}</span>
             <button type="button" onClick={startOver} className="shrink-0 font-bold text-[#66736C] underline">重新開始</button>
           </div>
         )}
@@ -298,7 +298,7 @@ export function FindHomeApp() {
         <div className="space-y-7 border border-[#DDE3DF] bg-white p-4 sm:p-6" ref={stepRef}>
           {step === 1 && (
             <>
-              <Field id="gender" label="性別" hint="部分房東對入住者有條件，Linus 會先幫你確認。" error={errors.gender}>
+              <Field id="gender" label="性別" hint="部分房東會設定入住性別條件，先知道能幫您篩掉不能申請的物件。" error={errors.gender}>
                 <Chips options={GENDER_OPTIONS} selected={r.gender ? [r.gender] : []} onToggle={id => setReq({ gender: id })} />
               </Field>
               <Field id="ageRange" label="年齡層" error={errors.ageRange}>
@@ -320,10 +320,10 @@ export function FindHomeApp() {
                   <input className={inputClass} maxLength={LIMITS.reasonOther} placeholder="其他原因" value={r.reasonOther || ""} onChange={e => setReq({ reasonOther: e.target.value })} />
                 )}
               </Field>
-              <Field id="residence" label="你現在住在" error={errors.residence}>
+              <Field id="residence" label="您現在住在" error={errors.residence}>
                 <Chips options={RESIDENCE_OPTIONS} selected={r.residence ? [r.residence] : []} onToggle={id => setReq({ residence: id })} />
               </Field>
-              <Field id="visaType" label="你的簽證種類" hint="入住審查會看在留資格。還在申請中，就選預計拿到的簽證。" error={errors.visaType}>
+              <Field id="visaType" label="您的簽證種類" hint="用來確認能申請的物件範圍；還在辦理中的話，選預計拿到的簽證就可以。" error={errors.visaType}>
                 <Chips options={VISA_TYPE_OPTIONS} selected={r.visaType ? [r.visaType] : []} onToggle={id => setReq({ visaType: id })} />
                 {r.visaType === "other" && (
                   <div id="field-visaTypeOther" className="space-y-1.5">
@@ -337,7 +337,7 @@ export function FindHomeApp() {
               </Field>
               {r.residence === "overseas" && (
                 <div className="space-y-6 border-l-2 border-[#00A174] pl-3">
-                  <Field id="entryDate" label="預計入境日期" hint="大概的日期也可以。海外入住的審查條件跟入境時間有關。" error={errors.entryDate}>
+                  <Field id="entryDate" label="預計入境日期" hint="大概的日期也可以，方便幫您抓申請與入住的時間。" error={errors.entryDate}>
                     <input type="date" className={inputClass} value={r.entryDate || ""} onChange={e => setReq({ entryDate: e.target.value })} />
                   </Field>
                   {!(r.visaType && NO_VISA_PROCESS.includes(r.visaType)) && (
@@ -350,10 +350,10 @@ export function FindHomeApp() {
               <Field id="areas" label="想住哪裡？" hint="地區、路線或車站都可以，例如：中野、高圓寺、中央線。" error={errors.areas}>
                 <input className={inputClass} maxLength={LIMITS.areas} value={r.areas} onChange={e => setReq({ areas: e.target.value })} placeholder="例：中野、中央線沿線" />
                 {/(?:分鐘|分钟|分以內|車程|车程|開車|开车|有車|有车|經過|经过|可達|可达)/.test(r.areas) && (
-                  <p className="mt-1.5 text-xs text-[#92400e]">這裡請寫地區、路線或車站名稱（例如：澀谷、山手線、五反田站）。通勤時間或開車距離寫在下面的「通勤地點」，我們會幫你算。</p>
+                  <p className="mt-1.5 text-xs text-[#92400e]">這裡填地區、路線或車站名就好（例如：澀谷、山手線、五反田站）；通勤時間或距離可以寫在下面的「通勤地點」，我會幫您算。</p>
                 )}
               </Field>
-              <Field id="commuteTarget" label="通勤地點" optional hint="公司、學校或最近的車站，Linus 會幫你看通勤時間。">
+              <Field id="commuteTarget" label="通勤地點" optional hint="公司、學校或最近的車站，我會幫您一起看通勤時間。">
                 <input className={inputClass} maxLength={LIMITS.commuteTarget} value={r.commuteTarget} onChange={e => setReq({ commuteTarget: e.target.value })} placeholder="例：新宿站、早稻田大學" />
               </Field>
               <Field id="layouts" label="想要的房型" hint="可複選。" error={errors.layouts}>
@@ -443,7 +443,7 @@ export function FindHomeApp() {
                 </div>
               )}
               {r.mustHaves.length > 0 && (
-                <Field id="top3" label="其中最不能妥協的 3 項" hint={`至少選 1 項，最多 3 項（已選 ${r.top3.length} / 3）。照重要順序點選。`} error={errors.top3}>
+                <Field id="top3" label="其中最不能妥協的 3 項" hint={`至少選 1 項、最多 3 項（已選 ${r.top3.length} / 3），照您在意的順序點選即可。`} error={errors.top3}>
                   <div className="flex flex-wrap gap-2">
                     {r.mustHaves.map(id => {
                       const order = r.top3.indexOf(id);
@@ -465,7 +465,7 @@ export function FindHomeApp() {
                   </div>
                 </Field>
               )}
-              <Field id="adjustable" label="找不到時，可以調整哪些？" hint="可複選。選「維持原條件」會取消其他選項。" error={errors.adjustable}>
+              <Field id="adjustable" label="找不到時，可以調整哪些？" hint="可複選；若不想調整其他條件，可以單選「維持原條件」。" error={errors.adjustable}>
                 <Chips
                   options={ADJUSTABLE_OPTIONS}
                   selected={r.adjustable}
@@ -480,19 +480,19 @@ export function FindHomeApp() {
 
           {step === 3 && (
             <>
-              <Field id="onMatch" label="找到符合主要條件的房子時，你會？" error={errors.onMatch}>
+              <Field id="onMatch" label="找到符合主要條件的房子時，您會？" error={errors.onMatch}>
                 <OptionList options={ON_MATCH_OPTIONS} value={d.onMatch} onChange={id => setDec({ onMatch: id })} />
               </Field>
-              <Field id="applicationRoutes" label="可以接受哪些申請方式？" hint="可複選。租金合理、地段好的熱門物件，多半在前租客退租前就以「先行契約」租出；只接受一般申請，能選的房子會少很多。點選項可以看說明，不確定的地方 Linus 會再跟你確認。" error={errors.applicationRoutes}>
+              <Field id="applicationRoutes" label="可以接受哪些申請方式？" hint="可複選。熱門物件大多在前房客退租前就以「先行契約」成交，可以點各項右側的「說明」看差別；不確定的地方之後也能一起討論。" error={errors.applicationRoutes}>
                 <ApplicationRoutePicker selected={d.applicationRoutes || []} onToggle={id => setDec({ applicationRoutes: toggle(d.applicationRoutes || [], id) })} />
               </Field>
               <Field id="ifNotFound" label="如果一個月內還找不到？" optional>
                 <Chips options={IF_NOT_FOUND_OPTIONS} selected={d.ifNotFound ? [d.ifNotFound] : []} onToggle={id => setDec({ ifNotFound: d.ifNotFound === id ? undefined : id })} />
               </Field>
-              <Field id="otherAgents" label="也有請其他仲介幫忙找嗎？" optional hint="這題不影響 Linus 是否幫你找房。">
+              <Field id="otherAgents" label="也有請其他仲介幫忙找嗎？" optional hint="方便幫您避開重複送件給同一間管理公司，完全不影響協助。">
                 <Chips options={OTHER_AGENTS_OPTIONS} selected={d.otherAgents ? [d.otherAgents] : []} onToggle={id => setDec({ otherAgents: d.otherAgents === id ? undefined : id })} />
               </Field>
-              <Field id="note" label="還有想補充的嗎？" optional hint="請不要填護照號碼、在留卡號或收入等資料。">
+              <Field id="note" label="還有想補充的嗎？" optional hint="有其他想法都可以寫在這裡（不需要填護照號碼、在留卡號或收入）。">
                 <textarea value={d.note} maxLength={LIMITS.note} onChange={e => setDec({ note: e.target.value })} rows={4} placeholder="例：會帶一隻貓、想要朝南" className="w-full border border-[#C9D2CD] bg-white px-3 py-2.5 text-[15px] placeholder:text-[#9AA59F] focus:border-[#00A174] focus:outline-none" />
                 <p className="text-right font-jost text-[11px] text-[#9AA59F]">{d.note.length} / {LIMITS.note}</p>
               </Field>
@@ -554,23 +554,22 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
         <div className="space-y-2">
           <span className="flex h-10 w-10 items-center justify-center bg-[#00A174] text-white"><Check className="h-5 w-5" /></span>
           <h1 className="font-serif text-[24px] font-bold">已收到你的{isBuyRequirement(requirement) ? "買房" : "租房"}需求</h1>
-          <p className="text-[14px] leading-relaxed text-[#3F5147]">{nickname || "你"}好，Linus 會用你留下的 {CHANNEL_NAME[channel]} 和你聯絡。</p>
+          <p className="text-[14px] leading-relaxed text-[#3F5147]">{nickname || "您"}好，我會透過您留下的 {CHANNEL_NAME[channel]} 與您聯絡。</p>
         </div>
 
         <section className="border border-[#DDE3DF] bg-white p-5 text-center">
-          <p className="text-[12px] tracking-widest text-[#66736C]">你的參考碼</p>
+          <p className="text-[12px] tracking-widest text-[#66736C]">您的參考碼</p>
           <p className="mt-1 font-jost text-[34px] font-semibold tracking-[0.12em]" aria-label={`參考碼 ${refCode}`}>{refCode}</p>
           <div className="mt-2 flex justify-center"><CopyButton text={refCode} label="複製參考碼" /></div>
         </section>
 
         <section className="space-y-3 border-2 border-[#00A174] bg-white p-5">
-          <h2 className="text-[16px] font-bold">{channel === "line" ? "下一步：加 LINE，避免漏接訊息" : "想更快開始？"}</h2>
-          <p className="text-[13px] leading-relaxed text-[#3F5147]">加 Linus 的 LINE，再把參考碼傳過去，就能對上你的問卷，接著確認找房需求。</p>
+          <h2 className="text-[16px] font-bold">{channel === "line" ? "下一步：加 LINE 更快聯絡上" : "想更快開始？"}</h2>
+          <p className="text-[13px] leading-relaxed text-[#3F5147]">加我的 LINE 並傳送上方參考碼，就能馬上對應到您的問卷、開始確認方向。</p>
           {channel === "line" && (
             <div className="space-y-2 border-l-2 border-[#00A174] bg-[#F5F8F6] px-3 py-3 text-left text-[13px] leading-relaxed text-[#3F5147]">
-              <p className="font-bold">請留意好友與訊息通知</p>
-              <p>Linus 會依你留下的 LINE ID 嘗試加入好友並聯絡。若你開啟「阻擋訊息」，可能收不到非好友的訊息。</p>
-              <p>建議先主動加入 Linus 好友，傳送上方參考碼；若一直沒收到聯絡，也可以直接傳訊息詢問。</p>
+              <p className="font-bold">LINE 聯絡小提醒</p>
+              <p>我會依您留下的 LINE ID 主動加好友聯絡；如果您平常有開「阻擋非好友訊息」，先主動加我並傳個貼圖或參考碼，會更快收到回覆。</p>
             </div>
           )}
           <LineButton label="加 LINE 好友" />
@@ -587,7 +586,7 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
 
         <section className="space-y-3 border border-[#DDE3DF] bg-white p-5" aria-labelledby="my-requirements">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="my-requirements" className="text-[16px] font-bold">你填的找房需求</h2>
+            <h2 id="my-requirements" className="text-[16px] font-bold">您填的找房需求</h2>
             <CopyButton text={summary} label="複製" />
           </div>
           <ul className="divide-y divide-[#ECEFEC] text-[13px] leading-relaxed">
@@ -606,8 +605,8 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
 
         {!isBuyRequirement(requirement) && (
         <section className="space-y-3 border border-[#DDE3DF] bg-white p-5" aria-labelledby="check-market">
-          <h2 id="check-market" className="text-[16px] font-bold">等 Linus 聯絡前，先看看行情</h2>
-          <p className="text-[13px] leading-relaxed text-[#3F5147]">把你的條件帶進網站的「租屋預算健檢」，看看這個預算在你想住的地區合不合理、哪些條件會讓房子變少。</p>
+          <h2 id="check-market" className="text-[16px] font-bold">等待聯絡前，先看看行情</h2>
+          <p className="text-[13px] leading-relaxed text-[#3F5147]">可以把剛才填的條件直接帶進「租屋預算健檢」，看看預算在心儀地區大概落點在哪裡。</p>
           <button
             type="button"
             onClick={() => {
@@ -621,7 +620,7 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
         </section>
         )}
 
-        <p className="text-[13px] leading-relaxed text-[#66736C]">條件有變的話，直接在 LINE 告訴 Linus 就可以。</p>
+        <p className="text-[13px] leading-relaxed text-[#66736C]">之後條件有調整的話，隨時在 LINE 告訴我就好。</p>
         <a href="/" className="inline-block text-[13px] font-bold text-[#00A174] underline">回到 LINUS 住好日首頁</a>
       </main>
     </div>

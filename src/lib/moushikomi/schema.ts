@@ -425,8 +425,8 @@ export function stepsFor(x: FormValues): StepDef[] {
   ];
 
   return [
-    { id: "identity", title: "你的身份", ja: "申込区分", intro: "先選審查地點和身份，後面只會出現你需要填的欄位和文件。", fields: identity },
-    { id: "applicant", title: "申請人資料", ja: "申込者", intro: "請照護照上的拼法填寫，送給管理公司的資料不能有錯字。", fields: applicant },
+    { id: "identity", title: "您的身份", ja: "申込区分", intro: "先選審查地點和身份，後面只會出現您需要填的欄位和文件。", fields: identity },
+    { id: "applicant", title: "申請人資料", ja: "申込者", intro: "請照護照上的英文拼法填寫，這樣送給管理公司時比較不會需要來回更正。", fields: applicant },
     {
       id: "org", title: orgTitle, ja: is.school(x) ? "学校" : "勤務先", fields: is.whNoJob(x) ? [] : orgFields,
       intro: is.other(x) ? "有在工作或上學的話再填，沒有可以直接下一步。" : is.changing(x) ? "請填要去的新公司。" : undefined,
@@ -506,7 +506,7 @@ function bankDetail(x: FormValues): Pick<DocDef, "hint" | "points" | "footnote">
   return {
     hint: `${amount}可以用以下任一種：`,
     points: ["網銀截圖＋存摺封面（需顯示戶名跟帳號）", "銀行正式申請的餘額證明", "活期帳戶月結單"],
-    footnote: is.student(x) ? "留學生可以用自己或父母的。" : "需要是申請人本人的。",
+    footnote: is.student(x) ? "留學生可以用自己或父母的。" : "需為申請人本人的帳戶。",
   };
 }
 
@@ -525,7 +525,7 @@ export function docsFor(x: FormValues): DocDef[] {
       if (!id) continue;
       const note = noteNo ? profile.notes?.find(n => n.startsWith(`※${noteNo}`))?.replace(/^※\d+\s*[^：]*：/, "") : undefined;
       if (id === "bank" && required) { d.push({ id, label, required, ...bankDetail(x) }); continue; }
-      const hint = caseByCase ? `視個案，Linus 會再跟你確認要不要。${note ?? ""}` : note;
+      const hint = caseByCase ? `視個案需要，送件前我會再跟您確認。${note ?? ""}` : note;
       d.push({ id, label, required, hint });
     }
   } else {

@@ -139,7 +139,7 @@ export function PrefectureSafetyCard({ prefecture, location }: PrefectureSafetyC
             <span className="font-bold text-[#66736C]">統計範圍：</span>
             <span className="font-bold text-[#1A2A22]">{local?.municipality ?? prefecture.prefecture}</span>
             <span className="border border-[#DDE3DF] bg-[#F5F8F6] px-1.5 py-0.5 text-[10px] font-medium text-[#66736C]">
-              {local ? "市區町村統計" : "縣級備援"}
+              {local ? "市區町村統計" : "都道府縣統計"}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -157,8 +157,8 @@ export function PrefectureSafetyCard({ prefecture, location }: PrefectureSafetyC
           <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#66736C]" />
           <p className="text-[11px] leading-relaxed text-[#3F5147]">
             {local
-              ? <>本區採用<strong className="font-bold text-[#1A2A22]">官方市區町村全罪種統計</strong>；右側街區活動依物件周邊 500m 環境推估。兩者範圍不同，會分開標示。</>
-              : <>目前未接入可同年度比較的市區町村全罪種表，本區採<strong className="font-bold text-[#1A2A22]">都道府県統計備援</strong>；右側街區活動依物件周邊 500m 環境推估。</>}
+              ? <>左側為<strong className="font-bold text-[#1A2A22]">市區町村的官方治安統計</strong>，右側則是物件周邊 500m 的生活圈熱鬧程度，方便您分開對照。</>
+              : <>左側以<strong className="font-bold text-[#1A2A22]">都道府縣層級的官方統計</strong>作為參考，右側則是物件周邊 500m 的生活圈熱鬧程度。</>}
           </p>
         </div>
 
@@ -395,8 +395,8 @@ export function PrefectureSafetyCard({ prefecture, location }: PrefectureSafetyC
         {/* 犯罪組成比例 */}
         {prefecture.breakdown ? <PrefectureCrimeBreakdownCard data={prefecture.breakdown} prefecture={prefecture.prefecture} /> : shares.length > 0 && (
           <div className="border border-[#DDE3DF] bg-[#FAFCFB] p-3 space-y-2.5">
-            <div className="text-xs font-bold text-[#1A2A22]">犯罪類型佔比（件數尚未接入）</div>
-            <p className="text-[10px] leading-relaxed text-[#66736C]">目前只有比例資料，無法還原精確件數。其他分類為 100% 扣除已列三類的差額；若有比例缺值，僅呈現已知分類。</p>
+            <div className="text-xs font-bold text-[#1A2A22]">犯罪類型佔比</div>
+            <p className="text-[10px] leading-relaxed text-[#66736C]">依公開比例資料整理主要類型分佈。</p>
             <div className="space-y-2">
               {shares.map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-3 text-xs">
@@ -436,7 +436,7 @@ export function PrefectureSafetyCard({ prefecture, location }: PrefectureSafetyC
               <span>{local ? `／人口：Statistics Dashboard（${local.populationYear} 年）` : "（e-Stat）都道府縣級公開統計基準"}</span>
             </div>
             <p className="text-[10px] leading-relaxed text-[#8A9590]">
-              {local ? `統計單位：${local.municipality}全區；非物件所在町丁目。犯罪件數與人口年份均標示於卡片。` : "統計單位：都道府縣千人犯罪認知率與刑案破獲率。廣域統計不等於物件周邊風險。"}
+              {local ? `統計範圍為${local.municipality}全區，實際居住感受仍建議搭配看房時段實地走訪。` : "統計範圍為全都道府縣整體水準，實際居住感受建議搭配物件周邊實地走訪。"}
             </p>
           </div>
         </div>

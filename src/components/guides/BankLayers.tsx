@@ -19,8 +19,8 @@ export function BankLayers({ bank }: { bank: BankPlan }) {
         </dl>
       </section>
       <section className="bank-practice" aria-label="實務上">
-        <h5>實務上<small>房仲與客戶經驗，銀行沒有公開</small></h5>
-        {bank.practiceNote && <p className="bank-practice-note">{bank.practiceNote}，有標年份的是之後查到的案例。</p>}
+        <h5>實務上<small>第一線仲介與客戶經驗</small></h5>
+        {bank.practiceNote && <p className="bank-practice-note">{bank.practiceNote}</p>}
         <ul>
           {bank.practice.map((t, i) => <PracticeItem key={i} text={t} />)}
         </ul>

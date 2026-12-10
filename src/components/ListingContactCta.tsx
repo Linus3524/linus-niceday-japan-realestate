@@ -76,7 +76,7 @@ export function ListingContactCta() {
             看完分析有疑問？直接找 Linus 聊聊
           </h3>
           <p className="text-xs sm:text-[13px] md:text-[13.5px] lg:text-[14px] leading-relaxed text-[#3F5147] max-w-2xl">
-            想確認物件細節、安排實地看房，或需要日本買房與租屋的全程諮詢，用你最習慣的方式聯繫即可。全程中文溝通、日本現地專業服務。
+            想確認物件細節、安排實地看房，或需要日本買房與租屋的諮詢，用您最習慣的方式聯繫即可。全程中文溝通、日本現地服務。
           </p>
         </div>
 
@@ -123,7 +123,7 @@ export function ListingContactCta() {
           className="group flex items-center justify-between border border-[#00A174] bg-white p-3.5 text-[#1A2A22] transition-colors hover:bg-[#F0FAF6]"
         >
           <span className="min-w-0">
-            <span className="block text-sm font-bold">還在找房？留下需求，讓 Linus 聯絡你</span>
+            <span className="block text-sm font-bold">還在找房？留下需求，讓 Linus 聯絡您</span>
             <span className="mt-0.5 block text-xs text-[#66736C]">約 3 分鐘、用綽號也可以</span>
           </span>
           <ArrowRight className="ml-2 h-5 w-5 shrink-0 text-[#00A174] transition-transform group-hover:translate-x-1" />

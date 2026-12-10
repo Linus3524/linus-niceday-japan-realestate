@@ -45,7 +45,7 @@ export function SaleInitialCostsSection({ model }: SaleInitialCostsSectionProps)
 
       {/* 總額預估 Banner */}
       <CostSummary action={<DetailsToggle expanded={showSaleCostsDetails} onToggle={() => setShowSaleCostsDetails(!showSaleCostsDetails)} />}>
-          <p className="text-xs font-bold text-[#00A174]">{isSpecialSale ? "已列交屋費用小計（不含待核對項目）" : "買方交屋諸費用預估總額"}</p>
+          <p className="text-xs font-bold text-[#00A174]">{isSpecialSale ? "已列交屋費用小計（部分項目需另行確認）" : "買方交屋諸費用預估總額"}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
             <p className={`flex flex-wrap items-center gap-1.5 ${informationStyle.amount}`}>
               <span className="text-sm font-semibold leading-none text-[#66736C]">約</span>
@@ -56,10 +56,10 @@ export function SaleInitialCostsSection({ model }: SaleInitialCostsSectionProps)
             </span>
           </div>
           <p className={`mt-2.5 ${informationStyle.note}`}>
-            {isSpecialSale ? "已列項目概算，取得稅待確認登記用途後另計；仲介費按一般上限參考，非已確認報價。" : "法定公式精算仲介費、印紙稅、固都稅日割與管修預繳；"}
+            {isSpecialSale ? "先依已列項目估算，取得稅需確認登記用途後另計；仲介費先以法定上限估算。" : "依日本常見標準估算仲介費、印紙稅、固都稅日割與管修預繳；"}
             {taxEstimationSummary
-              ? `評價額相關稅費依圖紙推算（${taxEstimationSummary}），實際金額以交屋正式文件為準。`
-              : "評價額相關稅費由 AI 依圖紙推算，實際金額以交屋正式文件為準。"}
+              ? `稅費先依圖紙推算（${taxEstimationSummary}），簽約前再以正式文件核對。`
+              : "稅費先依圖紙推算，簽約前再以正式文件核對。"}
           </p>
       </CostSummary>
 
@@ -101,22 +101,22 @@ export function SaleInitialCostsSection({ model }: SaleInitialCostsSectionProps)
           <li className="flex items-start gap-1.5">
             <span className="font-bold text-[#854D0E]">•</span>
             <span>
-              <strong className="text-[#1A2A22]">固都稅日割計算標準：</strong>
-              因現行圖紙分析階段尚未簽約約定交屋日，系統預設以「<strong>本日分析日起至年底之剩餘日數</strong>」進行日割概算；正式成交時將由司法書士以契約約定的<strong>實際交屋日（引渡日）</strong>為準按日精算。
+              <strong className="text-[#1A2A22]">固都稅日割：</strong>
+              目前先以<strong>今天到年底的天數</strong>估算；正式成交時會由司法書士依實際交屋日按日結算。
             </span>
           </li>
           <li className="flex items-start gap-1.5">
             <span className="font-bold text-[#854D0E]">•</span>
             <span>
-              <strong className="text-[#1A2A22]">{isSpecialSale ? "建物維護與營業預備金：" : "管修費用預繳慣例："}</strong>
-              {specialSale.kind === "land" ? "土地需另外確認拆除、整地及建築預算，未套用公寓管修費預繳。" : isSpecialSale ? "整棟或透天需自行編列屋頂、外牆、設備更新及營運周轉金，未套用公寓管修費預繳。" : "日本大樓集合住宅交屋時，管理費與修繕積立金暫按預繳 3 個月估算，實際依管理組合請款確認。"}
+              <strong className="text-[#1A2A22]">{isSpecialSale ? "建物維護與預備金：" : "管理費與修繕金預繳："}</strong>
+              {specialSale.kind === "land" ? "土地另外需要評估拆除、整地或建築預算，沒有大樓管修預繳項目。" : isSpecialSale ? "整棟或透天需要自行預留屋頂、外牆與設備維護預算，沒有大樓管修預繳項目。" : "中古大樓交屋時通常會先預繳約 3 個月的管理費與修繕積立金，實際期數依管理組合通知確認。"}
             </span>
           </li>
           <li className="flex items-start gap-1.5">
             <span className="font-bold text-[#854D0E]">•</span>
             <span>
-              <strong className="text-[#1A2A22]">法定稅費依據：</strong>
-              登記免許稅、不動產取得稅與固都稅屬於地方稅務局核定稅額，AI 係依圖紙條件與法定稅率推估；實際金額以賣方提供的固定資產評價證明書及都道府縣稅務通知為準。
+              <strong className="text-[#1A2A22]">稅費參考說明：</strong>
+              登記免許稅、不動產取得稅與固都稅先依圖紙條件與法定稅率估算，之後會再對照賣方提供的固定資產評價證明書確認精確金額。
             </span>
           </li>
         </ul>

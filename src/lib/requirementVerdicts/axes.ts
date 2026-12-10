@@ -615,7 +615,7 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
   const category = resolveVisaCategory(criteria.visaType);
   const copy = VISA_COPY[category];
   const isOverseas = criteria.applicationChannel === "overseas";
-  const channelLabel = isOverseas ? "海外跨國審查" : criteria.applicationChannel === "domestic" ? "境內審查" : null;
+  const channelLabel = isOverseas ? "海外審查" : criteria.applicationChannel === "domestic" ? "境內審查" : null;
   const detailParts = [
     criteria.visaType ? `${criteria.visaType}${criteria.visaYears ? `・在留 ${criteria.visaYears} 年` : ""}` : null,
     channelLabel
@@ -625,30 +625,30 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
   const drivers = [...copy.drivers];
   if (isOverseas) {
     if (category === "workingHoliday") {
-      drivers.push("打工度假／J-Find＋海外審查為高難度組合：需挑選少數接受 1～2 年短簽且支援跨國送審之物業");
-      drivers.push("審查通常嚴格要求租金 12～15 個月以上之銀行餘額證明");
+      drivers.push("打工度假／J-Find 走海外審查的門檻較高：需要挑選接受 1～2 年簽證且支援海外送件的物件");
+      drivers.push("審查通常會看 12～15 個月房租以上的銀行存款證明");
     } else if (category === "student") {
-      drivers.push("留學生海外跨國審查：需挑選接受未入境留學生之管理公司，必備入學許可與 COE");
+      drivers.push("留學生海外審查：需挑選接受未入境留學生的管理公司，並備妥入學許可與 COE");
     } else if (category === "longTerm") {
-      drivers.push("具日本籍或永住資格，審查不受在留資格限制，主要需配合跨國線上契約手續");
+      drivers.push("持有日本籍或永住資格，審查不受在留資格限制，主要配合線上簽約與匯款手續");
     } else {
-      drivers.push("海外跨國審查：需挑選支援線上 IT 重說與 COE 審查之管理公司，可申請之房源相對受限");
+      drivers.push("海外審查：需挑選支援線上重要事項說明與 COE 審查的管理公司，可選房源會比境內少一些");
     }
   }
 
   let nextStep: string | undefined;
   if (category === "unknown") {
     nextStep = isOverseas
-      ? "人在海外申請需先確認簽證類別，管理公司才能判定審查通道；請補上在留資格。"
+      ? "人在海外申請時，管理公司會先確認您的簽證類型；請補上在留資格。"
       : "補上在留資格與剩餘期間。";
   } else if (category === "workingHoliday") {
     nextStep = isOverseas
-      ? "提前準備 15 個月租金以上的銀行餘額證明，並務必在租屋審查通過後再購買赴日機票。"
-      : "提前準備銀行餘額證明（預金殘高證明），方便仲介快速鎖定可申請的長期物件。";
+      ? "先準備 15 個月房租以上的銀行餘額證明，建議等審查通過、確認起租日後再購買赴日機票。"
+      : "提前準備銀行餘額證明（預金殘高證明），能更順利篩選可申請的長期物件。";
   } else if (category === "student" && isOverseas) {
-    nextStep = "提早取得入學許可書與 COE，由顧問鎖定留學生友善之海外審查房源。";
+    nextStep = "先備妥入學許可書與 COE，方便提早鎖定對留學生友善的海外審查房源。";
   } else if (isOverseas) {
-    nextStep = "建議提早由顧問直接鎖定支援海外審查之物件，並備妥護照、在留資格認定證明書（COE）與財力文件。";
+    nextStep = "建議先備妥護照、COE 與財力文件，由我幫您直接挑選支援海外審查的物件。";
   }
 
   const overseasImpact = !isOverseas ? 0 : category === "longTerm" ? 1 : category === "workingHoliday" ? 3 : 2;
@@ -658,11 +658,11 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
   let headline = copy.headline;
   if (isOverseas) {
     if (category === "unknown") {
-      headline = "人在海外申請需先釐清在留資格，以便挑選對應的審查通道。";
+      headline = "人在海外申請需先確認您的在留資格，才能安排對應的審查流程。";
     } else if (category === "workingHoliday") {
-      headline = "打工度假／J-Find 海外審查門檻較高，需嚴格篩選接受 1～2 年短簽與海外送件之管理公司。";
+      headline = "打工度假／J-Find 走海外審查的門檻較高，需要特別挑選接受短簽且支援海外送件的管理公司。";
     } else {
-      headline = `${copy.headline}（海外跨國審查通道）`;
+      headline = `${copy.headline}（海外審查）`;
     }
   }
 

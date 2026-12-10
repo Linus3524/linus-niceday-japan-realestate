@@ -27,7 +27,7 @@ export function SalePriceSources({ c, parsedArea, man, officialMan, officialDiff
                   </div>
                   {typeof c.medianSqmPriceYen === "number" && !isNaN(c.medianSqmPriceYen) && c.medianSqmPriceYen > 0 && parsedArea ? (
                     <div className="mt-3">
-                      <p className="text-[11px] text-[#66736C]">成交換算公式：</p>
+                      <p className="text-[11px] text-[#66736C]">換算方式：</p>
                       <p className="mt-0.5 font-mono text-xs font-bold text-[#1A2A22]">
                         {(c.medianSqmPriceYen / 10000).toFixed(1)} 萬/㎡ × {parsedArea}㎡ = {man(officialMan)} 萬円
                       </p>
@@ -64,14 +64,14 @@ export function SalePriceSources({ c, parsedArea, man, officialMan, officialDiff
               <div className="flex flex-col justify-between border border-[#DDE3DF] bg-[#F5F8F6] p-4">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DDE3DF] pb-2">
-                    <span className="text-xs font-bold text-[#1A2A22]">{isSpecialSale ? "At Home 在售競品交叉驗證" : "市場同規模在售行情比對"}</span>
+                    <span className="text-xs font-bold text-[#1A2A22]">{isSpecialSale ? "At Home 同區在售行情" : "同區相近規模在售行情"}</span>
                     <SourceBadge>
-                      {listingRangeText ? "校準開價" : "公開牌價"}
+                      {listingRangeText ? "換算參考" : "公開開價"}
                     </SourceBadge>
                   </div>
                   {listingMan !== null ? (
                     <div className="mt-3">
-                      <p className="text-[11px] text-[#66736C]">{isSpecialSale ? "同區同格局在售牌價平均：" : "同規模在售行情中位（已按本案條件校準）："}</p>
+                      <p className="text-[11px] text-[#66736C]">{isSpecialSale ? "同區同格局在售平均開價：" : "同區相近條件在售中位價："}</p>
                       <p className="mt-0.5 font-mono text-sm font-bold text-[#1A2A22]">
                         {man(listingMan)} 萬円
                       </p>
@@ -83,7 +83,7 @@ export function SalePriceSources({ c, parsedArea, man, officialMan, officialDiff
                     </div>
                   ) : null}
                   <p className={`mt-2 ${informationStyle.source}`}>
-                    {c.listingBenchmarkSourceLabel || "刊登價為賣方開價，非實際成交價，通常保留議價空間"}
+                    {c.listingBenchmarkSourceLabel || "在售牌價為賣方開價，實務上常有議價空間"}
                   </p>
                 </div>
                 <div className="mt-3.5 border-t border-[#DDE3DF] pt-2 flex items-center justify-between">

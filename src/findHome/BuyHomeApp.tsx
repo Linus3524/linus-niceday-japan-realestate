@@ -35,10 +35,10 @@ import { requirementLines, requirementText } from "../lib/findHome/lead";
 import { trackAction } from "../lib/trackView";
 import { useOrderedSwap } from "../lib/motion";
 const TITLES = {
-  1: "個人資訊與購屋計畫",
-  2: "購屋預算與物件條件",
+  1: "基本資訊與購屋計畫",
+  2: "預算與物件條件",
   3: "看房進度與補充",
-  4: "怎麼聯絡你",
+  4: "怎麼聯絡您",
 };
 export function BuyHomeApp() {
   const restored = useMemo(loadBuyDraft, []);
@@ -152,9 +152,9 @@ export function BuyHomeApp() {
           ) as StepId,
         );
         showErrors(body.fieldErrors);
-      } else setSubmitError(body.error || "系統暫時無法收件。");
+      } else setSubmitError(body.error || "目前暫時無法收件，請稍後再試。");
     } catch {
-      setSubmitError("網路連線中斷，沒有送出。");
+      setSubmitError("網路好像中斷了，這次沒有送出。");
     } finally {
       setSubmitting(false);
     }
@@ -200,12 +200,11 @@ export function BuyHomeApp() {
         {step === 1 && (
           <div className="mb-5 space-y-2">
             <h1 className="font-serif text-[22px] font-bold leading-snug">
-              告訴我你的日本買房計畫，
-              <br />讓 Linus 協助確認方向
+              告訴我您的日本買房計畫，
+              <br />讓我幫您確認方向
             </h1>
             <p className="text-[13px] leading-relaxed text-[#3F5147]">
-              約 3
-              分鐘。從現金或貸款、看房安排，到自住或投資，先把需求整理好，再一起找合適的物件。
+              約 3 分鐘。從現金或貸款、看房安排，到自住或投資，先把想法整理好，再一起找合適的物件。
             </p>
           </div>
         )}
@@ -250,7 +249,7 @@ export function BuyHomeApp() {
             <>
               <Field
                 id="onMatch"
-                label="找到符合主要條件的物件時，你會？"
+                label="找到符合主要條件的物件時，您會？"
                 error={errors.onMatch}
               >
                 <OptionList
@@ -291,7 +290,7 @@ export function BuyHomeApp() {
                 id="note"
                 label="還有其他物件要求或想補充的嗎？"
                 optional
-                hint="請不要填護照號碼、在留卡號、收入或銀行帳戶資料。"
+                hint="有其他想先聊的都可以寫在這裡（不需要填護照號碼、在留卡號、收入或銀行帳戶）。"
               >
                 <textarea
                   aria-label="補充說明"

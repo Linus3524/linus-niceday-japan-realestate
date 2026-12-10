@@ -20,10 +20,10 @@ export function BuyLoanSection({ isBuySearchActive, buyCategory, toggleBank, exp
                     <SectionHeading
                       icon={Landmark}
                       title="海外買方融資方案整理"
-                      description="非在日居住也能貸！精選台系銀行日本分行融資條件，掌握成數、利率與門檻。"
+                      description="整理非在日居住者可諮詢的台系銀行日本分行貸款方向、成數與門檻。"
                     />
 
-                    <p className="text-xs leading-relaxed text-[#66736C]">台系東京分行多數沒有公開個人房貸條件，下面的數字多是房仲與業界轉述，一律以分行書面為準。</p>
+                    <p className="text-xs leading-relaxed text-[#66736C]">台系東京分行多數未在官網公開個人房貸細節，以下彙整自第一線經驗，實際條件依各分行最新審核為準。</p>
                     <div className="space-y-5">
                       {taiwaneseBanks.map((bank, bIdx) => (
                         <div key={bIdx} className="border border-[#DDE3DF] hover:border-[#00a174] bg-white transition-all duration-300 hover:shadow-colored-soft overflow-hidden">
@@ -52,7 +52,7 @@ export function BuyLoanSection({ isBuySearchActive, buyCategory, toggleBank, exp
                     <SectionHeading
                       icon={Percent}
                       title="在日工作者融資方案整理"
-                      description="在日本就業的安心購屋指南：評估正社員年收門檻、在留資格與低利率住宅貸款。"
+                      description="整理在日本就業時的住宅貸款方向，包含正社員年收、在留資格與利率區間。"
                     />
 
                     <div className="grid grid-cols-1 items-start gap-5 font-sans md:grid-cols-2 xl:grid-cols-3">

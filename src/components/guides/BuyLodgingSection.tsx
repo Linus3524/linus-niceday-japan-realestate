@@ -27,7 +27,7 @@ export function BuyLodgingSection({ isBuySearchActive, buyCategory, toggleMinpak
                     <SectionHeading
                       icon={Map}
                       title="東京都 23 區住宅宿泊事業條例整理"
-                      description="180 天營業上限與區域天條！看懂東京都 23 區民泊新法規範，避開限制地雷區。"
+                      description="整理東京都 23 區的民泊新法營業天數與受限區域，看物件前就能先篩選。"
                     />
 
                     <div className="grid grid-cols-1 sm:grid-cols-3 border border-[#DDE3DF] font-sans text-xs">
@@ -92,7 +92,7 @@ export function BuyLodgingSection({ isBuySearchActive, buyCategory, toggleMinpak
                       ))}
                     </div>
 
-                    <AdviceNote title="投資前必查">最新區條例、用途地域、建築與消防條件、管理規約及管理體制。上方內容是快速篩選用摘要，不能取代自治體就個別物件作出的確認。</AdviceNote>
+                    <AdviceNote title="評估前提醒">決定物件前，建議一併確認最新區條例、用途地域、建築消防條件與大樓管理規約，並向區役所確認該地址的實際規範。</AdviceNote>
                   </section>
 
                   {/* Ryokan requirements */}
@@ -118,7 +118,7 @@ export function BuyLodgingSection({ isBuySearchActive, buyCategory, toggleMinpak
 
                     {ryokanExpanded && (<>
                     <p className="text-xs text-[#66736C] font-sans leading-relaxed">
-                      如果您希望合法全年經營、且不受住宅宿泊事業 180 天上限限制，可評估向保健所申請「簡易宿所」等旅館業營業許可；但須先完成用途、建築、消防與所在地自治體的個案確認：
+                      如果您希望合法全年經營、不受民泊新法 180 天上限限制，可以評估向保健所申請「簡易宿所」等旅館業營業許可，規劃前會先確認以下幾個方向：
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 font-sans">
                       {/* Left side Steps */}

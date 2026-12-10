@@ -270,10 +270,10 @@ export function validateBuyRequirement(
         input?.ownFundsMan !== null &&
         input.ownFundsMan !== ""
       )
-        errors.ownFundsMan = "請填有效的自有資金金額，或留空。";
+        errors.ownFundsMan = "請填入數字，或先留空。";
       if (ownFunds !== null) {
         if (ownFunds <= 0 || ownFunds > 1000000)
-          errors.ownFundsMan = "自有資金請填 1–1,000,000 萬円，或留空。";
+          errors.ownFundsMan = "自有資金請填 1–1,000,000 萬円之間，或先留空。";
         else value.ownFundsMan = ownFunds;
       }
     }
@@ -297,7 +297,7 @@ export function validateBuyRequirement(
     if (value.budgetMaxMan <= 0 || value.budgetMaxMan > 1000000)
       errors.budgetMaxMan = "請填最高購屋預算（萬円）。";
     if (value.budgetIdealMan > value.budgetMaxMan && value.budgetMaxMan > 0)
-      errors.budgetMaxMan = "最高預算不能低於理想預算。";
+      errors.budgetMaxMan = "最高預算需要大於或等於理想預算喔。";
     if (!has(BUY_BUDGET_SCOPE_OPTIONS, value.budgetScope))
       errors.budgetScope = "請選擇預算是否包含購屋費用。";
     if (!has(BUY_PURPOSE_OPTIONS, value.purpose))
@@ -319,10 +319,10 @@ export function validateBuyRequirement(
         input?.[field] !== null &&
         input[field] !== ""
       )
-        errors[field] = "請填有效的數字，或留空。";
+        errors[field] = "請填入數字，或先留空。";
       if (n !== null) {
         if (n < 1 || n > max || !Number.isInteger(n))
-          errors[field] = `請填 1–${max} 的整數，或留空。`;
+          errors[field] = `請填寫 1–${max} 之間的整數，或先留空。`;
         else value[field] = n;
       }
     }
@@ -338,10 +338,10 @@ export function validateBuyRequirement(
         input?.[field] !== null &&
         input[field] !== ""
       )
-        errors[field] = "請選擇有效的選項。";
+        errors[field] = "請重新選擇一個選項。";
       if (n !== null && n !== 0) {
         if (!options.some((o) => o.id === String(n)))
-          errors[field] = "請選擇有效的選項。";
+          errors[field] = "請重新選擇一個選項。";
         else value[field] = n;
       }
     }

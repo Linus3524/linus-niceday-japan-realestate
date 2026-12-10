@@ -27,24 +27,24 @@ export function GuidedApplicationFields({ setGuidedApplicationChannel, guidedApp
                   : "border-[#DDE3DF] bg-white text-[#3F5147] hover:bg-[#F5F8F6]"
                 }`}
             >
-              <span className="text-xs font-bold">海外跨國審查</span>
+              <span className="text-xs font-bold">海外審查</span>
               <span className={`text-[9px] mt-0.5 ${guidedApplicationChannel === "overseas" ? "text-[#3F5147]" : "text-[#8A9590]"}`}>
-                人在海外 · 限支援海審／遠端簽約
+                人在海外 · 支援海外審查與遠端簽約
               </span>
             </button>
           </div>
           {guidedApplicationChannel === "overseas" && (
             <AdviceNote className="mt-2" compact>
               {!guidedVisaType ? (
-                <span>人在海外申請租屋時，管理公司需先確認在留資格種類才能判定受理審查；建議先於上方選擇您的身分／簽證種類。</span>
+                <span>人在海外申請租屋時，管理公司會先確認您的在留資格，建議先在上方選擇簽證種類。</span>
               ) : guidedVisaType.includes("打工度假") ? (
-                <span>打工度假簽證期限多為 1 年（J-Find 最長 2 年），走海外審查通常嚴格要求租金 12～15 個月以上之銀行餘額證明，且強烈建議等物件審查通過後再行訂購機票。</span>
+                <span>打工度假期限多為 1 年（J-Find 最長 2 年），海外審查通常需要準備 12～15 個月房租以上的存款證明；建議等審查通過、確認起租日後再訂機票，比較不會有時間差。</span>
               ) : guidedVisaType.includes("留學") ? (
-                <span>留學生海外審查需備妥入學許可書、在留資格認定證明書（COE）與經費支付人財力證明，建議提早由顧問協助鎖定學生友善物件。</span>
+                <span>留學生走海外審查時，通常需要入學許可書、在留資格認定證明書（COE）與經費支付人的財力證明，可以提早一起挑選對學生友善的物件。</span>
               ) : guidedVisaType.includes("日本籍") || guidedVisaType.includes("永住") ? (
-                <span>具備日本籍或永住資格，審查不受在留資格限制；海外申請主要需配合管理公司之線上 IT 重說與跨國支付初期費用手續。</span>
+                <span>持有日本籍或永住資格時，審查不受在留資格限制；海外申請主要是配合線上重要事項說明（IT 重說）與海外匯款初期費用。</span>
               ) : (
-                <span>人在海外需挑選支援「線上 IT 重說、接受 COE 審查、海外匯款初期費用」之管理公司。可申請房源相對受限，建議由顧問直接協助篩選可海審物件。</span>
+                <span>人在海外申請時，會優先挑選支援線上簽約、接受 COE 審查與海外匯款的管理公司。可選房源會比境內少一些，建議直接由我幫您篩選。</span>
               )}
             </AdviceNote>
           )}

@@ -364,9 +364,8 @@ export function ContactStep<T extends ContactForm>({
           spellCheck={false}
         />
         {form.contact.channel === "line" && (
-          <div className="space-y-2 text-[12px] leading-relaxed text-[#66736C]">
-            <p>LINE ID 在「主頁 → 設定 → 個人檔案」。若未開啟「允許利用 ID 加入好友」，Linus 可能無法搜尋到你。</p>
-            <p>送出後請留意 Linus 的好友與訊息通知。若開啟「阻擋訊息」，可能收不到非好友的訊息；建議先加 Linus 好友，再傳送問卷參考碼。</p>
+          <div className="text-[12px] leading-relaxed text-[#66736C]">
+            <p>LINE ID 在「主頁 → 設定 → 個人檔案」。如果想由我主動加您，記得確認「允許利用 ID 加入好友」有打開；送出後也可以先主動加我並傳送參考碼，比較不會漏接訊息。</p>
           </div>
         )}
       </Field>
@@ -402,8 +401,8 @@ export function ContactStep<T extends ContactForm>({
 
       <div className="space-y-3 border-t border-[#DDE3DF] pt-5">
         <p className="bg-[#F0FAF6] px-3.5 py-3 text-[12px] leading-relaxed text-[#3F5147]">
-          聯絡方式只用來和你聯絡找房。<b>聯絡上之後，系統會刪除你的聯絡方式</b>
-          ，只保留稱呼和找房需求；送出 30 天內沒聯絡上，也會自動刪除。
+          聯絡方式只會用來和您聯絡找房。<b>聯絡上之後就會刪除您的聯絡方式</b>
+          ，只保留稱呼和需求內容；送出後 30 天內若未聯絡上，也會自動刪除。
         </p>
         <div id="field-privacyAck">
           <label className="flex cursor-pointer items-start gap-2.5 text-[13px] leading-relaxed">
@@ -446,8 +445,8 @@ export function ContactStep<T extends ContactForm>({
         >
           <p>
             <b>{submitError}</b>
-            你填的內容都還在，可以稍後再按一次送出；或是複製內容，直接用 LINE
-            傳給 Linus。
+            您填的內容都還在，可以稍後再按一次送出；或是複製內容，直接用 LINE
+            傳給我。
           </p>
           <div className="flex flex-wrap gap-2">
             <CopyButton text={summary} label="複製填好的內容" />

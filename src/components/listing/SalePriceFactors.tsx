@@ -27,7 +27,7 @@ export function SalePriceFactors({ FACTOR_SCALE, c, factorIcon, priceMan }: Prop
                               整排灰色又沒有說明，看起來像壞掉，這裡明講原因。 */}
               {c.priceFactors.every(f => f.ratePercent === 0) && (
                 <p className="border-t border-[#DDE3DF] py-2.5 text-[11px] leading-relaxed text-[#66736C]">
-                  以下條件<strong className="font-bold text-[#3F5147]">均標示為「等同基準」</strong>：本案已直接採用同區同條件的實際成交單價換算基準，各項條件已充分反映於基準行情中，故不另行重複加權。
+                  以下條件<strong className="font-bold text-[#3F5147]">均標示為「等同基準」</strong>：這份行情已直接以同區相近條件的實際成交單價換算，不另外重複加減。
                 </p>
               )}
               {/* 表頭只在寬螢幕出現；窄螢幕改成一列多行的堆疊排法，
@@ -73,8 +73,8 @@ export function SalePriceFactors({ FACTOR_SCALE, c, factorIcon, priceMan }: Prop
                               : "border-[#DDE3DF] bg-[#F5F8F6] text-[#8A9590]"
                             }`}
                           title={f.basis === "data"
-                            ? "此幅度由國土交通省實際成交資料統計得出"
-                            : "成交資料沒有這個欄位，此幅度依市場行情推估，僅供參考"}
+                            ? "由國土交通省近期成交資料整理"
+                            : "成交資料未記載此欄位，依實務行情估算"}
                         >
                           {f.basis === "data" ? "成交資料" : "市場推估"}
                         </span>
@@ -134,13 +134,10 @@ export function SalePriceFactors({ FACTOR_SCALE, c, factorIcon, priceMan }: Prop
                   <div className="mt-3 border-t border-[#DDE3DF] pt-3.5 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-bold text-[#1A2A22]">優勢條件累計與開價合理性對照</span>
-                        <span className="border border-[#9EE2CF] bg-[#E6F6F1] px-1.5 py-0.5 text-[9px] font-bold text-[#00A174]">
-                          加總驗證
-                        </span>
+                        <span className="text-xs font-bold text-[#1A2A22]">條件加成與開價對照</span>
                       </div>
                       <span className="text-[10px] text-[#66736C]">
-                        官方查定教科書 ＋ 東京カンテイ大數據統計
+                        依日本中古公寓查定基準與東京カンテイ實務統計整理
                       </span>
                     </div>
 
@@ -191,35 +188,35 @@ export function SalePriceFactors({ FACTOR_SCALE, c, factorIcon, priceMan }: Prop
                               : "border-[#DDE3DF] bg-[#F5F8F6]"
                         }`}>
                         <div>
-                          <span className="block text-[10px] font-bold text-[#1A2A22]">開價合理性剖析</span>
+                          <span className="block text-[10px] font-bold text-[#1A2A22]">開價綜合觀察</span>
                           <span className={`block text-xs font-bold mt-0.5 ${isWellSupported ? "text-[#00A174]" : isOverpriced ? "text-[#B13818]" : "text-[#0284C7]"
                             }`}>
                             {isWellSupported
-                              ? "✓ 開價有充分條件支撐"
+                              ? "✓ 條件足以支撐目前開價"
                               : isOverpriced
-                                ? "⚠ 超出條件支撐（超額溢價）"
+                                ? "⚠ 開價高於條件支撐，有議價空間"
                                 : isDiscounted
-                                  ? (hasReno ? "↓ 翻新讓利／具價格優勢" : "↓ 屋況折讓／保留翻新預算")
+                                  ? (hasReno ? "↓ 已翻新且開價具優勢" : "↓ 開價較低，留有裝修空間")
                                   : "開價落在合理範圍"}
                           </span>
                         </div>
                         <span className="block text-[9px] text-[#66736C] mt-0.5 leading-relaxed">
                           {isWellSupported
-                            ? `各項規格累計（+${posSum}%）充分支撐賣方開價（溢價 ${askDiff}%），屬高規格合理開價。`
+                            ? `物件本身有多項加分條件（+${posSum}%），整體與目前開價（高出基準 ${askDiff}%）相符。`
                             : isOverpriced
-                              ? `即使計入各項優勢，開價仍高於客觀支撐約 ${(askDiff - posSum).toFixed(1)}%，建議保留議價空間。`
+                              ? `即使把各項優勢算進去，開價仍偏高約 ${(askDiff - posSum).toFixed(1)}%，出價時可以保留議價空間。`
                               : isDiscounted
                                 ? (hasReno
-                                  ? `開價低於基準 ${Math.abs(askDiff)}%，且已完成室內翻新（規格加成 +${posSum}%），具價格競爭力與讓利優勢。`
-                                  : `開價低於基準 ${Math.abs(askDiff)}%，主要反映未整體翻新之屋況折讓，留出預算空間供買方自行裝修。`)
-                                : "開價與條件加權後之行情落點相符。"}
+                                  ? `開價比同區基準低 ${Math.abs(askDiff)}%，加上室內已翻新（+${posSum}%），在同區裡算很有競爭力。`
+                                  : `開價比同區基準低 ${Math.abs(askDiff)}%，主要反映尚未翻新的現況，剛好留出後續裝修預算。`)
+                                : "開價和條件換算後的行情大致相符。"}
                         </span>
                       </div>
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] text-[#8A9590] pt-1">
                       <span>
-                        ※ 查定依據來源：公益財團法人 不動產流通推進中心《中古マンション価格査定マニュアル》官方標準，以及日本東京カンテイ（Tokyo Kantei）實證大數據統計。
+                        ※ 參考依據：公益財團法人 不動產流通推進中心《中古マンション価格査定マニュアル》與東京カンテイ（Tokyo Kantei）市場統計。
                       </span>
                     </div>
                   </div>

@@ -540,7 +540,7 @@ export function ThreadsCarousel({ pageMode = false, initialSearchQuery = "" }: {
               在 Threads，繼續住好日
             </h2>
             <p className="mt-1 font-sans text-xs leading-relaxed text-[#66736C] sm:text-sm">
-              日本租屋、買房與生活實務，從第一線經驗說給你聽。
+              日本租屋、買房與生活實務，從第一線經驗說給您聽。
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2">

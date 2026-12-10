@@ -41,14 +41,14 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
 
   const propertyCautions = d.kind === "land"
     ? [
-        "單價按土地面積計算；現存建物面積未載明時保留未知。",
-        "土地稅費、拆除與整地費須另行確認。",
-        "道路寬度、接道長度、私道與退縮面積須分別核對，不能僅憑圖紙判定可重建。",
+        "每坪單價依土地面積換算，若地上有舊建物另需確認面積與處理方式。",
+        "土地相關稅費、舊屋拆除與整地預算需要另外估算。",
+        "簽約前建議一併確認道路寬度、接道長度與私道退縮條件，以掌握未來改建空間。",
       ]
     : [
-        "售價按建物面積換算的單價不等於建物單獨估值，需核對土地權利與價款分配。",
-        "修繕、保險與稅費需自行編列；未載管理費不代表持有成本為零。",
-        "道路寬度、接道長度、私道與退縮面積須分別核對，不能僅憑圖紙判定可重建。",
+        "整棟或透天的售價包含土地與建物，不能單看建物單價，簽約前會確認土地權利與價款分配。",
+        "這類物件沒有大樓管理費，但屋頂外牆修繕、保險與稅費需要自行預留預算。",
+        "道路寬度、接道長度、私道與退縮面積會影響未來改建條件，簽約前會再逐項核對。",
       ];
 
   return (
@@ -98,16 +98,16 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
                 年度稅額
               </dt>
               <dd className="whitespace-pre-line break-words px-3 py-2.5 text-xs font-semibold leading-relaxed text-[#1A2A22] sm:col-span-3">
-                {fields.taxDetails || "圖紙未載明年度稅額，其他稅費數字屬概算"}
+                {fields.taxDetails || "圖紙未載明年度稅額，下方稅費先以行情估算"}
               </dd>
             </div>
           </dl>
 
           {(d.illustrativePhotos || d.renovationExtra) && (
             <div className="space-y-1.5 border-t border-[#FDE047] bg-[#FEF9C3] px-4 py-3 text-xs leading-relaxed text-[#854D0E]">
-              {d.illustrativePhotos && <p className="font-bold">室內照片為翻新後示意圖，不能作為已完工現況。</p>}
+              {d.illustrativePhotos && <p className="font-bold">室內照片為翻新後的示意圖，實際屋況以現場為準。</p>}
               {d.renovationExtra && (
-                <p className="font-bold">刊載售價為翻新前／現況價格；另估翻新費未含在售價及交屋費用小計。投報率是否包含翻新成本，需另核對計算分母。</p>
+                <p className="font-bold">圖紙售價為翻新前的現況價，另估的翻新費還沒算進售價與交屋費用；看投報率時記得確認是否含翻新成本。</p>
               )}
             </div>
           )}
@@ -245,23 +245,17 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
               <div className="space-y-1">
                 <p className="font-bold text-[#00A174]">買賣契約核對重點：</p>
                 <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#3F5147]">
-                  <li>預定完工、退去或交付日期仍需核對現場目前進度與實際交屋協議。</li>
-                  <li>買方用途與登記資料尚未確認，不能僅以建物總面積判定自住減稅適用。</li>
+                  <li>預定完工、退租或交屋日期，建議先和賣方確認現場進度與實際交屋時程。</li>
+                  <li>自住貸款減稅資格除了看建物面積，也會看實際用途與登記資料，簽約前可以一起核對。</li>
                   {d.handoverConflict && (
                     <li className="font-bold text-[#B13818]">
-                      交付條件矛盾：同時記載更地交付與現況交付／解體協商。拆除責任、費用、交屋狀態與期限尚未確認。
+                      圖紙同時寫到「素地交屋」與「現況交屋／拆除協商」，拆除責任與費用分配需要先跟賣方釐清。
                     </li>
                   )}
                   {d.kind === "land" && (
                     <li>
-                      「建築条件なし」仍須核對用途地域、建蔽率、容積率、接道及防火限制。古屋拆除、整地與新建費用未列入交屋費用小計；契約不適合責任免責範圍須核對契約特約。
+                      即使標示「無建築條件（建築条件なし）」，規劃新建前還是要確認用途地域、建蔽率、容積率、接道與防火限制；舊屋拆除與整地費需另外抓預算。
                     </li>
-                  )}
-                  {(d.illustrativePhotos || d.renovationExtra) && (
-                    <>
-                      {d.illustrativePhotos && <li className="font-bold text-[#D97706]">室內照片為翻新後示意圖，不能作為已完工驗收現況。</li>}
-                      {d.renovationExtra && <li className="font-bold text-[#D97706]">刊載售價為翻新前／現況價格；另估翻新費未含在售價及交屋費用小計。投報率是否包含翻新成本，需另核對計算分母。</li>}
-                    </>
                   )}
                 </ul>
               </div>
@@ -301,7 +295,7 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
                 <p className="mt-2.5 text-xs leading-relaxed text-[#3F5147]">
                   {d.permitStatus === "approved_claim" && "圖紙標示已取得營業許可，但日本民泊／旅館業許可原則屬於經營主體名義，不隨不動產產權自動過戶，買方承接營業需確認能否辦理名義變更或需重新申請。"}
                   {d.permitStatus === "pending" && "「申請済」表示前手或業者已向主管機關遞件，但尚未正式取得核准番號或許可書，仍有被退件補正或增設消防設備之風險。"}
-                  {d.permitStatus === "support_only" && "圖紙僅表示可協助取得許可，目前尚無任何已送件或核准依據，不得視為合法營業中資產。"}
+                  {d.permitStatus === "support_only" && "圖紙僅表示可協助申請許可，目前尚未送件或取得核准，還不是合法營業中的物件。"}
                   {d.permitStatus === "possibility_only" && "圖紙僅載明住宿用途可能，尚未確認是否符合消防設備標準、自治體條例限制及申請許可。"}
                   {d.permitStatus === "conflicting" && "圖紙上同時出現申請中與已取得許可等矛盾記載，必須取得官方文件證明核實。"}
                   {d.permitStatus === "unconfirmed" && "圖紙未載明具體許可證明，需向仲介確認現有許可狀態與文件。"}
@@ -412,10 +406,10 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
                       </span>
                     ) : typeof d.calculatedYieldPercent === "number" && typeof d.statedYieldPercent === "number" ? (
                       <span className="font-semibold text-[#00A174]">
-                        ✓ 營收 ÷ 售價 算術驗算吻合
+                        ✓ 營收與售價換算相符
                       </span>
                     ) : (
-                      <span className="text-[#8A9590]">依刊載參數推估</span>
+                      <span className="text-[#8A9590]">依圖紙條件估算</span>
                     )}
                   </div>
                 </div>
@@ -443,7 +437,7 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
               )}
               {d.annualRevenueYen == null && typeof d.statedYieldPercent === "number" && !isNaN(d.statedYieldPercent) && (
                 <p className="border-t border-[#DDE3DF] bg-[#FFFBEB] p-3 text-xs font-bold text-[#76511F]">
-                  圖紙只刊載投報率，未載年收入；未用售價反推收入。空室物件需取得招租假設與租金明細。
+                  圖紙只寫了投報率、沒有列出年租金收入；若是空室物件，建議先向賣方索取租金試算與明細。
                 </p>
               )}
               {d.mixedUse && (
@@ -489,12 +483,11 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
                 <div className="flex items-start gap-2.5 text-xs leading-relaxed text-[#3F5147]">
                   <CircleAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#00A174]" />
                   <div className="space-y-1">
-                    <p className="font-bold text-[#00A174]">實質收益核算要點：</p>
+                    <p className="font-bold text-[#00A174]">看投報率時的實務提醒：</p>
                     <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#3F5147]">
-                      <li>以上為營收與售價之表面比例（表面投報率），尚未扣除清掃費、訂房平台佣金（約 15%~18%）、代管營運費（約 20%）、水電瓦斯、固都稅、火災保險與修繕預備金。</li>
-                      <li>這不是扣除各項持有營運成本後的實質淨投報率（NOI 淨收益率）。</li>
-                      <li>以房價×天數或假設稼動率計算者屬情境推估；即使標示「實績」，仍須核對過往 1~2 年之報稅帳務與月度報表。</li>
-                      <li>民泊與月租（中長期出租）收入混合運營時，需確認淡旺季轉換機制與最短租期規範。</li>
+                      <li>上方為表面投報率，尚未扣除清掃費、訂房平台手續費（約 15%～18%）、代管營運費（約 20%）、水電瓦斯、固都稅、火災保險與修繕預備金，實質淨收益（NOI）會低一些。</li>
+                      <li>以預估房價與稼動率算出的數字屬於推估情境；即使標示「實績」，簽約前也建議調閱過去 1～2 年的月報與報稅資料。</li>
+                      <li>如果計畫以民泊搭配中長期月租混合經營，記得先確認淡旺季切換與最短租期規定。</li>
                     </ul>
                   </div>
                 </div>

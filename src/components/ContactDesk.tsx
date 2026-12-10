@@ -18,7 +18,7 @@ export const RENT_QUESTIONNAIRE = `1. 期望入住日期：
 3. 在留資格種類（是否已領工作/留學COE、打工簽證貼紙，或預計何時）：
 4. 每月租屋預算範圍：
 5. 通勤目的地／可接受交通時間（學校或公司名稱、靠近的車站）：
-6. 是否為自己住／有無同居人（代問或代找請表明）：
+6. 是否為自己住／有無同居人（代問或代找請註明）：
 7. 其他對房子的核心條件（如：獨立洗面台、屋齡限制等）：`;
 
 export const BUY_QUESTIONNAIRE = `1. 全款現金或貸款：
@@ -34,22 +34,22 @@ export function BuyLoanNotice() {
     <div className="border border-[#FDE047] bg-[#FEF9C3] p-3 text-[11px] leading-relaxed space-y-1.5 text-[#854D0E]">
       <span className="font-bold flex items-center gap-1.5">
         <AlertCircle className="w-3.5 h-3.5 text-[#854D0E] shrink-0" />
-        <span>貸款注意事項</span>
+        <span>貸款小提醒</span>
       </span>
-      <p className="text-justify">在日本貸款實務上條件比較嚴格，請先幫我確認以下問卷是否有達到：</p>
+      <p className="text-justify">日本房貸在實務上的門檻相對嚴格，若您打算申請貸款，可以先對照看看是否符合以下其中一項：</p>
       <ul className="list-disc pl-4 space-y-1.5">
-        <li>在日本是否有工作簽證，且同一份工作超過 3 年、年薪 300 萬日圓以上？或來日一年以上、年收 400 萬日圓以上，任職公司在日本登記超過 5 年。</li>
-        <li>如果沒有簽證，在台灣目前有沒有任何貸款？淨資產有無 3000 萬日圓以上？或去年年收入有沒有超過 1000 萬日圓？</li>
+        <li>持有日本工作簽證，同一份工作滿 3 年且年薪 300 萬日圓以上；或在日滿 1 年、年收 400 萬日圓以上，且任職公司在日本設立超過 5 年。</li>
+        <li>無日本簽證（台灣居住者）：在台灣名下無貸款，淨資產達 3,000 萬日圓以上，或去年年收入超過 1,000 萬日圓。</li>
       </ul>
-      <p className="text-justify">如果這兩者條件都沒有，依目前實際台日系銀行的審查條件，貸款難度很高。建議採取在台灣完成增貸的方式，以現金購買日本房產，會是比較方便、容易的選擇。</p>
+      <p className="text-justify">如果目前較不符合上述條件，依現在台、日系銀行的實務審查，在日本本地貸款的難度會偏高。不少買方會改採在台灣辦理房屋增貸、以現金在日本購屋的方式，流程通常會順暢許多，也歡迎和我討論其他規劃。</p>
     </div>
   );
 }
 
 export const SELLING_POINTS = [
-  "誠實仲介、專業把關，介紹物件最放心",
-  "熟悉打工度假、J-Find 與外國人租屋審查，協助生活服務開通",
-  "買房貸款協助、資料準備與總價議價完整支援",
+  "實務透明說明，把條件與費用講清楚",
+  "熟悉留學、打工度假、J-Find 與外國人租屋審查，也協助水電瓦斯開通",
+  "協助買房貸款諮詢、文件準備與議價溝通",
 ];
 
 export const SOCIALS = [
@@ -165,7 +165,7 @@ export function ContactDesk({ contactFormType, setContactFormType, copiedLine, h
         <FindHomeCta from="website" />
         <section className="border border-t-2 border-[#DDE3DF] border-t-[#00A174] bg-[linear-gradient(to_bottom,#F2FBF7,#fff_55%)] p-5" aria-labelledby="contact-desk-scan-title">
           <h3 id="contact-desk-scan-title" className="text-lg font-bold">用手機掃碼，直接加 Linus 好友</h3>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#66736C]">打開 LINE 或微信的「掃描 QR Code」對準下方圖案即可，全程中文一對一回覆。</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#66736C]">用手機掃描下方 QR Code 就能直接加好友，全程中文一對一回覆。</p>
           <div className="mt-4 grid grid-cols-2 gap-3">
             <QrCard
               app="LINE"
@@ -192,7 +192,7 @@ export function ContactDesk({ contactFormType, setContactFormType, copiedLine, h
             <h3 id="contact-desk-form-title" className="flex items-center gap-2 text-lg font-bold"><ClipboardList className="h-5 w-5 text-[#00A174]" />習慣傳文字？複製問卷</h3>
             <span className="text-xs text-[#66736C] group-open:hidden">展開</span>
           </summary>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#66736C]">複製問卷、填好後貼到 LINE 傳給我，就能更快幫您篩選房源、確認審查與貸款條件。</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-[#66736C]">複製問卷填好後傳到 LINE，我就能更快幫您篩選房源、確認審查與貸款方向。</p>
           <div className="mt-4 grid grid-cols-2 border border-[#DDE3DF] bg-white" role="tablist" aria-label="問卷類型">
             {([["rent", Home, "租屋"], ["buy", Building, "買房"]] as const).map(([type, Icon, label], index) => (
               <button
@@ -237,7 +237,7 @@ export function ContactDesk({ contactFormType, setContactFormType, copiedLine, h
               <InfoRow icon={CalendarX} label="定休日">{linusContact.closedDays}</InfoRow>
             </dl>
             <div className="flex flex-col">
-              <p className="text-[13px] font-bold text-[#00A174]">在日台灣人仲介・租屋買房一條龍</p>
+              <p className="text-[13px] font-bold text-[#00A174]">在日台灣人仲介・租屋與買房服務</p>
               <ul className="mt-2 space-y-2 text-[13px] leading-relaxed text-[#3F5147]">
                 {SELLING_POINTS.map(point => (
                   <li key={point} className="flex items-start gap-2"><Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#00A174]" />{point}</li>

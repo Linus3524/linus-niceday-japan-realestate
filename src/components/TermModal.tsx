@@ -120,14 +120,14 @@ export function TermModal(props: TermModalProps) {
 
                   {selectedFee.warning && (
                     <div className="bg-[#e6f6f1] border-l-4 border-[#00a174] p-3.5 text-xs text-[#00a174] leading-relaxed font-sans space-y-1 rounded-r">
-                      <strong className="block font-bold text-[#00a174]">實務重點與風險提醒：</strong>
+                      <strong className="block font-bold text-[#00a174]">Linus 實務提醒：</strong>
                       <div className="text-[#3F5147] leading-relaxed text-justify">{renderFormattedText(selectedFee.warning.replace(/^💡\s*/, ""))}</div>
                     </div>
                   )}
 
                   {selectedFee.keyPoints && selectedFee.keyPoints.length > 0 && (
                     <div className="bg-[#F5F8F6] p-4 border border-[#DDE3DF] space-y-2">
-                      <span className="font-bold text-xs text-[#1A2A22] block font-sans">🔍 實務精要細節：</span>
+                      <span className="font-bold text-xs text-[#1A2A22] block font-sans">重點補充：</span>
                       {selectedFee.keyPoints.map((point: string, pIdx: number) => (
                         <div key={pIdx} className="text-xs text-[#3F5147] leading-relaxed flex items-start gap-1.5 font-sans">
                           <span className="text-[#00a174] font-bold">•</span>
@@ -149,14 +149,14 @@ export function TermModal(props: TermModalProps) {
                 <div className="pt-4 border-t border-[#ECEFEC] flex flex-col-reverse gap-2 sm:flex-row sm:justify-end sm:gap-3 font-sans">
                   <button
                     onClick={() => {
-                      const textToAsk = `想深入了解關於「${selectedFee.name}」這個${itemTypeLabel}的內容與實務細節`;
+                      const textToAsk = `想更了解「${selectedFee.name}」的內容與實務細節`;
                       setSelectedFee(null);
                       handleTabChange("chat");
                       handleSendMessage(undefined, textToAsk);
                     }}
                     className="w-full px-4 py-2 border border-[#DDE3DF] hover:border-[#00a174] text-[#1A2A22] hover:bg-[#F5F8F6] text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors sm:w-auto"
                   >
-                    向 AI 顧問諮詢此{itemTypeLabel}
+                    問 AI 顧問這項{itemTypeLabel}
                   </button>
                   <button
                     onClick={() => setSelectedFee(null)}

@@ -164,7 +164,7 @@ export function RentGuideTab(props: RentGuideTabProps) {
                         <span>有疑難雜症想直接問 AI 嗎？</span>
                       </h4>
                       <p className="text-xs text-[#3F5147] mt-1">
-                        本系統已將完整大補帖融入 AI 顧問，支援多輪對話，能快速精準解答。
+                        整合站上所有的租屋與買房資料，支援連續追問，半夜想到問題也能先查。
                       </p>
                       <button 
                         onClick={() => handleTabChange("chat")}
@@ -177,10 +177,10 @@ export function RentGuideTab(props: RentGuideTabProps) {
                 }
               >
                 <p>
-                  大家好，我是 Linus，目前在日本東京從事不動產仲介工作。來到日本留學、打工度假、J-Find 求職或就職，找一個能安心落腳的家，往往是最先面對的大事。為了協助大家在初來乍到時，用較短時間看懂日本租屋的制度與常見費用、少走冤枉路，我整理了這份「日本租屋知識大補帖」。
+                  您好，我是 Linus，目前在東京擔任不動產仲介。來日本留學、打工度假、J-Find 求職或就職，找一個能安心落腳的家往往是最先面對的大事。為了幫大家在剛來時用較短的時間看懂日本租屋制度與費用、少走冤枉路，我整理了這份租屋指南。
                 </p>
                 <p>
-                  日本租屋有許多和台灣不同的一次性費用，例如禮金、保證公司費用與鑰匙更換費；契約條款也會因物件與管理公司而不同。希望這份租屋知識整理、租金預算計算機與 AI 顧問，能幫您在申請前看懂條件、做好預算。祝您在日本的生活一切順利！❀
+                  日本租屋有不少和台灣不同的一次性費用，像是禮金、保證公司費用與換鎖費，契約條款也會依物件與管理公司而異。希望這份指南、租金預算計算機與 AI 顧問，能幫您在申請前把條件看懂、預算抓準。祝您在日本生活順利！
                 </p>
               </PageIntroCard>
               )}
@@ -343,9 +343,9 @@ export function RentGuideTab(props: RentGuideTabProps) {
                     } prefaceAside={
                       <div className="preface-feature preface-feature--rent">
                         <p className="preface-feature-en">New in Tokyo?</p>
-                        <h3 className="preface-feature-title">先測測看，<br />你適合住在東京哪一區</h3>
+                        <h3 className="preface-feature-title">先測測看，<br />您適合住在東京哪一區</h3>
                         <img className="preface-feature-art" src="/hero-character-lemon.webp" alt="" aria-hidden="true" />
-                        <p className="preface-feature-text">「東京居住人格診斷」用 12 道生活情境題，從你喜歡的街景、通勤習慣到假日怎麼過，找出最適合你的東京生活圈。剛來日本、還不知道該從哪裡找房的人，可以先從這裡開始。</p>
+                        <p className="preface-feature-text">「東京居住人格診斷」用 12 道生活情境題，從您喜歡的街景、通勤習慣到假日怎麼過，找出最適合您的東京生活圈。剛來日本、還不知道該從哪裡找房的話，可以先從這裡開始。</p>
                         <a className="preface-feature-btn" href={QUIZ_URL} onClick={openQuizInline}>開始測驗 →</a>
                       </div>
                     } guideEn="Rent" guideLabel="租屋指南" guideIcon={<span className="material-symbols-rounded ms--key">key</span>} chapters={RENT_CHAPTERS} active={chapter} onChange={setChapter}>{inner}</ChapterPager>

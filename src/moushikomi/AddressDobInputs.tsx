@@ -119,7 +119,7 @@ export function AddressInput({ field, values, disabled, onValue, invalid }: {
                 }}
                 className={`${box} border-[#C9D2CD] w-32 font-jost`} />
               <span className="min-w-0 text-[12px] text-[#66736C]" role="status">
-                {zip.status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : zip.status === "found" ? "已帶入地址" : zip.status === "notfound" ? "查無此郵遞區號，請直接填下面" : zip.status === "error" ? "暫時查不到，請直接填下面" : "填 7 位數字會自動帶出地址"}
+                {zip.status === "loading" ? <Loader2 className="h-4 w-4 animate-spin" /> : zip.status === "found" ? "已帶入地址" : zip.status === "notfound" ? "查不到這個郵遞區號，直接填下面欄位就可以了" : zip.status === "error" ? "暫時查不到，直接填下面欄位就可以了" : "填 7 位數字會自動帶出地址"}
               </span>
             </div>
           ))}

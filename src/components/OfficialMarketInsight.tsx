@@ -74,7 +74,7 @@ function getRegionalMarketInsight(
       consultantTitle: `Linus 房產顧問觀點：${jpDistrict} 之投報率與資產配置`,
       consultantText: (
         <>
-          【{jpDistrict}】當前表面投報率約 <strong>{yieldStr}</strong>。東京 23 區因土地高昂、房價分母大，表面投報率普遍偏低，但享有全日本最低空置率與強勁的資產保值性。建議以「長期抗通膨、資產保值」為核心目標，切忌盲目追逐高利回老屋。
+          【{jpDistrict}】當前表面投報率約 <strong>{yieldStr}</strong>。東京 23 區因土地成本高、房價基期大，表面投報率普遍偏低，但空置率低、資產保值性強。規劃上適合以長期抗通膨與保值為目標，不用一味追逐高表面投報的老屋。
         </>
       )
     };
@@ -273,14 +273,14 @@ export const OfficialMarketInsight: React.FC<OfficialMarketInsightProps> = ({
               <span className="text-[11px] text-[#8A9590] font-normal">
                 {isOfficial
                   ? `統計區間：${currentEstimate.periodStart}～${currentEstimate.periodEnd}`
-                  : "投報率模型推估"}
+                  : "租金投報推估"}
               </span>
             </div>
             <h4 className="mt-1.5 text-sm sm:text-base font-bold text-[#1A2A22] flex items-center gap-1.5">
               <span lang="ja" className="font-jp">{jpDistrict}</span>
               <span className="text-[#8A9590] font-normal">·</span>
               <span className="font-sans text-[#00A174]">{LAYOUT_NAMES[currentLayout]}</span>
-              <span className="font-normal text-xs text-[#66736C]">中古公寓實價成約指標</span>
+              <span className="font-normal text-xs text-[#66736C]">中古公寓近期成交參考</span>
             </h4>
           </div>
 
@@ -316,8 +316,8 @@ export const OfficialMarketInsight: React.FC<OfficialMarketInsightProps> = ({
             </div>
             <div className="mt-2 text-[11px] text-[#8A9590] pt-1.5 border-t border-[#ECEFEC]">
               {isOfficial
-                ? `國交省${describeMlitSample(currentEstimate.windowQuarters, currentEstimate.sampleCount).period}實價登記統計${describeMlitSample(currentEstimate.windowQuarters, currentEstimate.sampleCount).lowSample ? "・樣本少，僅供參考" : ""}`
-                : "參考租金模型反推估算"}
+                ? `國交省${describeMlitSample(currentEstimate.windowQuarters, currentEstimate.sampleCount).period}實價登記統計${describeMlitSample(currentEstimate.windowQuarters, currentEstimate.sampleCount).lowSample ? "・成交筆數較少" : ""}`
+                : "參考當地租金推估"}
             </div>
           </div>
 
@@ -344,7 +344,7 @@ export const OfficialMarketInsight: React.FC<OfficialMarketInsightProps> = ({
 
         {/* 底部數據說明 */}
         <p className="mt-2.5 text-[10px] leading-normal text-[#8A9590]">
-          ※ 數據取自國土交通省不動產資訊資料庫（ReinfoLib）中古公寓實價成約去識別化紀錄，反映該區市場定價基準。
+          ※ 資料取自日本國土交通省不動產資訊資料庫（ReinfoLib）近期中古公寓實際成交紀錄。
         </p>
       </div>
 
@@ -415,7 +415,7 @@ export const OfficialMarketInsight: React.FC<OfficialMarketInsightProps> = ({
                   </span>
                 </h5>
                 <p className="text-[11px] text-[#66736C] mt-0.5">
-                  國交省實價 × 在地溢價模型：點擊卡片可直接勾選下方買房折溢價條件
+                  點選卡片可直接套用到下方的物件條件，看看距離車站遠近對總價的影響
                 </p>
               </div>
               <span className="text-[10px] text-[#8A9590] font-mono">

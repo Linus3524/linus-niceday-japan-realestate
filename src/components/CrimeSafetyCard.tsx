@@ -144,8 +144,8 @@ const RESIDENTIAL_COPY: Record<SafetyGrade, GradeCopy> = {
 };
 
 const RATE_UNAVAILABLE_COPY: Record<RateUnavailableReason, string> = {
-  "no-population-data": "本町丁目查無住戶數資料，以下僅顯示原始件數，未換算成每千戶發生率。",
-  "too-few-households": "本町丁目登記住戶極少（多為商辦、工業或填海區），換算成每千戶發生率不具參考意義，以下僅顯示原始件數。",
+  "no-population-data": "這個町丁目目前沒有住戶數統計，下面先直接顯示實際報案件數。",
+  "too-few-households": "這個町丁目登記住戶極少（多為商辦、工業或填海區），下面直接顯示原始件數會比換算比例更準確。",
 };
 
 const TREND_META = {
@@ -446,7 +446,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
                       <span>對照全東京 {crime.tokyoContext.chomeCount.toLocaleString()} 個町丁目</span>
                     </div>
                     <span className="border border-[#DDE3DF] bg-white px-1.5 py-0.5 text-[9px] font-medium text-[#66736C]">
-                      全東京橫向 PR 對照
+                      全東京相對位置
                     </span>
                   </div>
 
@@ -503,7 +503,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
                           </span>
                         </div>
                         <p className="text-[10px] leading-tight text-[#66736C]">
-                          案件總量與街區環境分開呈現
+                          商圈與車站周邊件數通常偏高
                         </p>
                       </div>
                     </div>
@@ -511,7 +511,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
                 </div>
 
                 <p className="text-[10px] leading-snug text-[#8A9590] pt-1.5 border-t border-[#DDE3DF]/60 text-center">
-                  註：PR 代表勝過全東京多少比例區域。因全東京 84% 區域全年無住家侵入，有些微件數即會使 PR 偏後，實際仍屬低散發。
+                  註：PR 代表比全東京多少比例的區域更少案件。全東京約 84% 町丁目全年為 0 件，所以只要有 1～2 件，PR 就會明顯下滑。
                 </p>
               </div>
             )}
@@ -569,7 +569,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
                               <span className="text-[9px] font-normal text-[#66736C]">
                                 （
                                 {crime.burglaryTrend.current === 0 && crime.burglaryTrend.previous === 0
-                                  ? "持平零件"
+                                  ? "維持 0 件"
                                   : TREND_META[crime.burglaryTrend.direction].label
                                       .replace("較前年", "")
                                       .replace("與前年", "")}
@@ -654,7 +654,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
                 </div>
 
                 <p className="text-[10px] leading-snug text-[#8A9590] pt-1.5 border-t border-[#DDE3DF]/60 text-center">
-                  註：町丁目件數基數小，±1 件視為持平；單一年度的增減未必代表長期趨勢。
+                  註：町丁目本身範圍不大，增減 1 件內都算持平，建議當作年度參考。
                 </p>
               </div>
             )}
@@ -695,7 +695,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
         <div className="border border-[#DDE3DF] bg-[#F5F8F6] p-3 space-y-1">
           <div className="flex items-center gap-1.5 text-xs font-bold text-[#1A2A22]">
             <ShieldCheck className="h-4 w-4 shrink-0 text-[#00A174]" />
-            <span>治安專業診斷結論</span>
+            <span>治安重點整理</span>
           </div>
           <p className="text-xs leading-relaxed text-[#3F5147]">
             {crime.summary}
@@ -875,10 +875,7 @@ export function CrimeSafetyCard({ crime, location }: CrimeSafetyCardProps) {
               </span>
             </div>
             <p className="text-[10px] leading-relaxed text-[#8A9590]">
-              評級以上一個完整年度（12 個月）為準：町丁目層級件數很小，半年以下的期間容易因一兩件事件讓等級跳動。統計數字可能依警方偵查進度微調，實際街區治安狀況仍建議綜合現地夜間照明與人流評估。
-            </p>
-            <p className="text-[10px] leading-relaxed text-[#8A9590]">
-              等級代表「本町丁目全年報案件數在東京 5,000 多個町丁目中的相對位置」，並非個別物件的風險預測。一個町丁目通常涵蓋數千住戶，且街頭案件數未扣除人流與商業密度，車站與商圈周邊會自然偏高。
+              評級依最近一個完整年度（12 個月）的町丁目報案數計算，代表該街區在全東京 5,000 多個町丁目中的相對位置。車站與商圈人潮多、報案數通常自然偏高，看房時搭配現場夜間照明與動線感受會更準確。
             </p>
           </div>
         </div>

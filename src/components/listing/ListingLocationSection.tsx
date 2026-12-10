@@ -194,7 +194,7 @@ export function ListingLocationSection({ model }: ListingLocationSectionProps) {
                 <span>步行時間比對</span>
               </div>
               <span className="text-[10px] text-[#66736C]">
-                依實際路徑計算（常態 75m/分含等紅綠燈；圖紙法定基準為 80m/分直線）
+                依實際步行路徑計算（每分鐘 75m 含紅綠燈；圖紙標示多採每分鐘 80m）
               </span>
             </div>
 
@@ -252,7 +252,7 @@ export function ListingLocationSection({ model }: ListingLocationSectionProps) {
                     {busLeg ? (
                       <p className="mt-1 text-[11px] leading-relaxed text-[#66736C]">
                         圖紙刊載動線：徒步 <span className="tabular-nums font-bold text-[#1A2A22]">{busLeg.walkMin ?? "—"}</span> 分至{busLeg.busStop ? `公車站「${busLeg.busStop}」` : "公車站"}，轉乘公車約 <span className="tabular-nums font-bold text-[#1A2A22]">{busLeg.busMin}</span> 分至 {walk.station}駅。
-                        通勤試算已採此巴士接駁；右側為<strong className="font-semibold text-[#1A2A22]">日常出門至公車站牌</strong>之步行時間比對（若徒步直達車站約需 {walk.normalMinutes} 分鐘 / {walk.distanceMeters.toLocaleString("zh-TW")}m，僅供末班車極端備援參考）。
+                        通勤試算已採這段巴士接駁；右側為<strong className="font-semibold text-[#1A2A22]">走到公車站牌</strong>的步行時間（直接走到車站約 {walk.normalMinutes} 分鐘／{walk.distanceMeters.toLocaleString("zh-TW")}m）。
                       </p>
                     ) : walk.advertisedMinutes !== null ? (
                       <p className="mt-1 text-[11px] text-[#66736C]">
@@ -342,7 +342,7 @@ export function ListingLocationSection({ model }: ListingLocationSectionProps) {
                 <a className="underline hover:text-[#1A2A22]" href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noreferrer">國土交通省 不動產資訊資料庫</a>。
               </div>
               <p className={informationStyle.source}>
-                本服務使用日本國土交通省不動產資訊資料庫 API，但不保證所提供資訊之即時性、正確性與完整性；周邊設施資料亦可能存在缺漏，實際現況請以現場與官方公開資訊為準。
+                使用日本國土交通省不動產資訊資料庫 API 與 OpenStreetMap 公開圖資；周邊店家會隨時間更動，實際狀況以現場為準。
               </p>
             </div>
           </div>

@@ -133,11 +133,11 @@ export function buildSalePriceVerdict(input: {
     : medianPriceYen;
   const areaBasisNote = areaAdjusted && areaSqm !== null
     ? input.medianSqmPriceYen && input.medianSqmPriceYen > 0
-      ? `已用國交省成交㎡單價中位數直接換算本案 ${areaSqm}㎡，不再以房型面積帶中點近似。`
-      : `已按專有面積校準：分桶代表面積約 ${bandMid}㎡，本案 ${areaSqm}㎡。`
+      ? `已直接用國交省成交㎡單價中位數換算本案 ${areaSqm}㎡。`
+      : `依本案專有面積 ${areaSqm}㎡ 換算行情（同房型基準約 ${bandMid}㎡）。`
     : areaSqm === null
-      ? "圖紙未讀到專有面積，僅能比對分桶中位總價，精度較低。"
-      : `本案 ${areaSqm}㎡ 落在 ${layout} 分桶採計範圍（${bandMin}～${bandMax}㎡）之外，未做面積換算。`;
+      ? "圖紙未讀到專有面積，先以同房型成交中位總價比對。"
+      : `本案 ${areaSqm}㎡ 與一般 ${layout} 常見面積（${bandMin}～${bandMax}㎡）差異較大，未直接線性換算。`;
 
   // ── 2. 屋齡（日本中古住宅價格對屋齡最敏感；基準為市場庫存主力 20～25 年）──
   let ageRate = 0;
@@ -558,20 +558,20 @@ export function buildSalePriceVerdict(input: {
       label: "現況",
       ratePercent: incomeApplied ? 0 : Math.round(occupancyRate * 1000) / 10,
       note: incomeApplied
-        ? "帶租約（オーナーチェンジ）：買方無法自住入居、須承接現行租約，且多需投資用貸款、不適用住宅ローン控除。本案有現行租金，已改用上方的收益還原直接估算，不再另外套用固定折價成數"
-        : `帶租約（オーナーチェンジ）：買方無法自住入居、須承接現行租約，且多需投資用貸款、不適用住宅ローン控除${
+        ? "帶租約（オーナーチェンジ）：買方需承接現有租約、無法立即自住，多須使用投資貸款且不適用自住貸款減稅。本案已有現行租金，已直接依租金收益估算，不另外重複折價"
+        : `帶租約（オーナーチェンジ）：買方需承接現有租約、無法立即自住，多須使用投資貸款且不適用自住貸款減稅${
             familyType
-              ? "。此房型的成交母體以自住買方為主，帶租約會把買方限縮成投資客，折價幅度明顯較大"
+              ? "。這類房型平常以自住買方為主，帶租約會讓客群縮小成投資買方，價格折讓幅度較明顯"
               : investorType
-                ? "。此房型的成交母體本來就以投資買方為主，與比較基準的買方結構接近，折價幅度較小"
+                ? "。這類房型原本就以投資買方為主，和同區成交客群相近，價格折讓幅度較小"
                 : ""
           }`,
       applied: !incomeApplied,
       basis: "estimate",
     });
-    cautions.push("帶租約物件的價格主要由現行租金與收益率決定，與空屋自住行情不同口徑。除了本頁的成交比對，請一併確認現行租約的租金水準、剩餘期間與退租後的預估租金。");
+    cautions.push("帶租約物件的價格主要跟著現行租金與投報率走，和空屋自住行情不太一樣。除了看成交比對，建議一併確認目前租金、剩餘租期以及退租後的招租行情。");
   } else if (isVacant) {
-    factors.push({ label: "現況", ratePercent: 0, note: "空室即引渡（與實價登錄成交母體的主流口徑相同，不另外加減）", applied: true, basis: "estimate" });
+    factors.push({ label: "現況", ratePercent: 0, note: "空室可直接交屋（與同區成交主流條件相同，不另外加減）", applied: true, basis: "estimate" });
   }
 
   // 預期價只用「資料算得出來的部分」：同區同房型同屋齡帶的成交㎡單價 × 本案面積，
@@ -594,7 +594,7 @@ export function buildSalePriceVerdict(input: {
   const sampleCount = input.sampleCount ?? null;
   const samplePenalty = sampleCount === null ? 0.03 : sampleCount >= 30 ? 0 : sampleCount >= 15 ? 0.03 : 0.06;
   if (sampleCount !== null && sampleCount < 15) {
-    cautions.push(`同條件成交樣本僅 ${sampleCount} 筆，中位數易受個別物件影響，建議對照實際在售物件。`);
+    cautions.push(`同條件近期成交只有 ${sampleCount} 筆，單一高價或低價案容易拉動中位數，建議搭配目前在售物件一起比較。`);
   }
   const tolerance = (areaAdjusted ? 0.15 : 0.22) + samplePenalty;
   const fairLow = expectedPriceYen * (1 - tolerance);
@@ -756,7 +756,7 @@ export function buildSalePriceVerdict(input: {
     const ceilingDiff = typicalListingPriceHighYen && salePriceYen > typicalListingPriceHighYen
       ? `，高於區間上限約 ${Math.round(((salePriceYen - typicalListingPriceHighYen) / typicalListingPriceHighYen) * 1000) / 10}%`
       : "";
-    const content = `${listingBenchmark.scopeLabel}在售同規模行情約 ${man(typicalListingPriceYen)}${rangeText}，本案相對中位${listingDiffPercent >= 0 ? "高" : "低"} ${Math.abs(listingDiffPercent)}%${ceilingDiff}。基準已按本案面積與條件校準，刊登價非成交價，僅供參考。`;
+    const content = `${listingBenchmark.scopeLabel}在售同規模行情約 ${man(typicalListingPriceYen)}${rangeText}，本案比中位價${listingDiffPercent >= 0 ? "高" : "低"} ${Math.abs(listingDiffPercent)}%${ceilingDiff}（刊登價非成交價，實務上常有議價空間）。`;
     insightPoints.push({
       id: "market",
       tag: "在售對照",
@@ -771,7 +771,7 @@ export function buildSalePriceVerdict(input: {
     const rangeText = (typicalListingPriceLowYen && typicalListingPriceHighYen)
       ? `（區間約 ${man(typicalListingPriceLowYen)}～${man(typicalListingPriceHighYen)}）`
       : "";
-    const content = `${listingBenchmark.market}新規開價㎡單價高於成約 ${premiumPercent}%，換算典型開價約 ${man(typicalListingPriceYen)}${rangeText}，本案${listingDiffPercent >= 0 ? "高" : "低"} ${Math.abs(listingDiffPercent)}%。此為市場平均差距，不代表本案可議相同幅度。`;
+    const content = `${listingBenchmark.market}新上架開價平均比實際成交高約 ${premiumPercent}%，換算同區常見開價約 ${man(typicalListingPriceYen)}${rangeText}，本案${listingDiffPercent >= 0 ? "高" : "低"} ${Math.abs(listingDiffPercent)}%（這是市場平均差距，不代表本案可議相同幅度）。`;
     insightPoints.push({
       id: "market",
       tag: "在售對照",
@@ -781,7 +781,7 @@ export function buildSalePriceVerdict(input: {
     });
     points.push(`• 【市面刊登對照】：${content}`);
   } else {
-    const content = "此地區沒有同口徑的在售統計，僅呈現官方成交行情。";
+    const content = "這個地區沒有同口徑的在售統計，這裡先以官方實際成交行情為主。";
     insightPoints.push({
       id: "market",
       tag: "在售對照",
@@ -862,15 +862,15 @@ export function buildSalePriceVerdict(input: {
     areaBasisNote,
     baselineNote: ageHandledInBaseline && ageYears !== null
       ? input.ageBandScope === "area"
-        ? `比較基準已鎖定同屋齡帶：本案築 ${ageYears} 年。該房型的同屋齡帶成交樣本不足，改採同區、同屋齡帶中「面積相近」房型的成交㎡單價，屋齡不再另外加權。`
+        ? `行情基準已對齊相近屋齡（本案築 ${ageYears} 年）。因同房型成交筆數較少，改採同區同屋齡、面積相近的成交單價換算，不另外重複扣減屋齡。`
         : input.ageBandScope === "adjacent_age"
-          ? `本案築 ${ageYears} 年，該屋齡帶成交樣本不足，改採同區、同房型的相鄰屋齡帶成交㎡單價，屋齡不再另外加權。`
+          ? `本案築 ${ageYears} 年，因該屋齡區間成交筆數較少，改採同區同房型相鄰屋齡的成交單價換算，不另外重複扣減屋齡。`
           : input.ageBandScope === "district"
-            ? `比較基準已鎖定同屋齡帶：本案築 ${ageYears} 年。該房型的同屋齡帶成交樣本不足，改採同區、同屋齡帶但合併各房型的成交㎡單價，屋齡不再另外加權；房型差異未另外校準。`
-            : `比較基準已鎖定同屋齡帶：本案築 ${ageYears} 年，採用同區、同房型、同屋齡帶的實際成交㎡單價，屋齡不再另外加權。`
+            ? `行情基準已對齊相近屋齡（本案築 ${ageYears} 年）。因同房型成交筆數較少，改採同區同屋齡各房型的成交單價換算，不另外重複扣減屋齡。`
+            : `行情基準已直接採用同區、同房型、同屋齡帶（本案築 ${ageYears} 年）的實際成交單價，因此不另外重複調整屋齡。`
       : ageYears !== null
-        ? `該區該房型缺少同屋齡帶的足量成交樣本，屋齡改以市場行情推估，僅供參考。`
-        : "圖紙未讀到築年，無法就屋齡調整比較基準。",
+        ? `這區同房型缺少足夠的同屋齡成交紀錄，屋齡價差改依市場經驗推估。`
+        : "圖紙未寫出建築年份，暫時無法依屋齡調整基準。",
     ageHandledInBaseline,
     factors,
     positiveFactorsSumPercent,

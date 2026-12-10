@@ -62,7 +62,7 @@ export function TransitStationChips({ stationItems, locationContext }: TransitSt
             <div
               key={`nearby-${idx}`}
               className="inline-flex flex-wrap items-center gap-2 border border-dashed border-[#C9D2CD] bg-[#F5F8F6] px-3 py-1.5 text-xs"
-              title="圖紙未刊載，依物件座標補充；分鐘數為實際道路路徑，不是圖紙的 80m／分換算"
+              title="圖紙未列出，依物件位置補充的附近車站（按實際步行路徑估算）"
             >
               {line && (
                 <span className="border border-[#DDE3DF] bg-white px-1.5 py-0.5 text-[10px] font-bold text-[#1A2A22]">

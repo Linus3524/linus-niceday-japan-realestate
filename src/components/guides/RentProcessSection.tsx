@@ -207,7 +207,7 @@ export function RentProcessSection({ isSearchActive, showProcessSection, showSop
   return (<>{!isSearchActive && showProcessSection && (
                 <section className="space-y-4 pt-4">
                   <h3 className="chapter-section-title text-lg font-bold border-l-4 border-[#00a174] pl-3">
-                    <span>日本租屋正式申請與交屋流程 SOP</span>
+                    <span>日本租屋申請與交屋流程</span>
                   </h3>
 
                   {/* General / Overseas SOP highlight banner */}
@@ -222,7 +222,7 @@ export function RentProcessSection({ isSearchActive, showProcessSection, showSop
                         {overseasSop.description}
                       </p>
                       <div className="bg-[#F5F8F6] p-4 border border-[#DDE3DF]">
-                        <span className="font-bold text-[#1A2A22] block border-b border-[#C9D2CD] pb-1.5 mb-2.5 font-sans">📋 海外審查 SOP 完整步驟：</span>
+                        <span className="font-bold text-[#1A2A22] block border-b border-[#C9D2CD] pb-1.5 mb-2.5 font-sans">📋 海外審查流程步驟：</span>
                         <div className="space-y-2 text-xs text-[#3F5147] font-sans leading-relaxed">
                           {overseasSop.steps.map((step, idx) => (
                             <div key={idx} className="flex items-start gap-2">
@@ -245,7 +245,7 @@ export function RentProcessSection({ isSearchActive, showProcessSection, showSop
                         {domesticSop.description}
                       </p>
                       <div className="bg-[#F5F8F6] p-4 border border-[#DDE3DF]">
-                        <span className="font-bold text-[#1A2A22] block border-b border-[#C9D2CD] pb-1.5 mb-2.5 font-sans">📋 入境審查 SOP 完整步驟：</span>
+                        <span className="font-bold text-[#1A2A22] block border-b border-[#C9D2CD] pb-1.5 mb-2.5 font-sans">📋 入境審查流程步驟：</span>
                         <div className="space-y-2 text-xs text-[#3F5147] font-sans leading-relaxed">
                           {domesticSop.steps.map((step, idx) => (
                             <div key={idx} className="flex items-start gap-2">
@@ -332,7 +332,7 @@ export function RentProcessSection({ isSearchActive, showProcessSection, showSop
                           </li>
                           <li className="flex items-start gap-1.5">
                             <span className="text-[#00a174] font-bold">•</span>
-                            <span><strong>在留卡（正反面）：</strong>住居地欄位及申報狀態依個案確認；不得把沒有實際居住的親友、飯店或短租地址當成自己的住址申報。</span>
+                            <span><strong>在留卡（正反面）：</strong>須先在區役所登錄住居地；尚未入住正式租屋處前，可先了解登錄方式並於入住後辦理地址變更。</span>
                           </li>
                           <li className="flex items-start gap-1.5">
                             <span className="text-[#00a174] font-bold">•</span>

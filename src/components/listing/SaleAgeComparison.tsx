@@ -80,7 +80,7 @@ export function SaleAgeComparison({ c }: Props) {
                     })}
                   </dl>
                   <p className="mt-2.5 text-[10px] leading-relaxed text-[#8A9590]">
-                    ※ 同一時點、不同建物的橫向比較，反映本區屋齡造成的價差，不是本案未來的價格預測。
+                    ※ 同區不同屋齡物件目前的成交價差對照，方便感受屋齡對行情的影響。
                   </p>
                 </div>
               );

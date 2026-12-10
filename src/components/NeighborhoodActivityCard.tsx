@@ -18,20 +18,20 @@ export function NeighborhoodActivityCard({ activity, address, showCounts = false
   // 不能還寫「地圖收錄多棟住宅建物」——那在這種情況下並不成立。
   const mapDerived = (activity?.residential ?? 0) >= 5 || (activity?.commercial ?? 0) >= 8;
   const explanation = !activity || activity.status === "unavailable"
-    ? "周邊環境資料暫時無法取得，尚不能判斷街區活動程度。"
+    ? "周邊生活圈資料暫時無法讀取，看房時建議現場感受一下街區氛圍。"
     : activity.status === "imprecise"
-      ? "目前僅定位到街區附近，請確認完整門牌後再分析物件周邊。"
+      ? "目前只能定位到大略街區，確認完整門牌後就能看到更準確的周邊環境。"
       : activity.status === "sparse"
-        ? "地圖收錄的住宅與商業資訊不足，尚不能判定繁華或安靜。"
-        : level === 5 ? "地圖收錄較多酒吧、娛樂場所及商店，推估周邊娛樂活動較集中。"
-          : level === 4 ? "地圖收錄較密集的商店與餐飲場所，推估周邊商業活動較熱絡。"
+        ? "周邊地圖登錄的店家資料不多，實際熱鬧或安靜程度建議現場走一趟確認。"
+        : level === 5 ? "周邊有較多酒吧、餐廳與商業設施，夜晚會比較熱鬧，在意安靜的話建議晚上也走一次看看。"
+          : level === 4 ? "周邊商店與餐廳密度高，採買跟外食很方便，街區人潮也相對活絡。"
             : level === 3
               ? mapDerived
-                ? "附近同時有住宅建物與多處商店、餐飲場所，呈現住商混合特徵。"
-                : `官方用途地域為${landUse?.zone || "混合型分區"}，且位於人口集中地區，推估為住商混合的既成市街地。`
+                ? "周邊同時有住宅與不少商店、餐廳，屬於生活便利的住商混合街區。"
+                : `屬於${landUse?.zone || "混合型分區"}且人口密集，整體偏向生活機能齊全的住商混合街區。`
               : mapDerived
-                ? "近處有多棟明確標註的住宅建物，已收錄商店較少，暫估住宅為主。"
-                : `官方用途地域為${landUse?.zone || "住居系分區"}，屬法定住宅環境，已收錄商店較少，暫估住宅為主。`;
+                ? "周邊以住宅大樓和民宅為主、商店較少，整體環境偏安靜單純。"
+                : `屬於${landUse?.zone || "住居系分區"}，周邊商店較少，整體偏向安靜的住宅環境。`;
   const accent = level === 5 ? SAFETY_PALETTE.purple : level && level >= 3 ? SAFETY_PALETTE.blue : SAFETY_PALETTE.green;
   const palette = !level ? { bg: "#F5F8F6", border: "#CFE0D8" }
     : level === 5 ? { bg: "#F7F5FC", border: "#DED4F2" }
@@ -54,7 +54,7 @@ export function NeighborhoodActivityCard({ activity, address, showCounts = false
             backgroundColor: "#FFFFFF",
           }}
         >
-          {level ? "環境推估" : "資料待確認"}
+          {level ? "生活圈特徵" : "待確認"}
         </span>
       </div>
       {annualStreetCrime ? <div className="grid grid-cols-2 gap-4 pt-3 pb-2">
@@ -95,10 +95,10 @@ export function NeighborhoodActivityCard({ activity, address, showCounts = false
       {showCounts && <ActivityCounts activity={activity} standalone={false} />}
           <div className="space-y-0.5 text-[10px] leading-relaxed text-[#66736C]">
             {annualStreetCrime && <p className="break-words">環境：{address || "物件位置待確認"}・周邊 500m</p>}
-            {annualStreetCrime ? <p className="break-words">街頭案件：{annualStreetCrime.area}・{annualStreetCrime.period}（警視廳）</p> : <p className="break-words">場所統計：商店／餐飲／娛樂 500m、近處商家 150m、住宅建物 250m。</p>}
+            {annualStreetCrime ? <p className="break-words">街頭案件：{annualStreetCrime.area}・{annualStreetCrime.period}（警視廳）</p> : <p className="break-words">統計範圍：半徑 500m 商家與餐飲、150m 近處店家、250m 住宅。</p>}
           </div>
 
-      {(!activity || activity.status === "unavailable" || activity.status === "imprecise") && <p className="text-[10px] text-[#66736C] my-auto">場所件數資料待確認</p>}
+      {(!activity || activity.status === "unavailable" || activity.status === "imprecise") && <p className="text-[10px] text-[#66736C] my-auto">周邊店家資料待確認</p>}
     </div>}
     {showNightInfo && (alignRows
       ? <div className="prefecture-safety-bottom space-y-2">
@@ -174,9 +174,9 @@ function OfficialContextRows({ activity }: { activity: NeighborhoodActivity }) {
         {ratios ? <span className="text-[#8A9590]">（{ratios}）</span> : null}
       </div>}
       {population && <div>
-        {population.denselyInhabited ? "位於人口集中地區（DID）" : "非人口集中地區"}
+        {population.denselyInhabited ? "人口集中區" : "非人口集中區"}
         {population.densityPerSquareKm ? <>・約 <strong className="text-[#1A2A22]">{population.densityPerSquareKm.toLocaleString()}</strong> 人／km²</> : null}
-        {population.meshPopulation ? <>・所在 250m 網格推計 <strong className="text-[#1A2A22]">{population.meshPopulation.toLocaleString()}</strong> 人</> : null}
+        {population.meshPopulation ? <>・周邊 250m 約 <strong className="text-[#1A2A22]">{population.meshPopulation.toLocaleString()}</strong> 人</> : null}
       </div>}
       {careFacilities > 0 && <div>
         1.2km 內托育・福祉設施 <strong className="text-[#1A2A22]">{careFacilities} 處</strong>
@@ -205,11 +205,11 @@ function ActivityNightInfo({ activity }: { activity?: NeighborhoodActivity }) {
         <ul className="space-y-1.5 text-[#3F5147]">
           <li className="flex items-start gap-1.5">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8A9590]" />
-            <span>{!unavailable && activity.aroundTheClock > 0 ? `地圖標註 ${activity.aroundTheClock} 處全天營業；` : "深夜營業資訊尚不足；"}照明、人流及返家路線需要實地確認。</span>
+            <span>{!unavailable && activity.aroundTheClock > 0 ? `附近有 ${activity.aroundTheClock} 處 24 小時營業店家；` : ""}晚上回家路線的照明與人流，建議看房時順道實地走一次感受看看。</span>
           </li>
           <li className="flex items-start gap-1.5">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8A9590]" />
-            <span>依地圖收錄設施推估活動程度，可能漏登；不代表犯罪風險或隔音，實際環境需分時段現勘。</span>
+            <span>這張卡片反映的是周邊熱鬧程度，不等於治安好壞或室內隔音表現。</span>
           </li>
         </ul>
         {activity && <p className="pt-0.5 text-[10px] text-[#66736C]">
@@ -217,7 +217,7 @@ function ActivityNightInfo({ activity }: { activity?: NeighborhoodActivity }) {
           {activity.landUse || activity.population || activity.careFacilities
             ? <>・<a className="underline" href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noreferrer">國土交通省 不動產資訊資料庫</a>（用途地域・國勢調查人口）</>
             : null}
-          ・查詢 {activity.fetchedAt.slice(0, 10)}（非現場更新日期）
+          ・查詢日 {activity.fetchedAt.slice(0, 10)}
         </p>}
       </div>
     </div>;

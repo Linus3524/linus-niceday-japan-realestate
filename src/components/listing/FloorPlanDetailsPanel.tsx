@@ -90,7 +90,7 @@ export function FloorPlanDetailsPanel({
           <span className="font-bold text-xs text-[#1A2A22]">格局圖分析</span>
           {showDisclaimer && (
             <span className="text-[10px] text-[#66736C]">
-              依圖紙辨識；實際尺寸與設備以管理方資料為準。
+              依圖紙辨識，細節以現場與管理方資料為準
             </span>
           )}
         </div>

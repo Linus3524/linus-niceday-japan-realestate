@@ -41,12 +41,12 @@ export function FindHomeEntry() {
       <main className="mx-auto max-w-[560px] space-y-6 px-4 py-10 sm:py-14">
         <div className="space-y-3">
           <h1 className="font-serif text-[28px] font-bold leading-snug">
-            你想在日本租房，
+            您想在日本租房，
             <br />
             還是買房？
           </h1>
           <p className="text-[14px] leading-relaxed text-[#3F5147]">
-            選擇你的找房需求，填好條件與聯絡方式，Linus 會主動和你確認方向。
+            選擇您的找房需求，填好條件與聯絡方式，我會主動和您確認方向。
           </p>
         </div>
         <div className="space-y-3">
@@ -86,8 +86,7 @@ export function FindHomeEntry() {
           ))}
         </div>
         <p className="text-[12px] leading-relaxed text-[#66736C]">
-          約 3
-          分鐘，用綽號也可以。兩種問卷會各自保留進度，中途離開也能回來繼續填寫。
+          約 3 分鐘，用綽號也可以。兩種問卷會各自記住進度，中途離開也能回來接著填。
         </p>
       </main>
     </div>

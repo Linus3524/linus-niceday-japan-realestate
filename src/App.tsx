@@ -446,7 +446,7 @@ export default function App() {
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "model"; text: string; relatedThreads?: RelatedThread[] }>>([
     {
       role: "model",
-      text: "您好！我是 Linus ❀ \n\n歡迎來到日本租屋與買房知識大補帖！不論是在日本租屋、置產投資、房貸規劃還是民宿經營，都歡迎在下方直接提問。\n\n例如：\n- 「海外人士可以在日本貸款買房嗎？」\n- 「民泊新法在東京都 23 區有哪些營業限制？」\n- 「租屋初期費用大概要準備多少？」\n\n有任何疑問，隨時輸入就好！"
+      text: "您好，我是 LINUS 住好日的 AI 不動產顧問。\n\n不論是日本租屋、買房置產、房貸規劃或民泊規範，都可以直接在下方提問。\n\n例如：\n- 「海外人士可以在日本貸款買房嗎？」\n- 「民泊新法在東京都 23 區有哪些營業限制？」\n- 「租屋初期費用大概要準備多少？」\n\n有什麼想先了解的，隨時都可以問我。"
     }
   ]);
   const [chatLoading, setChatLoading] = useState(false);
@@ -695,7 +695,7 @@ export default function App() {
       setChatError(
         err?.status === 429
           ? err.message
-          : "AI 顧問目前暫時無法回覆，請稍後再試，或透過 LINE 聯絡 Linus。"
+          : "AI 顧問現在無法回覆，請稍後再試，或直接透過 LINE 聯絡我。"
       );
     } finally {
       setChatLoading(false);
@@ -1038,15 +1038,15 @@ export default function App() {
             </h1>
 
             <h2 {...softLine(3, "font-serif text-lg md:text-xl text-[#3F5147] tracking-wide pt-4 font-semibold leading-normal")}>
-              台灣人仲介帶你看懂日本租屋、買房與置產。
+              台灣人仲介帶您看懂日本租屋、買房與置產。
             </h2>
 
             {/* 限制寬度讓長句提早換行，避免文字延伸過去壓到人物 */}
             <div className="max-w-[30rem] text-xs md:text-sm text-[#66736C] font-sans tracking-wide leading-relaxed space-y-1 mt-4">
-              <p {...softLine(4)}>我是 Linus，在東京從事不動產仲介，也是一名來自台灣的平面設計師。</p>
-              <p {...softLine(5)}>分享日本租屋、買房、貸款與生活資訊，提供 24 小時 AI 顧問及線上諮詢。</p>
-              <p {...softLine(6)}>從找房到安居，希望成為你在日本最值得信賴的夥伴。</p>
-              <p {...softLine(7)}>LINUS 住好日，一起在日本住好日！</p>
+              <p {...softLine(4)}>我是 Linus，在東京擔任不動產仲介，也是一位來自台灣的平面設計師。</p>
+              <p {...softLine(5)}>這裡整理了日本租屋、買房、貸款與生活實務，也有 24 小時 AI 顧問和線上試算工具。</p>
+              <p {...softLine(6)}>從看懂第一張圖紙到順利入住，希望能成為您在日本找房時安心依靠的夥伴。</p>
+              <p {...softLine(7)}>LINUS 住好日，一起在日本住好日。</p>
             </div>
 
             {/* w-fit 讓分隔線寬度自動等於下方 SINCE…TOKYO 這一行，桌機與手機都會自動吻合 */}

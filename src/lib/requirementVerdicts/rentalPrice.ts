@@ -239,8 +239,8 @@ export function buildListingPriceVerdict(
       label: agePremiumRate > 0 ? (ageYears <= 3 ? "新築完工成屋" : ageYears <= 5 ? "淺築新古屋" : "10年內次新房") : agePremiumRate <= -0.15 ? "屋齡築古折讓" : "屋齡中古折讓",
       ratePercent: Number((agePremiumRate * 100).toFixed(1)),
       note: agePremiumRate > 0
-        ? `屋齡僅 ${ageYears} 年，建築外觀與設備維持頂尖健康水準`
-        : `屋齡 ${ageYears} 年（築古中古），管線與公設具歲月痕跡，租金具讓利優勢`,
+        ? `屋齡僅 ${ageYears} 年，建物外觀與室內設備都相當新`
+        : `屋齡 ${ageYears} 年，公設與設備略有歲月感，因此租金也相對親民`,
       level: Math.abs(agePremiumRate) >= 0.12 ? 5 : 3,
       category: "age",
     });
@@ -277,7 +277,7 @@ export function buildListingPriceVerdict(
     factors.push({
       label: "高樓層無電梯",
       ratePercent: -5.0,
-      note: `位於 ${floor} 樓且無電梯，出入攀爬負擔較大，享有實質租金補償`,
+      note: `位於 ${floor} 樓且沒有電梯，日常上下樓比較辛苦，租金通常會便宜一些`,
       level: 3,
       category: "floor",
     });
@@ -288,7 +288,7 @@ export function buildListingPriceVerdict(
     factors.push({
       label: "SRC 鋼骨鋼筋造",
       ratePercent: 2.5,
-      note: "頂級耐震與高隔音建材，居住私密安靜度絕佳",
+      note: "耐震與隔音表現都很出色，居住安靜度高",
       level: 2,
       category: "structure",
     });
@@ -296,7 +296,7 @@ export function buildListingPriceVerdict(
     factors.push({
       label: "RC 鋼筋混凝土造",
       ratePercent: 2.0,
-      note: "耐火耐震與優良隔音結構，居住品質遠優於木造鐵骨",
+      note: "耐火、耐震與隔音表現穩定，比木造或輕鋼構更安靜",
       level: 1,
       category: "structure",
     });
@@ -304,7 +304,7 @@ export function buildListingPriceVerdict(
     factors.push({
       label: "木造／輕鋼構結構",
       ratePercent: -10.0,
-      note: "隔音耐震保溫次於 RC 鋼筋混凝土，但總體租金極具親民優勢",
+      note: "隔音與保溫略遜於鋼筋混凝土，但租金通常親切許多",
       level: 4,
       category: "structure",
     });

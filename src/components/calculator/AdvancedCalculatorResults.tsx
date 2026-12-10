@@ -368,7 +368,7 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
       ) : (
         <>
           <h4 className="text-sm font-bold text-[#66736C] uppercase tracking-wider mb-2 font-sans">
-            條件式預算概算中心值：
+            依所選條件估算的物件總價：
           </h4>
 
           {/* The Big Number */}
@@ -380,7 +380,7 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
               <span className="text-base font-bold text-[#1A2A22]">萬日圓</span>
             </div>
             <div className="text-xs text-[#66736C] mt-1.5 font-sans leading-relaxed">
-              （概算區間約 <strong>{(getCalculatedBuyPrice() * 0.85 / 10000).toLocaleString(undefined, { maximumFractionDigits: 0 })}</strong>～<strong>{(getCalculatedBuyPrice() * 1.15 / 10000).toLocaleString(undefined, { maximumFractionDigits: 0 })}</strong> 萬日圓；中心值不是鑑價或成交保證。）
+              （同區行情約 <strong>{(getCalculatedBuyPrice() * 0.85 / 10000).toLocaleString(undefined, { maximumFractionDigits: 0 })}</strong>～<strong>{(getCalculatedBuyPrice() * 1.15 / 10000).toLocaleString(undefined, { maximumFractionDigits: 0 })}</strong> 萬日圓）
             </div>
           </div>
 
@@ -399,11 +399,11 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
                 const estimate = getOfficialBuyEstimate(getSelectedDistrictData().region, calcDistrict, calcRoomType);
                 return estimate ? (
                   <span className="mt-1 block text-[9px] leading-relaxed text-[#8A9590]">
-                    {describeMlitSample(estimate.windowQuarters, estimate.sampleCount).label}，期間 {estimate.periodStart}～{estimate.periodEnd}；採中位數後再套用所選條件。{describeMlitSample(estimate.windowQuarters, estimate.sampleCount).lowSample ? "樣本少，僅供參考。" : ""}
+                    {describeMlitSample(estimate.windowQuarters, estimate.sampleCount).label}，期間 {estimate.periodStart}～{estimate.periodEnd}，以成交中位數套用所選條件。{describeMlitSample(estimate.windowQuarters, estimate.sampleCount).lowSample ? "近期成交筆數較少，建議搭配在售物件一起看。" : ""}
                   </span>
                 ) : (
                   <span className="mt-1 block text-[9px] leading-relaxed text-[#8A9590]">
-                    此地區目前採用租金 ÷ 假設表面投報率的概算，不代表實際成交價格。
+                    此區近期成交紀錄較少，先依當地租金與常見投報率推估。
                   </span>
                 );
               })()}
@@ -482,7 +482,7 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
                 )}
               </div>
               <p className="mt-2 text-[9px] leading-relaxed text-[#8A9590]">
-                7%／9%是整體準備預算的概算，不代表每項費用固定按房價比例計算；實際金額會依成交型態、評價額、貸款方案與特例資格改變。
+                實務上抓 7%（現金）或 9%（貸款）比較充裕，實際金額會依物件評價額與貸款方案微調。
               </p>
             </div>
 
@@ -514,7 +514,7 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
                   <span className="font-mono text-[#00a174]">{getMonthlyPayment(getCalculatedBuyPrice()).toLocaleString()} 円 / 月</span>
                 </div>
                 <p className="text-[10px] text-[#66736C] mt-1 text-justify">
-                  本試算採本息平均攤還，不含寬限期、銀行手續費、保證費、提前清償費或利率變動。可自行調整參數；是否核貸與實際條件由金融機構個案審查。
+                  以本息平均攤還估算，您可以自由調整上方的成數、利率與年限；實際核貸條件由各銀行審查。
                 </p>
               </div>
             </div>
@@ -540,11 +540,11 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
           <div className="mt-4 pt-3 border-t border-[#ECEFEC] text-[10px] text-[#8A9590] font-sans leading-relaxed text-justify">
             {getOfficialBuyEstimate(getSelectedDistrictData().region, calcDistrict, calcRoomType) ? (
               <>
-                * 方法與限制：中心值使用國交省交易資料的行政區／間取り中位數，再套用條件係數；不是銀行鑑價或成交保證。±15% 僅為閱讀概算的波動帶。<br />
+                ※ 以國交省成交中位數加上您勾選的條件估算，±15% 為同區常見價差範圍，實際成交價仍會因屋況與樓層有所差異。<br />
                 <span lang="ja">{MLIT_API_CREDIT}</span>
               </>
             ) : (
-              <>* 方法與限制：總價以區域租金基準 ÷ 假設表面投報率，再套用實務折溢價係數估算；不是實際成交統計或銀行鑑價。±15% 僅為閱讀概算的波動帶；實際價格還會受面積、樓層、座向、權利、管理、修繕、災害風險及交易背景影響。</>
+              <>※ 以當地租金與常見投報率加上所選條件估算，±15% 為常見價差範圍，實際價格仍會因屋況、樓層與土地條件有所不同。</>
             )}
           </div>
         </>

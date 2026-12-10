@@ -92,7 +92,7 @@ export function ChatTab(props: ChatTabProps) {
                 title="Linus ╳ 24 小時 AI 顧問"
               >
                 <p>
-                  AI 顧問整合了本站的租屋與買房知識：從敷金、審查與找房預算，到買房流程、貸款、帶租約投資房與民泊規則，都可以直接提問。無論您正在找租屋、規劃自住買房或評估日本不動產投資，都可以先從這裡開始。
+                  這裡整理了我平時彙整的日本租屋與買房資料：從敷金、審查條件、找房預算，到買房流程、房貸、帶租約物件與民泊規定，都能直接提問。半夜想到問題，或想先快速抓個方向，都可以先問問看。
                 </p>
               </PageIntroCard>
 
@@ -115,7 +115,7 @@ export function ChatTab(props: ChatTabProps) {
                           ? "bg-[#1A2A22] text-white border-[#1A2A22]" 
                           : "bg-[#00a174] text-white border-[#00a174]"
                       }`}>
-                        {msg.role === "user" ? "客" : "L"}
+                        {msg.role === "user" ? "您" : "L"}
                       </div>
                       
                       <div className="space-y-1.5">
@@ -123,7 +123,7 @@ export function ChatTab(props: ChatTabProps) {
                         <div className={`text-[10px] text-[#8A9590] font-sans ${
                           msg.role === "user" ? "text-right" : "text-left"
                         }`}>
-                          {msg.role === "user" ? "您的提問" : "Linus"}
+                          {msg.role === "user" ? "您" : "Linus"}
                         </div>
                         
                         {/* Message content text */}
@@ -148,7 +148,7 @@ export function ChatTab(props: ChatTabProps) {
                                   所以補一句話說明，不然按鈕會很突兀 */}
                               {ctaTargets.byQuestionCount.has(index) && (
                                 <p className="mt-4 border-t border-dashed border-[#DDE3DF] pt-3 font-sans text-xs text-[#3F5147]">
-                                  想更貼近您的狀況給建議嗎？加 LINE 由 Linus 本人為您解答，房源配對與個案諮詢都可以聊 ❀
+                                  如果想針對您的實際條件進一步討論，歡迎加 LINE 直接找我聊，房源配對或個別問題都可以一起看。
                                 </p>
                               )}
                               <a
@@ -176,9 +176,9 @@ export function ChatTab(props: ChatTabProps) {
                         L
                       </div>
                       <div className="space-y-1">
-                        <div className="text-[10px] text-[#8A9590] font-sans">Linus 正在調閱日本不動產知識庫...</div>
+                        <div className="text-[10px] text-[#8A9590] font-sans">Linus 正在整理資料…</div>
                         <div className="p-3 bg-white border border-[#DDE3DF] text-xs text-[#66736C] font-sans italic animate-pulse">
-                          正在整理租屋與買房資訊，請稍候片刻...
+                          正在為您整理回答，請稍候…
                         </div>
                       </div>
                     </div>
@@ -187,7 +187,7 @@ export function ChatTab(props: ChatTabProps) {
                   {/* Error Notification */}
                   {chatError && (
                     <div className="border border-[#FCA5A5] bg-[#FEF2F2] p-4 text-xs font-sans leading-relaxed text-[#B13818]" role="alert">
-                      <span>AI 顧問目前暫時無法回覆，請稍後再試，或</span>
+                      <span>AI 顧問現在無法回覆，請稍後再試，或</span>
                       <a
                         href={lineFriendUrl}
                         onClick={() => trackAction("line-add")}
@@ -245,7 +245,7 @@ export function ChatTab(props: ChatTabProps) {
                     className="font-sans bg-[#00a174] hover:bg-[#00A174] text-white px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors disabled:bg-[#DDE3DF] disabled:text-[#8A9590] flex items-center gap-1 cursor-pointer shrink-0"
                     id="chat-submit-btn"
                   >
-                    <span>發送</span>
+                    <span>送出</span>
                     <Send className="w-3.5 h-3.5" />
                   </button>
                 </form>

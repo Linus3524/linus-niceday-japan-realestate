@@ -214,7 +214,7 @@ export function SalePricePosition({ isSpecialSale, specialComparison, c, special
                     <div className="mt-4 border-l-2 border-[#00A174] bg-[#F5F8F6] px-3.5 py-2 text-[11px] leading-relaxed text-[#3F5147]">
                       {hasFairRange && (
                         <span className="font-semibold text-[#1A2A22]">
-                          以同區、同規模同條件換算本案專有面積後，價格落點{fairState.short}。
+                          依同區相近條件換算本案面積後，目前開價{fairState.short}。
                         </span>
                       )}
                       {c.baselineNote && (
@@ -276,7 +276,7 @@ export function SalePricePosition({ isSpecialSale, specialComparison, c, special
 
               {/* 開價落點簡評 */}
               <div className="mt-3 border-l-2 border-[#00A174] bg-[#F5F8F6] p-2.5 text-[11px] leading-snug text-[#1A2A22]">
-                <p className="font-bold text-[#1A2A22]">開價相對落點判定：</p>
+                <p className="font-bold text-[#1A2A22]">開價位置小結：</p>
                 <p className="mt-1 text-[#3F5147]">
                   {officialDiffPercent != null && (
                     <>{officialDiffPercent >= 0 ? "溢價高於" : "折讓低於"}{isSpecialSale ? "國交省基準" : "實價登錄"} <strong className={`font-bold ${officialDiffPercent > 0 ? "text-[#B13818]" : officialDiffPercent < 0 ? "text-[#00A174]" : "text-[#1A2A22]"}`}>{Math.abs(officialDiffPercent).toFixed(1)}%</strong></>

@@ -183,7 +183,7 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
                         <span>需要為您評估買房方案或試算嗎？</span>
                       </h4>
                       <p className="text-xs text-[#3F5147] mt-1">
-                        AI 會優先參考本站整理資料，並在貸款、稅務與住宿法規問題中提示適用條件及確認單位。
+                        從買房流程、台日稅務、房貸條件到民泊法規，都可以先問 AI 顧問快速抓方向。
                       </p>
                       <button 
                         onClick={() => handleTabChange("chat")}
@@ -199,7 +199,7 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
                         <span>需要直接進行日本物件配對？</span>
                       </h4>
                       <p className="text-xs text-[#3F5147] mt-1">
-                        直接聯絡 Linus，協助您尋找網上公開或未公開的優質房源。
+                        直接聯絡我，依您的預算與目標幫您找公開或未公開物件。
                       </p>
                       <button 
                         onClick={() => handleTabChange("contact")}
@@ -212,10 +212,10 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
                 }
               >
                 <p>
-                  許多台灣朋友在日本生活逐漸安定後，也開始規劃買房自住、長期出租，或研究住宿事業。外國人原則上可以取得日本不動產，但產權登記、匯款、融資、稅務與住宿營業各有不同程序；除了房價與表面投報率，還有不少細節需要先釐清。
+                  許多台灣朋友在日本生活逐漸安定後，會開始規劃買房自住、長期出租，或研究民宿與旅館業。外國人可以在日本持有不動產，只是產權登記、匯款、貸款、稅務和營業法規都和台灣不太一樣；除了房價與表面投報率，還有不少細節值得先看懂。
                 </p>
                 <p>
-                  為了協助您更有方向地了解日本房市，我整理了物件資料與費用術語、現金與貸款買房流程、金融機構方案示例，以及民宿與旅館業的確認重點。無論是想自住還是置產規劃，都歡迎直接查閱或透過 AI 顧問向我諮詢！❀
+                  為了幫您更有方向地了解日本房市，我整理了圖紙與費用術語、現金與貸款買房流程、台日系銀行貸款條件，以及民宿與旅館業的確認重點。不論是想自住還是置產，都歡迎先翻翻看，或透過 AI 顧問和 LINE 找我聊。
                 </p>
               </PageIntroCard>
               )}
@@ -399,7 +399,7 @@ export function BuyGuideTab(props: BuyGuideTabProps) {
                   </div>
 
                   <p className="mt-4 font-sans text-[10px] leading-relaxed text-[#8A9590]">
-                    制度基準：2026年7月。上方先以現行一般稅率與常見住宅特例說明；正式精算時，再以物件的固定資產稅評價證明、用途、面積、屋齡及買方稅務身分計算。
+                    資料基準：2026 年 7 月。上方先以現行一般稅率與常見住宅特例整理，實際試算時會再依物件評價證明、用途、面積與買方身分核對。
                   </p>
                   </>
                   )}

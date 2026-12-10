@@ -53,10 +53,10 @@ export function ContactTab(props: ContactTabProps) {
               <PageIntroCard
                 id="contact-intro"
                 icon={Smile}
-                title="專業台灣仲介 Linus，陪您安心找到日本的家"
+                title="聯絡 Linus，聊聊您的日本找房計畫"
               >
                 <p>
-                  無論您正準備赴日工作、留學或長期定居，想租屋、買房置產，或已看中特定物件，都歡迎直接與 Linus 聯繫。我會以台灣人的溝通方式，協助整理需求、配對公開及未公開房源、確認外國人審查條件，並陪同處理內見、申請與簽約。全程提供中文一對一服務，讓您在日本找房更透明、更順利，也更安心。
+                  準備赴日工作、留學或定居，打算租屋、買房，或手上已經有在看的物件，都歡迎直接找我聊聊。從需求整理、確認外國人審查條件、配對公開與未公開房源，到內見、申請與簽約，全程中文一對一協助，把每一個步驟和費用都跟您說清楚。
                 </p>
               </PageIntroCard>
 
@@ -86,7 +86,7 @@ export function ContactTab(props: ContactTabProps) {
                     <InfoRow icon={Phone} label="電話"><a href={`tel:${linusContact.phone.replace(/-/g, "")}`} className="hover:text-[#00A174]">{linusContact.phone}</a></InfoRow>
                   </dl>
                   <div className="mt-3 border-t border-[#DDE3DF] pt-3">
-                    <p className="text-[13px] font-bold text-[#00A174]">在日台灣人仲介・租屋買房一條龍</p>
+                    <p className="text-[13px] font-bold text-[#00A174]">在日台灣人仲介・租屋與買房服務</p>
                     <ul className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-[#3F5147]">
                       {SELLING_POINTS.map(point => (
                         <li key={point} className="flex items-start gap-2"><Check className="mt-1 h-3.5 w-3.5 shrink-0 text-[#00A174]" />{point}</li>
@@ -104,7 +104,7 @@ export function ContactTab(props: ContactTabProps) {
 
                 {/* LINE：主按鈕開 LINE 加好友，右側 QR 圖示展開掃碼（有些客人用連結加不到好友） */}
                 <section className="space-y-2.5 border border-[#DDE3DF] bg-white p-4 text-xs">
-                  <h4 className="text-[15px] font-bold">直接添加 LINE 諮詢</h4>
+                  <h4 className="text-[15px] font-bold">加 LINE 諮詢</h4>
                   {/* 文字要對「整條按鈕」置中：主連結左邊補一段與 QR 鈕同寬的間距 */}
                   <div className="flex items-stretch">
                     <a
@@ -141,12 +141,12 @@ export function ContactTab(props: ContactTabProps) {
                     </div>
                   )}
                   <IdCopyRow app="LINE" id={linusContact.lineId} copied={copiedLine} onCopy={handleCopyLine} buttonId="copy-line-btn-contact" />
-                  <p className="text-[11px] leading-relaxed text-[#66736C]">手機點綠色按鈕可直接開啟 LINE 加好友；或複製 LINE ID 後在 LINE 搜尋。加不到好友時，點按鈕右側的 QR 圖示展開掃碼。</p>
+                  <p className="text-[11px] leading-relaxed text-[#66736C]">手機直接點上方按鈕即可加好友，也可以複製 ID 搜尋；如果加不到，點右側 QR 圖示掃碼就可以了。</p>
                 </section>
 
                 {/* WeChat 沒有等同 LINE 的加好友連結，只能掃碼或搜尋 ID，所以整條按鈕就是展開 QR */}
                 <section className="space-y-2.5 border border-[#DDE3DF] bg-white p-4 text-xs">
-                  <h4 className="text-[15px] font-bold">直接添加 WeChat 諮詢</h4>
+                  <h4 className="text-[15px] font-bold">加 WeChat 諮詢</h4>
                   <button
                     type="button"
                     onClick={() => {
@@ -169,7 +169,7 @@ export function ContactTab(props: ContactTabProps) {
                     </div>
                   )}
                   <IdCopyRow app="WeChat" id={linusContact.wechatId} copied={copiedWechat} onCopy={handleCopyWechat} buttonId="copy-wechat-btn-contact" />
-                  <p className="text-[11px] leading-relaxed text-[#66736C]">點綠色按鈕展開 QR Code 用微信掃碼；或複製 WeChat ID 後在微信搜尋並添加 Linus。</p>
+                  <p className="text-[11px] leading-relaxed text-[#66736C]">點上方按鈕展開 QR Code 用微信掃碼，或複製 ID 在微信搜尋加入。</p>
                 </section>
 
                 {/* 線上問卷上線後，複製文字版收進折疊區保留給習慣傳訊息的客人。 */}
@@ -180,8 +180,8 @@ export function ContactTab(props: ContactTabProps) {
                   </summary>
                   <p className="mt-1.5 leading-relaxed text-[#66736C]">
                     {contactFormType === "rent"
-                      ? "為了更快幫您篩選房源並確認管理公司審查條件，歡迎複製以下租屋問卷，填好後傳給我。"
-                      : "為了精準篩選房源並評估貸款與購屋規劃，歡迎複製以下買房問卷，填好後傳給我。"}
+                      ? "習慣直接傳訊息的話，可以複製下面的租屋問卷，填好傳給我，我能更快幫您看條件與篩選房源。"
+                      : "習慣直接傳訊息的話，可以複製下面的買房問卷，填好傳給我，我能更快幫您整理物件與貸款方向。"}
                   </p>
                   <div className="mt-3 grid grid-cols-2 border border-[#DDE3DF]" role="tablist" aria-label="問卷類型">
                     {([["rent", Home, "租屋"], ["buy", Building, "買房"]] as const).map(([type, Icon, label], index) => (

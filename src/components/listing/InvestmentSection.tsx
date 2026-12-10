@@ -22,7 +22,7 @@ export function InvestmentSection({ model }: InvestmentSectionProps) {
     <div className="flex flex-wrap items-center justify-between gap-2">
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#00A174]">
         <ShieldCheck className="h-4 w-4 text-[#00A174]" />
-        <span>物件現況・投資投報率與自住法務要點</span>
+        <span>物件現況・收益與自住重點</span>
       </div>
       <span className="text-[10px] text-[#66736C]">
         現況判定：{translateOccupancyStatus(saleAnalysis?.occupancyAssessment?.statusText)}
@@ -66,7 +66,7 @@ export function InvestmentSection({ model }: InvestmentSectionProps) {
             {saleAnalysis.occupancyAssessment.investmentYield.breakdown && (
               <div className="border border-[#DDE3DF] bg-[#F5F8F6] p-3 space-y-2">
                 <div className="flex items-center justify-between border-b border-[#DDE3DF] pb-1.5">
-                  <span className="text-xs font-bold text-[#1A2A22]">年間常態營運收支試算（NOI 實質到手）</span>
+                  <span className="text-xs font-bold text-[#1A2A22]">年度收支估算（預估實質淨收益 NOI）</span>
                   <span className="text-[10px] text-[#66736C]">扣除持有維持費用</span>
                 </div>
                 <div className="space-y-1.5 text-[11px]">
@@ -166,7 +166,7 @@ export function InvestmentSection({ model }: InvestmentSectionProps) {
 
       {/* 自住法務要點與住宅貸款減稅門檻 */}
       <div className="border border-[#DDE3DF] bg-white p-4 sm:p-5">
-        <p className="text-sm font-bold text-[#1A2A22]">產權形式與住宅貸款減稅資格審查</p>
+        <p className="text-sm font-bold text-[#1A2A22]">產權與自住貸款減稅確認</p>
 
         <div className="mt-4 text-xs">
           {/* 住宅貸款減稅檢核 */}
@@ -186,9 +186,9 @@ export function InvestmentSection({ model }: InvestmentSectionProps) {
                   <span className="text-[#D97706]">
                     {saleAnalysis?.occupancyAssessment?.mortgageTaxEligible === false
                       ? (saleAnalysis?.areaSqm && saleAnalysis.areaSqm >= 40 && saleAnalysis.areaSqm < 43
-                        ? "壁芯臨限 40㎡（謄本內法極高機率未滿 40㎡ 不符減稅）"
+                        ? "圖紙面積接近 40㎡ 邊界（登記面積可能未滿 40㎡，需留意減稅門檻）"
                         : "專有面積未達 50㎡（自住節稅留意）")
-                      : "自住住宅貸款減稅資格審查（待核對）"}
+                      : "自住住宅貸款減稅（待確認）"}
                   </span>
                 </>
               )}

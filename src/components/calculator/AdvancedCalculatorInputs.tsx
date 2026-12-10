@@ -251,12 +251,12 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
       )}
       {getSelectedDistrictData().verificationStatus === "modeled_unverified" && (
         <div className="border-l-4 border-[#DC2626] bg-[#FEE2E2] px-3 py-2 text-[11px] leading-relaxed text-[#B13818] font-sans">
-          <strong className="text-[#B13818]">推估資料：</strong>{getSelectedDistrictData().sourceNote || "當地樣本不足，暫以主要城市行情建立模型參考。"}
+          <strong className="text-[#B13818]">推估行情：</strong>{getSelectedDistrictData().sourceNote || "當地成交樣本較少，先參考鄰近主要城市的行情估算。"}
         </div>
       )}
       {getSelectedDistrictData().verificationStatus === "researched_limited" && (
         <div className="border-l-4 border-[#DC2626] bg-[#FEE2E2] px-3 py-2 text-[11px] leading-relaxed text-[#B13818] font-sans">
-          <strong className="text-[#B13818]">資料待更新：</strong>{getSelectedDistrictData().sourceNote || "目前採用仲介實務行情基準，尚未對應單一公開統計來源。"}
+          <strong className="text-[#B13818]">實務基準：</strong>{getSelectedDistrictData().sourceNote || "此區目前以第一線租賃實務行情估算。"}
         </div>
       )}
     </div>
@@ -273,7 +273,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
     {/* Step 2: Modifiers checklist */}
     <div className="border border-[#DDE3DF] bg-white p-6 space-y-4">
       <h4 className="font-bold text-[#00a174] text-sm border-b border-[#DDE3DF] pb-2 font-sans">
-        {calcMode === "rent" ? "步驟二：租金加減價與房源篩選" : "步驟二：勾選想要的附加條件 (買房折溢價項目)"}
+        {calcMode === "rent" ? "步驟二：租金加減價與房源篩選" : "步驟二：勾選希望的物件條件"}
       </h4>
 
       {calcMode === "rent" ? (
@@ -309,8 +309,8 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                       ? isNoTower
                         ? "該地區目前查無超高層塔樓住宅 (タワーマンション)，不開放勾選"
                         : isNewBuildRenovationConflict
-                          ? "屋齡 10 年內的新成屋／次新屋本身就是新設備，市場上幾乎不會再做全室翻新 (リノベーション済み)，兩者不可同時計價，已自動鎖定防呆"
-                          : "此條件與您已勾選的其他條件有衝突，已自動鎖定防呆"
+                          ? "屋齡 10 年內的新成屋本身設備較新，通常不會再做全室翻新，與上方屋齡條件無法同時勾選"
+                          : "與您已勾選的其他條件互斥，無法同時選擇"
                       : undefined}
                   >
                     <input
@@ -325,7 +325,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                         <span className={isDisabled ? "text-[#8A9590] line-through decoration-[#C9D2CD]" : "text-[#1A2A22]"}>{mod.text}</span>
                         {isDisabled && (
                           <span className="text-[9px] bg-[#EEF2F0] text-[#66736C] font-bold font-sans px-1 flex-shrink-0 scale-90">
-                            {isNoTower ? "此區無塔樓" : isNewBuildRenovationConflict ? "新屋免翻新" : "衝突鎖定"}
+                            {isNoTower ? "此區無塔樓" : isNewBuildRenovationConflict ? "新屋免翻新" : "不可複選"}
                           </span>
                         )}
                       </div>
@@ -354,7 +354,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                           ? "bg-[#F5F8F6] border-[#8A9590] text-[#1A2A22] cursor-pointer"
                           : "bg-white border-[#DDE3DF] text-[#3F5147] hover:border-[#AEB8B2] cursor-pointer"
                       }`}
-                    title={isDisabled ? (isTowerFirstFloorConflict ? "超高層塔樓住宅 (タワーマンション) 基本上不會有第一樓住宅，已自動防呆鎖定" : "此條件與您已勾選的其他條件有衝突，已自動鎖定防呆") : undefined}
+                    title={isDisabled ? (isTowerFirstFloorConflict ? "超高層塔樓住宅通常沒有一樓住宅戶，無法同時選擇" : "與您已勾選的其他條件互斥，無法同時選擇") : undefined}
                   >
                     <input
                       type="checkbox"
@@ -368,13 +368,13 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                         <span className={isDisabled ? "text-[#8A9590] line-through decoration-[#C9D2CD]" : "text-[#1A2A22]"}>{mod.text}</span>
                         {isDisabled && (
                           <span className="text-[9px] bg-[#EEF2F0] text-[#66736C] font-bold font-sans px-1 flex-shrink-0 scale-90">
-                            {isTowerFirstFloorConflict ? "塔樓無一樓" : "衝突鎖定"}
+                            {isTowerFirstFloorConflict ? "塔樓無一樓" : "不可複選"}
                           </span>
                         )}
                       </div>
                       <div className="mt-0.5 font-mono text-[10px] font-bold text-[#B13818]">− {Math.abs(getModifierPrice(mod.price, mod.id)).toLocaleString()} 円 / 月</div>
                       {mod.id === "lp_gas" && (
-                        <div className="mt-1 text-[9px] leading-relaxed text-[#B13818]">租金折讓情境估算；LP 瓦斯使用費可能較高，總居住成本不一定下降。</div>
+                        <div className="mt-1 text-[9px] leading-relaxed text-[#B13818]">月租通常略低，但 LP 瓦斯帳單通常較高，整體生活費不見得比較省。</div>
                       )}
                     </div>
                   </label>
@@ -435,7 +435,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                           ? "bg-[#F0FAF6] border-[#00a174] text-[#1A2A22] cursor-pointer"
                           : "bg-white border-[#DDE3DF] text-[#3F5147] hover:border-[#AEB8B2] cursor-pointer"
                       }`}
-                    title={isDisabled ? (isNoTower ? "該地區目前查無超高層塔樓住宅 (タワーマンション)，不開放勾選" : "此條件與您已勾選的其他條件有衝突，已自動鎖定防呆") : undefined}
+                    title={isDisabled ? (isNoTower ? "該地區目前查無超高層塔樓住宅 (タワーマンション)，不開放勾選" : "與您已勾選的其他條件互斥，無法同時選擇") : undefined}
                   >
                     <input
                       type="checkbox"
@@ -449,7 +449,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                         <span className={isDisabled ? "text-[#8A9590] line-through decoration-[#C9D2CD]" : "text-[#1A2A22]"}>{mod.text}</span>
                         {isDisabled && (
                           <span className="text-[9px] bg-[#EEF2F0] text-[#66736C] font-bold font-sans px-1 flex-shrink-0 scale-90">
-                            {isNoTower ? "此區無塔樓" : "衝突鎖定"}
+                            {isNoTower ? "此區無塔樓" : "不可複選"}
                           </span>
                         )}
                       </div>
@@ -481,7 +481,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                           ? "bg-[#F5F8F6] border-[#8A9590] text-[#1A2A22] cursor-pointer"
                           : "bg-white border-[#DDE3DF] text-[#3F5147] hover:border-[#AEB8B2] cursor-pointer"
                       }`}
-                    title={isDisabled ? "此條件與您已勾選的其他條件有衝突，已自動鎖定防呆" : undefined}
+                    title={isDisabled ? "與您已勾選的其他條件互斥，無法同時選擇" : undefined}
                   >
                     <input
                       type="checkbox"
@@ -493,7 +493,7 @@ export function AdvancedCalculatorInputs({ model }: AdvancedCalculatorInputsProp
                     <div className="flex-grow font-sans">
                       <div className="font-semibold leading-tight font-sans flex items-center justify-between gap-1">
                         <span className={isDisabled ? "text-[#8A9590] line-through decoration-[#C9D2CD]" : "text-[#1A2A22]"}>{mod.text}</span>
-                        {isDisabled && <span className="text-[9px] bg-[#EEF2F0] text-[#66736C] font-bold font-sans px-1 flex-shrink-0 scale-90">衝突鎖定</span>}
+                        {isDisabled && <span className="text-[9px] bg-[#EEF2F0] text-[#66736C] font-bold font-sans px-1 flex-shrink-0 scale-90">不可複選</span>}
                       </div>
                       <div className="text-[10px] text-[#66736C] mt-1 leading-normal font-sans">{mod.description}</div>
                       <div className="mt-1 font-mono text-[10px] font-bold text-[#B13818]">

@@ -160,22 +160,7 @@ export function SalePropertyFacts({ model }: SalePropertyFactsProps) {
         <p className="mt-1 text-[11px] text-[#66736C]">空位與月費依管理單位確認，未加計至每戶固定管修費。</p>
       </div>}
 
-      {/* 特別買賣注意事項提醒 */}
-      {isSpecialSale && (
-        <div className="mt-3.5 border-t border-[#DDE3DF] pt-3">
-          <div className="flex items-start gap-2.5 border border-[#DDE3DF] bg-[#F5F8F6] p-3 text-xs leading-relaxed text-[#1A2A22]">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#00A174]" />
-            <div className="space-y-1">
-              <p className="font-bold text-[#00A174]">{specialSale.kindLabel}核對注意事項：</p>
-              <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-[#3F5147]">
-                <li>售價按建物面積換算的單價不等於建物單獨估值，需核對土地權利與價款分配。</li>
-                <li>修繕、保險與稅費需自行編列；未載管理費不代表持有成本為零。</li>
-                <li>道路寬度、接道長度、私道與退縮面積須分別核對，不能僅憑圖紙判定可重建。</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* 特別買賣注意事項已整理在下方 SpecialSaleReport，這裡不再重複顯示 */}
       <TransitStationChips stationItems={stationItems} locationContext={locationContext} />
 
       {/* 圖紙確認設備與公設規格 */}
