@@ -488,7 +488,7 @@ export function MoushikomiApp() {
       {step === 0 && (
         <div className="mb-5 space-y-2">
           <h1 className="font-serif text-[22px] font-bold leading-snug">租屋申請資料</h1>
-          <p className="text-[13px] leading-relaxed text-[#3F5147]">依序填寫大約需要 10 分鐘，不確定的欄位都可以先勾「不知道」或之後再補。</p>
+          <p className="text-[13px] leading-relaxed text-[#3F5147]">依序填寫約 10 分鐘，不確定可先勾「不知道」。</p>
         </div>
       )}
       <div className="mb-4 space-y-1.5" aria-label={`第 ${step + 1} 步，共 ${total} 步`}>
@@ -609,10 +609,10 @@ function DocHint({ doc }: { doc: DocDef }) {
 function UploadTips({ showLater }: { showLater?: boolean }) {
   return (
     <div className="border border-[#FDE047] bg-[#FEF9C3] px-3 py-2.5 text-[#854D0E]">
-      <p className="mb-1.5 text-[13px] font-bold">拍照與上傳小提醒</p>
+      <p className="mb-1.5 text-[13px] font-bold">上傳小提醒</p>
       <ul className="space-y-1.5 text-[12.5px] leading-relaxed">
-        <li className="flex gap-2"><Camera className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>沒有掃描機沒關係，在光線明亮的地方用手機拍就可以，記得讓文件四個角完整入鏡、避免反光或遮到字。</span></li>
-        {showLater && <li className="flex gap-2"><Clock className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>手上如果還缺一兩份文件，可以先勾「之後再補」送出，早點卡位比較不會錯失喜歡的房子。</span></li>}
+        <li className="flex gap-2"><Camera className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>在光線明亮處用手機拍即可，讓文件四角入鏡、避免反光或遮字。</span></li>
+        {showLater && <li className="flex gap-2"><Clock className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>文件還沒齊可先勾「之後再補」送出，先幫您把房子卡位下來。</span></li>}
       </ul>
     </div>
   );
@@ -625,7 +625,7 @@ function Summary({ steps, values, unknown, docs, docTiming, filesFor, docLater, 
   const form = { values, unknown };
   return (
     <div className="space-y-3">
-      <p className="text-[13px] text-[#3F5147]">送出前可以快速核對一次，有需要調整的地方點右側「修改」就能回去改。</p>
+      <p className="text-[13px] text-[#3F5147]">送出前可快速核對一次，想調整點右側「修改」即可。</p>
       {steps.map((step, index) => (
         <section key={step.id} className="border border-[#DDE3DF]">
           <h3 className="flex items-center justify-between bg-[#F5F8F6] px-3 py-2 text-[13px] font-bold">

@@ -1043,9 +1043,9 @@ export default function App() {
 
             {/* 限制寬度讓長句提早換行，避免文字延伸過去壓到人物 */}
             <div className="max-w-[30rem] text-xs md:text-sm text-[#66736C] font-sans tracking-wide leading-relaxed space-y-1 mt-4">
-              <p {...softLine(4)}>我是 Linus，在東京擔任不動產仲介，也是一位來自台灣的平面設計師。</p>
-              <p {...softLine(5)}>這裡整理了日本租屋、買房、貸款與生活實務，也有 24 小時 AI 顧問和線上試算工具。</p>
-              <p {...softLine(6)}>從看懂第一張圖紙到順利入住，希望能成為您在日本找房時安心依靠的夥伴。</p>
+              <p {...softLine(4)}>我是 Linus，在東京擔任不動產仲介，也是來自台灣的平面設計師。</p>
+              <p {...softLine(5)}>整理日本租屋、買房、貸款與生活實務，提供 24 小時 AI 顧問與試算。</p>
+              <p {...softLine(6)}>從看房到安心入住，希望能成為您在日本的好夥伴。</p>
               <p {...softLine(7)}>LINUS 住好日，一起在日本住好日。</p>
             </div>
 

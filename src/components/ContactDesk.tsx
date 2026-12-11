@@ -36,12 +36,12 @@ export function BuyLoanNotice() {
         <AlertCircle className="w-3.5 h-3.5 text-[#854D0E] shrink-0" />
         <span>貸款小提醒</span>
       </span>
-      <p className="text-justify">日本房貸在實務上的門檻相對嚴格，若您打算申請貸款，可以先對照看看是否符合以下其中一項：</p>
+      <p className="text-justify">日本房貸門檻較嚴格，若打算貸款，可先看是否符合以下條件：</p>
       <ul className="list-disc pl-4 space-y-1.5">
         <li>持有日本工作簽證，同一份工作滿 3 年且年薪 300 萬日圓以上；或在日滿 1 年、年收 400 萬日圓以上，且任職公司在日本設立超過 5 年。</li>
         <li>無日本簽證（台灣居住者）：在台灣名下無貸款，淨資產達 3,000 萬日圓以上，或去年年收入超過 1,000 萬日圓。</li>
       </ul>
-      <p className="text-justify">如果目前較不符合上述條件，依現在台、日系銀行的實務審查，在日本本地貸款的難度會偏高。不少買方會改採在台灣辦理房屋增貸、以現金在日本購屋的方式，流程通常會順暢許多，也歡迎和我討論其他規劃。</p>
+      <p className="text-justify">若較不符合上述條件，在日本本地貸款的難度會偏高。不少買方會改在台灣辦理增貸、以現金赴日購屋，流程通常會順利許多。</p>
     </div>
   );
 }

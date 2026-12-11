@@ -290,7 +290,7 @@ export function BuyHomeApp() {
                 id="note"
                 label="還有其他物件要求或想補充的嗎？"
                 optional
-                hint="有其他想先聊的都可以寫在這裡（不需要填護照號碼、在留卡號、收入或銀行帳戶）。"
+                hint="不需填護照號碼、在留卡號、收入或銀行帳戶等敏感資料。"
               >
                 <textarea
                   aria-label="補充說明"

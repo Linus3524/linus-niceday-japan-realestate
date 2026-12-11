@@ -18,13 +18,13 @@ export function NeighborhoodActivityCard({ activity, address, showCounts = false
   // 不能還寫「地圖收錄多棟住宅建物」——那在這種情況下並不成立。
   const mapDerived = (activity?.residential ?? 0) >= 5 || (activity?.commercial ?? 0) >= 8;
   const explanation = !activity || activity.status === "unavailable"
-    ? "周邊生活圈資料暫時無法讀取，看房時建議現場感受一下街區氛圍。"
+    ? "暫時讀不到周邊資料，看房時建議現場走一趟。"
     : activity.status === "imprecise"
-      ? "目前只能定位到大略街區，確認完整門牌後就能看到更準確的周邊環境。"
+      ? "目前僅定位到大略街區，確認門牌後資訊會更準確。"
       : activity.status === "sparse"
-        ? "周邊地圖登錄的店家資料不多，實際熱鬧或安靜程度建議現場走一趟確認。"
-        : level === 5 ? "周邊有較多酒吧、餐廳與商業設施，夜晚會比較熱鬧，在意安靜的話建議晚上也走一次看看。"
-          : level === 4 ? "周邊商店與餐廳密度高，採買跟外食很方便，街區人潮也相對活絡。"
+        ? "地圖收錄的店家資料不多，實際氛圍建議現場確認。"
+        : level === 5 ? "周邊酒吧、餐飲與商店較多，夜晚熱鬧，在意安靜建議晚上也走一次。"
+          : level === 4 ? "周邊商店與餐廳密集，採買外食方便，人潮也較活絡。"
             : level === 3
               ? mapDerived
                 ? "周邊同時有住宅與不少商店、餐廳，屬於生活便利的住商混合街區。"

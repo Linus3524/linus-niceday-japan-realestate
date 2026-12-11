@@ -40,7 +40,7 @@ export function BuyLoanDesk() {
     <div className="finance-workspace">
       <nav className="finance-bank-list" aria-label="選擇銀行"><p className="finance-eyebrow">金融機構 <span>{banks.length} 家方案</span></p>{banks.map((bank, index) => <button key={bank.name} type="button" aria-pressed={selectedIndex === index} onClick={() => overseas ? setOverseasIndex(index) : setJapanIndex(index)}><strong>{bank.name}</strong><small>{bank.rate}</small><ArrowRight aria-hidden="true" /></button>)}</nav>
       <section className="finance-bank-detail" aria-label={`${selectedName}融資條件`}>
-        <header><span className="finance-eyebrow">{overseas ? "海外買方融資" : "在日工作者融資"}</span><h3>{selectedName}</h3><p className="finance-rate">{selectedBank.rate}</p><small>{overseas ? "台系東京分行多數未在官網公開個人房貸細節，以下彙整自第一線經驗，實際條件依各分行最新審核為準。" : "利率與審核門檻會隨時期調整，實際條件依銀行最新公告與個人條件為準。"}</small></header>
+        <header><span className="finance-eyebrow">{overseas ? "海外買方融資" : "在日工作者融資"}</span><h3>{selectedName}</h3><p className="finance-rate">{selectedBank.rate}</p><small>{overseas ? "台系東京分行多未公開個人房貸細節，以下為實務彙整，實際依各分行審核為準。" : "利率與門檻會隨時調整，實際依銀行最新公告與個人條件為準。"}</small></header>
         <BankLayers bank={selectedBank} />
       </section>
     </div>
