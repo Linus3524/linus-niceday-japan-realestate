@@ -46,7 +46,7 @@ export function FindHomeEntry() {
             還是買房？
           </h1>
           <p className="text-[14px] leading-relaxed text-[#3F5147]">
-            選擇您的找房需求，填好條件與聯絡方式，我會主動和您確認方向。
+            選擇您的找房需求，填好條件與聯絡方式，Linus 會主動和您確認方向。
           </p>
         </div>
         <div className="space-y-3">
