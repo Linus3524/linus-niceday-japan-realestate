@@ -695,7 +695,7 @@ export default function App() {
       setChatError(
         err?.status === 429
           ? err.message
-          : "AI 顧問現在無法回覆，請稍後再試，或直接透過 LINE 聯絡我。"
+          : "AI 顧問現在無法回覆，請稍後再試，或直接透過 LINE 聯絡 Linus。"
       );
     } finally {
       setChatLoading(false);

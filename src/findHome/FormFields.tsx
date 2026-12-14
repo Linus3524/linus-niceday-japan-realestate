@@ -365,7 +365,7 @@ export function ContactStep<T extends ContactForm>({
         />
         {form.contact.channel === "line" && (
           <div className="text-[12px] leading-relaxed text-[#66736C]">
-            <p>LINE ID 在「主頁 → 設定 → 個人檔案」。如果想由我主動加您，記得確認「允許利用 ID 加入好友」有打開；送出後也可以先主動加我並傳送參考碼，比較不會漏接訊息。</p>
+            <p>LINE ID 在「主頁 → 設定 → 個人檔案」。如果想由 Linus 主動加您，記得確認「允許利用 ID 加入好友」有打開；送出後也可以先主動加 Linus 並傳送參考碼，比較不會漏接訊息。</p>
           </div>
         )}
       </Field>

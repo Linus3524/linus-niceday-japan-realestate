@@ -34,7 +34,7 @@ export function FindHomeEntry() {
             rel="noopener noreferrer"
             className="text-[13px] font-bold text-[#00A174]"
           >
-            直接 LINE 我
+            LINE 問 Linus
           </a>
         </div>
       </header>

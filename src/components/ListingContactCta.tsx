@@ -142,7 +142,7 @@ export function ListingContactCta() {
             <span className="shrink-0 text-white">{LINE_ICON}</span>
             <div className="min-w-0">
               <p className="font-bold text-sm sm:text-base leading-tight">加 LINE 好友</p>
-              <p className="mt-0.5 text-xs text-white/90 truncate">用 LINE 快速聯繫我</p>
+              <p className="mt-0.5 text-xs text-white/90 truncate">用 LINE 聯繫 Linus</p>
             </div>
           </div>
           <ArrowRight className="h-5 w-5 text-white/80 group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
@@ -161,7 +161,7 @@ export function ListingContactCta() {
                 {copiedWechat ? "已複製 WeChat ID" : "複製 WeChat ID"}
               </p>
               <p className="mt-0.5 text-xs text-[#66736C] truncate">
-                {copiedWechat ? `ID: ${linusContact.wechatId}` : "一鍵複製，立即加我"}
+                {copiedWechat ? `ID: ${linusContact.wechatId}` : "一鍵複製，加 Linus"}
               </p>
             </div>
           </div>
@@ -227,7 +227,7 @@ export function ListingContactCta() {
               </div>
               <h4 className="text-base font-bold text-[#1A2A22]">WeChat「掃一掃」加好友</h4>
               <p className="text-xs text-[#3F5147] leading-relaxed">
-                打開 WeChat 掃描左側 QR Code，或直接搜尋 ID 加我。
+                打開 WeChat 掃描左側 QR Code，或直接搜尋 ID 加 Linus。
               </p>
               <div className="mt-2 flex items-center justify-center md:justify-start gap-2 border border-[#DDE3DF] bg-white p-1.5 max-w-sm">
                 <span className="px-1 text-[11px] font-medium text-[#66736C]">WeChat ID</span>
@@ -266,7 +266,7 @@ export function ListingContactCta() {
                 </li>
               </ul>
               <div className="pt-2 border-t border-dashed border-[#DDE3DF] flex items-baseline justify-between">
-                <span className="text-xs text-[#66736C]">有問題，隨時找我！</span>
+                <span className="text-xs text-[#66736C]">有問題，隨時找 Linus！</span>
                 <span className="font-serif italic font-bold text-[#07C160] text-sm tracking-wide">Linus</span>
               </div>
             </div>
@@ -279,7 +279,7 @@ export function ListingContactCta() {
         {/* 左側標題 */}
         <div className="shrink-0">
           <p className="text-xs font-bold text-[#1A2A22]">其他聯絡管道</p>
-          <p className="text-[11px] text-[#66736C]">也歡迎透過以下平台找到我</p>
+          <p className="text-[11px] text-[#66736C]">也歡迎透過以下平台找到 Linus</p>
         </div>
 
         {/* 中間 4 欄按鈕 */}

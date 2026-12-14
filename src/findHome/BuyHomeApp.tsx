@@ -191,7 +191,7 @@ export function BuyHomeApp() {
             rel="noopener noreferrer"
             className="text-[13px] font-bold text-[#00A174]"
           >
-            直接 LINE 我
+            LINE 問 Linus
           </a>
         </div>
       </header>
@@ -200,7 +200,7 @@ export function BuyHomeApp() {
         {step === 1 && (
           <div className="mb-5 space-y-2">
             <h1 className="font-serif text-[22px] font-bold leading-snug">
-              告訴我您的日本買房計畫，
+              告訴 Linus 您的日本買房計畫，
               <br />讓我幫您確認方向
             </h1>
             <p className="text-[13px] leading-relaxed text-[#3F5147]">

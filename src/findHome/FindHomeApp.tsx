@@ -21,7 +21,7 @@ import {
 /**
  * 找房需求問卷（/find-home）。
  *
- * 兩條路一直開著：填問卷讓 Linus 聯絡，或右上角「直接 LINE 我」。
+ * 兩條路一直開著：填問卷讓 Linus 聯絡，或右上角「LINE 問 Linus」。
  * 每一步存在客人自己的手機（localStorage），中途關掉回來可以接著填；送出成功才清掉。
  * 伺服器收不到時不丟資料：保留填好的內容，並提供「複製內容改用 LINE 傳送」。
  */
@@ -269,7 +269,7 @@ export function FindHomeApp() {
         <div className="mx-auto flex h-12 max-w-[560px] items-center justify-between px-4">
           <a href="/" className="flex items-center gap-1 text-[13px] text-[#66736C] hover:text-[#00A174]"><X className="h-4 w-4" />離開</a>
           <img src="/logo-text.svg" alt="LINUS 住好日" width={144} height={22} className="h-auto w-36 shrink-0" />
-          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackAction("line-add")} className="text-[13px] font-bold text-[#00A174]">直接 LINE 我</a>
+          <a href={LINE_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackAction("line-add")} className="text-[13px] font-bold text-[#00A174]">LINE 問 Linus</a>
         </div>
       </header>
 
@@ -278,7 +278,7 @@ export function FindHomeApp() {
         <QuestionnaireSwitch selected="rent" />
         {step === 1 && (
           <div className="mb-5 space-y-2">
-            <h1 className="font-serif text-[22px] font-bold leading-snug">告訴我您的日本租房需求，<br />讓我幫您確認方向</h1>
+            <h1 className="font-serif text-[22px] font-bold leading-snug">告訴 Linus 您的日本租房需求，<br />讓我幫您確認方向</h1>
             <p className="text-[13px] leading-relaxed text-[#3F5147]">約 3 分鐘，用綽號也可以。填完後我會主動聯絡您；如果習慣直接聊，也可以按右上角加 LINE。</p>
           </div>
         )}
@@ -565,11 +565,11 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
 
         <section className="space-y-3 border-2 border-[#00A174] bg-white p-5">
           <h2 className="text-[16px] font-bold">{channel === "line" ? "下一步：加 LINE 更快聯絡上" : "想更快開始？"}</h2>
-          <p className="text-[13px] leading-relaxed text-[#3F5147]">加我的 LINE 並傳送上方參考碼，就能馬上對應到您的問卷、開始確認方向。</p>
+          <p className="text-[13px] leading-relaxed text-[#3F5147]">加 Linus 的 LINE 並傳送上方參考碼，就能馬上對應到您的問卷、開始確認方向。</p>
           {channel === "line" && (
             <div className="space-y-2 border-l-2 border-[#00A174] bg-[#F5F8F6] px-3 py-3 text-left text-[13px] leading-relaxed text-[#3F5147]">
               <p className="font-bold">LINE 聯絡小提醒</p>
-              <p>我會依您留下的 LINE ID 主動加好友聯絡；如果您平常有開「阻擋非好友訊息」，先主動加我並傳個貼圖或參考碼，會更快收到回覆。</p>
+              <p>我會依您留下的 LINE ID 主動加好友聯絡；如果您平常有開「阻擋非好友訊息」，先主動加 Linus 並傳個貼圖或參考碼，會更快收到回覆。</p>
             </div>
           )}
           <LineButton label="加 LINE 好友" />

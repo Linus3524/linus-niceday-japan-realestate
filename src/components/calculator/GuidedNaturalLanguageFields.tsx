@@ -15,7 +15,7 @@ export function GuidedNaturalLanguageFields({ aiPrompt, setAiPrompt, analyzeNatu
           說出理想生活，找到真住得起的選擇
         </h3>
         <div className="mb-5 space-y-3 text-sm leading-relaxed text-[#3F5147] font-sans">
-          <p>告訴我您的預算、通勤地點與理想條件，我會幫您整理適合的地區與車站，並估算合理的租金範圍。</p>
+          <p>告訴 Linus 您的預算、通勤地點與理想條件，我會幫您整理適合的地區與車站，並估算合理的租金範圍。</p>
           <p>當條件與預算有落差時，也會直接指出可以調整的方向，幫您在理想、通勤與預算之間找到最舒服的平衡。</p>
         </div>
         <textarea

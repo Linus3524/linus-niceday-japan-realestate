@@ -44,7 +44,7 @@ export function GuidedApplicationFields({ setGuidedApplicationChannel, guidedApp
               ) : guidedVisaType.includes("日本籍") || guidedVisaType.includes("永住") ? (
                 <span>持有日本籍或永住資格時，審查不受在留資格限制；海外申請主要是配合線上重要事項說明（IT 重說）與海外匯款初期費用。</span>
               ) : (
-                <span>人在海外申請時，會優先挑選支援線上簽約、接受 COE 審查與海外匯款的管理公司。可選房源會比境內少一些，建議直接由我幫您篩選。</span>
+                <span>人在海外申請時，會優先挑選支援線上簽約、接受 COE 審查與海外匯款的管理公司。可選房源會比境內少一些，建議直接由 Linus 幫您篩選。</span>
               )}
             </AdviceNote>
           )}
