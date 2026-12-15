@@ -473,7 +473,7 @@ export function RentMarketReports({ recommendations, criteria, onApply }: Props)
       )}
       {/* 共通說明全站只出現這一次；卡片內不再重複同樣的免責文字。 */}
       <p className="border-t border-[#DDE3DF] pt-3 font-sans text-[9px] leading-relaxed text-[#8A9590]">
-        以上為各區近期租金趨勢，並非即時空房資訊。
+        以上是依各區近期租金整理的參考趨勢，並非即時空房列表；實際租金與條件會依當下招租物件而定。
       </p>
     </div>
   );

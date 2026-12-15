@@ -92,7 +92,7 @@ export function BuyLodgingSection({ isBuySearchActive, buyCategory, toggleMinpak
                       ))}
                     </div>
 
-                    <AdviceNote title="評估前提醒">決定物件前，建議確認區條例、用途地域、建築消防條件與大樓管理規約；實際能否經營，以區役所的回覆為準。</AdviceNote>
+                    <AdviceNote title="評估前提醒">決定物件前，建議一併確認最新區條例、用途地域、建築消防條件與大樓管理規約，並向區役所確認該地址的實際規範。</AdviceNote>
                   </section>
 
                   {/* Ryokan requirements */}

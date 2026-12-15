@@ -220,7 +220,7 @@ function rentPages(): Page[] {
     lead: "來日本留學、打工度假或就職，第一件大事就是找到能安心落腳的家。日本租屋有很多和台灣不同的一次性費用與契約條款，這份指南把流程、費用、術語與常見問題整理在一起，幫你在申請前看懂條件、做好預算。",
     body:
       chapterCards(RENT_CHAPTERS) +
-      section("適用範圍與資料來源", `<p>${esc(rentKnowledgeMeta.scope)}（最後校對：${esc(reviewed)}）</p>${sources(rentKnowledgeMeta.officialSources)}`),
+      section("適用範圍與資料來源", `<p>${esc(rentKnowledgeMeta.scope)}（最後校對：${esc(reviewed)}）</p><p class="muted">${esc(rentKnowledgeMeta.notice)}</p>${sources(rentKnowledgeMeta.officialSources)}`),
     crumbs: [RENT_CRUMB],
     lastmod: reviewed,
   });

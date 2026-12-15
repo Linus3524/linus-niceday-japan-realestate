@@ -22,7 +22,7 @@ export function NeighborhoodActivityCard({ activity, address, showCounts = false
     : activity.status === "imprecise"
       ? "目前僅定位到大略街區，確認門牌後資訊會更準確。"
       : activity.status === "sparse"
-        ? "地圖收錄的店家資料有限。"
+        ? "地圖收錄的店家資料不多，實際氛圍建議現場確認。"
         : level === 5 ? "周邊酒吧、餐飲與商店較多，夜晚熱鬧，在意安靜建議晚上也走一次。"
           : level === 4 ? "周邊商店與餐廳密集，採買外食方便，人潮也較活絡。"
             : level === 3
