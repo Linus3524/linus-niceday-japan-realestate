@@ -270,8 +270,8 @@ export const RentMap: React.FC<RentMapProps> = ({
           </h4>
           <p className="text-[10px] text-[#66736C]">
             {mode === "buy"
-              ? "點擊下方地圖的區塊，可自動將該區房價行情代入左側置產預算計算機中！"
-              : "點擊下方地圖的區塊，可自動將該區租金行情代入左側租屋預算計算機中！"}
+              ? "點擊下方地圖的區塊，可將該區房價行情自動帶入左側的置產預算計算機。"
+              : "點擊下方地圖的區塊，可將該區租金行情自動帶入左側的租屋預算計算機。"}
           </p>
         </div>
 
@@ -531,7 +531,7 @@ export const RentMap: React.FC<RentMapProps> = ({
           ) : (
             <div className="flex items-center gap-2 text-[#8A9590] h-full justify-center">
               <Info className="w-4 h-4" />
-              <span className="text-[11px]">將滑鼠游標移到地圖上，可在此看該區 5 種格局群組行情！</span>
+              <span className="text-[11px]">將滑鼠移到地圖上，即可查看該區 5 種格局的租金行情。</span>
             </div>
           )}
         </div>

@@ -132,7 +132,7 @@ function StepsDesk({ steps }: { steps: Props["filtered"]["steps"] }) {
           </div>
           <div className="rent-stampbook-foot">
             <div className="rent-steps-progress-bar"><i style={{ width: `${(done / steps.length) * 100}%` }} /></div>
-            <p>{done === steps.length ? "全部蓋滿了，恭喜順利入住 🎉" : done ? `再 ${steps.length - done} 站就完成，加油！` : "每完成一步，就到下面的車站蓋章。進度只記在這台裝置。"}</p>
+            <p>{done === steps.length ? "全部蓋滿了，恭喜順利入住 🎉" : done ? `再 ${steps.length - done} 站即可完成。` : "每完成一步，就到下面的車站蓋章。進度只記在這台裝置。"}</p>
           </div>
         </div>
         <div className="rent-steps-gantt">

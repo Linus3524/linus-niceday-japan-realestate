@@ -422,7 +422,7 @@ export function MoushikomiApp() {
     try {
       const state = await api(token, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "docs-done" }) });
       setServer(state);
-      setDocsNotice(state.notified ? "已經通知 Linus，謝謝您！" : "目前還沒有新上傳的檔案喔。");
+      setDocsNotice(state.notified ? "已經通知 Linus，謝謝您！" : "目前沒有新上傳的檔案。");
     } catch (error: any) { setDocsNotice(error.message); }
   }
 
