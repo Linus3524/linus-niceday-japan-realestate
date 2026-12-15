@@ -237,7 +237,7 @@ export const TONE_AMBER: Tone = { bg: AMBER_SOFT, border: AMBER_LINE, color: AMB
 export const TONE_ORANGE: Tone = { bg: ORANGE_SOFT, border: ORANGE, color: ORANGE_DEEP };
 export const TONE_BLUE: Tone = { bg: BLUE_SOFT, border: BLUE_LINE, color: BLUE_DEEP };
 export const VERDICT_TONE: Record<string, Tone> = {
-  "超值": TONE_GREEN, "合理": TONE_GREEN, "符合": TONE_GREEN, "部分符合": TONE_GREEN,
+  "低於行情": TONE_GREEN, "合理": TONE_GREEN, "符合": TONE_GREEN, "部分符合": TONE_GREEN,
   "條件反映": TONE_AMBER, "需調整": TONE_AMBER,
   "偏高": TONE_ORANGE, "難度高": TONE_ORANGE,
   "待確認": TONE_BLUE,

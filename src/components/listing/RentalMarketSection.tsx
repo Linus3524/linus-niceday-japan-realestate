@@ -316,7 +316,7 @@ export function RentalMarketSection({ model }: RentalMarketSectionProps) {
                                         ? "border-[#BAE6FD] bg-[#E0F2FE] text-[#0284C7]"
                                         : "border-[#DDE3DF] bg-white text-[#66736C]"
                                   }`}>
-                                  {isWellSupported ? "條件反映" : isOverpriced ? (result.verdict.status === "明顯偏高" ? "明顯偏高" : "偏高") : isDiscounted ? "超值" : "合理"}
+                                  {isWellSupported ? "條件反映" : isOverpriced ? (result.verdict.status === "明顯偏高" ? "明顯偏高" : "偏高") : isDiscounted ? "低於行情" : "合理"}
                                 </span>
                               </div>
                               <span className={`block text-base font-black mt-1 tracking-tight ${isWellSupported

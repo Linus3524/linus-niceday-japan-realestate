@@ -441,7 +441,7 @@ export function buildListingPriceVerdict(
   if (totalMonthlyCost < adjustedLow) {
     const gapPercent = Math.round(((adjustedLow - totalMonthlyCost) / adjustedLow) * 100);
     return {
-      status: "超值",
+      status: "低於行情",
       headline: `每月總負擔 ${man(totalMonthlyCost)} 比依條件調整後的行情低約 ${gapPercent}%，價格優勢顯著。`,
       detail: `${marketText}價格明顯親民實惠，建議留意確認是否有特殊解約約定、朝向日照限制或周邊環境等取捨。`,
       ...shared,

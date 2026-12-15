@@ -60,7 +60,7 @@ export function SaleMarketSection({ model }: SaleMarketSectionProps) {
         }
         : priceMan < (fairLow as number)
           ? {
-            text: "低於價格區間下限", box: STATUS_STYLE["超值"].badge, dot: STATUS_STYLE["超值"].dot,
+            text: "低於價格區間下限", box: STATUS_STYLE["低於行情"].badge, dot: STATUS_STYLE["低於行情"].dot,
             short: "低於區間下限", accent: "#00A174"
           }
           : {

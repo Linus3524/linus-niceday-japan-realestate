@@ -26,7 +26,7 @@ export const STATUS_STYLE: Record<string, VerdictStatusTheme> = {
     medianBadge: "border-[#9EE2CF] bg-white text-[#00A174]",
     tagStyle: statusBadgeStyle.positive,
   },
-  "超值": {
+  "低於行情": {
     borderLeft: "border-l-[#00A174]",
     badge: statusBadgeStyle.positive,
     dot: "bg-[#00A174]",

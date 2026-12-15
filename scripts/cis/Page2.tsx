@@ -84,7 +84,7 @@ export const Page2: React.FC = () => (
         <Text style={[s.tableCellMuted, { width: "15%" }]}>#E6F6F1</Text>
         <Text style={[s.tableCellMuted, { width: "15%" }]}>#9EE2CF</Text>
         <Text style={[s.tableCellMuted, { width: "15%" }]}>#007D5A</Text>
-        <Text style={[s.tableCell, { width: "37%", color: "#004D36", fontWeight: 700 }]}>#004D36 (合理、超值、直達、設備)</Text>
+        <Text style={[s.tableCell, { width: "37%", color: "#004D36", fontWeight: 700 }]}>#004D36 (合理、低於行情、直達、設備)</Text>
       </View>
 
       <View style={s.tableRow}>

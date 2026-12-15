@@ -221,7 +221,7 @@ try {
   await choice("onMatch", "想先看房，再決定");
   await next();
   await page.getByPlaceholder("例：小林").fill("UI 買家");
-  await page.getByPlaceholder("你的 LINE ID").fill("ui_flow_person");
+  await page.getByPlaceholder("您的 LINE ID").fill("ui_flow_person");
   await page.getByRole("checkbox").check();
   await page
     .getByRole("button", { name: "送出買房需求，請 Linus 聯絡我" })
@@ -233,7 +233,7 @@ try {
   await page
     .getByRole("button", { name: "送出買房需求，請 Linus 聯絡我" })
     .click();
-  await page.getByRole("heading", { name: "已收到你的買房需求" }).waitFor();
+  await page.getByRole("heading", { name: "已收到您的買房需求" }).waitFor();
   assert.equal(
     await page.getByText("用這些條件看行情", { exact: true }).count(),
     0,
@@ -285,12 +285,12 @@ try {
   await page.locator("#field-applicationRoutes button").filter({ hasText: "一般申請" }).first().click();
   await next();
   await page.getByPlaceholder("例：小林").fill("UI 租客");
-  await page.getByPlaceholder("你的 LINE ID").fill("ui_flow_person");
+  await page.getByPlaceholder("您的 LINE ID").fill("ui_flow_person");
   await page.getByRole("checkbox").check();
   await page
     .getByRole("button", { name: "送出找房需求，請 Linus 聯絡我" })
     .click();
-  await page.getByRole("heading", { name: "已收到你的租房需求" }).waitFor();
+  await page.getByRole("heading", { name: "已收到您的租房需求" }).waitFor();
   await page.getByRole("button", { name: "用這些條件看行情" }).waitFor();
   assert.equal((await listLeads()).length, 2);
   await page.evaluate(() =>

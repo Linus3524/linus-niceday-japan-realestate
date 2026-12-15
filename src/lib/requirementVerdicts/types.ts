@@ -83,7 +83,7 @@ export interface RentSegment {
 
 export type ListingVerdictStatus =
   | "合理"
-  | "超值"
+  | "低於行情"
   | "條件反映"
   | "偏高"
   | "明顯偏高"
@@ -137,7 +137,7 @@ export interface ListingPriceVerdict {
  * 4. 高價值設備（免費高速網路每月實質節省、衛浴分離、獨立洗面台、自動鎖防犯、RC構造等）
  *
  * 診斷狀態使用不動產實務自然詞彙：
- * 「合理」「超值」「條件反映（合理品質溢價）」「偏高」「明顯偏高」「待確認」
+ * 「合理」「低於行情」「條件反映（合理品質溢價）」「偏高」「明顯偏高」「待確認」
  */
 export interface SalePriceFactor {
   label: string;

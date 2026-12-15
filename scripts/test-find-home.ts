@@ -477,7 +477,7 @@ await test("問卷完成頁 → 費用試算：交接資料放問卷格式，費
     removeItem: (key: string) => { store.delete(key); },
   };
   const { value } = validateRequirement({ ...validInput().requirement, areas: "中野" });
-  assert.equal(writeCalculatorHandoff({ requirement: value, label: "你的找房需求 FH-TEST" }), true);
+  assert.equal(writeCalculatorHandoff({ requirement: value, label: "您的找房需求 FH-TEST" }), true);
   const peeked = takeCalculatorHandoff(true);
   assert.ok(peeked && peeked.criteria.maxBudget === 100000 && peeked.criteria.districts!.includes("中野區"));
   assert.ok(takeCalculatorHandoff());

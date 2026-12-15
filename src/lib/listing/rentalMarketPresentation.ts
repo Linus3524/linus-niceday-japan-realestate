@@ -185,7 +185,7 @@ export function buildRentalMarketConclusion({ result, rentalFactors, totalMonthl
   const status = result.verdict?.status ?? "";
   const isWellSupported = status === "條件反映";
   const isOverpriced = /偏高/.test(status);
-  const isDiscounted = status === "超值";
+  const isDiscounted = status === "低於行情";
   // 條件調整後的合理月租中位（＝同區中位 ×（1＋條件淨值）），以及本案開價相對它的差距
   const conditionMedianYen = result.range ? Math.round(medianRent * (1 + netFactorsSum / 100)) : 0;
   const vsConditionPercent = conditionMedianYen && totalMonthlyCost ? Number((((totalMonthlyCost - conditionMedianYen) / conditionMedianYen) * 100).toFixed(1)) : 0;
