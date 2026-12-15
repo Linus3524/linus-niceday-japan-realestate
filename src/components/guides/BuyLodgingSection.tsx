@@ -118,7 +118,7 @@ export function BuyLodgingSection({ isBuySearchActive, buyCategory, toggleMinpak
 
                     {ryokanExpanded && (<>
                     <p className="text-xs text-[#66736C] font-sans leading-relaxed">
-                      如果您希望合法全年經營、不受民泊新法 180 天上限限制，可以評估向保健所申請「簡易宿所」等旅館業營業許可，規劃前會先確認以下幾個方向：
+                      如果您希望合法全年經營、不受民泊新法 180 天上限限制，可以評估向保健所申請「簡易宿所」等旅館業營業許可，規劃前需先評估以下幾個方向：
                     </p>
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-6 font-sans">
                       {/* Left side Steps */}

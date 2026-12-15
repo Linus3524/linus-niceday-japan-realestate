@@ -878,7 +878,7 @@ export default function App() {
             <div>
               <strong className="font-serif text-base font-semibold tracking-[0.04em] footer-ink">LINUS 住好日</strong>
               <p className="mt-1 font-sans text-xs footer-secondary">
-                日本租屋・買房與在日生活的實務整理
+                您在日本租屋、買房的安心夥伴
               </p>
             </div>
             <div className="flex flex-col items-center gap-3 md:items-end">
