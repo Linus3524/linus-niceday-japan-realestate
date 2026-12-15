@@ -40,7 +40,7 @@ export function BuyLoanDesk() {
     <div className="finance-workspace">
       <nav className="finance-bank-list" aria-label="選擇銀行"><p className="finance-eyebrow">金融機構 <span>{banks.length} 家方案</span></p>{banks.map((bank, index) => <button key={bank.name} type="button" aria-pressed={selectedIndex === index} onClick={() => overseas ? setOverseasIndex(index) : setJapanIndex(index)}><strong>{bank.name}</strong><small>{bank.rate}</small><ArrowRight aria-hidden="true" /></button>)}</nav>
       <section className="finance-bank-detail" aria-label={`${selectedName}融資條件`}>
-        <header><span className="finance-eyebrow">{overseas ? "海外買方融資" : "在日工作者融資"}</span><h3>{selectedName}</h3><p className="finance-rate">{selectedBank.rate}</p><small>{overseas ? "台系東京分行多未公開個人房貸細節，以下為實務彙整，實際依各分行審核為準。" : "利率與門檻會隨時調整，實際依銀行最新公告與個人條件為準。"}</small></header>
+        <header><span className="finance-eyebrow">{overseas ? "海外買方融資" : "在日工作者融資"}</span><h3>{selectedName}</h3><p className="finance-rate">{selectedBank.rate}</p><small>{overseas ? "台系東京分行多數未公開個人房貸條件，以下彙整房仲與客戶的實務經驗，申請時以分行書面資料為準。" : "利率會隨市場調整，可貸金額以銀行審查結果為準。"}</small></header>
         <BankLayers bank={selectedBank} />
       </section>
     </div>
@@ -68,7 +68,7 @@ export function BuyLodgingDesk({ minpakuWardOrder, getMinpakuLimitLabel, getMinp
     {mode === "minpaku" ? <>
       <div className="lodging-overview">
         <div className="lodging-annual-limit"><small>住宅宿泊事業・全國共同上限</small><strong>180<span>天／年</span></strong></div>
-        <div className="lodging-overview-copy"><h3>180 天是上限，實際還要看各區規定</h3><p>先看營業天數與期間，再確認物件所在地的受限區域、管理及周知要求。</p><p className="lodging-overview-caption">家主居住型與不在型，適用規則可能不同。</p></div>
+        <div className="lodging-overview-copy"><h3>180 天是上限，實際還要看各區規定</h3><p>先看營業天數與期間，再確認物件所在地的受限區域、管理及周知要求。</p><p className="lodging-overview-caption">家主居住型與家主不在型適用的規定不同。</p></div>
       </div>
       <div className="finance-workspace lodging-workspace">
         <nav className="lodging-ward-list" aria-label="選擇行政區"><label className="lodging-search"><Search aria-hidden="true" /><input aria-label="搜尋行政區" placeholder="搜尋行政區" value={query} onChange={event => setQuery(event.target.value)} /></label><div>{wards.map(item => <button type="button" key={item.district} aria-pressed={selected.district === item.district} onClick={() => setDistrict(item.district)}><strong>{item.district}</strong><small>{getMinpakuLimitLabel(item.daysLimit)}</small><ArrowRight aria-hidden="true" /></button>)}{wards.length === 0 && <p className="lodging-empty">找不到這個行政區，請試試其他名稱。</p>}</div></nav>
@@ -78,7 +78,7 @@ export function BuyLodgingDesk({ minpakuWardOrder, getMinpakuLimitLabel, getMinp
           <div className="lodging-area"><MapPin /><span>區域分類</span><strong>{getMinpakuAreaLabel(selected.areaLimit)}</strong></div>
         </section>
       </div>
-      <Notes title="評估前提醒" items={["決定物件前，建議一併確認最新區條例、用途地域、建築消防條件與大樓管理規約，並向區役所確認該地址的實際規範。"]} />
+      <Notes title="評估前提醒" items={["決定物件前，建議確認區條例、用途地域、建築消防條件與大樓管理規約；實際能否經營，以區役所的回覆為準。"]} />
     </> : <RyokanPermitDesk />}
   </div>;
 }

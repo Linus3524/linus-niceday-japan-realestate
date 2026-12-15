@@ -704,7 +704,7 @@ function ListingCommuteResultSection({ commute }: { commute: ListingCommuteResul
                     {throughCount > 0 && (
                       <div
                         className="mt-1.5 inline-flex items-center gap-1 bg-[#E6F6F1] px-1.5 py-0.5 text-[10px] font-bold text-[#00A174]"
-                        title={`這條路線有 ${throughCount} 次換線是直通運轉，通常坐在原車不必下車換月台（實際依當班列車車種為準）`}
+                        title={`這條路線有 ${throughCount} 次換線是直通運轉，通常坐在原車不必下車換月台（部分班次不直通）`}
                       >
                         直通・{throughCount} 次換線不需下車
                       </div>

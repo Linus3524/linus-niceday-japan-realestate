@@ -342,7 +342,7 @@ export function ListingLocationSection({ model }: ListingLocationSectionProps) {
                 <a className="underline hover:text-[#1A2A22]" href="https://www.reinfolib.mlit.go.jp/" target="_blank" rel="noreferrer">國土交通省 不動產資訊資料庫</a>。
               </div>
               <p className={informationStyle.source}>
-                使用日本國土交通省不動產資訊資料庫 API 與 OpenStreetMap 公開圖資；周邊店家會隨時間更動，實際狀況以現場為準。
+                使用日本國土交通省不動產資訊資料庫 API 與 OpenStreetMap 公開圖資。
               </p>
             </div>
           </div>

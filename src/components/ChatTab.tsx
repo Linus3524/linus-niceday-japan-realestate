@@ -148,7 +148,7 @@ export function ChatTab(props: ChatTabProps) {
                                   所以補一句話說明，不然按鈕會很突兀 */}
                               {ctaTargets.byQuestionCount.has(index) && (
                                 <p className="mt-4 border-t border-dashed border-[#DDE3DF] pt-3 font-sans text-xs text-[#3F5147]">
-                                  如果想針對您的實際條件進一步討論，歡迎加 LINE 直接找 Linus 聊，房源配對或個別問題都可以一起看。
+                                  如果想針對您的實際條件進一步討論，歡迎加入 LINE，直接與 Linus 討論房源配對或個別問題。
                                 </p>
                               )}
                               <a

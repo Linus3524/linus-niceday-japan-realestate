@@ -362,7 +362,7 @@ export function buildCommuteLegs(segments: CommuteRouteSegment[]): CommuteLegIte
         } else if (isThrough) {
           const fromLine = toJapaneseLineName(prevLeg.lineName);
           const toLine = toJapaneseLineName(seg.lineName);
-          detailTooltip = `${fromLine} 直通 ${toLine}，通常不必下車換月台（實際是否直通仍以當班車種為準）`;
+          detailTooltip = `${fromLine} 直通 ${toLine}，通常不必下車換月台（部分班次不直通）`;
         }
 
         prevLeg.transferAfter = {

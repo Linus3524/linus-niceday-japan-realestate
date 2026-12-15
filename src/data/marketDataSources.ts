@@ -33,7 +33,7 @@ export const marketDataSources: MarketDataSourcePolicy[] = [
     label: "國土交通省 不動產資訊資料庫 API",
     kinds: ["transaction"],
     statistic: "中古公寓、戶建與土地的不動產交易價格／成約價格",
-    publicationCadence: "按季發布；實際資料更新日以官方公告為準",
+    publicationCadence: "按季發布",
     reviewCadenceDays: 100,
     ingestionStatus: "enabled",
     automatedIngestionAllowed: true,

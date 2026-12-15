@@ -362,7 +362,7 @@ export function AdvancedCalculatorResults({ model }: AdvancedCalculatorResultsPr
 
           {/* Rent Disclaimer：全卡只保留這一段，房源供給、初期費用等估算的方法論限制都收在這裡，不再逐段重複。 */}
           <div className="mt-4 border-t border-[#DDE3DF] pt-3 text-justify font-sans text-[10px] leading-relaxed text-[#8A9590]">
-            ※ 行情模型估算；實際租金、供給與初期費用依當期募集物件為準。
+            ※ 行情模型估算，實際房源租金會有高低差異
           </div>
         </>
       ) : (

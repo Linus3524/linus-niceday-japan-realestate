@@ -191,7 +191,7 @@ export function BuyHomeApp() {
             rel="noopener noreferrer"
             className="text-[13px] font-bold text-[#00A174]"
           >
-            LINE 問 Linus
+            LINE 聯絡 Linus
           </a>
         </div>
       </header>

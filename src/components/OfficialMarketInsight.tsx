@@ -183,13 +183,13 @@ function getRegionalMarketInsight(
     buildingAgeTitle: "地方物件折舊特性與空置風險防範",
     buildingAgeText: (
       <>
-        除確認 1981 新耐震標準外，地方城市中古大樓折舊速度相對較快，過戶前務必確認大樓管委會積立金現況，並實地勘查周圍空屋率與維護情形。
+        除確認 1981 新耐震標準外，地方城市中古大樓折舊速度相對較快，過戶前建議確認大樓修繕積立金餘額，並實地了解周邊空屋與維護狀況。
       </>
     ),
     consultantTitle: `Linus 房產顧問觀點：${jpDistrict}（${region}）投資與自住務實建議`,
     consultantText: (
       <>
-        【{jpDistrict}】當前表面投報率約 <strong>{yieldStr}</strong>。地方城市帳面投報率往往較高，但務必理性防範「空置期較長、未來二手轉手不易」之隱形成本，建議以明確自住剛需或特定高確定性租賃族群為目標。
+        【{jpDistrict}】當前表面投報率約 <strong>{yieldStr}</strong>。地方城市帳面投報率較高，但空置期可能較長、轉手也較不易，較適合自住或已有明確租客需求的買方。
       </>
     )
   };

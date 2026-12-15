@@ -105,7 +105,7 @@ export function SpecialSaleReport({ fields: sourceFields }: { fields: SpecialSal
 
           {(d.illustrativePhotos || d.renovationExtra) && (
             <div className="space-y-1.5 border-t border-[#FDE047] bg-[#FEF9C3] px-4 py-3 text-xs leading-relaxed text-[#854D0E]">
-              {d.illustrativePhotos && <p className="font-bold">室內照片為翻新後的示意圖，實際屋況以現場為準。</p>}
+              {d.illustrativePhotos && <p className="font-bold">室內照片為翻新後的示意圖，並非現況照片。</p>}
               {d.renovationExtra && (
                 <p className="font-bold">圖紙售價為翻新前的現況價，另估的翻新費還沒算進售價與交屋費用；看投報率時記得確認是否含翻新成本。</p>
               )}

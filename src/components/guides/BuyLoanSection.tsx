@@ -23,7 +23,7 @@ export function BuyLoanSection({ isBuySearchActive, buyCategory, toggleBank, exp
                       description="整理非在日居住者可諮詢的台系銀行日本分行貸款方向、成數與門檻。"
                     />
 
-                    <p className="text-xs leading-relaxed text-[#66736C]">台系東京分行多數未在官網公開個人房貸細節，以下彙整自第一線經驗，實際條件依各分行最新審核為準。</p>
+                    <p className="text-xs leading-relaxed text-[#66736C]">台系東京分行多數未公開個人房貸條件，以下彙整房仲與客戶的實務經驗，申請時以分行書面資料為準。</p>
                     <div className="space-y-5">
                       {taiwaneseBanks.map((bank, bIdx) => (
                         <div key={bIdx} className="border border-[#DDE3DF] hover:border-[#00a174] bg-white transition-all duration-300 hover:shadow-colored-soft overflow-hidden">

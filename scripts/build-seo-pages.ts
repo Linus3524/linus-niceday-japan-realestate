@@ -160,7 +160,6 @@ ${ld}
     <p><b>${esc(linusContact.companyName)}</b>　${esc(linusContact.licenseNo)}</p>
     <p>${esc(linusContact.address)}</p>
     <p>${linusContact.memberships.map(esc).join("　")}</p>
-    <p class="muted">本站整理之法令、費用與實務內容僅供參考，實際條件以各物件與管理公司、金融機構的最新書面說明為準。</p>
   </div>
 </footer>
 </body>
@@ -221,7 +220,7 @@ function rentPages(): Page[] {
     lead: "來日本留學、打工度假或就職，第一件大事就是找到能安心落腳的家。日本租屋有很多和台灣不同的一次性費用與契約條款，這份指南把流程、費用、術語與常見問題整理在一起，幫你在申請前看懂條件、做好預算。",
     body:
       chapterCards(RENT_CHAPTERS) +
-      section("適用範圍與資料來源", `<p>${esc(rentKnowledgeMeta.scope)}（最後校對：${esc(reviewed)}）</p><p class="muted">${esc(rentKnowledgeMeta.notice)}</p>${sources(rentKnowledgeMeta.officialSources)}`),
+      section("適用範圍與資料來源", `<p>${esc(rentKnowledgeMeta.scope)}（最後校對：${esc(reviewed)}）</p>${sources(rentKnowledgeMeta.officialSources)}`),
     crumbs: [RENT_CRUMB],
     lastmod: reviewed,
   });
@@ -385,7 +384,7 @@ function buyPages(): Page[] {
     title: `外國人在日本買房貸款條件：台灣銀行與日本銀行比較｜${BRAND}`,
     description: plain("外國人能不能在日本貸款買房？比較 " + [...taiwaneseBanks, ...japaneseBanks].slice(0, 8).map((b) => b.name).join("、") + " 等銀行的對象、年齡、成數、年限與利率條件。"),
     h1: "在日本買房的貸款條件",
-    lead: "能不能核貸、可貸成數，依申請人與物件個別審查為準。以下為各銀行公開或實務上的一般條件。",
+    lead: "以下整理各銀行公開的條件，以及房仲與客戶的實務經驗；實際能否核貸與可貸金額，以銀行審查結果為準。",
     body:
       section("台灣的銀行（日本不動產擔保貸款）", `<p>台系東京分行多數沒有公開個人房貸條件，數字多是房仲與業界轉述，一律以分行書面為準。</p>` + taiwaneseBanks.map(bankArticle).join("")) +
       section("日本的銀行", japaneseBanks.map(bankArticle).join("")) +
