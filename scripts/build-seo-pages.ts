@@ -218,7 +218,7 @@ function rentPages(): Page[] {
     title: `日本租屋指南：流程、初期費用、術語與常見問題｜${BRAND}`,
     description: "東京房仲 Linus 整理的日本租屋完整指南：申請到入住的流程、禮金敷金等初期費用、圖紙格局術語，以及外國人租屋審查、簽證、付款常見問題。",
     h1: "日本租屋指南",
-    lead: "來日本留學、打工度假或就職，第一件大事就是找到能安心落腳的家。日本租屋有很多和台灣不同的一次性費用與契約條款，這份指南把流程、費用、術語與常見問題整理在一起，幫你在申請前看懂條件、做好預算。",
+    lead: "來日本留學、打工度假或就職，第一件大事就是找到能安心落腳的家。日本租屋有很多和台灣不同的一次性費用與契約條款，這份指南把流程、費用、術語與常見問題整理在一起，幫您在申請前看懂條件、做好預算。",
     body:
       chapterCards(RENT_CHAPTERS) +
       section("適用範圍與資料來源", `<p>${esc(rentKnowledgeMeta.scope)}（最後校對：${esc(reviewed)}）</p><p class="muted">${esc(rentKnowledgeMeta.notice)}</p>${sources(rentKnowledgeMeta.officialSources)}`),
@@ -398,7 +398,7 @@ function buyPages(): Page[] {
     title: `東京 23 區民泊規定與旅館業許可：各區營業日限制一覽｜${BRAND}`,
     description: plain("買房想做民宿前必看：東京" + minpakuRules.slice(0, 8).map((m) => m.district).join("、") + "等各區民泊營業限制，以及簡易宿所（旅館業）許可流程。"),
     h1: "民宿（民泊）與旅館業法規",
-    lead: "東京各區對民泊有不同的營業日與區域限制，買房前一定要先確認。想全年營業則要申請旅館業許可。",
+    lead: "東京各區對民泊有不同的營業日與區域限制，建議買房前先確認。想全年營業則要申請旅館業許可。",
     body:
       section("東京各區民泊規定", minpakuRules.map((m) => `<article class="bank" id="${esc(m.district)}"><h3>${esc(m.district)}</h3><p>${esc(m.rules)}</p>${fields([["營業天數", m.daysLimit], ["區域限制", m.areaLimit], ["管理要求", m.managerReq]])}${verified(m.verification, m.sourceUrl, m.verifiedAt)}</article>`).join("")) +
       section(ryokanRules.title, `<p><b>主管機關：</b>${esc(ryokanRules.institution)}</p><p>${esc(ryokanRules.cost)}</p><h3>申請流程</h3><ol>${ryokanRules.steps.map((s) => `<li><b>${esc(s.name)}</b>：${esc(s.desc)}</li>`).join("")}</ol><h3>設備與條件</h3><ul>${ryokanRules.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>${(ryokanRules as any).warnings?.length ? `<h3>注意事項</h3><ul>${(ryokanRules as any).warnings.map((w: string) => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}`) +

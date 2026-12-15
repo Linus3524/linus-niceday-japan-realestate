@@ -81,8 +81,8 @@ export const IDENTITY_OPTIONS: Option[] = [
   { id: "worker", label: "工作簽證（上班族）", ja: "就労ビザ（会社員）", note: "尚未入職、入職未滿或滿三個月、轉職中" },
   { id: "student", label: "留學簽證", ja: "留学ビザ", note: "語言學校、專門學校、大學" },
   { id: "wh", label: "打工度假／J-Find 簽證", ja: "ワーキングホリデー／J-Find（未来創造人材）ビザ" },
-  { id: "corporate", label: "法人契約（社員入住）", ja: "法人契約（社宅）", note: "由公司名義承租，你是入住的員工" },
-  { id: "other", label: "其他簽證", ja: "その他", note: "家族滯在、配偶、定住者、經營管理等，Linus 會再跟你確認文件" },
+  { id: "corporate", label: "法人契約（社員入住）", ja: "法人契約（社宅）", note: "由公司名義承租，您為入住的員工" },
+  { id: "other", label: "其他簽證", ja: "その他", note: "家族滯在、配偶、定住者、經營管理等，Linus 會再與您確認文件" },
 ];
 export const WORKER_STATUS_OPTIONS: Option[] = [
   { id: "offer", label: "尚未入職", ja: "入社前（内定）" },
@@ -300,7 +300,7 @@ function person(prefix: string, o: { noKanji?: boolean; relation?: Option[]; ema
     { id: `${prefix}Birthday`, label: "出生年月日", ja: `${o.jaRole}生年月日`, type: "dob", req: "req" },
     { id: `${prefix}Gender`, label: "性別", ja: `${o.jaRole}性別`, type: "chips", req: "req", options: GENDER },
     o.nationality ? { id: `${prefix}Nationality`, label: "國籍", ja: `${o.jaRole}国籍`, type: "text", req: "req", placeholder: "例：台灣、日本" } : null,
-    o.relation ? { id: `${prefix}Relation`, label: "跟你的關係", ja: `${o.jaRole}続柄`, type: "chips", req: "req", options: o.relation } : null,
+    o.relation ? { id: `${prefix}Relation`, label: "與您的關係", ja: `${o.jaRole}続柄`, type: "chips", req: "req", options: o.relation } : null,
     { id: `${prefix}Phone`, label: "手機號碼", ja: `${o.jaRole}携帯電話`, type: "mobile", req: "req", ccDefault: o.ccDefault ?? "81", hint: o.phoneHint || "先選國碼再填號碼。開頭的 0 照填也可以，系統會整理成國際格式。" },
     { id: `${prefix}Email`, label: "Email", ja: `${o.jaRole}メール`, type: "email", req: o.emailOpt ? "opt" : "req" },
     { id: `${prefix}Address`, label: "現在住的地址", ja: `${o.jaRole}現住所`, type: "address", req: "req", addrDefault: o.addrDefault ?? "jp" },
@@ -312,7 +312,7 @@ function person(prefix: string, o: { noKanji?: boolean; relation?: Option[]; ema
 export function stepsFor(x: FormValues): StepDef[] {
   const identity: FieldDef[] = [
     { id: "where", label: "審查地點", ja: "審査区分", type: "chips", req: "req", stack: true, options: WHERE_OPTIONS },
-    { id: "identity", label: "你的身份", ja: "身分", type: "chips", req: "req", stack: true, options: IDENTITY_OPTIONS },
+    { id: "identity", label: "您的身分", ja: "身分", type: "chips", req: "req", stack: true, options: IDENTITY_OPTIONS },
     // 子選項：選了大類後，接在那張卡片底下出現。海外審查的工作簽證都還沒入職，不用再問工作狀態。
     ...(is.worker(x) && !is.overseas(x) ? [{ id: "workerStatus", label: "工作狀態", ja: "就業状況", type: "chips", req: "req", parent: "identity", options: WORKER_STATUS_OPTIONS } as FieldDef] : []),
     ...(is.student(x) ? [{ id: "schoolType", label: "學校類型", ja: "学校種別", type: "chips", req: "req", parent: "identity", options: SCHOOL_TYPE_OPTIONS } as FieldDef] : []),
@@ -320,8 +320,8 @@ export function stepsFor(x: FormValues): StepDef[] {
     ...(is.other(x) ? [{ id: "otherVisa", label: "簽證種類", ja: "在留資格", type: "chips", req: "req", parent: "identity", options: OTHER_VISA_OPTIONS } as FieldDef] : []),
     ...(is.other(x) && v(x, "otherVisa") === "etc" ? [{ id: "otherVisaNote", label: "簽證名稱", ja: "在留資格（その他）", type: "text", req: "req", parent: "identity", placeholder: "例：文化活動、教授" } as FieldDef] : []),
     { id: "permanent", label: "我有永住權（永住者）", ja: "永住者", type: "check", req: "opt", hint: "已經拿到永住的話請勾選。" },
-    { id: "property", label: "要申請的房子", ja: "申込物件", type: "text", req: "opt", placeholder: "物件名稱或網址", hint: "還沒決定可以先空著，Linus 之後幫你補。", max: LONG_MAX },
-    ...(is.allowance(x) ? [{ id: "rent", label: "這間房子的月租＋管理費（円）", ja: "賃料＋管理費", type: "text", req: "opt", placeholder: "例：85000", hint: "填了會幫你算財力證明要準備多少（15 個月份）。", max: 12 } as FieldDef] : []),
+    { id: "property", label: "要申請的房子", ja: "申込物件", type: "text", req: "opt", placeholder: "物件名稱或網址", hint: "尚未決定可先空白，Linus 之後會協助補上。", max: LONG_MAX },
+    ...(is.allowance(x) ? [{ id: "rent", label: "這間房子的月租＋管理費（円）", ja: "賃料＋管理費", type: "text", req: "opt", placeholder: "例：85000", hint: "填寫後會協助試算財力證明所需金額（15 個月份）。", max: 12 } as FieldDef] : []),
   ];
 
   const applicant: FieldDef[] = person("", { jaRole: "", addrDefault: "where", ccDefault: "where", kanaHelp: true });
@@ -332,7 +332,7 @@ export function stepsFor(x: FormValues): StepDef[] {
     { id: "yearsAtAddress", label: "在現在的地址住了幾年", ja: "現住所居住年数", type: "text", req: "req", placeholder: "例：1 年 3 個月" },
     ...(!is.overseas(x) ? [{ id: "yearsInJapan", label: "來日本幾年了", ja: "来日年数", type: "text", req: "req", placeholder: "例：2 年" } as FieldDef] : []),
     is.allowance(x)
-      ? { id: "income", label: "家人每月從海外寄來的生活費", ja: "仕送り（月額）", type: "text", req: "req", placeholder: "例：每月 15 萬円（或台幣 3 萬）", hint: "學生或還沒有工作，填家人每月寄多少給你就可以。" }
+      ? { id: "income", label: "家人每月從海外寄來的生活費", ja: "仕送り（月額）", type: "text", req: "req", placeholder: "例：每月 15 萬円（或台幣 3 萬）", hint: "學生或尚未就業者，請填寫家人每月匯給您的金額。" }
       : { id: "income", label: is.offer(x) || is.changing(x) ? "新公司預定月薪（稅前）" : "每月收入（稅前）", ja: "月収（税込）", type: "text", req: "req", placeholder: "例：28 萬円" },
   );
 
@@ -370,7 +370,7 @@ export function stepsFor(x: FormValues): StepDef[] {
 
   const jpNone = v(x, "jpNone") === "1";
   const jpContact: FieldDef[] = [
-    { id: "jpNone", label: "我在日本沒有可以填的人", ja: "日本の緊急連絡先なし", type: "check", req: "opt", hint: "勾了也可以送出，Linus 會再跟你討論可以用的方案。" },
+    { id: "jpNone", label: "我在日本沒有可以填的人", ja: "日本の緊急連絡先なし", type: "check", req: "opt", hint: "勾選後仍可送出，Linus 會再與您討論可行的方案。" },
     ...(jpNone ? [] : [
       ...person("jp", { jaRole: "", relation: JP_RELATION, nationality: true }),
       { id: "jpOrgName", label: "公司或學校名稱", ja: "勤務先・学校名", type: "text", req: "opt" } as FieldDef,
@@ -537,7 +537,7 @@ export function docsFor(x: FormValues): DocDef[] {
   // 打工度假／J-Find 在上學：官網那欄沒有，表單自己補上學校的證明。
   if (is.whSchool(x)) {
     d.push(is.overseas(x)
-      ? { id: "admission", label: "入學許可書", required: true, hint: "讓審查方知道你來日本後在哪裡上學。" }
+      ? { id: "admission", label: "入學許可書", required: true, hint: "讓審查方確認您來日後就讀的學校。" }
       : { id: "studentId", label: "學生證", required: false, hint: "也可以用學校開的在學證明。" });
   }
   if (is.living(x)) d.push({ id: "coId", label: EXTRA_DOCS.coId, required: true }, { id: "coIncomeDoc", label: EXTRA_DOCS.coIncomeDoc, required: false });

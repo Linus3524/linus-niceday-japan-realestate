@@ -250,7 +250,7 @@ export function AboutPage({ onNavigate, visitorDisplay, scene }: { onNavigate: (
 
       <section className="about-contact">
         <p className="about-section-en" data-reveal>Let&apos;s talk</p>
-        <h2 className="about-section-title" data-reveal>在日本找房、買房，先聊聊吧</h2>
+        <h2 className="about-section-title" data-reveal>在日本找房、買房，歡迎先與 Linus 聊聊</h2>
         <button type="button" className="about-contact-btn" data-reveal onClick={() => onNavigate("contact")}>聯絡 Linus →</button>
       </section>
     </div>

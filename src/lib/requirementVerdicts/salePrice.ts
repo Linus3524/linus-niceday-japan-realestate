@@ -414,7 +414,7 @@ export function buildSalePriceVerdict(input: {
       applied: false,
       basis: "estimate",
     });
-    cautions.push(`本案土地權利為「${typeLabel}」，非完全所有權。買方須每月負擔地代，未來轉手承貸成數通常較所有權低 1～2 成，且借地期限屆滿或改建時需地主承諾，請務必詳閱重要事項說明書。`);
+    cautions.push(`本案土地權利為「${typeLabel}」，非完全所有權。買方須每月負擔地代，未來轉手承貸成數通常較所有權低 1～2 成，且借地期限屆滿或改建時需地主承諾，建議詳閱重要事項說明書。`);
   }
 
   // ── 5.42 大樓管理體制（自主管理 vs 專業委託）──

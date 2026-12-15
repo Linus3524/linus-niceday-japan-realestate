@@ -70,7 +70,7 @@ export function buildListingPriceVerdict(
   if (walkMinutes !== null && walkMinutes !== undefined) {
     if (walkMinutes <= 3) {
       walkPremiumRate = 0.10;
-      walkText = `車站徒步 ${walkMinutes} 分（超近站）`;
+      walkText = `車站徒步 ${walkMinutes} 分（近車站）`;
     } else if (walkMinutes <= 7) {
       walkPremiumRate = 0.05;
       walkText = `車站徒步 ${walkMinutes} 分`;
@@ -96,7 +96,7 @@ export function buildListingPriceVerdict(
     if (roomType === "ldk1") {
       if (areaSqm >= 45) {
         areaPremiumRate = 0.10;
-        areaText = `專有面積 ${areaSqm}㎡（超大 1LDK，兼具起居與大收納空間）`;
+        areaText = `專有面積 ${areaSqm}㎡（面積寬敞的 1LDK，起居與收納空間充足）`;
       } else if (areaSqm >= 40) {
         areaPremiumRate = 0.06;
         areaText = `專有面積 ${areaSqm}㎡（寬敞 1LDK，高於平均 32㎡）`;
@@ -133,7 +133,7 @@ export function buildListingPriceVerdict(
       // 1R, 1K 或通用單身基準（平均約 18~20㎡）
       if (areaSqm >= 30) {
         areaPremiumRate = 0.10;
-        areaText = `專有面積 ${areaSqm}㎡（超寬敞套房，遠高於單身平均 18㎡）`;
+        areaText = `專有面積 ${areaSqm}㎡（寬敞套房，明顯大於單身平均 18㎡）`;
       } else if (areaSqm >= 25) {
         areaPremiumRate = 0.06;
         areaText = `專有面積 ${areaSqm}㎡（寬敞大套房，高於單身平均 18㎡）`;

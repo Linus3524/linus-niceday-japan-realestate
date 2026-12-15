@@ -368,8 +368,8 @@ export function normalizeContact(channel: ContactChannel, raw: unknown): string 
 }
 
 export const CONTACT_PLACEHOLDER: Record<ContactChannel, string> = {
-  line: "你的 LINE ID",
-  wechat: "你的 WeChat ID",
+  line: "您的 LINE ID",
+  wechat: "您的 WeChat ID",
   email: "you@example.com",
   whatsapp: "+886 912 345 678",
 };
@@ -465,7 +465,7 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
   if (check(2)) {
     if (rentIdeal === null || rentIdeal <= 0 || rentIdeal > LIMITS.maxRentMan) errors.rentIdealMan = "請填理想月租（萬円）。";
     if (rentMax === null || rentMax <= 0 || rentMax > LIMITS.maxRentMan) errors.rentMaxMan = "請填最高月租（萬円）。";
-    if (rentIdeal !== null && rentMax !== null && rentMax > 0 && rentIdeal > rentMax) errors.rentMaxMan = "最高月租需要大於或等於理想月租喔。";
+    if (rentIdeal !== null && rentMax !== null && rentMax > 0 && rentIdeal > rentMax) errors.rentMaxMan = "最高月租需大於或等於理想月租。";
     if (initialCost !== null) {
       if (initialCost <= 0 || initialCost > 1000) errors.initialCostMaxMan = "初期費用請填 1–1000 萬円之間，或先留空。";
       else value.initialCostMaxMan = initialCost;

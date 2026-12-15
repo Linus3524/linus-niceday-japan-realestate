@@ -328,7 +328,7 @@ otherNeedNotes 要為 otherNeeds 的每一項補上實務判讀，寫給要去�
       // 只在文字擷取這條路徑檢查：結構化 criteria 進來時預算已經驗過了。
       if (!hasMeaningfulCriteria(criteria)) {
         return res.status(400).json({
-          error: "看不太懂這段需求。請描述你的預算、想住的地區或車站，例如「預算 10 萬円，想住新宿區的 1K」。"
+          error: "無法辨識這段需求。請描述您的預算、想住的地區或車站，例如「預算 10 萬円，想住新宿區的 1K」。"
         });
       }
     }

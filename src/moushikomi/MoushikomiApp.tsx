@@ -612,7 +612,7 @@ function UploadTips({ showLater }: { showLater?: boolean }) {
       <p className="mb-1.5 text-[13px] font-bold">上傳小提醒</p>
       <ul className="space-y-1.5 text-[12.5px] leading-relaxed">
         <li className="flex gap-2"><Camera className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>在光線明亮處用手機拍即可，讓文件四角入鏡、避免反光或遮字。</span></li>
-        {showLater && <li className="flex gap-2"><Clock className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>文件還沒齊可先勾「之後再補」送出，先幫您把房子卡位下來。</span></li>}
+        {showLater && <li className="flex gap-2"><Clock className="mt-[3px] h-3.5 w-3.5 shrink-0" aria-hidden="true" /><span>文件尚未備齊時，可先勾選「之後再補」送出，以便先保留物件。</span></li>}
       </ul>
     </div>
   );

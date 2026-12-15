@@ -2097,7 +2097,7 @@ export const buyBudgetModifiers: BuyBudgetModifier[] = [
   },
   {
     id: "walk_within_5min",
-    text: "步行 5 分鐘內超精華地段",
+    text: "步行 5 分鐘內（近車站精華地段）",
     multiplier: 0.15,
     type: "plus",
     category: "location",
@@ -2109,7 +2109,7 @@ export const buyBudgetModifiers: BuyBudgetModifier[] = [
     multiplier: -0.08,
     type: "minus",
     category: "location",
-    description: "距離捷運站稍有腳程，但換取較為寬敞的室內使用面積與安靜住宅環境，相對超值划算"
+    description: "距離捷運站稍有腳程，但換取較為寬敞的室內使用面積與安靜住宅環境，價格相對有優勢"
   },
   {
     id: "walk_over_15min",
@@ -2117,7 +2117,7 @@ export const buyBudgetModifiers: BuyBudgetModifier[] = [
     multiplier: -0.12,
     type: "minus",
     category: "location",
-    description: "離捷運站較遠，出租空置風險較高，但對於喜愛清靜自住的買方而言，能以更划算的價格購入更大空間"
+    description: "離捷運站較遠，出租空置風險較高，但對於喜愛清靜自住的買方而言，能以較低的價格取得較大空間"
   },
 
   // Building Age

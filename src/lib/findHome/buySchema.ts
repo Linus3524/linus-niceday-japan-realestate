@@ -297,7 +297,7 @@ export function validateBuyRequirement(
     if (value.budgetMaxMan <= 0 || value.budgetMaxMan > 1000000)
       errors.budgetMaxMan = "請填最高購屋預算（萬円）。";
     if (value.budgetIdealMan > value.budgetMaxMan && value.budgetMaxMan > 0)
-      errors.budgetMaxMan = "最高預算需要大於或等於理想預算喔。";
+      errors.budgetMaxMan = "最高預算需大於或等於理想預算。";
     if (!has(BUY_BUDGET_SCOPE_OPTIONS, value.budgetScope))
       errors.budgetScope = "請選擇預算是否包含購屋費用。";
     if (!has(BUY_PURPOSE_OPTIONS, value.purpose))

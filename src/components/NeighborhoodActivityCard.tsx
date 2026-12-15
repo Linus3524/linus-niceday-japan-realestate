@@ -18,12 +18,12 @@ export function NeighborhoodActivityCard({ activity, address, showCounts = false
   // 不能還寫「地圖收錄多棟住宅建物」——那在這種情況下並不成立。
   const mapDerived = (activity?.residential ?? 0) >= 5 || (activity?.commercial ?? 0) >= 8;
   const explanation = !activity || activity.status === "unavailable"
-    ? "暫時讀不到周邊資料，看房時建議現場走一趟。"
+    ? "暫時無法取得周邊資料，建議看房時實地確認。"
     : activity.status === "imprecise"
       ? "目前僅定位到大略街區，確認門牌後資訊會更準確。"
       : activity.status === "sparse"
         ? "地圖收錄的店家資料不多，實際氛圍建議現場確認。"
-        : level === 5 ? "周邊酒吧、餐飲與商店較多，夜晚熱鬧，在意安靜建議晚上也走一次。"
+        : level === 5 ? "周邊酒吧、餐飲與商店較多，夜晚熱鬧，若在意安靜，建議晚上也實地走訪一次。"
           : level === 4 ? "周邊商店與餐廳密集，採買外食方便，人潮也較活絡。"
             : level === 3
               ? mapDerived
@@ -205,7 +205,7 @@ function ActivityNightInfo({ activity }: { activity?: NeighborhoodActivity }) {
         <ul className="space-y-1.5 text-[#3F5147]">
           <li className="flex items-start gap-1.5">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8A9590]" />
-            <span>{!unavailable && activity.aroundTheClock > 0 ? `附近有 ${activity.aroundTheClock} 處 24 小時營業店家；` : ""}晚上回家路線的照明與人流，建議看房時順道實地走一次感受看看。</span>
+            <span>{!unavailable && activity.aroundTheClock > 0 ? `附近有 ${activity.aroundTheClock} 處 24 小時營業店家；` : ""}夜間返家路線的照明與人流，建議看房時一併實地確認。</span>
           </li>
           <li className="flex items-start gap-1.5">
             <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[#8A9590]" />

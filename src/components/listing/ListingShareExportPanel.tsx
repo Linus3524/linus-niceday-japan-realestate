@@ -53,8 +53,8 @@ export function ListingShareExportPanel({ model }: ListingShareExportPanelProps)
     </div>
     <p className="mb-4 text-xs leading-relaxed text-[#66736C]">
       {sharedMode
-        ? "可將這份分析下載成 PDF 留存。PDF 在你的瀏覽器裡產生，內容不會再傳到任何伺服器。"
-        : "建立連結後可直接傳給家人或朋友，連結保存 14 天。連結只包含分析結果，不包含你上傳的圖紙。PDF 在瀏覽器裡產生，不經過伺服器。"}
+        ? "可將這份分析下載成 PDF 留存。PDF 在您的瀏覽器中產生，內容不會再傳到任何伺服器。"
+        : "建立連結後可直接傳給家人或朋友，連結保存 14 天。連結只包含分析結果，不包含您上傳的圖紙。PDF 在瀏覽器裡產生，不經過伺服器。"}
     </p>
 
     {!sharedMode && (

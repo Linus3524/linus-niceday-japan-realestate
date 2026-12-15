@@ -294,7 +294,7 @@ export function ContactStep<T extends ContactForm>({
     <>
       <Field
         id="nickname"
-        label="怎麼稱呼你？"
+        label="怎麼稱呼您？"
         hint="用綽號也可以。"
         error={errors.nickname}
       >
@@ -311,7 +311,7 @@ export function ContactStep<T extends ContactForm>({
       </Field>
       <Field
         id="contact"
-        label="用什麼聯絡你？"
+        label="用什麼方式聯絡您？"
         hint="選一種就好。"
         error={errors.contact}
       >

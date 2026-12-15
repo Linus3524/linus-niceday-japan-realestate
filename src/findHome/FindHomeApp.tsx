@@ -553,7 +553,7 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
       <main className="mx-auto max-w-[560px] space-y-4 px-4 py-8">
         <div className="space-y-2">
           <span className="flex h-10 w-10 items-center justify-center bg-[#00A174] text-white"><Check className="h-5 w-5" /></span>
-          <h1 className="font-serif text-[24px] font-bold">已收到你的{isBuyRequirement(requirement) ? "買房" : "租房"}需求</h1>
+          <h1 className="font-serif text-[24px] font-bold">已收到您的{isBuyRequirement(requirement) ? "買房" : "租房"}需求</h1>
           <p className="text-[14px] leading-relaxed text-[#3F5147]">{nickname || "您"}好，我會透過您留下的 {CHANNEL_NAME[channel]} 與您聯絡。</p>
         </div>
 
@@ -610,7 +610,7 @@ export function SuccessView({ refCode, nickname, channel, lines, copyText: summa
           <button
             type="button"
             onClick={() => {
-              writeCalculatorHandoff({ requirement, label: `你的找房需求 ${refCode}` });
+              writeCalculatorHandoff({ requirement, label: `您的找房需求 ${refCode}` });
               window.location.assign("/");
             }}
             className="flex min-h-11 w-full items-center justify-center gap-2 border border-[#00A174] text-[14px] font-bold text-[#00A174] hover:bg-[#F0FAF6]"
