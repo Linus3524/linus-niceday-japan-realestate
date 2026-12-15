@@ -160,6 +160,7 @@ ${ld}
     <p><b>${esc(linusContact.companyName)}</b>　${esc(linusContact.licenseNo)}</p>
     <p>${esc(linusContact.address)}</p>
     <p>${linusContact.memberships.map(esc).join("　")}</p>
+    <p class="muted">本站整理之法令、費用與實務內容僅供參考，實際條件以各物件與管理公司、金融機構的最新書面說明為準。</p>
   </div>
 </footer>
 </body>
