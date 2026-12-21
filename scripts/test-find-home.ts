@@ -3,7 +3,10 @@
  *   npm run test:find-home
  */
 import assert from "node:assert/strict";
-import { computeDimensions, diffRequirement, requirementLines, requirementPrompt, requirementText } from "../src/lib/findHome/lead";
+import { computeDimensions, diffRequirement, requirementLines, requirementPrompt, requirementText, toSummary } from "../src/lib/findHome/lead";
+import { evaluateRentGuardrails, isCommuteAreaDescription, matchAreaRates, normalizePlace, resolveAreaBenchmarkMan } from "../src/lib/findHome/guardrails";
+import { districtStations, rentRates } from "../src/data/housingMarket";
+import * as OpenCC from "opencc-js";
 import { buildLeadEmail } from "../src/lib/leadNotify";
 import { criteriaToFindHomeDraft, requirementToCriteria, takeCalculatorHandoff } from "../src/lib/findHome/calculatorBridge";
 import { writeCalculatorHandoff } from "../src/lib/findHome/handoff";
@@ -639,6 +642,280 @@ await test("沒設 CRON_SECRET：只接受 Vercel Cron，且一小時內只跑�
   const second = mockRes();
   await leadsHandler({ method: "GET", headers: { "user-agent": "vercel-cron/1.0" }, query: { task: "purge" } }, second);
   assert.equal(second.body.skipped, true);
+});
+
+console.log("find-home guardrails");
+
+await test("防呆：正常條件完全不觸發任何提示與後台標籤", () => {
+  const normal = evaluateRentGuardrails({
+    visaType: "技術・人文知識・國際業務",
+    areas: "中野、高圓寺、中央線",
+    layouts: ["1K", "1DK"],
+    rentIdealMan: "8",
+    rentMaxMan: "9.5",
+    initialCostMaxMan: "40",
+    ageMaxYears: "20",
+    structure: "non-wood",
+    mustHaves: ["second-floor", "separate-bath", "autolock"],
+    adjustable: ["age", "walk"],
+  });
+  assert.equal(normal.visaOther, null);
+  assert.equal(normal.initialCost, null);
+  assert.equal(normal.rentMarket, null);
+  assert.equal(normal.ageOrStructure, null);
+  assert.equal(normal.furnished, null);
+  assert.equal(normal.mustHavesLoad, null);
+  assert.equal(normal.adjustableKeep, null);
+  assert.equal(normal.hasTightCondition, false);
+  assert.deepEqual(normal.tags, []);
+});
+
+await test("防呆：初期費用 < 2x（含一鍵留空）、2x～4x、>= 4x、留空", () => {
+  const typo = evaluateRentGuardrails({ rentIdealMan: "8", rentMaxMan: "10", initialCostMaxMan: "10" });
+  assert.equal(typo.initialCost?.id, "initial-cost-typo");
+  assert.equal(typo.initialCost?.severity, "strong");
+  assert.equal(typo.initialCost?.actionLabel, "先留空（不設上限）");
+  assert.match(typo.initialCost!.message, /40～60 萬円/);
+
+  const tight = evaluateRentGuardrails({ rentIdealMan: "8", rentMaxMan: "10", initialCostMaxMan: "30" });
+  assert.equal(tight.initialCost?.id, "initial-cost-tight");
+  assert.equal(tight.initialCost?.severity, "warn");
+  assert.equal(tight.initialCost?.actionLabel, undefined);
+  assert.match(tight.initialCost!.message, /40 萬円/);
+
+  const boundary = evaluateRentGuardrails({ rentIdealMan: "8", rentMaxMan: "10", initialCostMaxMan: "40" });
+  assert.equal(boundary.initialCost, null);
+
+  const blank = evaluateRentGuardrails({ rentIdealMan: "8", rentMaxMan: "10", initialCostMaxMan: "" });
+  assert.equal(blank.initialCost, null);
+
+  // 只填理想月租時也以理想月租作基準
+  const idealOnly = evaluateRentGuardrails({ rentIdealMan: "8", rentMaxMan: "", initialCostMaxMan: "10" });
+  assert.equal(idealOnly.initialCost?.id, "initial-cost-typo");
+});
+
+await test("防呆：地區＋房型低於行情 vs. 正常行情 vs. 真實客人自由文字不誤報", () => {
+  assert.ok(matchAreaRates("澀谷區、港區").length === 2);
+  assert.equal(matchAreaRates("大阪、中央區").map(r => r.district).join(","), "大阪市中央區");
+  assert.equal(matchAreaRates("練馬區(方便到池袋、新宿的地方都可)").map(r => r.district).join(","), "練馬區");
+
+  // 明確指定高價區＋低預算 → 分兩級：遠低於行情（< 65%）亮暖橘「預算過低」、略低於起跳（65%～78%）用米暖「預算偏緊」
+  const farLow = evaluateRentGuardrails({ areas: "澀谷區、港區", layouts: ["1K"], rentMaxMan: "8" });
+  assert.equal(farLow.rentMarket?.id, "rent-below-market");
+  assert.equal(farLow.rentMarket?.severity, "strong");
+  assert.ok(farLow.tags.some(t => t.label === "預算過低" && t.severity === "strong"));
+  assert.match(farLow.rentMarket!.message, /澀谷區・港區/);
+  assert.match(farLow.rentMarket!.message, /市場常見起跳約/);
+
+  const mildLow = evaluateRentGuardrails({ areas: "新宿區", layouts: ["1K"], rentMaxMan: "8.5" });
+  assert.equal(mildLow.rentMarket?.id, "rent-below-market");
+  assert.equal(mildLow.rentMarket?.severity, "warn");
+  assert.ok(mildLow.tags.some(t => t.label === "預算偏緊" && t.severity === "warn"));
+
+  const ok = evaluateRentGuardrails({ areas: "澀谷區", layouts: ["1K"], rentMaxMan: "12" });
+  assert.equal(ok.rentMarket, null);
+
+  // 純車站名（繁中／日文漢字／疊字「々」／が・ヶ・ノ／簡體）自動對應所屬行政區行情；不在表內的冷門站跳過不誤報
+  assert.equal(matchAreaRates("高圓寺").map(r => r.district).join(","), "杉並區");
+  assert.equal(matchAreaRates("高円寺駅").map(r => r.district).join(","), "杉並區");
+  assert.equal(matchAreaRates("惠比壽").map(r => r.district).join(","), "澀谷區");
+  assert.equal(matchAreaRates("恵比寿").map(r => r.district).join(","), "澀谷區");
+  assert.equal(matchAreaRates("表参道").map(r => r.district).join(","), "港區");
+  assert.equal(matchAreaRates("五反田站").map(r => r.district).join(","), "品川區");
+  assert.equal(matchAreaRates("心斎橋").map(r => r.district).join(","), "大阪市中央區");
+  assert.equal(matchAreaRates("自由が丘").map(r => r.district).join(","), "目黑區");
+  assert.equal(matchAreaRates("代々木上原").map(r => r.district).join(","), "澀谷區");
+  assert.equal(matchAreaRates("御茶ノ水").map(r => r.district).join(","), "千代田區");
+  assert.equal(matchAreaRates("涩谷区、丰岛区").map(r => r.district).join(","), "澀谷區,豐島區");
+  assert.equal(matchAreaRates("广岛市、横滨市西区").map(r => r.district).join(","), "廣島市（市平均）,橫濱市西區");
+  assert.equal(matchAreaRates("龟户、曲町").map(r => r.district).join(","), "江東區,千代田區");
+  assert.equal(matchAreaRates("不存在的新車站").length, 0);
+  const stationLow = evaluateRentGuardrails({ areas: "恵比寿、六本木", layouts: ["1K"], rentMaxMan: "8" });
+  assert.equal(stationLow.rentMarket?.id, "rent-below-market");
+  assert.match(stationLow.rentMarket!.message, /澀谷區・港區/);
+
+  // 全表覆蓋驗證：housingMarket 內所有行政區與所有車站，轉成簡體與日文新字體後都 100% 正規化為同一鍵
+  const tw2cn = OpenCC.Converter({ from: "tw", to: "cn" });
+  const tw2jp = OpenCC.Converter({ from: "tw", to: "jp" });
+  for (const rate of rentRates) {
+    assert.equal(normalizePlace(tw2cn(rate.district)), normalizePlace(rate.district), `簡體行政區漏字：${rate.district}`);
+    assert.equal(normalizePlace(tw2jp(rate.district)), normalizePlace(rate.district), `日文行政區漏字：${rate.district}`);
+  }
+  for (const stations of Object.values(districtStations)) {
+    for (const st of stations) {
+      assert.equal(normalizePlace(tw2cn(st.name)), normalizePlace(st.name), `簡體車站漏字：${st.name}`);
+      assert.equal(normalizePlace(tw2jp(st.name)), normalizePlace(st.name), `日文車站漏字：${st.name}`);
+    }
+  }
+
+  // 真實客人常見通勤描述、路線沿線、大縣市、開放字眼 → 全部不可誤判「預算低於行情」
+  const noFalsePositiveInputs = [
+    "澀谷車站走路十分鐘",
+    "澀谷 走路10分鐘",
+    "新宿、通勤30分內",
+    "到澀谷方便即可",
+    "新宿、中央線沿線",
+    "澀谷、埼玉",
+    "東京 神奈川 埼玉 千葉皆可",
+    "池袋車站或鄰近區域",
+    "澀谷區為主，附近區也可以",
+    "到新宿搭車20分",
+    "公司附近、安靜一點",
+  ];
+  for (const areas of noFalsePositiveInputs) {
+    assert.equal(matchAreaRates(areas).length, 0, `不應誤抓單區行情：${areas}`);
+    assert.equal(resolveAreaBenchmarkMan(areas, ["1K"]), null, `基準價應為 null：${areas}`);
+    const res = evaluateRentGuardrails({ areas, layouts: ["1K"], rentMaxMan: "6" });
+    assert.equal(res.rentMarket, null, `不應誤報預算偏緊：${areas}`);
+  }
+
+  // Step 1 通勤描述引導：走路／通勤／搭車／分鐘都會溫和提示寫到通勤地點，但括號補充不算
+  assert.equal(isCommuteAreaDescription("澀谷車站走路十分鐘"), true);
+  assert.equal(isCommuteAreaDescription("澀谷 走路10分鐘"), true);
+  assert.equal(isCommuteAreaDescription("到新宿搭車20分"), true);
+  assert.equal(isCommuteAreaDescription("練馬區(方便到池袋、新宿的地方都可)"), false);
+  assert.equal(isCommuteAreaDescription("中野、高圓寺、中央線"), false);
+});
+
+await test("防呆：屋齡 ≤ 15 年／RC 造搭配低預算 vs. 充裕預算", () => {
+  const newTight = evaluateRentGuardrails({ areas: "中野區", layouts: ["1K"], rentMaxMan: "9.5", ageMaxYears: "10" });
+  assert.equal(newTight.ageOrStructure?.id, "age-or-structure-tight");
+  assert.ok(newTight.tags.some(t => t.label === "築淺低預算"));
+
+  const newGenerous = evaluateRentGuardrails({ areas: "中野區", layouts: ["1K"], rentMaxMan: "14", ageMaxYears: "10" });
+  assert.equal(newGenerous.ageOrStructure, null);
+
+  const rcTight = evaluateRentGuardrails({ areas: "澀谷區", layouts: ["1K"], rentMaxMan: "11", structure: "rc" });
+  assert.equal(rcTight.ageOrStructure?.id, "age-or-structure-tight");
+
+  const rcGenerous = evaluateRentGuardrails({ areas: "澀谷區", layouts: ["1K"], rentMaxMan: "15", structure: "rc" });
+  assert.equal(rcGenerous.ageOrStructure, null);
+
+  // 未知地區時以 8.5 萬円作為門檻
+  const unknownTight = evaluateRentGuardrails({ areas: "到澀谷方便即可", layouts: ["1K"], rentMaxMan: "8", ageMaxYears: "15" });
+  assert.equal(unknownTight.ageOrStructure?.id, "age-or-structure-tight");
+  const unknownOk = evaluateRentGuardrails({ areas: "到澀谷方便即可", layouts: ["1K"], rentMaxMan: "10", ageMaxYears: "15", structure: "rc" });
+  assert.equal(unknownOk.ageOrStructure, null);
+});
+
+await test("防呆：家具家電、雙免、條件 ≥ 6 項、偏緊條件＋維持原條件", () => {
+  const furnished = evaluateRentGuardrails({ mustHaves: ["furnished"] });
+  assert.equal(furnished.furnished?.id, "furnished");
+  assert.equal(furnished.mustHavesLoad, null);
+
+  const doubleZero = evaluateRentGuardrails({ mustHaves: ["no-key-money", "no-deposit"] });
+  assert.equal(doubleZero.mustHavesLoad?.id, "must-haves-load");
+  assert.match(doubleZero.mustHavesLoad!.message, /同時要求免禮金與免押金/);
+
+  const sixItems = evaluateRentGuardrails({
+    mustHaves: ["second-floor", "washbasin", "bidet", "autolock", "elevator", "separate-bath"],
+  });
+  assert.equal(sixItems.mustHavesLoad?.id, "must-haves-load");
+  assert.match(sixItems.mustHavesLoad!.message, /目前勾選的條件較多/);
+
+  const combined = evaluateRentGuardrails({
+    mustHaves: ["no-key-money", "no-deposit", "washbasin", "bidet", "autolock", "elevator"],
+    adjustable: ["keep"],
+  });
+  assert.match(combined.mustHavesLoad!.message, /同時指定免禮金、免押金並勾選多項條件/);
+  assert.equal(combined.adjustableKeep?.id, "tight-with-keep");
+
+  // 正常條件選「維持原條件」不應誤報
+  const keepNormal = evaluateRentGuardrails({
+    areas: "中野區",
+    layouts: ["1K"],
+    rentMaxMan: "12",
+    mustHaves: ["separate-bath", "autolock"],
+    adjustable: ["keep"],
+  });
+  assert.equal(keepNormal.adjustableKeep, null);
+
+  // 可養寵物＋低預算＋維持原條件也會觸發維持原條件提醒
+  const petKeep = evaluateRentGuardrails({
+    areas: "中野區",
+    layouts: ["1K"],
+    rentMaxMan: "8",
+    mustHaves: ["pets"],
+    adjustable: ["keep"],
+  });
+  assert.equal(petKeep.adjustableKeep?.id, "tight-with-keep");
+});
+
+await test("防呆：其他簽證填觀光／光觀／尚未申請觸發提醒，配偶簽證不觸發", () => {
+  for (const text of ["觀光簽", "光觀簽證", "旅遊免簽", "尚未申請", "還沒申請簽證"]) {
+    const hit = evaluateRentGuardrails({ visaType: "other", visaTypeOther: text });
+    assert.equal(hit.visaOther?.id, "visa-short-term", text);
+    assert.ok(hit.tags.some(t => t.label === "特殊簽證"), text);
+  }
+  const ok = evaluateRentGuardrails({ visaType: "other", visaTypeOther: "配偶簽證" });
+  assert.equal(ok.visaOther, null);
+});
+
+await test("防呆：偏緊條件＋勾選希望先看房（內見），區分單身與多人；正常預算或想儘快申請不觸發", () => {
+  const soloTightView = evaluateRentGuardrails(
+    { areas: "澀谷區", layouts: ["1K"], occupants: 1, rentMaxMan: "8" },
+    { onMatch: "view-first" },
+  );
+  assert.equal(soloTightView.viewingTight?.id, "tight-with-viewing");
+  assert.match(soloTightView.viewingTight!.message, /單身租屋競爭最激烈/);
+  assert.ok(soloTightView.tags.some(t => t.label === "偏緊要看房"));
+
+  const multiTightView = evaluateRentGuardrails(
+    { areas: "澀谷區", layouts: ["1LDK"], occupants: 2, rentMaxMan: "12" },
+    { onMatch: "view-first" },
+  );
+  assert.equal(multiTightView.viewingTight?.id, "tight-with-viewing");
+  assert.doesNotMatch(multiTightView.viewingTight!.message, /單身租屋/);
+
+  const normalView = evaluateRentGuardrails(
+    { areas: "中野區", layouts: ["1K"], occupants: 1, rentMaxMan: "12" },
+    { onMatch: "view-first" },
+  );
+  assert.equal(normalView.viewingTight, null);
+
+  const tightApply = evaluateRentGuardrails(
+    { areas: "澀谷區", layouts: ["1K"], occupants: 1, rentMaxMan: "8" },
+    { onMatch: "apply-asap" },
+  );
+  assert.equal(tightApply.viewingTight, null);
+
+  // 月租充裕、僅初期費用誤填（< 2x）時，不誤觸 Step 3 競爭激烈看房提醒
+  const typoOnlyView = evaluateRentGuardrails(
+    { areas: "中野區", layouts: ["1K"], occupants: 1, rentMaxMan: "13", initialCostMaxMan: "10" },
+    { onMatch: "view-first" },
+  );
+  assert.equal(typoOnlyView.initialCost?.id, "initial-cost-typo");
+  assert.equal(typoOnlyView.viewingTight, null);
+});
+
+await test("後台摘要自動帶出租房條件標籤，買房不產生", () => {
+  const tightRent = validInput();
+  tightRent.requirement.areas = "澀谷區";
+  tightRent.requirement.layouts = ["1K"];
+  tightRent.requirement.rentIdealMan = "7";
+  tightRent.requirement.rentMaxMan = "8";
+  tightRent.requirement.initialCostMaxMan = "10";
+  tightRent.requirement.mustHaves = ["furnished", "no-key-money", "no-deposit"];
+  tightRent.requirement.top3 = ["furnished"];
+  tightRent.requirement.adjustable = ["keep"];
+  tightRent.decision.onMatch = "view-first";
+  const val = validateSubmission(tightRent).value!;
+  const summary = toSummary({
+    id: "TESTLEADGUARD001", refCode: "FH-GRD1", ver: 1,
+    createdAt: "2026-12-19T00:00:00Z", updatedAt: "2026-12-19T00:00:00Z",
+    source: "line", dealType: "rent", nickname: "測試", contact: null, contactTimes: [],
+    requirement: val.requirement, decision: val.decision,
+    admin: { status: "new", feasibility: "unknown", tags: [], notes: "" },
+    dims: computeDimensions(val.requirement, val.decision),
+    notify: { status: "sent" }, revisions: [], events: [], consents: [],
+  });
+  const labels = (summary.guardrailTags ?? []).map(t => t.label);
+  assert.ok(labels.includes("初期疑誤填"));
+  assert.ok(labels.includes("預算過低"));
+  assert.ok(labels.includes("家具家電"));
+  assert.ok(labels.includes("雙免"));
+  assert.ok(labels.includes("維持原條件"));
+  assert.ok(labels.includes("偏緊要看房"));
 });
 
 console.log(`\n${passed} passed`);

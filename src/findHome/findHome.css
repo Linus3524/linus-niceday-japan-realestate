@@ -3,3 +3,16 @@ body.find-home-page {
   padding-bottom: 0;
   background: #f5f8f6;
 }
+
+/* 確保各瀏覽器與內建 WebView 的原生下拉箭頭完全隱藏，且文字垂直置中。 */
+body.find-home-page select.appearance-none {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: none;
+  line-height: 42px;
+}
+
+body.find-home-page select.appearance-none::picker-icon {
+  display: none;
+}

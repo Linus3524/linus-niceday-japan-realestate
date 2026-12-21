@@ -2,6 +2,7 @@ import { BuyRequirementEditor } from "./BuyRequirementEditor";
 import { LeadRadarPanel, RADAR_LABEL } from "./LeadRadarPanel";
 import { LEAD_RADAR_ENABLED } from "../../lib/findHome/radar";
 import { isBuyRequirement } from "../../lib/findHome/buySchema";
+import { evaluateRentGuardrails, type GuardrailNotice, type GuardrailTag } from "../../lib/findHome/guardrails";
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { copyToClipboard } from "../../lib/clipboard";
 import { ArrowLeft, Calculator, Check, Copy, Download, RefreshCw, Search } from "lucide-react";
@@ -77,6 +78,27 @@ function useApi(token: string, onUnauthorized: () => void) {
 
 function Pill({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <span className={`inline-flex items-center px-1.5 py-0.5 text-[11px] font-bold ${className}`}>{children}</span>;
+}
+
+function GuardrailPills({ tags }: { tags?: GuardrailTag[] }) {
+  if (!tags?.length) return null;
+  return (
+    <div className="flex flex-wrap gap-1" data-guardrail-tags="true">
+      {tags.map(tag => (
+        <span
+          key={tag.id}
+          title={tag.detail}
+          className={`border px-1.5 py-0.5 text-[11px] font-bold ${
+            tag.severity === "strong"
+              ? "border-[#FB923C] bg-[#FFF7ED] text-[#9A3412]"
+              : "border-[#FDE047] bg-[#FEF9C3] text-[#854D0E]"
+          }`}
+        >
+          {tag.label}
+        </span>
+      ))}
+    </div>
+  );
 }
 
 function DimBadges({ dims }: { dims: Record<"urgency" | "readiness" | "flexibility", Level> }) {
@@ -264,6 +286,7 @@ function LeadList({ api, onOpen, onLogout }: { api: Api; onOpen: (id: string) =>
               <span className="border border-[#DDE3DF] px-1.5 text-[11px] text-[#3F5147]">可行性 {FEAS_LABEL[lead.feasibility]}</span>
               {lead.tags.map(tag => <span key={tag} className="bg-[#1A2A22] px-1.5 text-[11px] font-bold text-white">{tag}</span>)}
             </div>
+            <GuardrailPills tags={lead.guardrailTags} />
             <p className="flex flex-wrap gap-x-3 text-[12px] text-[#66736C]">
               <span>來源 {LEAD_SOURCE_LABEL[lead.source]}</span>
               <span>{fmtTime(lead.createdAt)}</span>
@@ -345,6 +368,19 @@ function LeadDetail({ id, api, onBack }: { id: string; api: Api; onBack: () => v
 
   const dims = effectiveDims(lead);
   const req = lead.requirement;
+  const guardrails = isBuyRequirement(req) ? null : evaluateRentGuardrails(req, lead.decision);
+  const guardrailNotices: GuardrailNotice[] = guardrails
+    ? [
+        guardrails.visaOther,
+        guardrails.initialCost,
+        guardrails.rentMarket,
+        guardrails.ageOrStructure,
+        guardrails.furnished,
+        guardrails.mustHavesLoad,
+        guardrails.adjustableKeep,
+        guardrails.viewingTight,
+      ].filter((item): item is GuardrailNotice => Boolean(item))
+    : [];
 
   return (
     <div className="space-y-4">
@@ -514,6 +550,17 @@ function LeadDetail({ id, api, onBack }: { id: string; api: Api; onBack: () => v
               >
                 <Calculator className="h-4 w-4" />用這些條件開費用試算
               </button>
+              )}
+              {guardrails && guardrails.tags.length > 0 && (
+                <div className="space-y-2 border border-[#FDE047] bg-[#FEF9C3]/60 p-3 text-[12px] text-[#854D0E]" data-admin-guardrails="true">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="font-bold">條件溝通提醒</span>
+                    <GuardrailPills tags={guardrails.tags} />
+                  </div>
+                  <ul className="list-disc space-y-1 pl-4 leading-relaxed">
+                    {guardrailNotices.map(item => <li key={item.id}>{item.message}</li>)}
+                  </ul>
+                </div>
               )}
               <dl className="divide-y divide-[#ECEFEC] text-[13px]">
                 {[...formattedRequirementFields(req).map(field => [field.label, field.value]), ...formattedDecisionFields(req, lead.decision).map(field => [field.label, field.value])].map(([label, value]) => (

@@ -1,5 +1,6 @@
 import { isBuyRequirement, BUY_LAYOUT_OPTIONS, BUY_ON_MATCH_OPTIONS, BUY_TIMING_OPTIONS, type AnyRequirement } from "./buySchema.js";
 import { BUY_REQUIREMENT_FIELDS, computeBuyDimensions } from "./buyLead.js";
+import { evaluateRentGuardrails, type GuardrailTag } from "./guardrails.js";
 import type { LeadRadar } from "./radar.js";
 import {
   ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, petSummary, STRUCTURE_OPTIONS,
@@ -132,6 +133,8 @@ export interface LeadSummary {
   areas: string;
   layouts: string;
   rentMaxMan?: number;
+  /** 租房條件自動辨識的溝通提醒標籤（由 guardrails.ts 計算，買房問卷不產生）。 */
+  guardrailTags?: GuardrailTag[];
 }
 
 export const CONTACT_RETENTION_DAYS = 30;
@@ -191,6 +194,7 @@ function pickDims(dims: Dimensions) {
 
 export function toSummary(lead: Lead): LeadSummary {
   const req = lead.requirement;
+  const guardrailTags = isBuyRequirement(req) ? undefined : evaluateRentGuardrails(req, lead.decision).tags;
   return {
     id: lead.id,
     refCode: lead.refCode,
@@ -216,6 +220,7 @@ export function toSummary(lead: Lead): LeadSummary {
     areas: req.areas,
     layouts: labelsOf(isBuyRequirement(req) ? BUY_LAYOUT_OPTIONS : LAYOUT_OPTIONS, req.layouts),
     rentMaxMan: isBuyRequirement(req) ? undefined : req.rentMaxMan,
+    ...(guardrailTags?.length ? { guardrailTags } : {}),
   };
 }
 

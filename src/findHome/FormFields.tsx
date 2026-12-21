@@ -134,6 +134,8 @@ export const inputClass =
 export function ManInput({
   value,
   onChange,
+  onFocus,
+  onBlur,
   placeholder,
   label,
   id,
@@ -141,6 +143,8 @@ export function ManInput({
 }: {
   value: string;
   onChange: (v: string) => void;
+  onFocus?: () => void;
+  onBlur?: () => void;
   placeholder: string;
   label?: string;
   id: string;
@@ -160,6 +164,8 @@ export function ManInput({
         id={id}
         inputMode="decimal"
         value={value}
+        onFocus={onFocus}
+        onBlur={onBlur}
         onChange={(e) =>
           onChange(e.target.value.replace(/[^\d.]/g, "").slice(0, maxDigits))
         }
