@@ -6,8 +6,8 @@ import { prepareUpload, uploadName } from "../lib/moushikomi/compress";
 import { AddressInput, DobInput, PhoneInput } from "./AddressDobInputs";
 import { PREVIEW_FILES, PREVIEW_PRESETS, PREVIEW_TOKEN } from "./preview";
 import {
-  DOC_TIMING_OPTIONS, MAX_FILE_BYTES, cleanForm, displayValue, docsFor, isBlank, stepsFor, validateStep,
-  type DocDef, type FieldDef, type FieldErrors, type FormValues, type Option,
+  DOC_TIMING_OPTIONS, MAX_FILE_BYTES, OPTIONAL_GROUPS, applySupplement, cleanForm, displayValue, docsFor, isBlank, pendingCount, pendingOf, stepsFor, supplementSteps, validateStep,
+  type DocDef, type FieldDef, type FieldErrors, type FormValues, type Option, type Pending,
 } from "../lib/moushikomi/schema";
 
 /**
@@ -18,7 +18,7 @@ import {
 type ServerFile = { docId: string; name: string; driveFileId: string; size: number };
 type ServerState = {
   refCode: string; property: string; submitted: boolean; docTiming: string;
-  docKeys: FormValues | null; docLater: Record<string, boolean>; files: ServerFile[];
+  docKeys: FormValues | null; /** 送出後還可以補的項目。 */ pending: Pending | null; docLater: Record<string, boolean>; files: ServerFile[];
 };
 type Draft = { values: FormValues; unknown: Record<string, boolean>; docLater: Record<string, boolean>; step: number };
 
@@ -276,7 +276,7 @@ export function MoushikomiApp() {
     if (!token) { setLoadError("missing"); return; }
     if (token === PREVIEW_TOKEN) {
       // 預覽：不連伺服器，直接放假資料；草稿也不存。
-      setServer({ refCode: "AP-DEMO", property: "", submitted: false, docTiming: "", docKeys: null, docLater: {}, files: PREVIEW_FILES });
+      setServer({ refCode: "AP-DEMO", property: "", submitted: false, docTiming: "", docKeys: null, pending: null, docLater: {}, files: PREVIEW_FILES });
       applyPreset(PREVIEW_PRESETS[0].id);
       return;
     }
@@ -393,7 +393,7 @@ export function MoushikomiApp() {
       if (Object.keys(stepErrors).length) { setStep(i); setErrors(stepErrors); scrollToFirstError(stepErrors); return; }
     }
     if (preview && server) {
-      setServer({ ...server, submitted: true, docTiming: values.docTiming || "", docKeys: values });
+      setServer({ ...server, submitted: true, docTiming: values.docTiming || "", docKeys: values, pending: pendingOf({ values, unknown }) });
       setJustSubmitted(true); window.scrollTo({ top: 0 }); return;
     }
     setSubmitting(true); setSubmitError(null);
@@ -426,6 +426,23 @@ export function MoushikomiApp() {
     } catch (error: any) { setDocsNotice(error.message); }
   }
 
+  /** 送出補填的資料；回傳欄位錯誤，沒有錯誤就是成功。 */
+  async function supplement(input: FormValues, fillJp: boolean, contactConsent: boolean): Promise<{ errors?: FieldErrors; message: string }> {
+    if (preview && server) {
+      const result = applySupplement({ values, unknown }, input, fillJp);
+      setValues(result.form.values); setUnknown(result.form.unknown);
+      setServer({ ...server, pending: pendingOf(result.form) });
+      return { message: "（預覽）實際使用時，這裡會更新資料並寄信通知 Linus。" };
+    }
+    try {
+      const state = await api(token, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "supplement", values: input, fillJp, contactConsent }) });
+      setServer(state);
+      return { message: state.notified ? "已收到補填的資料，也通知 Linus 了，謝謝您！" : "已收到補填的資料，請在 LINE 跟 Linus 說一聲，謝謝您！" };
+    } catch (error: any) {
+      return { errors: error.body?.fieldErrors || {}, message: error.body?.fieldErrors ? "" : error.message };
+    }
+  }
+
   if (loadError === "missing") return <Notice title="這是專屬的申請連結">請從我用 LINE 傳給您的完整連結開啟（網址最後會有一串英數字）。</Notice>;
   if (loadError === "invalid") return <Notice title="這個連結已經失效">可能已經結案或超過保存期限；若還需要填寫，請在 LINE 跟我要一個新連結。</Notice>;
   if (loadError) return <Notice title="暫時連不上">{loadError}<br />請稍後重新整理，或直接用 LINE 聯絡我。</Notice>;
@@ -435,7 +452,7 @@ export function MoushikomiApp() {
     <PreviewBar presetId={presetId} onPreset={id => { applyPreset(id); if (server.submitted) setServer({ ...server, submitted: false }); }}
       steps={[...steps.map(s => s.title), "上傳文件", "確認並送出"]} step={server.submitted ? -1 : step}
       onStep={i => { setServer({ ...server, submitted: false }); goTo(i); }}
-      onDone={() => { setServer({ ...server, submitted: true, docTiming: values.docTiming || "", docKeys: values }); setJustSubmitted(true); window.scrollTo({ top: 0 }); }} />
+      onDone={() => { setServer({ ...server, submitted: true, docTiming: values.docTiming || "", docKeys: values, pending: pendingOf({ values, unknown }) }); setJustSubmitted(true); window.scrollTo({ top: 0 }); }} />
   ) : null;
 
   // ── 已送出：顯示參考碼；文件還沒給的，可以在這裡補傳 ──────────
@@ -450,6 +467,9 @@ export function MoushikomiApp() {
             <p className="font-jost text-[28px] tracking-[0.08em]">{server.refCode}</p>
             <p className="text-[14px] leading-relaxed text-[#3F5147]">謝謝您填寫完畢！請把這組參考碼傳到 LINE 給我，接下來我會照這份資料幫您整理送件；如果有地方想修改，直接在 LINE 告訴我就好。</p>
           </div>
+          {server.docKeys && server.pending && (
+            <SupplementCard key={presetId} context={server.docKeys} pending={server.pending} onSubmit={supplement} onErrors={scrollToFirstError} />
+          )}
           <div className="space-y-3">
             <h2 className="font-serif text-[18px] font-bold">{missing.length ? "文件準備好了就從這裡上傳" : "已上傳的文件"}</h2>
             <p className="text-[13px] leading-relaxed text-[#3F5147]">
@@ -488,7 +508,7 @@ export function MoushikomiApp() {
       {step === 0 && (
         <div className="mb-5 space-y-2">
           <h1 className="font-serif text-[22px] font-bold leading-snug">租屋申請資料</h1>
-          <p className="text-[13px] leading-relaxed text-[#3F5147]">依序填寫約 10 分鐘，不確定可先勾「不知道」。</p>
+          <p className="text-[13px] leading-relaxed text-[#3F5147]">依序填寫約 10 分鐘，不確定可先勾「不知道」，送出後再用同一個連結回來補。</p>
         </div>
       )}
       <div className="mb-4 space-y-1.5" aria-label={`第 ${step + 1} 步，共 ${total} 步`}>
@@ -571,6 +591,114 @@ export function MoushikomiApp() {
         之後用同一台裝置和瀏覽器打開這個連結就能接著填。
       </p>
     </Shell>
+  );
+}
+
+/** 待補清單上的名稱：片假名要看得出是誰的（學校、公司的欄位名稱本身就看得出來）。 */
+const PENDING_OWNER: Record<string, string> = { applicant: "申請人", home: "母國緊急聯絡人", cohab: "同居人" };
+const pendingTitle = (stepId: string, field: FieldDef) => (PENDING_OWNER[stepId] ? `${PENDING_OWNER[stepId]}的${field.label}` : field.label);
+
+/** 送出後補填：一項一列，點「補填」才展開；只列當時沒有答案的項目，可以分次補。已填好的內容不會顯示在這裡。 */
+function SupplementCard({ context, pending, onSubmit, onErrors }: {
+  context: FormValues; pending: Pending; onErrors: (found: FieldErrors) => void;
+  onSubmit: (values: FormValues, fillJp: boolean, contactConsent: boolean) => Promise<{ errors?: FieldErrors; message: string }>;
+}) {
+  const [input, setInput] = useState<FormValues>({});
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [contactConsent, setContactConsent] = useState(false);
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const fillJp = Boolean(open.jp);
+  const values = { ...context, ...input };
+  const steps = supplementSteps(context, pending, fillJp);
+  const jpStep = steps.find(step => step.id === "jp" && pending.jpNone);
+  const count = pendingCount(pending);
+  const optionalFields = steps.filter(step => step !== jpStep).flatMap(step => step.fields).filter(field => pending.optional.includes(field.id));
+  const groups = OPTIONAL_GROUPS.map(group => ({ ...group, items: optionalFields.filter(field => group.fields.includes(field.id)) })).filter(group => group.items.length);
+
+  const setValue = (id: string, value: string) => {
+    setInput(prev => ({ ...prev, [id]: value }));
+    setMessage("");
+    const parent = id.replace(/(Region|Zip|Pref|City|Town|Bldg|Overseas)$/, "");
+    setErrors(prev => { const next = { ...prev }; delete next[id]; delete next[parent]; return next; });
+  };
+
+  /** 收起時把那一項打到一半的內容清掉，才不會跟著送出。 */
+  const toggle = (id: string, fields: FieldDef[]) => {
+    const closing = Boolean(open[id]);
+    setOpen(prev => ({ ...prev, [id]: !closing }));
+    setMessage("");
+    if (!closing) return;
+    const owned = (key: string) => fields.some(f => key === f.id || (f.type === "address" && key.replace(/(Region|Zip|Pref|City|Town|Bldg|Overseas)$/, "") === f.id));
+    setInput(prev => Object.fromEntries(Object.entries(prev).filter(([key]) => !owned(key))));
+    setErrors(prev => Object.fromEntries(Object.entries(prev).filter(([key]) => !owned(key) && key !== "contactConsent")));
+    if (id === "jp") setContactConsent(false);
+  };
+
+  async function submit() {
+    let found: FieldErrors = {};
+    for (const step of steps) found = { ...found, ...validateStep(step, values, {}) };
+    if (jpStep && !contactConsent) found.contactConsent = "請先取得對方同意，再勾選這一項";
+    if (Object.keys(found).length) { setErrors(found); onErrors(found); return; }
+    if (!steps.some(step => step.fields.some(field => !isBlank(field, values)))) { setMessage("請至少填寫一項再送出。"); return; }
+    setBusy(true); setMessage("");
+    const result = await onSubmit(input, fillJp, contactConsent);
+    setBusy(false); setMessage(result.message);
+    if (result.errors) { setErrors(result.errors); if (Object.keys(result.errors).length) onErrors(result.errors); return; }
+    setInput({}); setOpen({}); setContactConsent(false); setErrors({});
+  }
+
+  if (!count && !groups.length) return message ? <p className="border-l-[3px] border-[#00A174] bg-[#F0FAF6] px-3 py-2.5 text-[13px]" role="status">{message}</p> : null;
+
+  const inputOf = (field: FieldDef) => (
+    <FieldInput key={field.id} field={field} values={values} unknown={{}} error={errors[field.id]} onValue={setValue} onUnknown={() => undefined} />
+  );
+  const row = (id: string, title: string, note: string, fields: FieldDef[], body: ReactNode) => (
+    <li key={id} className="border-b border-[#DDE3DF] last:border-b-0">
+      <div className="flex items-center gap-3 px-4 py-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-[14px] font-bold">{title}</p>
+          <p className="text-[12px] leading-relaxed text-[#66736C]">{note}</p>
+        </div>
+        <button type="button" onClick={() => toggle(id, fields)} aria-expanded={Boolean(open[id])} aria-label={`${open[id] ? "收起" : "補填"}${title}`}
+          className={`min-h-10 shrink-0 border px-3.5 text-[13px] font-bold ${open[id] ? "border-[#DDE3DF] text-[#3F5147]" : "border-[#00A174] text-[#00A174]"}`}>{open[id] ? "收起" : "補填"}</button>
+      </div>
+      {open[id] && <div className="space-y-5 border-t border-[#DDE3DF] bg-[#FAFCFB] px-4 py-4">{body}</div>}
+    </li>
+  );
+  return (
+    <section className="space-y-3" aria-label="待補的資料">
+      <h2 className="font-serif text-[18px] font-bold">{count ? `還有 ${count} 項可以補` : "可以再補充的資料"}</h2>
+      <p className="text-[13px] leading-relaxed text-[#3F5147]">其他資料都已經收到，不用重填。下面是您送出時還沒有答案{groups.length ? "或留空" : ""}的項目，有答案的再點「補填」，沒有的可以先留著，之後用同一個連結回來補。</p>
+      {count > 0 && <ul className="border border-[#DDE3DF] bg-white">
+        {steps.filter(step => step !== jpStep).flatMap(step => step.fields.filter(field => pending.unknown.includes(field.id)).map(field =>
+          row(field.id, pendingTitle(step.id, field), `您當時勾選：${field.unkLabel || "不知道"}`, [field], inputOf(field))))}
+        {pending.jpNone && row("jp", "在日緊急聯絡人", "您當時勾選：在日本沒有可以填的人", jpStep?.fields ?? [], jpStep && (
+          <>
+            {jpStep.fields.map(inputOf)}
+            <div id="field-contactConsent">
+              <CheckRow id="contact-consent" checked={contactConsent} onChange={on => { setContactConsent(on); setErrors(prev => { const next = { ...prev }; delete next.contactConsent; return next; }); }}>我已經告知這位聯絡人，並取得對方同意提供資料。</CheckRow>
+              {errors.contactConsent && <p className="text-[12px] font-bold text-[#B42318]" role="alert">{errors.contactConsent}</p>}
+            </div>
+          </>
+        ))}
+      </ul>}
+      {groups.length > 0 && (
+        <>
+          {count > 0 && <h3 className="pt-1 text-[14px] font-bold">選填資料，有的話可以補上</h3>}
+          <ul className="border border-[#DDE3DF] bg-white">
+            {groups.map(group => row(group.id, group.title, "選填，當時留空", group.items, group.items.map(inputOf)))}
+          </ul>
+        </>
+      )}
+      {Object.values(open).some(Boolean) && (
+        <button type="button" onClick={submit} disabled={busy} className="flex min-h-12 w-full items-center justify-center gap-2 bg-[#00A174] text-[15px] font-bold text-white disabled:opacity-60">
+          {busy && <Loader2 className="h-4 w-4 animate-spin" />}送出補填資料
+        </button>
+      )}
+      {message && <p className="text-[13px] text-[#3F5147]" role="status">{message}</p>}
+    </section>
   );
 }
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { ArrowLeft, Copy, ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import { copyToClipboard } from "../../lib/clipboard";
-import { displayValue, docsFor, identitySummary, stepsFor, toJapaneseSheet, RETENTION_DAYS } from "../../lib/moushikomi/schema";
+import { displayValue, docsFor, identitySummary, pendingCount, pendingOf, stepsFor, toJapaneseSheet, RETENTION_DAYS } from "../../lib/moushikomi/schema";
 import type { Application, ApplicationSummary } from "../../lib/moushikomi/store";
 import type { DriveStatus } from "../../lib/moushikomi/drive";
 
@@ -159,7 +159,7 @@ function List({ call, onOpen, notice, error, setError }: { call: Call; onOpen: (
                     <span className="font-jost text-[14px] font-bold">{item.refCode}</span>
                     <span className="min-w-0">
                       <span className="block truncate text-[14px] font-bold">{item.label}{item.property ? <span className="font-normal text-[#66736C]">｜{item.property}</span> : null}</span>
-                      <span className="block text-[12px] text-[#66736C]">建立 {fmt(item.createdAt)}・{item.submittedAt ? `送出 ${fmt(item.submittedAt)}・${item.fileCount} 個檔案` : "客人還沒送出"}{item.docTiming === "later" ? "・文件之後再給" : ""}</span>
+                      <span className="block text-[12px] text-[#66736C]">建立 {fmt(item.createdAt)}・{item.submittedAt ? `送出 ${fmt(item.submittedAt)}・${item.fileCount} 個檔案` : "客人還沒送出"}{item.docTiming === "later" ? "・文件之後再給" : ""}{item.pendingCount ? `・${item.pendingCount} 項資料待補` : ""}</span>
                     </span>
                     <span className={`px-1.5 py-0.5 text-[11px] font-bold ${item.notifyFailed ? "bg-[#FEF3F2] text-[#B42318]" : item.submittedAt ? "bg-[#F0FAF6] text-[#00A174]" : "bg-[#F5F8F6] text-[#66736C]"}`}>
                       {item.notifyFailed ? "通知未寄出" : item.submittedAt ? "已送出" : "未填寫"}
@@ -190,6 +190,7 @@ function Detail({ id, call, onBack }: { id: string; call: Call; onBack: () => vo
 
   const form = app.form;
   const docs = form ? docsFor(form.values) : [];
+  const pending = form && app.submittedAt ? pendingCount(pendingOf(form)) : 0;
   const expiry = new Date(Date.parse(app.submittedAt || app.createdAt) + RETENTION_DAYS * 86_400_000).toISOString();
 
   async function close() {
@@ -219,6 +220,7 @@ function Detail({ id, call, onBack }: { id: string; call: Call; onBack: () => vo
           {app.driveFolderUrl && <a href={app.driveFolderUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center gap-1.5 border border-[#DDE3DF] bg-white px-3.5 text-[13px] font-bold hover:border-[#00A174]"><ExternalLink className="h-3.5 w-3.5" />打開 Drive 資料夾</a>}
           {app.submittedAt && <Btn onClick={resend} disabled={busy}>重寄通知信</Btn>}
         </div>
+        {pending > 0 && <p className="text-[12px] font-bold text-[#8A5A00]">還有 {pending} 項資料待補。把上面的申請連結再傳給客人，他就能自己補填，補好會寄信通知你。</p>}
         {app.notify?.status === "failed" && <p className="text-[12px] font-bold text-[#B42318]">通知信沒寄出：{app.notify.error}</p>}
         {error && <p className="text-[13px] font-bold text-[#B42318]" role="alert">{error}</p>}
       </div>

@@ -2,10 +2,10 @@ import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
 import { clientIp, requireAdmin, safeEqual } from "../src/lib/adminAuth.js";
 import { beginAuth, driveStatus, getDrive, DriveError } from "../src/lib/moushikomi/drive.js";
-import { buildDocsEmail, buildSubmittedEmail, notifyConfigured, sendEmail } from "../src/lib/moushikomi/notify.js";
+import { buildDocsEmail, buildSubmittedEmail, buildSupplementEmail, notifyConfigured, sendEmail } from "../src/lib/moushikomi/notify.js";
 import {
   ACCEPTED_MIME, ALL_DOC_IDS, DOC_KEYS, MAX_FILE_BYTES, MAX_FILES_PER_DOC, MAX_FILES_TOTAL,
-  cleanForm, docsFor, validateForm,
+  applySupplement, cleanForm, docsFor, pendingOf, validateForm, type SupplementResult,
 } from "../src/lib/moushikomi/schema.js";
 import {
   applicationStoreConfigured, createApplication, deleteApplication, findByToken, getApplication, listApplications,
@@ -20,6 +20,8 @@ import {
  *   POST /api/moushikomi  (octet-stream)         → 上傳一個檔案到 Google Drive
  *        標頭 x-doc-id、x-file-name（encodeURIComponent）、x-file-type
  *   POST /api/moushikomi  { action: "submit", values, unknown, docLater, privacyAck, shareConsent }
+ *   POST /api/moushikomi  { action: "supplement", values, fillJp, contactConsent }
+ *        → 送出後補填當時沒答案的欄位；其他已送出的內容不能改
  *   POST /api/moushikomi  { action: "remove-file", driveFileId }
  *   POST /api/moushikomi  { action: "docs-done" }  → 補傳完，通知 Linus
  *
@@ -116,6 +118,8 @@ function publicState(app: Application) {
     docTiming: app.form?.values.docTiming ?? "",
     // 送出後只回傳決定文件清單需要的幾個欄位，其餘個資不回傳。
     docKeys: app.submittedAt ? docKeys : null,
+    // 還沒補的項目只給欄位代號，客人用同一個連結回來補。
+    pending: app.submittedAt && app.form ? pendingOf(app.form) : null,
     docLater: app.docLater,
     files: app.files.map(file => ({ docId: file.docId, name: file.name, driveFileId: file.driveFileId, size: file.size })),
   };
@@ -275,6 +279,31 @@ export default async function handler(req: any, res: any) {
           next.files.forEach(file => { file.notified = true; });
         });
         return res.status(201).json(publicState(final!));
+      }
+      case "supplement": {
+        if (!app.submittedAt || !app.form) return res.status(400).json({ error: "請先送出申請資料。" });
+        const fillJp = body.fillJp === true;
+        const check = applySupplement(app.form, body.values, fillJp);
+        if (fillJp && app.form.values.jpNone === "1" && body.contactConsent !== true) check.errors.contactConsent = "請先取得對方同意，再勾選這一項";
+        if (Object.keys(check.errors).length) return res.status(400).json({ fieldErrors: check.errors });
+        if (!check.filled.length) return res.status(400).json({ error: "請至少填寫一項再送出。", ...publicState(app) });
+        let filled: SupplementResult["filled"] = [];
+        // 用最新的內容重新套用一次：同時從兩個畫面送出時，先補好的不會被蓋掉。
+        const updated = await mutate(app.id, next => {
+          const result = applySupplement(next.form!, body.values, fillJp);
+          filled = result.filled;
+          if (!filled.length) return;
+          next.form = result.form;
+          next.events.unshift({ at: new Date().toISOString(), text: `客人補填：${filled.map(({ step, fields }) => fields.some(f => f.id === "jpNameEn") ? step.title : `${step.title}（${fields.map(f => f.label).join("、")}）`).join("；")}` });
+        });
+        if (!updated) return res.status(404).json({ error: "這個申請連結已經結案。" });
+        if (!filled.length) return res.json({ ...publicState(updated), notified: true });
+        const sent = await sendEmail(buildSupplementEmail(updated, filled));
+        if (sent.ok) return res.json({ ...publicState(updated), notified: true });
+        console.error("apply supplement notify failed:", app.refCode, sent.error);
+        // 後台會顯示「通知未寄出」，重寄的信會帶最新內容。
+        const failed = await mutate(app.id, next => { next.notify = { status: "failed", at: new Date().toISOString(), error: sent.error }; });
+        return res.json({ ...publicState(failed ?? updated), notified: false });
       }
       case "docs-done": {
         if (!app.submittedAt) return res.status(400).json({ error: "請先送出申請資料。" });

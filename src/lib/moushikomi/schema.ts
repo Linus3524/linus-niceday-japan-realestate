@@ -370,7 +370,7 @@ export function stepsFor(x: FormValues): StepDef[] {
 
   const jpNone = v(x, "jpNone") === "1";
   const jpContact: FieldDef[] = [
-    { id: "jpNone", label: "我在日本沒有可以填的人", ja: "日本の緊急連絡先なし", type: "check", req: "opt", hint: "勾選後仍可送出，Linus 會再與您討論可行的方案。" },
+    { id: "jpNone", label: "我在日本沒有可以填的人", ja: "日本の緊急連絡先なし", type: "check", req: "opt", hint: "勾選後仍可送出，Linus 會再與您討論可行的方案；之後有人選時，也可以用同一個連結回來補填。" },
     ...(jpNone ? [] : [
       ...person("jp", { jaRole: "", relation: JP_RELATION, nationality: true }),
       { id: "jpOrgName", label: "公司或學校名稱", ja: "勤務先・学校名", type: "text", req: "opt" } as FieldDef,
@@ -662,6 +662,79 @@ export function validateForm(form: CleanForm): FieldErrors {
   for (const step of stepsFor(form.values)) errors = { ...errors, ...validateStep(step, form.values, form.unknown) };
   if (!form.values.docTiming) errors.docTiming = "請選一個";
   return errors;
+}
+
+// ── 送出後補填 ─────────────────────────────────────────────
+/** 送出時還沒有答案、客人之後可以用同一個連結自己補的項目（只有欄位代號，不含已填的個資）。 */
+export interface Pending {
+  /** 勾了「不知道」或「請 Linus 幫我寫」的欄位。 */
+  unknown: string[];
+  /** 勾了「我在日本沒有可以填的人」。 */
+  jpNone: boolean;
+  /** 當時留空、之後可以補的選填欄位（OPTIONAL_GROUPS）；不算進「待補」數字。 */
+  optional: string[];
+}
+
+/** 送出時可以留空、但審查常會問到的選填資料；補填畫面一組一列。 */
+export const OPTIONAL_GROUPS: { id: string; title: string; fields: string[] }[] = [
+  { id: "orgInfo", title: "公司或學校資訊", fields: ["orgName", "orgAddress", "orgPhone"] },
+  { id: "jpOrgInfo", title: "在日緊急聯絡人的公司或學校資訊", fields: ["jpOrgName", "jpOrgAddress", "jpOrgPhone"] },
+  { id: "coInfo", title: "同居人的聯絡與工作資訊", fields: ["coEmail", "coYearsJp", "coCompany", "coCompanyAddress", "coCompanyPhone", "coIncome"] },
+];
+const OPTIONAL_IDS = new Set(OPTIONAL_GROUPS.flatMap(group => group.fields));
+
+export function pendingOf(form: CleanForm): Pending {
+  const blank = stepsFor(form.values).flatMap(step => step.fields).filter(f => isBlank(f, form.values));
+  return {
+    unknown: blank.filter(f => f.req === "unk" && form.unknown[f.id]).map(f => f.id),
+    optional: blank.filter(f => f.req === "opt" && OPTIONAL_IDS.has(f.id)).map(f => f.id),
+    jpNone: form.values.jpNone === "1",
+  };
+}
+/** 真正待確認的項目數；留空的選填資料不算。 */
+export const pendingCount = (pending: Pending) => pending.unknown.length + (pending.jpNone ? 1 : 0);
+
+/**
+ * 補填畫面的欄位。待確認的欄位一律選填（可以分次補）；
+ * 在日緊急聯絡人要等客人表示有人選（fillJp）才出現，出現後照原本的必填規則。
+ * values 只需要 DOC_KEYS 那幾個決定分支的欄位。
+ */
+export function supplementSteps(values: FormValues, pending: Pending, fillJp: boolean): StepDef[] {
+  const base = { ...values, jpNone: pending.jpNone && !fillJp ? "1" : "" };
+  return stepsFor(base).map(step => ({
+    ...step,
+    fields: step.id === "jp" && pending.jpNone
+      ? (fillJp ? step.fields.filter(f => f.id !== "jpNone") : [])
+      : step.fields.filter(f => pending.unknown.includes(f.id) || pending.optional.includes(f.id)).map(f => ({ ...f, req: "opt" as const })),
+  })).filter(step => step.fields.length);
+}
+
+export interface SupplementResult { form: CleanForm; filled: { step: StepDef; fields: FieldDef[] }[]; errors: FieldErrors }
+
+/** 把補填的內容併進已送出的表單：只收待補的欄位，其他已送出的內容一律不動。 */
+export function applySupplement(form: CleanForm, rawValues: unknown, fillJpRequested: boolean): SupplementResult {
+  const pending = pendingOf(form);
+  const fillJp = pending.jpNone && fillJpRequested;
+  const steps = supplementSteps(form.values, pending, fillJp);
+  const keys = steps.flatMap(step => step.fields).flatMap(f => f.type === "address" ? ADDR_PARTS.map(key => `${f.id}${key}`) : [f.id]);
+  const raw = rawValues && typeof rawValues === "object" ? (rawValues as Record<string, unknown>) : {};
+  const values: FormValues = { ...form.values };
+  if (fillJp) delete values.jpNone;
+  const merged: FormValues = { ...values };
+  for (const key of keys) if (typeof raw[key] === "string") merged[key] = raw[key] as string;
+  const cleaned = cleanForm(merged, form.unknown).values;
+  for (const key of keys) { if (cleaned[key]) values[key] = cleaned[key]; else delete values[key]; }
+
+  const unknown = { ...form.unknown };
+  let errors: FieldErrors = {};
+  const filled: SupplementResult["filled"] = [];
+  for (const step of steps) {
+    errors = { ...errors, ...validateStep(step, values, {}) };
+    const fields = step.fields.filter(f => !isBlank(f, values));
+    for (const f of fields) delete unknown[f.id];
+    if (fields.length) filled.push({ step, fields });
+  }
+  return { form: { values, unknown }, filled, errors };
 }
 
 export function optionLabel(f: FieldDef, value: string, lang: "zh" | "ja" = "zh") {

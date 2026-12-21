@@ -102,10 +102,11 @@ export class MemoryBackend implements LeadBackend {
   async zrem(key: string, member: string) { this.zsets.get(key)?.delete(member); }
   async mget<T>(keys: string[]) { return Promise.all(keys.map(key => this.get<T>(key))); }
   async casWrite(docKey: string, verKey: string, expectedVer: number, doc: unknown, newVer: number) {
-    const current = (await this.get<number>(verKey)) ?? 0;
-    if (Number(current) !== expectedVer) return false;
-    await this.set(docKey, doc);
-    await this.set(verKey, newVer);
+    // 比對與寫入中間不能 await：Redis 版是一段 Lua 一次做完，這裡也要一次做完。
+    const entry = this.alive(verKey);
+    if (Number(entry ? JSON.parse(entry.value) : 0) !== expectedVer) return false;
+    this.data.set(docKey, { value: JSON.stringify(doc), expiresAt: null });
+    this.data.set(verKey, { value: JSON.stringify(newVer), expiresAt: null });
     return true;
   }
 }

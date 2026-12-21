@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "crypto";
 import { leadStoreConfigured, sharedLeadBackend } from "../leadStore.js";
-import { PRIVACY_POLICY_VERSION, RETENTION_DAYS, type CleanForm } from "./schema.js";
+import { PRIVACY_POLICY_VERSION, RETENTION_DAYS, pendingCount, pendingOf, type CleanForm } from "./schema.js";
 
 /**
  * 租屋申請資料的儲存（和找房問卷同一個 Upstash 資料庫，鍵名 app: 開頭）。
@@ -50,6 +50,8 @@ export interface Application {
 export type ApplicationSummary = Pick<Application, "id" | "refCode" | "label" | "property" | "createdAt" | "submittedAt" | "driveFolderUrl"> & {
   identity?: string; fileCount: number; expiresAt: string; notifyFailed: boolean;
   docTiming?: string;
+  /** 客人還沒補的項目數（不知道、請 Linus 幫我寫、在日沒有聯絡人）。 */
+  pendingCount: number;
 };
 
 const ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
@@ -81,6 +83,7 @@ export function summarize(app: Application): ApplicationSummary {
     createdAt: app.createdAt, submittedAt: app.submittedAt, driveFolderUrl: app.driveFolderUrl,
     identity: app.form?.values.identity, fileCount: app.files.length, expiresAt: expiresAt(app),
     notifyFailed: app.notify?.status === "failed", docTiming: app.form?.values.docTiming,
+    pendingCount: app.submittedAt && app.form ? pendingCount(pendingOf(app.form)) : 0,
   };
 }
 
@@ -129,7 +132,9 @@ export async function listApplications(): Promise<ApplicationSummary[]> {
 export async function mutate(id: string, change: (app: Application) => Application | void): Promise<Application | null> {
   const store = db();
   for (let attempt = 0; attempt < 6; attempt++) {
-    const [app, ver] = await Promise.all([store.get<Application>(DOC + id), store.get<number>(VER + id)]);
+    // 一定先讀版本再讀內容：反過來的話，中間有人寫入時會拿舊內容配新版本，把對方的修改蓋掉。
+    const ver = await store.get<number>(VER + id);
+    const app = await store.get<Application>(DOC + id);
     if (!app) return null;
     const current = Number(ver ?? 0);
     const draft = structuredClone(app);

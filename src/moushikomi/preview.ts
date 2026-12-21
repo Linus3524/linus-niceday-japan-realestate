@@ -29,6 +29,13 @@ export const PREVIEW_PRESETS: { id: string; label: string; values: FormValues; u
       orgAddressRegion: "jp", orgAddressZip: "1690075", orgAddressPref: "東京都", orgAddressCity: "新宿区", orgAddressTown: "高田馬場 1-2-3", orgAddressBldg: "高田馬場ビル 3F", orgPhone: "03-3333-4444" },
   },
   {
+    id: "pending", label: "有待補項目・看送出後補填",
+    values: { ...common, identity: "student", rent: "85000", income: "每月 15 萬円", schoolType: "lang", orgName: "東京日本語学校", Kana: "", homeKana: "", jpNone: "1",
+      cohab: "partner", coNameEn: "LIN MEIHUA", coNationality: "台灣", coNameKanji: "林美華", coKana: "リン ビカ", coBirthday: "1999-11-11", coGender: "f", coPhone: "+81 90-7777-8888",
+      coAddressRegion: "jp", coAddressZip: "1640001", coAddressPref: "東京都", coAddressCity: "中野区", coAddressTown: "中野 3-4-5", coAddressBldg: "中野ハイツ 201", coHousing: "own", coYearsAt: "1 年" },
+    unknown: { Kana: true, homeKana: true, orgAddress: true, orgPhone: true },
+  },
+  {
     id: "wh", label: "打工度假／J-Find・海外審查",
     values: { ...common, identity: "wh", whJob: "no", where: "overseas", rent: "70000", income: "每月 10 萬円",
       AddressRegion: "overseas", AddressOverseas: "台中市西屯區台灣大道三段 99 號", yearsInJapan: "" },

@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { MemoryBackend, setLeadBackendForTests } from "../src/lib/leadStore";
 import { MemoryDrive, setDriveForTests } from "../src/lib/moushikomi/drive";
-import { addrRegion, cleanForm, docsFor, displayValue, formatPhone, normalizeDob, stepsFor, toJapaneseSheet, validateForm, type FormValues } from "../src/lib/moushikomi/schema";
+import { addrRegion, cleanForm, docsFor, displayValue, formatPhone, normalizeDob, pendingOf, stepsFor, toJapaneseSheet, validateForm, type FormValues } from "../src/lib/moushikomi/schema";
+import { buildSupplementEmail } from "../src/lib/moushikomi/notify";
 import { createApplication } from "../src/lib/moushikomi/store";
 import handler from "../api/moushikomi";
 
@@ -236,6 +237,62 @@ assert.match(one.data.application.events[0].text, /補交 1 個檔案/);
 const list = await call({ query: { admin: "list" }, headers: admin });
 assert.equal(list.data.applications.length, 1);
 assert.equal(list.data.drive.mode, "memory");
+
+// 送出後補填：同一個連結只能補當時沒答案的欄位，其他已送出的內容不能改。
+const supplement = (body: any, headers: Record<string, string> = tok) => call({ method: "POST", headers, body: { action: "supplement", ...body } });
+const stored = async () => (await call({ query: { admin: "one", id: app.id }, headers: admin })).data.application;
+assert.deepEqual((await call({ headers: tok })).data.pending, { unknown: ["Kana", "orgAddress", "orgPhone", "homeKana"], optional: [], jpNone: true }, "只回傳待補欄位的代號");
+assert.equal(state.data.pending, null, "還沒送出不顯示待補");
+assert.equal(list.data.applications[0].pendingCount, 5);
+assert.equal((await supplement({ values: {} })).code, 400, "什麼都沒填要擋");
+assert.equal((await supplement({ values: { NameEn: "HACKED", income: "999" } })).code, 400, "只送不能改的欄位等於沒填");
+const part = await supplement({ values: { Kana: "オウ ショウメイ", NameEn: "HACKED", identity: "worker", docTiming: "later" } });
+assert.equal(part.code, 200, JSON.stringify(part.data));
+assert.equal(part.data.Kana, undefined);
+assert.ok(!JSON.stringify(part.data).includes("オウ"), "補填後也不回傳個資");
+assert.deepEqual(part.data.pending.unknown, ["orgAddress", "orgPhone", "homeKana"], "可以分次補");
+let after = await stored();
+assert.equal(after.form.values.Kana, "オウ ショウメイ");
+assert.equal(after.form.unknown.Kana, undefined);
+assert.deepEqual([after.form.values.NameEn, after.form.values.identity, after.form.values.docTiming], ["WANG XIAOMING", "student", "now"], "已送出的內容不會被改");
+assert.match(after.events[0].text, /客人補填：申請人資料（姓名（日文片假名））/);
+assert.ok(!after.events[0].text.includes("オウ"), "紀錄不寫個資");
+assert.equal((await supplement({ values: { Kana: "ベツジン" } })).code, 400, "補過的欄位不能再改");
+assert.equal((await supplement({ values: { orgAddressZip: "160" } })).data.fieldErrors.orgAddress, "郵遞區號是 7 位數字", "填一半的地址要擋");
+const jp: FormValues = {
+  jpNameEn: "sato hanako", jpNameKanji: "佐藤花子", jpKana: "サトウ ハナコ", jpBirthday: "1996-3-15", jpGender: "f", jpNationality: "日本", jpRelation: "friend",
+  jpPhone: "080-2222-3333", jpEmail: "hanako@example.com", jpAddressZip: "1600023", jpAddressPref: "東京都", jpAddressCity: "新宿区", jpAddressTown: "西新宿 1-2-3", jpAddressBldg: "302",
+};
+assert.equal((await supplement({ values: jp })).code, 400, "沒表示要補聯絡人就不收");
+assert.ok((await supplement({ values: { ...jp, jpKana: "" }, fillJp: true, contactConsent: true })).data.fieldErrors.jpKana, "聯絡人照原本的必填規則");
+assert.ok((await supplement({ values: jp, fillJp: true })).data.fieldErrors.contactConsent, "要先取得聯絡人同意");
+const jpDone = await supplement({ values: jp, fillJp: true, contactConsent: true });
+assert.equal(jpDone.code, 200, JSON.stringify(jpDone.data));
+assert.equal(jpDone.data.pending.jpNone, false);
+after = await stored();
+assert.deepEqual([after.form.values.jpNone, after.form.values.jpNameEn, after.form.values.jpBirthday, after.form.values.jpPhone], [undefined, "SATO HANAKO", "1996-03-15", "+81 80-2222-3333"]);
+assert.match(toJapaneseSheet(after.form, app.refCode), /■ 緊急連絡先（日本）\n氏名（ローマ字）：SATO HANAKO/, "日文申込書跟著更新");
+assert.equal(after.submittedAt, one.data.application.submittedAt, "補填不會延長保存期限");
+// 兩個畫面同時補不同欄位，不會互相蓋掉。
+await Promise.all([supplement({ values: { orgPhone: "03-1234-5678" } }), supplement({ values: { homeKana: "オウ ダイメイ" } })]);
+after = await stored();
+assert.deepEqual([after.form.values.orgPhone, after.form.values.homeKana], ["03-1234-5678", "オウ ダイメイ"]);
+const rest = await supplement({ values: { orgAddressZip: "1690075", orgAddressPref: "東京都", orgAddressCity: "新宿区", orgAddressTown: "高田馬場 1-2-3", orgAddressBldg: "3F" } });
+assert.deepEqual(rest.data.pending, { unknown: [], optional: ["jpOrgName", "jpOrgAddress", "jpOrgPhone"], jpNone: false }, "待確認的都補齊，聯絡人的公司資訊仍可補");
+assert.equal((await call({ query: { admin: "list" }, headers: admin })).data.applications[0].pendingCount, 0, "選填留空不算待補");
+const jpOrg = await supplement({ values: { jpOrgName: "株式会社サンプル", jpNameEn: "CHANGED" } });
+assert.deepEqual(jpOrg.data.pending.optional, ["jpOrgAddress", "jpOrgPhone"], "選填也能分次補");
+assert.deepEqual([(await stored()).form.values.jpOrgName, (await stored()).form.values.jpNameEn], ["株式会社サンプル", "SATO HANAKO"]);
+assert.match((await stored()).events[0].text, /在日緊急聯絡人（公司或學校名稱）/);
+// 其他簽證的公司／學校、同居人的工作資訊：留空才列；上班族的所屬部門不列。
+assert.deepEqual(pendingOf(cleanForm({ identity: "other", cohab: "spouse", coIncome: "20 萬円", jpNone: "1" }, {})).optional, ["orgName", "orgAddress", "orgPhone", "coEmail", "coYearsJp", "coCompany", "coCompanyAddress", "coCompanyPhone"]);
+assert.deepEqual(pendingOf(cleanForm({ identity: "worker", workerStatus: "over3", cohab: "alone", jpNone: "1" }, {})).optional, []);
+const mail = buildSupplementEmail(after, [{ step: stepsFor(after.form.values)[1], fields: [findField(after.form.values, "Kana")] }]);
+assert.match(mail.text, /姓名（日文片假名）：オウ ショウメイ/);
+assert.match(mail.text, /還有 1 項待補/);
+const unsent = await createApplication({ label: "未送出" });
+assert.equal((await supplement({ values: { Kana: "ア" } }, { "x-apply-token": unsent.token })).code, 400, "沒送出過不能補填");
+assert.equal((await call({ method: "POST", headers: admin, body: { admin: "close", id: unsent.id, confirm: unsent.refCode } })).data.deleted, true);
 
 assert.equal((await call({ method: "POST", headers: admin, body: { admin: "close", id: app.id, confirm: "AP-XXXX" } })).code, 400);
 assert.equal((await call({ method: "POST", headers: admin, body: { admin: "close", id: app.id, confirm: app.refCode } })).data.deleted, true);

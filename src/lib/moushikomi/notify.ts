@@ -1,4 +1,4 @@
-import { docsFor, identitySummary, stepsFor, displayValue, RETENTION_DAYS } from "./schema.js";
+import { docsFor, identitySummary, pendingCount, pendingOf, stepsFor, displayValue, RETENTION_DAYS, type SupplementResult } from "./schema.js";
 import { expiresAt, type Application } from "./store.js";
 
 /**
@@ -66,6 +66,23 @@ export function buildDocsEmail(app: Application, newFiles: Application["files"])
     `後台：${SITE_URL}/#admin/apply/${app.id}`,
   ].join("\n");
   return { subject, text };
+}
+
+/** 客人送出後用同一個連結補填資料。 */
+export function buildSupplementEmail(app: Application, filled: SupplementResult["filled"]) {
+  const form = app.form!;
+  const left = pendingCount(pendingOf(form));
+  const lines = [`${app.label} 補填了申請資料：`, ""];
+  for (const { step, fields } of filled) {
+    lines.push(`■ ${step.title}`, ...fields.map(field => `${field.label}：${displayValue(field, form)}`), "");
+  }
+  lines.push(
+    left ? `還有 ${left} 項待補。` : "待補的資料都補齊了。",
+    "",
+    `後台（日文申込書已更新，可以重新複製）：${SITE_URL}/#admin/apply/${app.id}`,
+    `資料保存到 ${fmt(expiresAt(app))}，結案時請一併刪除這封信。`,
+  );
+  return { subject: `【住好日】${app.refCode} 補填資料｜${form.values.NameEn || app.label}`, text: lines.join("\n") };
 }
 
 export async function sendEmail(mail: { subject: string; text: string }): Promise<{ ok: boolean; error?: string }> {
