@@ -77,6 +77,10 @@ const workerDocs = docsFor({ identity: "worker", workerStatus: "over3", where: "
 assert.equal(workerDocs.find(d => d.id === "bank")!.required, false, "上班族財力證明非必備");
 assert.match(workerDocs.find(d => d.id === "terms")!.hint!, /蓋有公司社章/, "帶入官網的補充說明");
 assert.equal(docsFor({ identity: "worker", workerStatus: "changing", where: "japan" }).find(d => d.id === "oldPay")!.required, false, "視個案算選交");
+const studentRemit = docsFor({ identity: "student", where: "japan" }).find(d => d.id === "remit")!;
+assert.equal(studentRemit.required, false, "留學生的送金證明選交：不是每個人都有家人匯款");
+assert.equal(studentRemit.hint, "非必備。有家人定期匯款的話請附上；沒有的話，以財力證明為主。");
+assert.equal(docsFor({ identity: "student", where: "japan" }).find(d => d.id === "bank")!.required, true, "財力證明仍必交");
 const bankDoc = docsFor({ identity: "student", rent: "85000" }).find(d => d.id === "bank")!;
 assert.match(bankDoc.hint!, /約需 128 萬円/);
 assert.ok(bankDoc.points!.some(point => /需顯示戶名跟帳號/.test(point)), "財力證明形式條列");
