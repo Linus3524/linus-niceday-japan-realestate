@@ -46,6 +46,7 @@ import { getRentStaticMatches, hasMinimumKnowledgeSearchLength } from "./data/re
 import { hasTowerMansionSupport } from "./lib/calcRules";
 import { buildHaystack, matchesAllTokens, tokenizeQuery } from "./lib/search";
 import { sanitizeRelatedThreads, type RelatedThread } from "./lib/threadSearch";
+import type { ChatImage } from "./lib/chatImages";
 import { trackAction, trackSource, trackView, type TrackableView } from "./lib/trackView";
 import type { AppTab, TermDetail } from "./lib/uiTypes";
 import { takeCalculatorHandoff } from "./lib/findHome/calculatorBridge";
@@ -443,7 +444,8 @@ export default function App() {
 
   // AI Chat States
   const [chatInput, setChatInput] = useState("");
-  const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "model"; text: string; relatedThreads?: RelatedThread[] }>>([
+  const [chatImages, setChatImages] = useState<ChatImage[]>([]);
+  const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "model"; text: string; images?: string[]; relatedThreads?: RelatedThread[] }>>([
     {
       role: "model",
       text: "您好，我是 LINUS 住好日的 AI 不動產顧問。\n\n不論是日本租屋、買房置產、房貸規劃或民泊規範，都可以直接在下方提問。\n\n例如：\n- 「海外人士可以在日本貸款買房嗎？」\n- 「民泊新法在東京都 23 區有哪些營業限制？」\n- 「租屋初期費用大概要準備多少？」\n\n有什麼想先了解的，隨時都可以問我。"
@@ -654,12 +656,19 @@ export default function App() {
   // Chat Submission
   const handleSendMessage = async (e?: FormEvent, customMsg?: string) => {
     if (e) e.preventDefault();
-    const textToSend = customMsg || chatInput;
-    if (!textToSend.trim() || chatLoading) return;
+    const textToSend = (customMsg || chatInput).trim();
+    // 點熱門諮詢送出的是固定問句，不帶附圖；附圖留著給下一次手動送出。
+    const imagesToSend = customMsg ? [] : chatImages;
+    if ((!textToSend && !imagesToSend.length) || chatLoading) return;
 
-    const newMessages = [...chatMessages, { role: "user" as const, text: textToSend }];
+    const newMessages = [...chatMessages, {
+      role: "user" as const,
+      text: textToSend,
+      ...(imagesToSend.length ? { images: imagesToSend.map(image => image.preview) } : {}),
+    }];
     setChatMessages(newMessages);
     setChatInput("");
+    if (imagesToSend.length) setChatImages([]);
     setChatLoading(true);
     setChatError(null);
 
@@ -669,9 +678,11 @@ export default function App() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           message: textToSend,
+          ...(imagesToSend.length ? { images: imagesToSend.map(({ mimeType, data }) => ({ mimeType, data })) } : {}),
+          // 歷史只帶文字：之前的圖不再重送，但標註有附圖，模型才知道前文在討論圖片。
           history: chatMessages.map(msg => ({
             role: msg.role,
-            text: msg.text
+            text: msg.images?.length ? `（附圖 ${msg.images.length} 張）${msg.text}` : msg.text
           }))
         })
       });
@@ -1267,6 +1278,8 @@ export default function App() {
               chatInput={chatInput}
               setChatInput={setChatInput}
               chatLoading={chatLoading}
+              chatImages={chatImages}
+              setChatImages={setChatImages}
               chatError={chatError}
               handleSendMessage={handleSendMessage}
             />

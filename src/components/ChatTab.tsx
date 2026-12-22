@@ -1,8 +1,9 @@
-import { ChevronDown, ExternalLink, Send } from "lucide-react";
+import { ChevronDown, ExternalLink, ImagePlus, Send, X } from "lucide-react";
 import { motion } from "motion/react";
 import { paneMotion } from "../lib/motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { linusContact } from "../data/rentGuideData";
+import { MAX_CHAT_IMAGE_BYTES, MAX_CHAT_IMAGES, chatImageBytes, prepareChatImage, type ChatImage } from "../lib/chatImages";
 import { formatMessageText } from "../lib/format";
 import type { RelatedThread } from "../lib/threadSearch";
 import { trackAction } from "../lib/trackView";
@@ -11,7 +12,9 @@ import { PageIntroCard } from "./PageIntroCard";
 import { RelatedThreads } from "./RelatedThreads";
 
 interface ChatTabProps {
-  chatMessages: Array<{ role: "user" | "model"; text: string; relatedThreads?: RelatedThread[] }>;
+  chatMessages: Array<{ role: "user" | "model"; text: string; images?: string[]; relatedThreads?: RelatedThread[] }>;
+  chatImages: ChatImage[];
+  setChatImages: (images: ChatImage[]) => void;
   chatInput: string;
   setChatInput: (v: string) => void;
   chatLoading: boolean;
@@ -38,7 +41,35 @@ const quickOpenByDefault = (asked: boolean) =>
 const AUTO_CTA_AFTER_QUESTIONS = 3;
 
 export function ChatTab(props: ChatTabProps) {
-  const { chatMessages, chatInput, setChatInput, chatLoading, chatError, handleSendMessage } = props;
+  const { chatMessages, chatInput, setChatInput, chatLoading, chatError, handleSendMessage, chatImages, setChatImages } = props;
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [imageNote, setImageNote] = useState<string | null>(null);
+  const [preparing, setPreparing] = useState(false);
+
+  const addImages = async (files: FileList | null) => {
+    if (!files?.length) return;
+    setImageNote(null);
+    const room = MAX_CHAT_IMAGES - chatImages.length;
+    const picked = Array.from(files).slice(0, Math.max(0, room));
+    if (files.length > room) setImageNote(`一次最多附 ${MAX_CHAT_IMAGES} 張圖片。`);
+    if (!picked.length) return;
+    setPreparing(true);
+    const next = [...chatImages];
+    for (const file of picked) {
+      try {
+        const image = await prepareChatImage(file);
+        if (chatImageBytes([...next, image]) > MAX_CHAT_IMAGE_BYTES) {
+          setImageNote("圖片太大了，請裁切或改傳較小的截圖。");
+          break;
+        }
+        next.push(image);
+      } catch {
+        setImageNote("目前只能附 JPG、PNG、WebP 或 HEIC 圖片。");
+      }
+    }
+    setChatImages(next);
+    setPreparing(false);
+  };
   const lineFriendUrl = `https://line.me/ti/p/~${linusContact.lineId}`;
   const asked = chatMessages.some(message => message.role === "user");
   const [quickOpen, setQuickOpen] = useState(() => quickOpenByDefault(asked));
@@ -157,6 +188,15 @@ export function ChatTab(props: ChatTabProps) {
                               <span className="shrink-0" aria-hidden="true">往下看 ↓</span>
                             </div>
                           )}
+                          {msg.images && msg.images.length > 0 && (
+                            <div className={`flex flex-wrap gap-2 ${msg.text ? "mb-3" : ""}`}>
+                              {msg.images.map((src, imageIndex) => src ? (
+                                <img key={imageIndex} src={src} alt={`您附上的圖片 ${imageIndex + 1}`} className="h-28 w-auto max-w-full border border-[#DDE3DF] object-cover" />
+                              ) : (
+                                <span key={imageIndex} className="flex h-16 w-20 items-center justify-center border border-[#DDE3DF] bg-[#F5F8F6] font-sans text-[11px] text-[#66736C]">圖片 {imageIndex + 1}</span>
+                              ))}
+                            </div>
+                          )}
                           {formatMessageText(msg.text)}
                           {msg.role === "model" && msg.relatedThreads && msg.relatedThreads.length > 0 && (
                             <RelatedThreads threads={msg.relatedThreads} source="ai" compact />
@@ -250,12 +290,63 @@ export function ChatTab(props: ChatTabProps) {
                   )}
                 </div>
 
+                {/* 已選的附圖：縮圖、移除、個資提醒 */}
+                {(chatImages.length > 0 || imageNote || preparing) && (
+                  <div className="border-t border-[#DDE3DF] bg-white px-3 pt-3 font-sans" id="chat-attachments">
+                    {chatImages.length > 0 && (
+                      <ul className="flex flex-wrap gap-2">
+                        {chatImages.map((image, imageIndex) => (
+                          <li key={imageIndex} className="relative">
+                            {image.preview ? (
+                              <img src={image.preview} alt={`附圖 ${imageIndex + 1}`} className="h-16 w-16 border border-[#DDE3DF] object-cover" />
+                            ) : (
+                              <span className="flex h-16 w-16 items-center justify-center border border-[#DDE3DF] bg-[#F5F8F6] text-[11px] text-[#66736C]">圖片 {imageIndex + 1}</span>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => { setChatImages(chatImages.filter((_, i) => i !== imageIndex)); setImageNote(null); }}
+                              aria-label={`移除附圖 ${imageIndex + 1}`}
+                              className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center border border-[#C9D2CD] bg-white text-[#3F5147] hover:border-[#00A174] hover:text-[#00A174]"
+                            >
+                              <X className="h-3.5 w-3.5" aria-hidden="true" />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {preparing && <p className="mt-2 text-[12px] text-[#66736C]">正在處理圖片…</p>}
+                    {imageNote && <p className="mt-2 text-[12px] font-bold text-[#B54708]" role="alert">{imageNote}</p>}
+                    {chatImages.length > 0 && (
+                      <p className="mt-2 text-[12px] leading-relaxed text-[#66736C]">請先遮住姓名、地址、證件號碼等個人資料。圖片只用來回答這次的問題，不會保存。</p>
+                    )}
+                  </div>
+                )}
+
                 {/* Input box form panel */}
                 <form 
                   onSubmit={handleSendMessage}
                   className="border-t border-[#DDE3DF] bg-white p-3 flex gap-2 font-sans"
                   id="chat-send-form"
                 >
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/heic,image/heif"
+                    multiple
+                    className="hidden"
+                    onChange={event => { void addImages(event.target.files); event.target.value = ""; }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={chatLoading || preparing || chatImages.length >= MAX_CHAT_IMAGES}
+                    aria-label="附上圖片"
+                    title={`附上圖片（最多 ${MAX_CHAT_IMAGES} 張）`}
+                    className="flex w-10 shrink-0 items-center justify-center border border-[#DDE3DF] text-[#3F5147] transition-colors hover:border-[#00A174] hover:text-[#00A174] disabled:cursor-not-allowed disabled:text-[#B8C2BD] disabled:hover:border-[#DDE3DF]"
+                    id="chat-attach-btn"
+                  >
+                    <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                  </button>
                   <input
                     type="text"
                     placeholder="向 Linus 提問日本租屋／買房知識（例如：租屋審查、房貸、民泊）..."
@@ -266,7 +357,7 @@ export function ChatTab(props: ChatTabProps) {
                   />
                   <button
                     type="submit"
-                    disabled={chatLoading || !chatInput.trim()}
+                    disabled={chatLoading || preparing || (!chatInput.trim() && chatImages.length === 0)}
                     className="font-sans bg-[#00a174] hover:bg-[#00A174] text-white px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors disabled:bg-[#DDE3DF] disabled:text-[#8A9590] flex items-center gap-1 cursor-pointer shrink-0"
                     id="chat-submit-btn"
                   >

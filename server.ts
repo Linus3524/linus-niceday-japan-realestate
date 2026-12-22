@@ -43,7 +43,7 @@ app.use((req, res, next) => {
   if (req.path === "/api/moushikomi" && req.is("application/octet-stream")) return rawParserUpload(req, res, next);
   // listing-share 收整份分析結果 JSON（實測 20～60KB，偶爾超過 100kb），
   // handler 內另有 256KB 的自訂上限，這裡只是讓它先進得了門。
-  if (req.path === "/api/analyze-listing" || req.path === "/api/listing-share") return jsonParserLarge(req, res, next);
+  if (req.path === "/api/analyze-listing" || req.path === "/api/listing-share" || req.path === "/api/chat") return jsonParserLarge(req, res, next);
   return jsonParserDefault(req, res, next);
 });
 

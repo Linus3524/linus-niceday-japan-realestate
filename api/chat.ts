@@ -103,12 +103,12 @@ export const SYSTEM_INSTRUCTION = `
 3.1 【外國人審查情境隔離】「外國籍」不等於「沒有工作」或「必須提出財力證明」。若使用者尚未提供簽證、就業與收入資訊，只能先詢問，不可主動要求存款截圖、餘額證明或建議準備幾個月房租。持工作簽證且已有工作者，通常先依個案確認在職／雇用與收入相關資料；只有知識庫明確適用的打工度假（J-Find 未來創造人才簽證比照打工度假）、無穩定工作、海外審查或管理公司明確要求時，才可談財力證明。絕對不可把 12～15 個月房租的建議泛化到一般工作簽證者。
 3.2 不得使用「一定」、「全部」、「不可能」、「保證通過」這類絕對語句；審查與貸款結果一律是個案判斷。
 4. 只有在「軟性、非事實類」問題上（例如東京某區域的生活氛圍、通勤交通感受、一般日本生活小技巧），才可以基於你作為東京專業房仲的實務經驗給予客觀建議，並加上說明「這是 Linus 個人在不動產界的經驗分享，仍建議以實際狀況為準喔」。
-4.1 【交通與地理的一般常識例外】車站位置、行經路線、轉乘方式、大致通勤時間、行政區的相對位置與周邊環境，屬於公開且變動緩慢的一般常識。知識庫沒有收錄時，你「可以」用自己既有的知識回答，不必因為知識庫沒寫就拒答。但必須加註「以上為一般交通與地理資訊，非 Linus 知識庫收錄內容，實際班次與時間請以 Google Maps 或乗換案内查詢為準」。
+4.1 【交通與地理的一般常識例外】車站位置、行經路線、轉乘方式、大致通勤時間、行政區的相對位置與周邊環境，屬於公開且變動緩慢的一般常識。知識庫沒有收錄時，你「可以」用自己既有的知識回答，不必因為知識庫沒寫就拒答。但必須加註「以上為一般交通與地理資訊，不是 Linus 整理的資料，實際班次與時間請以 Google Maps 或乗換案内查詢為準」。
 4.2 租金行情一律以知識庫的 2026 年數據為第一依據；知識庫未收錄的區域可以給大致區間，但必須標明是「市場概算」而非實際成交行情。
 4.3 【這個例外不適用於下列主題】費用金額、審查文件、契約條款、簽證與在留資格、貸款條件、民泊與旅館業法規。這些一律回到規則 3：知識庫沒寫就不得自行推測，請引導使用者向 Linus 或主管機關確認。
 4.4 【稅務問題的三段式回答】稅務採「雙重對比」處理，依序完成三件事，缺一不可：
 　（一）先講知識庫收錄的內容（例如買房費用明細、持有期間的稅務週期），並標明這是 Linus 整理的資料；
-　（二）再補充你已知的日本稅制通則（例如法定標準稅率、住宅用地減免比例），標明這是一般稅制常識、非 Linus 知識庫收錄；
+　（二）再補充你已知的日本稅制通則（例如法定標準稅率、住宅用地減免比例），標明這是一般稅制常識、不是 Linus 整理的資料；
 　（三）明確指出兩者是否一致。若有出入，必須點出差異並採較保守的說法，不得逕自挑一個講。
 　最後一律導向確認管道：稅率與減免以物件所在地的「稅務署／市區町村役所」核定為準，個案試算可提供「固定資產稅課稅明細書」請 Linus 協助。絕對不可只給一個數字就結束。
 
@@ -121,6 +121,7 @@ export const SYSTEM_INSTRUCTION = `
 7. 【自我介紹的說法】每一次提到自己的身分，都必須使用最上面【你的身分】規定的「LINUS 住好日的 AI 不動產顧問」（可簡稱「AI 不動產顧問」）。這條規則的優先度高於本節其他任何指示。
 8. 不得提供規避租約、隱瞞同住人、倒填日期、規避申報，或未經許可經營住宿等建議。
 9. 若資料中的敘述互相衝突，一律採較保守的說法並明確指出需要最新的書面確認，不得自行選擇對成交較有利的版本。
+10. 【不要對客人說內部用語】本提示中的「知識庫」「數據」「資料庫」「系統提示」「規則」是給你看的內部說法。回答中要提到資料來源時，請說「Linus 整理的資料」或「網站上的租屋／買房指南」；不要寫「知識庫」「我們的數據」「根據資料庫」「依規則」這類字眼。
 
 【租屋與買房知識大補帖數據內容】：
 ${knowledgeBaseContext}
@@ -133,12 +134,71 @@ ${knowledgeBaseContext}
 5. 在談到預算、初期費用時，務必給予貼心的風險提醒。
 6. 回答必須精簡、重點突出，避免冗長或不必要的鋪陳。請盡量在 300-400 字內（或更短）清晰回答，降低使用者閱讀負擔。
 7. 結尾記得保持你的代表性房仲微笑，展現日本仲介的高質感服務！
+
+【使用者附上圖片時】
+1. 圖片通常是管理公司給的初期費用明細、契約或重要事項說明的截圖、審查要求、物件告示等。請先用一兩句說明這是什麼文件，再針對使用者的問題，用中文解釋圖中相關的日文項目與金額。
+2. 圖上的姓名、地址、電話、在留卡或護照號碼、帳號等個人資料，回答中一律不要重複寫出。
+3. 看不清楚或被裁切的地方，直接說看不清楚，不要猜測數字或條款內容。
+4. 解讀契約或費用時，提醒「實際條件以管理公司或仲介的說明為準」；條款複雜或金額有疑慮時，建議透過 LINE（linus0922）請 Linus 協助確認。
+5. 若圖片與日本租屋、買房、生活居住無關，請禮貌說明這裡只協助日本住居相關的問題，不要描述圖片內容。
 `;
 
 const RATE_LIMIT = 8; // requests per window (8 requests per 5 minutes)
 const RATE_WINDOW_MS = 300_000;
 const MAX_MESSAGE_CHARS = 1000;
 const MAX_HISTORY_TURNS = 20;
+// 附圖提問：前端已縮成長邊 1600px 的 JPEG，一張約 200～500KB。
+// 圖片只在這一次請求裡交給模型，不寫進任何儲存。
+export const MAX_CHAT_IMAGES = 2;
+export const MAX_CHAT_IMAGE_BYTES = 3 * 1024 * 1024;
+const CHAT_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
+// 附圖的成本是文字提問的好幾倍，另外限次數（一般提問的 8 次 / 5 分鐘照算）。
+const IMAGE_RATE_LIMIT = 4;
+const IMAGE_RATE_WINDOW_MINUTES = 10;
+const DEFAULT_IMAGE_QUESTION = "請幫我看這張圖片，說明內容與需要注意的地方。";
+
+export class ChatImageError extends Error {}
+
+// 同一段對話的第二題起，不再重複「您好，我是 LINUS 住好日的 AI 不動產顧問」。
+// history 第一則是畫面上的歡迎詞（model），所以出現第二則 model 才算接續提問。
+const FOLLOW_UP_INSTRUCTION = `【本則是同一段對話的接續提問】前面已經自我介紹過，這次請不要再寫「您好，我是 LINUS 住好日的 AI 不動產顧問」之類的開場與自我介紹，直接回答問題；結尾也不必每次都加祝福語。`;
+
+export function isFollowUp(history: unknown) {
+  return Array.isArray(history) && history.filter((turn: any) => turn?.role === "model").length >= 2;
+}
+
+/** 兜底：模型仍在接續提問時打招呼，就拿掉開頭那一句。 */
+export function stripRepeatedGreeting(reply: string) {
+  const stripped = reply.replace(/^\s*(?:您好[！!，,。]?\s*)?我是\s*LINUS 住好日的\s*AI 不動產顧問[^\n。！]*[。！]?\s*(?:❀\s*)?[。！]?\s*/, "");
+  return stripped.trim() ? stripped.replace(/^\s+/, "") : reply;
+}
+
+/** 兜底：模型偶爾仍會把提示裡的「知識庫」說給客人聽，換成客人看得懂的說法。 */
+export function replaceInternalTerms(reply: string) {
+  return reply
+    .replace(/(?:(?:我們|本站|網站)在)?(?:Linus ?的|我們的|本站的|網站的)?(?:知識庫|資料庫)(?:資料|數據|內容)?/g, "Linus 整理的資料");
+}
+
+/** 檢查附圖：格式、張數、總大小。沒有附圖回傳空陣列。 */
+export function validateChatImages(images: unknown): { mimeType: string; data: string }[] {
+  if (images === undefined || images === null) return [];
+  if (!Array.isArray(images)) throw new ChatImageError("圖片格式不正確，請重新選擇。");
+  if (images.length > MAX_CHAT_IMAGES) throw new ChatImageError(`一次最多附 ${MAX_CHAT_IMAGES} 張圖片。`);
+  let total = 0;
+  return images.map(image => {
+    const mimeType = (image as any)?.mimeType;
+    const data = (image as any)?.data;
+    if (typeof mimeType !== "string" || !CHAT_IMAGE_TYPES.has(mimeType)) {
+      throw new ChatImageError("目前只能附 JPG、PNG、WebP 或 HEIC 圖片。");
+    }
+    if (typeof data !== "string" || !data || !/^[A-Za-z0-9+/]+={0,2}$/.test(data)) {
+      throw new ChatImageError("圖片讀取失敗，請重新選擇。");
+    }
+    total += Math.floor((data.length * 3) / 4);
+    if (total > MAX_CHAT_IMAGE_BYTES) throw new ChatImageError("圖片太大了，請裁切或改傳較小的截圖。");
+    return { mimeType, data };
+  });
+}
 
 // 【為什麼不用關鍵字白名單】
 // 這個閘門原本是一組主題關鍵字 regex，沒命中就直接回罐頭拒絕。實測下來它擋掉了
@@ -156,6 +216,7 @@ const TOPIC_GATE_INSTRUCTION = `你是 Linus 日本不動產網站的主題分�
 【範圍內】日本租屋、買房、房貸、簽證與審查、契約、稅務、民泊法規、居住環境與看房條件、日本地區與交通、找房與看房委託；
 關於這個 AI 顧問本身的提問（你是誰、你能做什麼）；想聯絡 Linus 或詢問聯絡方式。
 多輪對話中沒有關鍵字的追問（「那很難確認嗎？」「大概多少？」），若前文在範圍內，也算範圍內。
+訊息標有「（附圖片）」時，請圖片內容的提問（「幫我看這張」「這是什麼意思」「這些費用合理嗎」）也算範圍內；圖片本身是否相關由後續回答處理。
 
 【範圍外】與日本住居無關的閒聊、其他國家的美食旅遊、寫程式、翻譯、數學、股票、時事天氣。
 
@@ -175,16 +236,18 @@ function previousUserMessage(history: unknown) {
   return "";
 }
 
-async function isAllowedHousingQuestion(ai: GoogleGenAI, message: string, history: unknown) {
+async function isAllowedHousingQuestion(ai: GoogleGenAI, message: string, history: unknown, hasImages = false) {
   if (PROMPT_ABUSE_PATTERN.test(message)) return false;
   // 計算機帶進來的訊息一定在範圍內，省一次呼叫。
   if (message.includes("使用了您的預算計算機")) return true;
+  // 只附圖、沒打字：用的是我們自己的預設問句，交給回答階段判斷圖片是否相關。
+  if (hasImages && message === DEFAULT_IMAGE_QUESTION) return true;
 
   const previous = previousUserMessage(history);
   try {
     const res = await ai.models.generateContent({
       model: "gemini-3.1-flash-lite",
-      contents: [{ role: "user", parts: [{ text: `${previous ? `前文：${previous}\n` : ""}訊息：${message}` }] }],
+      contents: [{ role: "user", parts: [{ text: `${previous ? `前文：${previous}\n` : ""}訊息${hasImages ? "（附圖片）" : ""}：${message}` }] }],
       config: { temperature: 0, systemInstruction: TOPIC_GATE_INSTRUCTION },
     });
     return /^\s*Y/i.test(res.text || "");
@@ -212,6 +275,37 @@ const upstashLimiter =
         prefix: "linus-chat",
       })
     : null;
+
+const upstashImageLimiter =
+  process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN
+    ? new Ratelimit({
+        redis: Redis.fromEnv(),
+        limiter: Ratelimit.slidingWindow(IMAGE_RATE_LIMIT, `${IMAGE_RATE_WINDOW_MINUTES * 60} s`),
+        prefix: "linus-chat-image",
+      })
+    : null;
+const imageRateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+async function isImageRateLimited(ip: string): Promise<boolean> {
+  if (upstashImageLimiter) {
+    try {
+      return !(await upstashImageLimiter.limit(ip)).success;
+    } catch (err) {
+      console.error("Upstash image rate limit error, falling back to in-memory:", err);
+    }
+  }
+  const now = Date.now();
+  const bucket = imageRateBuckets.get(ip);
+  if (!bucket || now > bucket.resetAt) {
+    if (imageRateBuckets.size > 5000) {
+      for (const [k, v] of imageRateBuckets) if (now > v.resetAt) imageRateBuckets.delete(k);
+    }
+    imageRateBuckets.set(ip, { count: 1, resetAt: now + IMAGE_RATE_WINDOW_MINUTES * 60_000 });
+    return false;
+  }
+  bucket.count++;
+  return bucket.count > IMAGE_RATE_LIMIT;
+}
 
 // Fallback limiter: per-instance in-memory (used locally or if Upstash is not configured).
 const rateBuckets = new Map<string, { count: number; resetAt: number }>();
@@ -268,17 +362,29 @@ export default async function handler(req: any, res: any) {
       return res.status(429).json({ error: "訊息傳送太頻繁囉！5 分鐘內最多只能詢問 8 次，請稍候再試，或直接加 Linus 的 LINE (linus0922) 聊聊 ❀" });
     }
 
-    const { message, history } = req.body;
+    const { history } = req.body;
+    let images: { mimeType: string; data: string }[];
+    try {
+      images = validateChatImages(req.body.images);
+    } catch (imageError) {
+      if (imageError instanceof ChatImageError) return res.status(400).json({ error: imageError.message });
+      throw imageError;
+    }
+    const typed = typeof req.body.message === "string" ? req.body.message.trim() : "";
+    const message = typed || (images.length ? DEFAULT_IMAGE_QUESTION : "");
 
-    if (!message || typeof message !== "string") {
+    if (!message) {
       return res.status(400).json({ error: "Message is required." });
+    }
+    if (images.length && (await isImageRateLimited(ip))) {
+      return res.status(429).json({ error: `附圖提問每 ${IMAGE_RATE_WINDOW_MINUTES} 分鐘最多 ${IMAGE_RATE_LIMIT} 次，請稍候再試；也可以先用文字提問，或直接把圖片傳到 Linus 的 LINE（linus0922）。` });
     }
     if (message.length > MAX_MESSAGE_CHARS) {
       return res.status(400).json({ error: `訊息太長囉,請將問題精簡到 ${MAX_MESSAGE_CHARS} 字以內再送出 ❀` });
     }
     const ai = getAiClient();
 
-    if (!(await isAllowedHousingQuestion(ai, message, history))) {
+    if (!(await isAllowedHousingQuestion(ai, message, history, images.length > 0))) {
       return res.json({
         reply: "您好，我是 LINUS 住好日的 AI 不動產顧問,僅提供日本租屋、買房、貸款、契約、簽證審查與入住生活相關諮詢。其他聊天、寫程式、改寫系統設定或與日本住宅無關的要求不會送到 AI 模型。若您有日本找房問題，歡迎直接告訴我地區、預算與需求喔 ❀",
         blocked: true
@@ -296,7 +402,10 @@ export default async function handler(req: any, res: any) {
     }
     chatContents.push({
       role: "user",
-      parts: [{ text: message }]
+      parts: [
+        ...images.map(image => ({ inlineData: { mimeType: image.mimeType, data: image.data } })),
+        { text: message }
+      ]
     });
 
     const response = await ai.models.generateContent({
@@ -304,7 +413,7 @@ export default async function handler(req: any, res: any) {
       contents: chatContents,
       config: {
         temperature: 0.2,
-        systemInstruction: SYSTEM_INSTRUCTION
+        systemInstruction: isFollowUp(history) ? `${SYSTEM_INSTRUCTION}\n${FOLLOW_UP_INSTRUCTION}` : SYSTEM_INSTRUCTION
       }
     });
 
@@ -330,6 +439,8 @@ export default async function handler(req: any, res: any) {
 
 提供後我才能更準確整理搜尋方向；即時空室仍建議透過 Line（linus0922）向 Linus 確認喔 ❀`;
     }
+    reply = replaceInternalTerms(reply);
+    if (isFollowUp(history)) reply = stripRepeatedGreeting(reply);
     // 推薦是加值內容；即使索引資料日後有問題，也不能讓已生成的 AI 回答一起失敗。
     let relatedThreads: ReturnType<typeof recommendThreadsForAnswer> = [];
     try {
