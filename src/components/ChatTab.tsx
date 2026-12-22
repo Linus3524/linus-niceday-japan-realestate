@@ -1,7 +1,7 @@
-import { ExternalLink, Send } from "lucide-react";
+import { ChevronDown, ExternalLink, Send } from "lucide-react";
 import { motion } from "motion/react";
 import { paneMotion } from "../lib/motion";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { linusContact } from "../data/rentGuideData";
 import { formatMessageText } from "../lib/format";
 import type { RelatedThread } from "../lib/threadSearch";
@@ -19,12 +19,31 @@ interface ChatTabProps {
   handleSendMessage: SendMessage;
 }
 
+const QUICK_QUESTIONS = [
+  "打工度假存款需要準備多少？",
+  "什麼是敷金跟禮金？",
+  "租屋如何預約開通水電瓦斯？",
+  "可以跟朋友一起合租公寓嗎？",
+  "海外審查需要哪些文件？",
+  "外國人買房需要日本簽證嗎？",
+  "日本買房的貸款條件有哪些？",
+  "買房後可以經營民泊嗎？",
+];
+
+/** 熱門諮詢預設展開與否：手機畫面小，預設收起；電腦版還沒提問前展開。 */
+const quickOpenByDefault = (asked: boolean) =>
+  !asked && typeof window !== "undefined" && window.matchMedia("(min-width: 640px)").matches;
+
 // 使用者問到第幾個問題之後，主動顯示一次加 LINE 的邀請
 const AUTO_CTA_AFTER_QUESTIONS = 3;
 
 export function ChatTab(props: ChatTabProps) {
   const { chatMessages, chatInput, setChatInput, chatLoading, chatError, handleSendMessage } = props;
   const lineFriendUrl = `https://line.me/ti/p/~${linusContact.lineId}`;
+  const asked = chatMessages.some(message => message.role === "user");
+  const [quickOpen, setQuickOpen] = useState(() => quickOpenByDefault(asked));
+  // 開始提問後自動收起，對話區才有空間；想再看可以點開。
+  useEffect(() => { if (asked) setQuickOpen(false); }, [asked]);
 
   // 什麼時候在回覆下方顯示「一鍵加好友」按鈕，兩種情況：
   // 1. AI 自己在回覆裡寫出 LINE ID（系統提示會在個案諮詢、知識庫查無資料時這樣做）
@@ -202,27 +221,33 @@ export function ChatTab(props: ChatTabProps) {
                   )}
                 </div>
 
-                {/* Quick Recommended Prompt Suggests */}
-                <div className="bg-[#F5F8F6] border-t border-[#DDE3DF] p-3 flex flex-wrap items-center gap-1.5 select-none" id="chat-quick-suggestions">
-                  <span className="text-[10px] text-[#66736C] font-bold self-center mr-1 font-sans">熱門諮詢：</span>
-                  {[
-                    "打工度假存款需要準備多少？",
-                    "什麼是敷金跟禮金？",
-                    "租屋如何預約開通水電瓦斯？",
-                    "可以跟朋友一起合租公寓嗎？",
-                    "海外審查需要哪些文件？",
-                    "外國人買房需要日本簽證嗎？",
-                    "日本買房的貸款條件有哪些？",
-                    "買房後可以經營民泊嗎？"
-                  ].map((p, idx) => (
-                    <button
-                      key={idx}
-                      onClick={() => handleSendMessage(undefined, p)}
-                      className="bg-white hover:bg-[#FFFFFF] border border-[#C9D2CD] hover:border-[#00a174] text-[11px] text-[#3F5147] hover:text-[#00a174] px-2.5 py-1 transition-colors cursor-pointer font-sans"
-                    >
-                      {p}
-                    </button>
-                  ))}
+                {/* 熱門諮詢：可收合，手機預設收起 */}
+                <div className="bg-[#F5F8F6] border-t border-[#DDE3DF] select-none font-sans" id="chat-quick-suggestions">
+                  <button
+                    type="button"
+                    onClick={() => setQuickOpen(open => !open)}
+                    aria-expanded={quickOpen}
+                    aria-controls="chat-quick-list"
+                    className="flex min-h-9 w-full items-center gap-1 px-3 text-left text-[12px] font-bold text-[#3F5147] hover:text-[#00A174]"
+                  >
+                    熱門諮詢
+                    <span className="font-normal text-[#66736C]">（{QUICK_QUESTIONS.length}）</span>
+                    <ChevronDown className={`ml-auto h-4 w-4 transition-transform ${quickOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                  </button>
+                  {quickOpen && (
+                    <div id="chat-quick-list" className="flex flex-wrap gap-1.5 px-3 pb-3">
+                      {QUICK_QUESTIONS.map(question => (
+                        <button
+                          key={question}
+                          type="button"
+                          onClick={() => { setQuickOpen(false); handleSendMessage(undefined, question); }}
+                          className="bg-white border border-[#C9D2CD] hover:border-[#00a174] text-[11px] text-[#3F5147] hover:text-[#00a174] px-2.5 py-1 transition-colors cursor-pointer"
+                        >
+                          {question}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Input box form panel */}
