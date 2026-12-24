@@ -353,12 +353,12 @@ export function ChatTab(props: ChatTabProps) {
                     value={chatInput}
                     onChange={(e) => setChatInput(e.target.value)}
                     disabled={chatLoading}
-                    className="flex-grow px-4 py-2 text-sm bg-white border border-[#DDE3DF] focus:outline-none focus:border-[#00a174] disabled:bg-[#F5F8F6] disabled:text-[#8A9590]"
+                    className="min-w-0 flex-1 px-3 sm:px-4 py-2 text-base sm:text-sm bg-white border border-[#DDE3DF] focus:outline-none focus:border-[#00a174] disabled:bg-[#F5F8F6] disabled:text-[#8A9590]"
                   />
                   <button
                     type="submit"
                     disabled={chatLoading || preparing || (!chatInput.trim() && chatImages.length === 0)}
-                    className="font-sans bg-[#00a174] hover:bg-[#00A174] text-white px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors disabled:bg-[#DDE3DF] disabled:text-[#8A9590] flex items-center gap-1 cursor-pointer shrink-0"
+                    className="font-sans bg-[#00a174] hover:bg-[#00A174] text-white px-3 sm:px-5 py-2 text-xs font-bold uppercase tracking-wider transition-colors disabled:bg-[#DDE3DF] disabled:text-[#8A9590] flex items-center gap-1 cursor-pointer shrink-0"
                     id="chat-submit-btn"
                   >
                     <span>送出</span>
