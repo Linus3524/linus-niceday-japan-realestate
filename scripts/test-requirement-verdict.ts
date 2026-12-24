@@ -22,7 +22,9 @@ import {
   reinsImpliedDiscountFromListingRate,
   reinsNewListingPremiumRate,
 } from "../src/data/reinsSaleMarket";
-import { getSaleListingBenchmark } from "../src/data/saleListingMarket";
+import { getSaleListingBenchmark, isPlausibleListingPrice } from "../src/data/saleListingMarket";
+import { atHomeSaleSnapshotMeta, atHomeSaleSnapshots } from "../src/data/atHomeSaleSnapshot";
+import { mlitBuySnapshots } from "../src/data/mlitBuySnapshot";
 import { buildSizeEquivalentRange } from "../src/lib/requirementVerdicts/rentSizeEquivalence";
 import type { RequestedRentRange } from "../src/lib/requirementVerdicts/types";
 import { resolveDistrictAndRegion } from "../api/analyze-listing";
@@ -662,6 +664,28 @@ const scenarios: Array<{ name: string; run: () => void }> = [
       assert.equal(verdict.listingDiffPercent, 0);
       assert.equal(verdict.listingBenchmarkKind, "public_listing_average");
       assert.match(verdict.explanation, /刊登價非成交價/);
+    }
+  },
+  {
+    name: "刊登開價與實際成交差距過大時不採用",
+    run: () => {
+      assert.equal(isPlausibleListingPrice(6_950_000, 30_500_000), false);
+      assert.equal(isPlausibleListingPrice(70_000_000, 30_000_000), false);
+      assert.equal(isPlausibleListingPrice(34_000_000, 30_000_000), true);
+      assert.equal(isPlausibleListingPrice(34_000_000, null), true, "沒有成交資料可比時維持原本的刊登平均");
+      // 每月更新後，任何一筆被採用的刊登價都必須在合理倍率內。
+      const trades = new Map(mlitBuySnapshots.map(row => [`${row.region}|${row.district}|${row.layout}`, row.medianTradePriceYen]));
+      let filtered = 0;
+      for (const row of atHomeSaleSnapshots) {
+        for (const [layout, price] of Object.entries(row.askingPrices)) {
+          if (!price) continue;
+          const plausible = isPlausibleListingPrice(price, trades.get(`${row.region}|${row.district}|${layout}`));
+          const benchmark = getSaleListingBenchmark(row.region, row.district, layout as keyof typeof row.askingPrices);
+          assert.equal(benchmark?.kind === "public_listing_average", plausible, `${row.region}${row.district} ${layout}`);
+          if (!plausible) filtered += 1;
+        }
+      }
+      assert.ok(filtered > 0 && filtered < atHomeSaleSnapshotMeta.layoutValueCount * 0.25, `過濾 ${filtered} 筆`);
     }
   },
   {
