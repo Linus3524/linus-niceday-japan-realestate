@@ -49,6 +49,16 @@ export const threadCategories: ThreadCategory[] = [
           "不耐用"
         ]
       },
+      {
+        url: "https://www.threads.com/@linus3524/post/Ded3bL6E19G",
+        keywords: [
+          "墓園",
+          "墓地",
+          "寺院",
+          "納骨堂",
+          "城市觀察"
+        ]
+      },
     ],
   },
   {
@@ -88,6 +98,26 @@ export const threadCategories: ThreadCategory[] = [
           "都心租金",
           "屋齡取捨",
           "淺築"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/DhJ_oTUiruy",
+        keywords: [
+          "旺季",
+          "三四月搬家",
+          "提早準備資料",
+          "被搶房",
+          "8萬預算"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/DfbeVCrmTPD",
+        keywords: [
+          "房價",
+          "投報率",
+          "表面利回り",
+          "房東收益",
+          "換房東"
         ]
       },
     ],
@@ -210,6 +240,26 @@ export const threadCategories: ThreadCategory[] = [
           "外國籍相談"
         ]
       },
+      {
+        url: "https://www.threads.com/@linus3524/post/DhIEsNoipBu",
+        keywords: [
+          "高齢者",
+          "高齡",
+          "年齡限制",
+          "孤獨死",
+          "退休",
+          "老後"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/DetEiMIE5s7",
+        keywords: [
+          "レオパレス",
+          "Leopalace",
+          "レオネクスト",
+          "レオパ"
+        ]
+      },
     ],
   },
   {
@@ -247,6 +297,17 @@ export const threadCategories: ThreadCategory[] = [
           "情侶入居",
           "申請身分",
           "契約者變更"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/Dee6K3qE3Ew",
+        keywords: [
+          "火葬場",
+          "嫌惡設施",
+          "斎場",
+          "桐ヶ谷斎場",
+          "不動前",
+          "周邊環境"
         ]
       },
     ],
@@ -299,6 +360,16 @@ export const threadCategories: ThreadCategory[] = [
           "房仲誠信"
         ]
       },
+      {
+        url: "https://www.threads.com/@linus3524/post/DfZAJ3nmbHy",
+        keywords: [
+          "申込書",
+          "取消申請",
+          "同時申請",
+          "複數申請",
+          "安易な申込"
+        ]
+      },
     ],
   },
   {
@@ -340,6 +411,38 @@ export const threadCategories: ThreadCategory[] = [
           "租屋20頁攻略"
         ]
       },
+      {
+        url: "https://www.threads.com/@linus3524/post/DgPEDAvE2dp",
+        keywords: [
+          "東京ポイント",
+          "東京都點數",
+          "個人番號卡",
+          "マイナンバーカード",
+          "區役所",
+          "PayPay",
+          "11000點"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/Dfb1yxbmd06",
+        keywords: [
+          "通信費漲價",
+          "NURO",
+          "SoftBank光",
+          "auひかり"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/Den_UiME58M",
+        keywords: [
+          "換屋",
+          "搬家時間",
+          "租約到期",
+          "年底搬家",
+          "新舊重疊",
+          "提早找房"
+        ]
+      },
     ],
   },
   {
@@ -363,6 +466,16 @@ export const threadCategories: ThreadCategory[] = [
           "入住日期",
           "機票時間",
           "落地入住"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/DhUIvByiu-A",
+        keywords: [
+          "打工度假",
+          "ワーホリ",
+          "在留期間一年",
+          "兩年契約",
+          "空房很多"
         ]
       },
     ],
@@ -431,6 +544,17 @@ export const threadCategories: ThreadCategory[] = [
           "買房選地點",
           "新幹線",
           "工業區"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/DhFKpvREpBZ",
+        keywords: [
+          "房貸利率",
+          "升息",
+          "日銀升息",
+          "住宅ローン",
+          "新築公寓行情",
+          "房市降溫"
         ]
       },
     ],
@@ -505,6 +629,14 @@ export const threadCategories: ThreadCategory[] = [
           "成交才有收入",
           "同時找多個仲介",
           "篩選客人"
+        ]
+      },
+      {
+        url: "https://www.threads.com/@linus3524/post/DetlP-KkyO6",
+        keywords: [
+          "陽台出租",
+          "屋頂陽台",
+          "池尻大橋"
         ]
       },
     ],
