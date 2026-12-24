@@ -1,4 +1,4 @@
-import { ChevronDown, ExternalLink, ImagePlus, Send, X } from "lucide-react";
+import { Bot, ChevronDown, ExternalLink, ImagePlus, Send, X } from "lucide-react";
 import { motion } from "motion/react";
 import { paneMotion } from "../lib/motion";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -133,9 +133,15 @@ export function ChatTab(props: ChatTabProps) {
             <motion.div
               key="chat"
               {...paneMotion}
-              className="space-y-6"
+              className="space-y-3 md:space-y-6"
               id="pane-chat"
             >
+              {/* 手機版只留一行標題：說明文字與 AI 的歡迎詞重複，空間留給對話區 */}
+              <h2 className="flex items-center gap-2 font-sans text-[16px] font-bold text-[#1A2A22] md:hidden" id="chat-mobile-title">
+                <Bot className="h-5 w-5 text-[#00a174]" aria-hidden="true" />
+                Linus ╳ 24 小時 AI 顧問
+              </h2>
+              <div className="hidden md:block">
               <PageIntroCard
                 id="chat-header-card"
                 icon="smart_toy"
@@ -145,22 +151,23 @@ export function ChatTab(props: ChatTabProps) {
                   這裡整理了我平時彙整的日本租屋與買房資料：從敷金、審查條件、找房預算，到買房流程、房貸、帶租約物件與民泊規定，都能直接提問。半夜想到問題，或想先快速抓個方向，都可以先問問看。
                 </p>
               </PageIntroCard>
+              </div>
 
               {/* Chat Dialog Grid Container */}
-              <div className="border border-[#DDE3DF] bg-white h-[600px] flex flex-col justify-between overflow-hidden shadow-colored-soft" id="chat-box-interface">
+              <div className="border border-[#DDE3DF] bg-white h-[calc(var(--app-vh,1vh)*100-232px)] min-h-[380px] md:h-[600px] flex flex-col justify-between overflow-hidden shadow-colored-soft" id="chat-box-interface">
                 {/* Message list area */}
                 {/* relative：讓下方訊息的 offsetTop 以這個捲動容器為基準，自動捲動才算得準 */}
-                <div ref={scrollAreaRef} className="relative flex-grow overflow-y-auto p-4 md:p-6 bg-[#fafcfb] space-y-6" id="chat-messages-scroll-area">
+                <div ref={scrollAreaRef} className="relative flex-grow overflow-y-auto p-3 md:p-6 bg-[#fafcfb] space-y-4 md:space-y-6" id="chat-messages-scroll-area">
                   {chatMessages.map((msg, index) => (
                     <div
                       key={index}
                       ref={index === chatMessages.length - 1 ? lastMessageRef : undefined}
-                      className={`flex gap-3.5 max-w-[85%] ${
+                      className={`flex gap-3.5 max-w-[94%] md:max-w-[85%] ${
                         msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"
                       }`}
                     >
                       {/* Avatar placeholder */}
-                      <div className={`w-8 h-8 flex items-center justify-center shrink-0 font-sans text-xs border ${
+                      <div className={`hidden md:flex w-8 h-8 items-center justify-center shrink-0 font-sans text-xs border ${
                         msg.role === "user" 
                           ? "bg-[#1A2A22] text-white border-[#1A2A22]" 
                           : "bg-[#00a174] text-white border-[#00a174]"
@@ -177,7 +184,7 @@ export function ChatTab(props: ChatTabProps) {
                         </div>
                         
                         {/* Message content text */}
-                        <div className={`p-4 text-xs md:text-sm leading-relaxed text-justify whitespace-pre-wrap border ${
+                        <div className={`p-3 md:p-4 text-[13px] md:text-sm leading-relaxed text-justify whitespace-pre-wrap border ${
                           msg.role === "user" 
                             ? "bg-white border-[#C9D2CD] text-[#1A2A22]" 
                             : "bg-[#FFFFFF] border-[#DDE3DF] text-[#1A2A22] shadow-sm transition-colors"
@@ -231,7 +238,7 @@ export function ChatTab(props: ChatTabProps) {
                   {/* AI Loading indicator */}
                   {chatLoading && (
                     <div className="flex gap-3.5 max-w-[80%] mr-auto">
-                      <div className="w-8 h-8 flex items-center justify-center bg-[#00a174] text-white border border-[#00a174] font-sans text-xs shrink-0 animate-pulse">
+                      <div className="hidden md:flex w-8 h-8 items-center justify-center bg-[#00a174] text-white border border-[#00a174] font-sans text-xs shrink-0 animate-pulse">
                         L
                       </div>
                       <div className="space-y-1">

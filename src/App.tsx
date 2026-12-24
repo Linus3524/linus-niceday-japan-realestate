@@ -214,7 +214,8 @@ function MobileDock({
   return (
     <>
       {/* 「精選 ⟨Threads⟩ 文」——台灣讀者看到 Threads 標誌就知道是脆文 */}
-      <button type="button" className="mobile-threads-shortcut" onClick={onThreads} aria-label="開啟精選 Threads 貼文">
+      {/* AI 顧問頁不顯示：會蓋到對話框的輸入列 */}
+      {(isHome || activeTab !== "chat") && <button type="button" className="mobile-threads-shortcut" onClick={onThreads} aria-label="開啟精選 Threads 貼文">
         <span>精選</span>
         <svg viewBox="0 0 976.98 1082" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
           <path
@@ -223,7 +224,7 @@ function MobileDock({
           />
         </svg>
         <span>文</span>
-      </button>
+      </button>}
       <nav className="mobile-dock" aria-label="手機版主要導覽">
         <div className="mobile-dock-side">
           {items.slice(0, 2).map((item) => (
