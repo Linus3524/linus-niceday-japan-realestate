@@ -40,7 +40,7 @@ export interface MlitBuySnapshotRow {
 }
 
 export const mlitBuySnapshotMeta = {
-  generatedAt: "2026-11-05" as string | null,
+  generatedAt: "2026-12-02" as string | null,
   latestPeriod: "2026-Q2",
   sourceId: "mlit-reinfolib" as const,
   status: "ready" as "pending_api_approval" | "ready",
@@ -15830,8 +15830,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 54,
     "structureCounts": {
-      "ＲＣ": 28,
-      "ＳＲＣ": 21
+      "ＳＲＣ": 21,
+      "ＲＣ": 28
     },
     "sampleCount": 54,
     "windowQuarters": 4,
@@ -15979,8 +15979,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 69,
     "structureCounts": {
-      "ＲＣ": 33,
-      "ＳＲＣ": 36
+      "ＳＲＣ": 36,
+      "ＲＣ": 33
     },
     "sampleCount": 69,
     "windowQuarters": 4,
@@ -17208,8 +17208,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 21,
     "structureCounts": {
-      "ＲＣ": 15,
-      "ＳＲＣ": 6
+      "ＳＲＣ": 6,
+      "ＲＣ": 15
     },
     "sampleCount": 21,
     "windowQuarters": 4,
@@ -17248,8 +17248,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 54,
     "structureCounts": {
-      "ＲＣ": 43,
-      "ＳＲＣ": 11
+      "ＳＲＣ": 11,
+      "ＲＣ": 43
     },
     "sampleCount": 54,
     "windowQuarters": 4,
@@ -17512,8 +17512,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 43,
     "structureCounts": {
-      "ＳＲＣ": 11,
-      "ＲＣ": 25
+      "ＲＣ": 25,
+      "ＳＲＣ": 11
     },
     "sampleCount": 44,
     "windowQuarters": 4,
@@ -17652,8 +17652,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 34,
     "structureCounts": {
-      "ＲＣ": 22,
       "ＳＲＣ": 11,
+      "ＲＣ": 22,
       "ＲＣ、鉄骨造": 2
     },
     "sampleCount": 35,
@@ -18496,8 +18496,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 75,
     "structureCounts": {
-      "ＳＲＣ": 10,
-      "ＲＣ": 64
+      "ＲＣ": 64,
+      "ＳＲＣ": 10
     },
     "sampleCount": 80,
     "windowQuarters": 4,
@@ -19522,8 +19522,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 80,
     "structureCounts": {
-      "ＲＣ": 58,
-      "ＳＲＣ": 13
+      "ＳＲＣ": 13,
+      "ＲＣ": 58
     },
     "sampleCount": 88,
     "windowQuarters": 4,
@@ -19714,8 +19714,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 21,
     "structureCounts": {
-      "ＳＲＣ": 4,
-      "ＲＣ": 16
+      "ＲＣ": 16,
+      "ＳＲＣ": 4
     },
     "sampleCount": 24,
     "windowQuarters": 4,
@@ -19913,8 +19913,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 46,
     "structureCounts": {
-      "ＲＣ": 36,
-      "ＳＲＣ": 7
+      "ＳＲＣ": 7,
+      "ＲＣ": 36
     },
     "sampleCount": 46,
     "windowQuarters": 4,
@@ -19953,8 +19953,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 119,
     "structureCounts": {
-      "ＲＣ": 95,
       "ＳＲＣ": 22,
+      "ＲＣ": 95,
       "鉄骨造": 1
     },
     "sampleCount": 120,
@@ -20058,8 +20058,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 27,
     "structureCounts": {
-      "ＲＣ": 14,
-      "ＳＲＣ": 12
+      "ＳＲＣ": 12,
+      "ＲＣ": 14
     },
     "sampleCount": 27,
     "windowQuarters": 4,
@@ -20287,8 +20287,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     "buildingYearSampleCount": 27,
     "structureCounts": {
       "ＲＣ": 21,
-      "鉄骨造": 3,
-      "ＳＲＣ": 3
+      "ＳＲＣ": 3,
+      "鉄骨造": 3
     },
     "sampleCount": 27,
     "windowQuarters": 4,
@@ -20495,10 +20495,10 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 63,
     "structureCounts": {
-      "ＳＲＣ、鉄骨造": 4,
       "ＲＣ": 46,
       "ＳＲＣ": 8,
       "ＲＣ、鉄骨造": 3,
+      "ＳＲＣ、鉄骨造": 4,
       "鉄骨造": 2
     },
     "sampleCount": 63,
@@ -20538,10 +20538,10 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 58,
     "structureCounts": {
-      "ＳＲＣ、鉄骨造": 1,
       "ＲＣ": 42,
       "ＳＲＣ": 11,
-      "ＲＣ、鉄骨造": 4
+      "ＲＣ、鉄骨造": 4,
+      "ＳＲＣ、鉄骨造": 1
     },
     "sampleCount": 58,
     "windowQuarters": 4,
@@ -20885,9 +20885,9 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 142,
     "structureCounts": {
-      "ＳＲＣ": 25,
       "ＲＣ": 113,
-      "ＲＣ、鉄骨造": 4
+      "ＲＣ、鉄骨造": 4,
+      "ＳＲＣ": 25
     },
     "sampleCount": 143,
     "windowQuarters": 4,
@@ -20919,8 +20919,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     "buildingYearSampleCount": 40,
     "structureCounts": {
       "ＲＣ": 33,
-      "ＲＣ、鉄骨造": 1,
       "ＳＲＣ": 5,
+      "ＲＣ、鉄骨造": 1,
       "鉄骨造": 1
     },
     "sampleCount": 40,
@@ -20995,8 +20995,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     "buildingYearSampleCount": 53,
     "structureCounts": {
       "ＲＣ": 41,
-      "ＲＣ、鉄骨造": 1,
-      "ＳＲＣ": 9
+      "ＳＲＣ": 9,
+      "ＲＣ、鉄骨造": 1
     },
     "sampleCount": 53,
     "windowQuarters": 4,
@@ -30954,8 +30954,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 40,
     "structureCounts": {
-      "ＲＣ": 17,
-      "ＳＲＣ": 29
+      "ＳＲＣ": 29,
+      "ＲＣ": 17
     },
     "sampleCount": 47,
     "windowQuarters": 8,
@@ -31483,9 +31483,9 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 20,
     "structureCounts": {
+      "ＳＲＣ": 5,
       "ＲＣ": 17,
-      "鉄骨造": 3,
-      "ＳＲＣ": 5
+      "鉄骨造": 3
     },
     "sampleCount": 25,
     "windowQuarters": 12,
@@ -31963,8 +31963,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 43,
     "structureCounts": {
-      "ＲＣ": 30,
-      "ＳＲＣ": 12
+      "ＳＲＣ": 12,
+      "ＲＣ": 30
     },
     "sampleCount": 43,
     "windowQuarters": 8,
@@ -32839,8 +32839,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 18,
     "structureCounts": {
-      "ＲＣ": 11,
       "ＳＲＣ": 4,
+      "ＲＣ": 11,
       "鉄骨造": 1
     },
     "sampleCount": 20,
@@ -33418,8 +33418,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     "buildingYearSampleCount": 47,
     "structureCounts": {
       "ＲＣ": 35,
-      "ＳＲＣ": 7,
-      "鉄骨造": 1
+      "鉄骨造": 1,
+      "ＳＲＣ": 7
     },
     "sampleCount": 49,
     "windowQuarters": 8,
@@ -34523,8 +34523,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 33,
     "structureCounts": {
-      "ＳＲＣ": 5,
-      "ＲＣ": 28
+      "ＲＣ": 28,
+      "ＳＲＣ": 5
     },
     "sampleCount": 35,
     "windowQuarters": 8,
@@ -34695,8 +34695,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 27,
     "structureCounts": {
-      "ＳＲＣ": 5,
-      "ＲＣ": 22
+      "ＲＣ": 22,
+      "ＳＲＣ": 5
     },
     "sampleCount": 27,
     "windowQuarters": 8,
@@ -34752,8 +34752,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 32,
     "structureCounts": {
-      "ＲＣ": 26,
       "ＳＲＣ": 5,
+      "ＲＣ": 26,
       "鉄骨造": 3
     },
     "sampleCount": 34,
@@ -34833,8 +34833,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 20,
     "structureCounts": {
-      "ＳＲＣ": 10,
-      "ＲＣ": 11
+      "ＲＣ": 11,
+      "ＳＲＣ": 10
     },
     "sampleCount": 22,
     "windowQuarters": 12,
@@ -35706,8 +35706,8 @@ export const mlitBuySnapshots: MlitBuySnapshotRow[] = [
     },
     "buildingYearSampleCount": 21,
     "structureCounts": {
-      "ＲＣ": 15,
-      "ＳＲＣ": 6
+      "ＳＲＣ": 6,
+      "ＲＣ": 15
     },
     "sampleCount": 24,
     "windowQuarters": 16,
