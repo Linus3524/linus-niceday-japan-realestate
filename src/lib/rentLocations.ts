@@ -1,5 +1,6 @@
 import { districtStations, rentRates } from "../data/housingMarket.js";
 import { toJapanesePlaceName, toJapaneseStationName } from "./transit.js";
+import { isGraphStation, stationsWithinHops } from "./localTransitRoute.js";
 import type { RentSearchCriteria } from "./rentAnalysis.js";
 
 const placeKey = (value: string) => toJapanesePlaceName(value).replace(/\s/g, "");
@@ -16,6 +17,38 @@ for (const [district, stations] of Object.entries(districtStations)) {
     location.districts.add(district);
     stationLocations.set(key, location);
   }
+}
+
+const NEARBY_STATION_HOPS = 3;
+
+/**
+ * 真實存在、但行情資料沒有收錄的車站（例如早稻田），改用最近的已收錄車站推估所在行政區。
+ * 行情資料只收錄部分車站，少了這一步，一個沒收錄的站名就會讓整份評估沒有結果。
+ * 已收錄、不存在的車站，以及行政區名稱都回傳空陣列。
+ */
+export function nearbyStationDistricts(input: string): string[] {
+  return [...new Set(nearbyStationNames(input).flatMap(name => [...(stationLocations.get(stationKey(name))?.districts || [])]))];
+}
+
+const nearbyCache = new Map<string, string[]>();
+/** 最近的已收錄車站；輸入本身已收錄或不存在時為空。 */
+export function nearbyStationNames(input: string): string[] {
+  const cached = nearbyCache.get(input);
+  if (cached) return cached;
+  const names = findNearbyStationNames(input);
+  if (nearbyCache.size < 2000) nearbyCache.set(input, names);
+  return names;
+}
+
+function findNearbyStationNames(input: string): string[] {
+  const key = stationKey(input);
+  if (!key || stationLocations.has(key) || /[都府県市区町村]$/.test(key) || !isGraphStation(input)) return [];
+  for (let hops = 1; hops <= NEARBY_STATION_HOPS; hops += 1) {
+    const names = [...stationsWithinHops(input, hops)]
+      .flatMap(name => stationLocations.get(stationKey(name))?.name || []);
+    if (names.length) return [...new Set(names)];
+  }
+  return [];
 }
 
 /** 都道府縣範圍不能被當成同名車站或市區，例如「東京、千葉皆可」。 */
@@ -72,7 +105,14 @@ export function normalizeRentLocations(criteria: RentSearchCriteria): RentSearch
   };
   const addStation = (input: string) => {
     const location = stationLocations.get(stationKey(input));
-    if (!location) return false;
+    if (!location) {
+      const nearby = nearbyStationDistricts(input);
+      if (!nearby.length) return false;
+      stations.add(input);
+      // 推估結果只在使用者沒有指定附近行政區時採用，避免把範圍擴到沒選的區。
+      if (!nearby.some(district => districts.has(district))) nearby.forEach(district => districts.add(district));
+      return true;
+    }
     stations.add(location.name);
     location.districts.forEach(district => districts.add(district));
     return true;

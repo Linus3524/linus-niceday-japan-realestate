@@ -3,10 +3,11 @@ import { stationsWithinHops } from "../localTransitRoute.js";
 import {
 computeStackedEstimate,
 getRentModifierIds,
+matchCommuteStationNames,
 type RentSearchCriteria
 } from "../rentAnalysis.js";
 import { toJapaneseStationName } from "../transit.js";
-import { matchRentDistricts, normalizeRentLocations } from "../rentLocations.js";
+import { matchRentDistricts, nearbyStationDistricts, normalizeRentLocations } from "../rentLocations.js";
 import { METRO_REGIONS, normalize, normalizeLine, normalizeStation } from './shared.js';
 import type { RentSegment, RequestedRentRange } from './types.js';
 
@@ -28,6 +29,7 @@ export function resolveSearchScope(criteria: RentSearchCriteria): {
   const districts = new Set<string>();
   const sources: string[] = [];
   const unresolvedLocations: string[] = [];
+  const approximatedStations: string[] = [];
 
   const districtInputs = [...(criteria.districts || []), criteria.district]
     .filter((value): value is string => typeof value === "string" && value.trim().length > 0);
@@ -62,7 +64,10 @@ export function resolveSearchScope(criteria: RentSearchCriteria): {
           inputHit = true;
         }
       }
-      if (!inputHit && !unresolvedLocations.includes(input.trim())) {
+      // normalizeRentLocations 已把推估的行政區放進 districts，這裡只需記下來供畫面說明。
+      if (!inputHit && nearbyStationDistricts(input).length) {
+        if (!approximatedStations.includes(input.trim())) approximatedStations.push(input.trim());
+      } else if (!inputHit && !unresolvedLocations.includes(input.trim())) {
         unresolvedLocations.push(input.trim());
       }
     }
@@ -102,14 +107,16 @@ export function resolveSearchScope(criteria: RentSearchCriteria): {
   // 只給通勤目的地時，可住範圍就是「與該站有共同線路的行政區」——
   // 這正是推薦清單挑候選的規則，用同一條規則兩側才會一致。
   // 刻意不看預算，避免用預算挑出範圍再回頭證明預算可行的循環論證。
-  if (!districts.size && criteria.commuteStation) {
+  // 想住的地點一個都認不出來時不能改用通勤沿線代替，那會變成評估使用者沒問的地方。
+  const residenceUnknown = !districts.size && unresolvedLocations.length > 0;
+  if (!districts.size && !residenceUnknown && criteria.commuteStation) {
     const targets = [...(criteria.commuteStations || []), ...(criteria.commuteStation.split(/[、,，/／或|・]/))]
-      .map(v => normalizeStation(v)).filter(Boolean);
+      .filter(v => normalizeStation(v));
+    const targetNames = matchCommuteStationNames(targets);
     const targetLines = new Set<string>();
     for (const stations of Object.values(districtStations)) {
       for (const station of stations) {
-        const stationName = normalizeStation(station.name);
-        if (targets.some(t => stationName.includes(t) || t.includes(stationName))) {
+        if (targetNames.has(station.name)) {
           station.lines.forEach(line => targetLines.add(normalizeLine(line)));
         }
       }
@@ -131,7 +138,7 @@ export function resolveSearchScope(criteria: RentSearchCriteria): {
   // 候選範圍，再用站數把不符合的行政區剔除。
   const maxStations = criteria.commuteMaxStations;
   const hopOrigin = criteria.commuteStation || criteria.station || null;
-  if (maxStations && maxStations > 0 && hopOrigin) {
+  if (maxStations && maxStations > 0 && hopOrigin && !residenceUnknown) {
     const reachable = stationsWithinHops(hopOrigin, maxStations);
     if (reachable.size) {
       const withinHops = new Set<string>();
@@ -170,9 +177,17 @@ export function resolveSearchScope(criteria: RentSearchCriteria): {
     criteria.commuteStation
   ].some(value => typeof value === "string" && value.trim().length > 0);
 
+  // 有認得的地點就照常評估，沒認出或推估的部分寫在說明裡，不讓一個站名擋下整份結果。
+  const notes = [
+    approximatedStations.length ? `「${approximatedStations.slice(0, 2).join("、")}」以鄰近車站行情估算` : null,
+    unresolvedLocations.length ? `「${unresolvedLocations.slice(0, 2).join("、")}」無行情資料，未納入` : null
+  ].filter(Boolean);
+
   return {
     districts,
-    label: unresolvedLocations.length
+    label: districts.size && notes.length
+      ? `${sources.join("＋")}（${notes.join("；")}）`
+      : unresolvedLocations.length
       ? `指定地點「${unresolvedLocations.slice(0, 2).join("、")}」行情待確認`
       : sources.length
       ? sources.join("＋")
@@ -195,9 +210,9 @@ export function estimateRequestedRent(criteria: RentSearchCriteria): RequestedRe
   const scope = resolveSearchScope(criteria);
   const hasScope = scope.districts.size > 0;
 
-  // 使用者有指定地點但站內資料辨識不到時，不可拿預設區域行情代替。
+  // 使用者指定的地點全部辨識不到時，不可拿預設區域行情代替。
   // API 會另外查外部市場參考；在那之前左側應維持「資料不足」。
-  if (scope.unresolvedLocations.length || (!hasScope && !scope.useMetroDefault)) return null;
+  if (!hasScope && (scope.unresolvedLocations.length || !scope.useMetroDefault)) return null;
 
   const pool: number[] = [];
   const byDistrict = new Map<string, number[]>();

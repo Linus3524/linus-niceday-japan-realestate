@@ -1,6 +1,6 @@
 import { estimateRequestedRent } from "../src/lib/requirementVerdicts/rentScope";
 import assert from "node:assert/strict";
-import { buildRentRecommendations, computeStackedEstimate, enrichRentCriteriaFromPrompt, getRentModifierIds, RECOMMENDATION_LIMIT, resolveUncoveredNeeds, type RentSearchCriteria } from "../src/lib/rentAnalysis";
+import { buildRentRecommendations, computeStackedEstimate, enrichRentCriteriaFromPrompt, findNamedSchool, wantsNearDestination, getRentModifierIds, RECOMMENDATION_LIMIT, resolveUncoveredNeeds, type RentSearchCriteria } from "../src/lib/rentAnalysis";
 import { districtStations, rentRates } from "../src/data/housingMarket";
 import {
   axisImpactLevel,
@@ -121,6 +121,110 @@ const scenarios: Array<{ name: string; run: () => void }> = [
     }
   },
   {
+    name: "隨手打的學校附近需求：認得早稻田，不誤認東京站與橫濱的高田",
+    run: () => {
+      const prompt = "留學生\n\n那如果是只有一個爐子\n房子約25m2。房間大小7.3左右\n非404號房。非木造房有電梯\n且在東京デザインテクノロジーセンター専門学校附近（新宿區高田馬場 早稻田）、二樓以上\n房租+管理費8萬日幣以內\n1DK 屋齡10年內\n-\n以這樣的條件再幫我找找可以嗎";
+      const school = "東京デザインテクノロジーセンター専門学校";
+      const blank = { ...base, district: null, districts: [], station: null, stations: [], commuteStation: null, maxBudget: 80_000 };
+      // 模型每次擷取的結果可能不同，各種寫法都要得到同一個範圍。
+      const variants: Partial<RentSearchCriteria>[] = [
+        {},
+        { district: "新宿區", districts: ["新宿區", "千代田區"], station: "高田馬場", stations: ["高田馬場", "早稻田", "東京", "新宿"] },
+        { station: "高田", stations: ["高田", "早稻田"], district: "橫濱市港北區", districts: ["橫濱市港北區"] },
+        { commuteStation: "高田馬場", commuteStations: ["高田馬場", "早稻田"] },
+        { commuteStation: school, commuteStations: [school] },
+        { districts: ["高田馬場 早稻田"] },
+      ];
+      for (const variant of variants) {
+        const enriched = enrichRentCriteriaFromPrompt({ ...blank, ...variant }, prompt);
+        const scope = resolveSearchScope(enriched);
+        assert.deepEqual([...scope.districts], ["新宿區"], JSON.stringify(variant));
+        assert.deepEqual(scope.unresolvedLocations, []);
+        assert.ok(enriched.stations?.includes("高田馬場"));
+        assert.ok(!enriched.commuteStation, "走路上學不是搭車通勤");
+        const { axes } = assess(enriched);
+        assert.equal(axes.find(axis => axis.key === "commute")?.status, "符合", "已說住學校附近，不再要求補通勤地");
+        assert.match(axes.find(axis => axis.key === "budget")!.headline, /低於指定區域的起跳行情約 (?:3|4)\d%/, "8 萬比 13 萬低約四成，不是六成");
+        assert.notEqual(assess(enriched).overall.level, "資料不足");
+        const items = buildRentRecommendations(enriched);
+        assert.equal(items[0].station, "高田馬場");
+        assert.ok(items.every(item => item.region === "東京都"), items.map(item => item.district).join("、"));
+      }
+    }
+  },
+  {
+    name: "口語說法：切字、品種、補助、轉車與人在台灣",
+    run: () => {
+      const blank = { ...base, district: null, commuteStation: null, visaType: null, maxBudget: null };
+      const read = (prompt: string, extra: Partial<RentSearchCriteria> = {}) => enrichRentCriteriaFromPrompt({ ...blank, ...extra }, prompt);
+      const scopeOf = (prompt: string) => [...resolveSearchScope(read(prompt)).districts].sort();
+      assert.deepEqual(scopeOf("想住吉祥寺或三鷹，一房就好"), ["三鷹市", "武藏野市"].sort());
+      assert.ok(!scopeOf("東京都心以外都行，川崎或蒲田").some(district => district.includes("京都")));
+      assert.ok(scopeOf("元住吉附近").every(district => district.includes("川崎")));
+      assert.equal(read("柯基一隻", { petsAllowed: true, petType: "狗" }).petsAllowed, true);
+      assert.equal(read("想住中野", { petsAllowed: true }).petsAllowed, false, "沒有依據的寵物條件仍要清掉");
+      assert.equal(read("公司補助一半 我自己最多出7萬", { maxBudget: 70_000 }).maxBudget, 140_000);
+      assert.equal(read("預算 8萬上下", { maxBudget: 85_000 }).maxBudget, 80_000);
+      assert.equal(read("年收大概350，想問這樣能租多少，想住三鷹", { maxBudget: 100_000 }).maxBudget, null, "不採用自行推算的預算");
+      assert.equal(read("年收350萬，房租想抓9萬", { maxBudget: 90_000 }).maxBudget, 90_000);
+      assert.equal(read("木造真的不行").structure, "非木造");
+      assert.equal(read("木造真的不行", { structure: "木造" }).structure, "非木造", "模型把否定讀反時要更正");
+      assert.equal(read("到澀谷不用轉車").commuteDirectRequired, true);
+      assert.equal(read("到澀谷轉車一次也可以").commuteDirectRequired, false);
+      assert.equal(read("人還在台灣，下個月過去").applicationChannel, "overseas");
+      assert.equal(read("語言學校在新大久保，走路能到就好", { commuteStation: "新大久保" }).commuteStation, null);
+      assert.equal(read("通勤到新宿，走路能到車站就好", { commuteStation: "新宿" }).commuteStation, "新宿");
+    }
+  },
+  {
+    name: "只寫校名：抽得出學校全名；認不出地點時請客人補地點",
+    run: () => {
+      const school = "東京デザインテクノロジーセンター専門学校";
+      assert.equal(findNamedSchool(`非木造房有電梯\n且在${school}附近、二樓以上`), school);
+      assert.equal(findNamedSchool("想住早稻田大學附近"), "早稻田大學");
+      assert.equal(findNamedSchool("想住大學附近"), null);
+      assert.ok(wantsNearDestination("東洋大學白山校區附近", {}));
+      assert.ok(!wantsNearDestination("學校附近，搭車 20 分內", { commuteMinutes: 20 }));
+      const unclear = assess({ ...base, district: null, commuteStation: null, locationPreference: "學校附近" });
+      assert.equal(unclear.axes.find(axis => axis.key === "budget")?.pendingReason, "location-unclear");
+      assert.match(unclear.overall.headline, /補上學校或公司的完整名稱/);
+      assert.ok(resolveSearchScope({ ...base, district: null, commuteStation: "二子玉川" }).districts.has("世田谷區"), "沒收錄行情的通勤站也要算得出沿線");
+    }
+  },
+  {
+    name: "言外之意必須有原文依據，且只當成偏好",
+    run: () => {
+      const enriched = enrichRentCriteriaFromPrompt({ ...base, impliedNeeds: [
+        { need: "隔音良好", evidence: "之前住過 超吵" }, { need: "近醫院", evidence: "身體不好" }
+      ] }, "木造真的不行，之前住過超吵");
+      assert.deepEqual(enriched.impliedNeeds?.map(item => item.need), ["隔音良好"]);
+      assert.equal(enriched.otherNeedPriorities?.["隔音良好"], "preferred");
+      assert.ok(!enriched.otherNeeds?.includes("近醫院"));
+    }
+  },
+  {
+    name: "沒有收錄行情的車站以鄰近車站估算，部分地點認不出來仍要評估",
+    run: () => {
+      const waseda = { ...base, district: null, station: "早稻田" };
+      assert.deepEqual([...resolveSearchScope(waseda).districts], ["新宿區"]);
+      assert.match(resolveSearchScope(waseda).label, /「早稻田」以鄰近車站行情估算/);
+      assert.notEqual(assess(waseda).overall.level, "資料不足");
+      const mixed = { ...base, district: "新宿區", districts: ["新宿區", "火星區"] };
+      assert.match(resolveSearchScope(mixed).label, /「火星區」無行情資料，未納入/);
+      assert.notEqual(assess(mixed).overall.level, "資料不足");
+    }
+  },
+  {
+    name: "通勤到高田馬場不會連到橫濱的高田；明確寫高田時仍可使用",
+    run: () => {
+      const scope = resolveSearchScope({ ...base, district: null, commuteStation: "高田馬場" });
+      assert.ok(scope.districts.size > 0 && !scope.districts.has("橫濱市港北區"), [...scope.districts].join("、"));
+      assert.deepEqual([...resolveSearchScope({ ...base, district: null, station: "高田" }).districts], ["橫濱市港北區"]);
+      const enriched = enrichRentCriteriaFromPrompt({ ...base, district: null, commuteStation: null }, "預算 10 萬，想住橫濱的高田站附近，1K");
+      assert.ok(enriched.stations?.includes("高田"));
+    }
+  },
+  {
     name: "一般條件可行",
     run: () => assert.equal(assess({ ...base, areaMin: 22 }).overall.level, "可行")
   },
@@ -237,6 +341,7 @@ const scenarios: Array<{ name: string; run: () => void }> = [
         otherNeeds: ["可養貓", "2 樓以上", "陽台", "瓦斯爐2個以上"]
       };
       assert.deepEqual(resolveUncoveredNeeds(criteria, criteria.otherNeeds || []), []);
+      assert.deepEqual(resolveUncoveredNeeds({ ...base, structure: "非木造" }, ["非木造房"]), []);
     }
   },
   {

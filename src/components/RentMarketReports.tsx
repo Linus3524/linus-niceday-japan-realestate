@@ -360,6 +360,14 @@ export function RentMarketReports({ recommendations, criteria, onApply }: Props)
       : [...current, district]);
   };
 
+  if (!recommendations.length) {
+    return (
+      <p data-empty-recommendations className="border border-[#DDE3DF] bg-white p-4 font-sans text-[11px] leading-relaxed text-[#3F5147]">
+        確認想住的地區後，會在這裡列出推薦車站與預估租金。
+      </p>
+    );
+  }
+
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 font-sans">

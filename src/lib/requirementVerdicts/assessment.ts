@@ -94,6 +94,8 @@ function summarizeAxes(axes: AxisVerdict[]): OverallVerdict {
       level: "資料不足",
       headline: noMarketData
         ? "這個地區目前沒有收錄行情，無法比對預算。換一個地區或指定車站再試一次。"
+        : pendingKeys.some(axis => axis.pendingReason === "location-unclear")
+        ? "還無法確定想住的地區。補上學校或公司的完整名稱、行政區或車站，即可完成評估。"
         : `補上${pendingKeys.map(axis => axis.label).join("與")}後才能判斷這組需求找不找得到。`,
       reasons: pendingKeys.map(axis => axis.headline),
       pendingLabels

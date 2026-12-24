@@ -9,6 +9,7 @@ type VisaCategory
 import { fits, smallerLayout, WITHOUT_EQUIPMENT, WITHOUT_EXTRAS, type CombinationContext } from './combination.js';
 import { MAX_MONTHLY_BUDGET } from './criteria.js';
 import { hasKnownCommuteStations, man, manBudget, SEGMENT_SHOWCASE, yen } from './shared.js';
+import { resolveSearchScope } from './rentScope.js';
 import type { AxisVerdict, RentSegment, RequestedRentRange } from './types.js';
 
 
@@ -33,6 +34,16 @@ export function budgetAxis(criteria: RentSearchCriteria, range: RequestedRentRan
         : "補上每月可負擔的租金上限。",
       supplyImpact: 0,
       pendingReason: "missing-input"
+    };
+  }
+  // 有提到地點，但從頭到尾沒有可辨識的地名（例如只寫「學校附近」）：該補的是地點，不是換地區。
+  if (!range && criteria.livesNearDestination !== true && !resolveSearchScope(criteria).unresolvedLocations.length) {
+    return {
+      key: "budget", label: "預算", detail, status: "待確認",
+      headline: "還無法確定想住的地區，暫時不能比對這個預算。",
+      drivers: [], nextStep: "補上學校或公司的完整名稱，或直接填寫行政區、車站。",
+      supplyImpact: 0,
+      pendingReason: "location-unclear"
     };
   }
   if (!range) {
@@ -133,7 +144,8 @@ export function budgetAxis(criteria: RentSearchCriteria, range: RequestedRentRan
     };
   }
 
-  const gapPercent = Math.round(gapRatio * 100);
+  // 文案說的是「比行情低多少」，要以行情為分母；gapRatio 以預算為分母，只用來分級。
+  const gapPercent = Math.round(((floor - budget) / floor) * 100);
   const withinReach = gapRatio <= 0.15;
   return {
     key: "budget", label: "預算", detail,
@@ -162,6 +174,17 @@ export function commuteAxis(criteria: RentSearchCriteria, allRecommendations: Re
     criteria.commuteDirectRequired ? "不換乘" : null,
     criteria.walkMinutes ? `車站徒步 ${criteria.walkMinutes} 分內` : null
   ].filter(Boolean).join("・") || null;
+
+  if (!target && criteria.livesNearDestination) {
+    const places = [...new Set([...(criteria.stations || []), ...(criteria.stations?.length ? [] : criteria.districts || [])])].slice(0, 3);
+    return {
+      key: "commute", label: "通勤", detail: detail || "希望住在學校或公司附近", status: "符合",
+      headline: places.length
+        ? `以${places.join("、")}周邊為主要搜尋範圍，符合住在學校或公司附近的需求。`
+        : "以指定地區為主要搜尋範圍，符合住在學校或公司附近的需求。",
+      drivers: ["實際步行時間依物件位置而異，可在取得物件地址後確認路線"], supplyImpact: 0
+    };
+  }
 
   if (!target) {
     return {

@@ -50,6 +50,14 @@ export function RequirementAssessment({ criteria, recommendations }: {
           <span className={`shrink-0 border px-2.5 py-1 text-[10px] font-bold ${overallStyle[overall.level]}`}>{overall.level}</span>
         </div>
 
+        {criteria.understanding && (
+          <div data-understanding className="mt-3 border-l-2 border-[#00A174] pl-2.5 font-sans">
+            <p className="text-[10px] font-bold text-[#66736C]">AI 理解的需求</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-[#1A2A22]">{criteria.understanding}</p>
+            {criteria.destinationNote && <p className="mt-1 text-[11px] leading-relaxed text-[#3F5147]">{criteria.destinationNote}</p>}
+          </div>
+        )}
+
         <div className="mt-4 font-sans">
           <div className="flex items-start gap-2.5">
             <OverallIcon className={`mt-0.5 h-4 w-4 shrink-0 ${overallIconColor}`} />

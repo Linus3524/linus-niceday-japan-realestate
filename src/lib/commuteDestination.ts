@@ -39,7 +39,7 @@ export interface CommuteDestinationInfo {
 /**
  * 透過 Google Search Grounding (Gemini 3.1 Flash Lite) 辨識非門牌地址的日文機構、大學、地標或俗稱。
  */
-async function resolveDestinationWithAi(destination: string): Promise<CommuteDestinationInfo | null> {
+export async function resolveDestinationWithAi(destination: string): Promise<CommuteDestinationInfo | null> {
   const apiKey = process.env.GEMINI_API_KEY;
   const cleaned = destination.trim();
   if (!apiKey || cleaned.length < 2) return null;

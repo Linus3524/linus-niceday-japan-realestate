@@ -1,9 +1,10 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { buildRentRecommendations, enrichRentCriteriaFromPrompt, RentRecommendation, RentSearchCriteria } from "../src/lib/rentAnalysis.js";
+import { buildRentRecommendations, enrichRentCriteriaFromPrompt, findNamedSchool, wantsNearDestination, RentRecommendation, RentSearchCriteria } from "../src/lib/rentAnalysis.js";
 import { attachCommuteRoutes } from "../src/lib/transitRouteApi.js";
 import { hasKnownCommuteStations, resolveSearchScope } from "../src/lib/requirementVerdict.js";
+import { resolveDestinationWithAi } from "../src/lib/commuteDestination.js";
 import { lookupMarketRate } from "./market-lookup.js";
-import { normalizeRentLocations, normalizeRentPrefecture } from "../src/lib/rentLocations.js";
+import { matchRentDistricts, normalizeRentLocations, normalizeRentPrefecture } from "../src/lib/rentLocations.js";
 import { SYSTEM_INSTRUCTION } from "./chat.js";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
@@ -144,46 +145,8 @@ function hasMeaningfulCriteria(criteria: RentSearchCriteria): boolean {
   return lists.some(list => Array.isArray(list) && list.length > 0);
 }
 
-export default async function handler(req: any, res: any) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-  if (req.method === "OPTIONS") return res.status(200).end();
-  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed. Use POST." });
-
-  try {
-    const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
-    const submittedCriteria = req.body?.criteria && typeof req.body.criteria === "object"
-      ? req.body.criteria as RentSearchCriteria
-      : null;
-    const hasValidStructuredCriteria = Boolean(
-      submittedCriteria &&
-      ["r1", "k1", "ldk1", "ldk2", "ldk3"].includes(submittedCriteria.roomType) &&
-      Number.isFinite(Number(submittedCriteria.maxBudget)) &&
-      Number(submittedCriteria.maxBudget) > 0
-    );
-    if (!hasValidStructuredCriteria && (!prompt || prompt.length > MAX_PROMPT_CHARS)) {
-      return res.status(400).json({ error: "請輸入 1～1000 字的租屋需求。" });
-    }
-    const ip = String(req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "unknown").split(",")[0].trim();
-    const limit = await getRateLimit(ip);
-    res.setHeader("X-RateLimit-Limit", String(ANALYSIS_RATE_LIMIT));
-    res.setHeader("X-RateLimit-Remaining", String(limit.remaining));
-    if (limit.limited) {
-      res.setHeader("Retry-After", String(limit.retryAfter));
-      return res.status(429).json({ error: `AI 分析每 ${ANALYSIS_RATE_WINDOW_MINUTES} 分鐘最多使用 ${ANALYSIS_RATE_LIMIT} 次，請稍候再試。`, retryAfter: limit.retryAfter });
-    }
-    let criteria: RentSearchCriteria;
-    if (hasValidStructuredCriteria && submittedCriteria) {
-      criteria = {
-        ...submittedCriteria,
-        maxBudget: Number(submittedCriteria.maxBudget),
-        initialCostBudget: submittedCriteria.initialCostBudget ? Number(submittedCriteria.initialCostBudget) : null,
-        commuteMinutes: submittedCriteria.commuteMinutes ? Number(submittedCriteria.commuteMinutes) : null
-      };
-    } else {
-      const generateCriteria = async (modelName = "gemini-3.1-flash-lite") => {
+/** 把自由描述交給模型整理成條件；獨立成函式，實測腳本才能比較不同模型與寫法。 */
+export async function extractRentCriteria(prompt: string, modelName: string): Promise<RentSearchCriteria> {
       const response = await getAiClient().models.generateContent({
         model: modelName,
         contents: [{ role: "user", parts: [{ text: prompt }] }],
@@ -193,6 +156,20 @@ export default async function handler(req: any, res: any) {
         responseSchema: {
           type: Type.OBJECT,
           properties: {
+            understanding: { type: Type.STRING, nullable: true, description: "先用一到兩句話（60 字以內）整理這位租客是誰、為什麼找房、最在意什麼。使用第三人稱，不加原文沒有的事。" },
+            impliedNeeds: {
+              type: Type.ARRAY,
+              description: "沒有明說、但從生活情境可以合理看出的需求，最多 4 項；沒有就回傳空陣列。",
+              items: {
+                type: Type.OBJECT,
+                properties: {
+                  need: { type: Type.STRING, description: "12 字以內的短詞。" },
+                  evidence: { type: Type.STRING, description: "支持這項推論的原文片段，必須逐字照抄。" }
+                },
+                required: ["need", "evidence"]
+              }
+            },
+            destinationPlace: { type: Type.STRING, nullable: true, description: "原文提到的學校、公司或地標的專有名稱，逐字照抄；只說「學校」「公司」而沒有名稱時填 null。" },
             roomType: { type: Type.STRING, enum: ["r1", "k1", "ldk1", "ldk2", "ldk3"] },
             areaMin: { type: Type.NUMBER, nullable: true },
             maxBudget: { type: Type.NUMBER, nullable: true, description: "每月預算上限，單位為日圓；萬円須換算為日圓。" },
@@ -246,11 +223,11 @@ export default async function handler(req: any, res: any) {
             },
             otherNeedNotes: {
               type: Type.ARRAY,
-              description: "為 otherNeeds 的每一項補上實務判讀。沒有 otherNeeds 就回傳空陣列。",
+              description: "為 otherNeeds 與 impliedNeeds 的每一項補上實務判讀。兩者都沒有就回傳空陣列。",
               items: {
                 type: Type.OBJECT,
                 properties: {
-                  condition: { type: Type.STRING, description: "對應 otherNeeds 中的同一個短詞，必須完全一致。" },
+                  condition: { type: Type.STRING, description: "對應 otherNeeds 或 impliedNeeds 中的同一個短詞，必須完全一致。" },
                   marketImpact: { type: Type.STRING, description: "一句話說明這個條件在日本租屋市場的供給現實，以及它與使用者其他條件（預算、屋齡、地點、通勤）的衝突點，25～50 字。" },
                   difficulty: { type: Type.STRING, enum: ["easy", "normal", "hard"], description: "此條件對可選物件數量的壓縮程度。" }
                 },
@@ -258,13 +235,23 @@ export default async function handler(req: any, res: any) {
               }
             }
           },
-          required: ["roomType", "areaMin", "maxBudget", "minBudget", "budgetIncludesFees", "district", "districts", "station", "stations", "line", "lines", "walkMinutes", "commuteStation", "commuteStations", "commuteMinutes", "commutePreferredMinutes", "commuteMaxStations", "locationPreference", "nearbyAmenity", "amenityWalkMinutes", "buildingAgeMax", "visaType", "visaYears", "structure", "autoLock", "floorMin", "balcony", "gasBurnersMin", "freeInternet", "noKeyMoney", "noDeposit", "lpGasAccepted", "cityGasRequired", "petsAllowed", "petType", "separateBath", "washbasin", "bidet", "elevator", "furnished", "tower", "moveInTiming", "householdSize", "currentResidence", "employmentStartTiming", "initialCostBudget", "otherNeeds", "otherNeedNotes"]
+          propertyOrdering: ["understanding", "impliedNeeds", "destinationPlace", "roomType"],
+          required: ["understanding", "impliedNeeds", "destinationPlace", "roomType", "areaMin", "maxBudget", "minBudget", "budgetIncludesFees", "district", "districts", "station", "stations", "line", "lines", "walkMinutes", "commuteStation", "commuteStations", "commuteMinutes", "commutePreferredMinutes", "commuteMaxStations", "locationPreference", "nearbyAmenity", "amenityWalkMinutes", "buildingAgeMax", "visaType", "visaYears", "structure", "autoLock", "floorMin", "balcony", "gasBurnersMin", "freeInternet", "noKeyMoney", "noDeposit", "lpGasAccepted", "cityGasRequired", "petsAllowed", "petType", "separateBath", "washbasin", "bidet", "elevator", "furnished", "tower", "moveInTiming", "householdSize", "currentResidence", "employmentStartTiming", "initialCostBudget", "otherNeeds", "otherNeedNotes"]
         },
         systemInstruction: `你是日本租屋需求理解器。使用者會用自由、模糊、跳號或口語的方式描述需求（例如「2.未定」「5.不知道」「可能需要含家具？」），請保留原意並合理結構化。
 
-最重要的規則：只能萃取使用者真的說過的條件。
+先讀懂整段話在講什麼生活情境，寫進 understanding，再依照這個理解填其他欄位。口語、簡稱、錯字、品種名與委婉說法都要換算成對應的條件：
+- 品種或暱稱就是寵物：petsAllowed 填 true，petType 填貓、狗或其他動物。
+- 「補助一半」「公司出一部分」：maxBudget 要填物件的總月租，不是自付額；能從原文算出總額就換算，算不出來才填自付額。
+- 「左右」「上下」「大概」：以該數字作為 maxBudget；「X 多」（例如六萬多）以該級距的上緣 X 萬 9 千作為 maxBudget。
+- 年收、薪水、存款不是月租預算，不可填入 maxBudget，也不可自行推算可負擔月租；寫進 understanding。
+- 對過去住處的抱怨代表這次要避開的事；對生活的描述（帶小孩、在家工作、常下廚、怕黑、晚歸）代表看重的條件。這類沒有明說的需求放 impliedNeeds，並逐字附上原文依據；已有專屬欄位或已經明說的條件不重複放入；看不出生活原因的單純條件（指定樓層、房號、結構、面積）不要延伸推論。understanding 不可猜測單身、家庭等原文沒寫的身分。
+
+最重要的規則：條件欄位只能萃取使用者真的說過的事，推論只能放 impliedNeeds。
 - 「東京、神奈川、埼玉、千葉皆可」是都縣範圍，保留為東京都、神奈川、埼玉、千葉，不可推成東京站、千葉站或千代田區、千葉市中央區。
 - 「如所沢至池袋、生田至新宿、船橋至上野」是進城路線例子；池袋、新宿、上野才是通勤目的地，前半是出發地，不要混在一起。
+- 「學校／公司附近」「走路上學」代表想住在那裡旁邊：把括號或後面寫的行政區放 districts、車站放 stations，不要放 commuteStation；學校或公司全名放 locationPreference。
+- 校名、公司名裡的地名（例如「東京○○専門学校」的東京）不是車站。站名要寫完整，「高田馬場」不可截成「高田」。
 - 使用者沒有提到的欄位一律回傳 null，不可猜測、不可補完、不可因為常見就填。
 - 布林欄位沒提到時必須回傳 null，不要回傳 false 充數；使用者明確說不需要才回傳 false。
 - 「不知道」「未定」「還沒想好」「再看看」代表未指定，對應欄位回傳 null，不要轉成任何條件。
@@ -278,7 +265,7 @@ visaType 請照原文的在留資格填寫（留學、技人國、打工度假�
 
 otherNeeds 只收「其他欄位真的裝不下」的需求，且必須是短詞。不要把已經有欄位的東西（預算、通勤、格局、屋齡、設備、寵物）重複塞進來，也不要寫成句子或加上任何說明、理由與免責語氣。
 
-otherNeedNotes 要為 otherNeeds 的每一項補上實務判讀，寫給要去找房的租客看：
+otherNeedNotes 要為 otherNeeds 與 impliedNeeds 的每一項補上實務判讀，寫給要去找房的租客看：
 - 這是「需求可行性評估」，要回答的是這個條件讓找房變難還是變簡單、以及它跟使用者
   其他條件（預算、屋齡、地點、通勤、格局）有沒有互相衝突。
 - marketImpact 只寫一句話（25～50 字），講供給現實與衝突點。
@@ -307,23 +294,99 @@ otherNeedNotes 要為 otherNeeds 的每一項補上實務判讀，寫給要去�
       const responseText = response.text?.trim();
       if (!responseText) throw new Error("Gemini returned an empty rent-analysis response.");
       return JSON.parse(responseText) as RentSearchCriteria;
-    };
+}
+
+const DESTINATION_LOOKUP_TIMEOUT_MS = 12_000;
+
+/**
+ * 只寫了校名或公司名、沒有可辨識地區時，查出實際位置再評估。
+ * 已經有地區或車站可用時不查，避免多等一次外部搜尋。
+ */
+async function applyNamedDestination(criteria: RentSearchCriteria, prompt: string): Promise<RentSearchCriteria> {
+  const place = criteria.destinationPlace?.trim() || findNamedSchool(prompt);
+  if (!place || place.length < 2) return criteria;
+  const near = wantsNearDestination(prompt, criteria);
+  const commuteKnown = Boolean(criteria.commuteStation) && hasKnownCommuteStations(criteria.commuteStation, criteria.commuteStations || []);
+  if (near ? resolveSearchScope(criteria).districts.size > 0 : commuteKnown) return criteria;
+
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const info = await Promise.race([
+    resolveDestinationWithAi(place),
+    new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), DESTINATION_LOOKUP_TIMEOUT_MS); })
+  ]).catch(() => null);
+  clearTimeout(timer);
+  if (!info?.station) return criteria;
+
+  const ward = info.matchedAddress.match(/(?:東京都|北海道|京都府|大阪府|[^都道府県]{2,3}県)((?:[^市区町村\s]+市)?[^市区町村\s]+[市区町村])/)?.[1];
+  const destinationNote = `${place}：${ward ? `${ward}，` : ""}最近車站為 ${info.station}`;
+  if (!near) return { ...criteria, commuteStation: info.station, commuteStations: [info.station], destinationNote };
+  return normalizeRentLocations({
+    ...criteria,
+    districts: [...(criteria.districts || []), ...(ward ? matchRentDistricts(ward) : [])],
+    station: info.station,
+    stations: [...(criteria.stations || []), info.station],
+    commuteStation: null,
+    commuteStations: [],
+    livesNearDestination: true,
+    destinationNote
+  });
+}
+
+export default async function handler(req: any, res: any) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST,OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed. Use POST." });
+
+  try {
+    const prompt = typeof req.body?.prompt === "string" ? req.body.prompt.trim() : "";
+    const submittedCriteria = req.body?.criteria && typeof req.body.criteria === "object"
+      ? req.body.criteria as RentSearchCriteria
+      : null;
+    const hasValidStructuredCriteria = Boolean(
+      submittedCriteria &&
+      ["r1", "k1", "ldk1", "ldk2", "ldk3"].includes(submittedCriteria.roomType) &&
+      Number.isFinite(Number(submittedCriteria.maxBudget)) &&
+      Number(submittedCriteria.maxBudget) > 0
+    );
+    if (!hasValidStructuredCriteria && (!prompt || prompt.length > MAX_PROMPT_CHARS)) {
+      return res.status(400).json({ error: "請輸入 1～1000 字的租屋需求。" });
+    }
+    const ip = String(req.headers["x-forwarded-for"] || req.headers["x-real-ip"] || "unknown").split(",")[0].trim();
+    const limit = await getRateLimit(ip);
+    res.setHeader("X-RateLimit-Limit", String(ANALYSIS_RATE_LIMIT));
+    res.setHeader("X-RateLimit-Remaining", String(limit.remaining));
+    if (limit.limited) {
+      res.setHeader("Retry-After", String(limit.retryAfter));
+      return res.status(429).json({ error: `AI 分析每 ${ANALYSIS_RATE_WINDOW_MINUTES} 分鐘最多使用 ${ANALYSIS_RATE_LIMIT} 次，請稍候再試。`, retryAfter: limit.retryAfter });
+    }
+    let criteria: RentSearchCriteria;
+    if (hasValidStructuredCriteria && submittedCriteria) {
+      criteria = {
+        ...submittedCriteria,
+        maxBudget: Number(submittedCriteria.maxBudget),
+        initialCostBudget: submittedCriteria.initialCostBudget ? Number(submittedCriteria.initialCostBudget) : null,
+        commuteMinutes: submittedCriteria.commuteMinutes ? Number(submittedCriteria.commuteMinutes) : null
+      };
+    } else {
       let parsedCriteria: RentSearchCriteria;
       try {
-        parsedCriteria = await generateCriteria("gemini-3.1-flash-lite");
+        parsedCriteria = await extractRentCriteria(prompt, "gemini-3.1-flash-lite");
       } catch (firstError) {
         console.warn("Gemini rent analysis first attempt failed; trying gemini-3.8-flash:", firstError);
         try {
-          parsedCriteria = await generateCriteria("gemini-3.8-flash");
+          parsedCriteria = await extractRentCriteria(prompt, "gemini-3.8-flash");
         } catch (secondError) {
           if (!shouldRetryRentAnalysis(secondError)) throw secondError;
           console.warn("Gemini rent analysis second attempt failed; retrying gemini-3.8-flash once more:", secondError);
           await new Promise(resolve => setTimeout(resolve, 300));
-          parsedCriteria = await generateCriteria("gemini-3.8-flash");
+          parsedCriteria = await extractRentCriteria(prompt, "gemini-3.8-flash");
         }
       }
 
-      criteria = enrichRentCriteriaFromPrompt(parsedCriteria, prompt);
+      criteria = await applyNamedDestination(enrichRentCriteriaFromPrompt(parsedCriteria, prompt), prompt);
 
       // 只在文字擷取這條路徑檢查：結構化 criteria 進來時預算已經驗過了。
       if (!hasMeaningfulCriteria(criteria)) {
@@ -351,7 +414,9 @@ otherNeedNotes 要為 otherNeeds 的每一項補上實務判讀，寫給要去�
           criteria.locationPreference
         ].find(value => typeof value === "string" && value.trim().length >= 2) || null);
 
-    const baseRecommendations = buildRentRecommendations(criteria);
+    // 有提到地點卻認不出來時不硬湊推薦，否則會列出預算相近、但與需求無關的橫濱等車站。
+    const locationUnknown = !scope.districts.size && !scope.useMetroDefault && !criteria.commuteStation;
+    const baseRecommendations = locationUnknown ? [] : buildRentRecommendations(criteria);
     const canResolveCommute = !criteria.commuteStation || hasKnownCommuteStations(criteria.commuteStation, criteria.commuteStations || []);
     const [routedRecommendations, marketReference] = await Promise.all([
       canResolveCommute ? attachCommuteRoutes(criteria, baseRecommendations) : Promise.resolve(baseRecommendations),

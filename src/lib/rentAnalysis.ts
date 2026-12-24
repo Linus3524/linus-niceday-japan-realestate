@@ -4,7 +4,7 @@ import type { StationInfo } from "../data/stationData.js";
 import { rentRates, districtStations } from "../data/housingMarket.js";
 import { TAMA_CITIES } from "./calcRules.js";
 import { toJapanesePlaceName, toJapaneseStationName } from "./transit.js";
-import { matchRentDistricts, normalizeRentLocations, normalizeRentPrefecture } from "./rentLocations.js";
+import { matchRentDistricts, nearbyStationNames, normalizeRentLocations, normalizeRentPrefecture } from "./rentLocations.js";
 
 export type RoomType = "r1" | "k1" | "ldk1" | "ldk2" | "ldk3";
 
@@ -93,6 +93,12 @@ export interface RentSearchCriteria {
   furnishedPriority?: "required" | "preferred" | "uncertain" | null;
   buildingAgePriority?: "required" | "preferred" | "uncertain" | null;
   commuteDirectRequired?: boolean;
+  /** 原文提到的學校、公司或地標全名。 */
+  destinationPlace?: string | null;
+  /** 由名稱查到的位置說明，顯示給使用者核對。 */
+  destinationNote?: string | null;
+  /** 希望住在學校或公司旁邊、走路可到；此時沒有搭車通勤的目的地。 */
+  livesNearDestination?: boolean;
   unverifiedConditions?: string[];
   tower?: boolean;
   /** 希望入住的時間，例如「9月底」。日本物件多在入住前 1～2 個月才釋出，會影響開始看房的時機。 */
@@ -112,6 +118,10 @@ export interface RentSearchCriteria {
    * 刻意限制為「短詞」而非 AI 自由句子——長句會把免責語氣帶回來。
    */
   otherNeeds?: string[];
+  /** 模型用一兩句話說明它理解到的需求，顯示給使用者核對。 */
+  understanding?: string | null;
+  /** 沒有明說、但從生活情境看得出的需求；evidence 是原文片段，核對不到就不採用。 */
+  impliedNeeds?: Array<{ need: string; evidence: string }>;
   /** 其他核心條件在原文中的必要程度；由規則層從原句判斷，避免全部當成硬條件。 */
   otherNeedPriorities?: Record<string, "required" | "preferred" | "uncertain">;
   /**
@@ -205,10 +215,21 @@ const normalizeStationText = (value: string) => toJapanesePlaceName(value)
   .toLowerCase()
   .replace(/[\s・･（）()\-]/g, "");
 
-const stationEntityAliases = (stationName: string) => [...new Set([
-  normalizeStationText(stationName),
-  normalizeStationText(toJapaneseStationName(stationName))
-])].filter(name => name.length >= 2);
+// 站名轉換成本高、站名本身固定，結果留著重複使用。
+const stationAliasCache = new Map<string, string[]>();
+const stationEntityAliases = (stationName: string) => {
+  const cached = stationAliasCache.get(stationName);
+  if (cached) return cached;
+  const aliases = [...new Set([
+    normalizeStationText(stationName),
+    normalizeStationText(toJapaneseStationName(stationName))
+  ])].filter(name => name.length >= 2);
+  if (stationAliasCache.size < 5000) stationAliasCache.set(stationName, aliases);
+  return aliases;
+};
+
+/** 校名開頭的地名，例如「東京デザインテクノロジーセンター専門学校」的東京。 */
+const SCHOOL_NAME_REST = /^(?!駅|站|附近|周辺|的|有|近|離|到|通)[^、,，。；;\n/／]{0,30}?(?:大学|学校|学院|学園)/;
 
 function matchStationsInText(text: string): string[] {
   const normalizedText = normalizeStationText(text);
@@ -217,25 +238,64 @@ function matchStationsInText(text: string): string[] {
       stationEntityAliases(station.name).map(alias => [`${alias}\u0000${station.name}`, { normalizedName: alias, stationName: station.name }] as const)
     )
   ).values()];
-  const matches: Array<{ start: number; end: number; stationName: string }> = [];
+  const matches: Array<{ start: number; end: number; stationName: string | null }> = [];
 
   for (const station of stations) {
     let start = normalizedText.indexOf(station.normalizedName);
     while (start >= 0) {
       const end = start + station.normalizedName.length;
       // 「山手線」是路線，不能擷取成橫濱的「山手」站。
-      if (normalizedText[end] !== "線") matches.push({ start, end, stationName: station.stationName });
+      // 「新宿區」「東京都」是行政區，由行政區比對處理，不能再擷取成新宿站、東京站。
+      const rest = normalizedText.slice(end);
+      const isSchoolName = normalizeRentPrefecture(station.stationName) !== null && SCHOOL_NAME_REST.test(rest);
+      // 不是車站的也要佔住位置，「東京都心」去掉東京後才不會再切出「京都」。
+      const isStation = !/^[線区都]/.test(rest) && !isSchoolName;
+      matches.push({ start, end, stationName: isStation ? station.stationName : null });
       start = normalizedText.indexOf(station.normalizedName, start + 1);
     }
   }
 
-  matches.sort((left, right) => left.start - right.start || (right.end - right.start) - (left.end - left.start));
+  // 較長的名稱優先，「想住吉祥寺」才會認成吉祥寺，而不是先切出「住吉」。
+  matches.sort((left, right) => (right.end - right.start) - (left.end - left.start) || left.start - right.start);
   const accepted: typeof matches = [];
   for (const match of matches) {
     if (accepted.some(existing => match.start < existing.end && match.end > existing.start)) continue;
     accepted.push(match);
   }
-  return [...new Set(accepted.map(match => match.stationName))];
+  return [...new Set(accepted.sort((left, right) => left.start - right.start)
+    .map(match => match.stationName).filter((name): name is string => name !== null))];
+}
+
+/**
+ * 把通勤目的地對到行情資料的車站：先找完全同名，再從整段文字擷取。
+ * 不能用「互相包含」比對，否則「高田馬場」會連帶認成橫濱市港北區的「高田」。
+ */
+export function matchCommuteStationNames(targets: string[]): Set<string> {
+  const all = Object.values(districtStations).flat();
+  return new Set(targets.filter(target => normalize(target)).flatMap(target => {
+    const names = stationEntityAliases(target.replace(/[駅站]$/, ""));
+    const exact = all.filter(station => stationEntityAliases(station.name).some(alias => names.includes(alias)));
+    if (exact.length) return exact.map(station => station.name);
+    // 目的地沒有收錄行情（例如二子玉川）時，用鄰近車站的路線判斷沿線範圍。
+    const nearby = nearbyStationNames(target);
+    return nearby.length ? nearby : matchStationsInText(target);
+  }));
+}
+
+/** 「走路上學」「學校附近」：要的是住在目的地旁邊，不是搭車通勤的沿線。 */
+const WALK_TO_DESTINATION = /(?:走路|徒步|步行)\s*(?:就)?(?:能|可以|可)?\s*(?:去|到)?\s*(?:上學|上課|通學|上班|通勤|學校|学校|公司)|(?:走路|徒步|步行)\s*(?:就)?(?:能|可以|可)\s*(?:到|抵達)(?!\s*(?:車站|车站|最近|駅|站))/;
+const NEAR_DESTINATION = /(?:學校|学校|大學|大学|學院|学院|公司|校區|校区|キャンパス)\s*[，,]?\s*(?:的)?\s*(?:附近|旁邊|周邊|周辺)/;
+
+/** 使用者想住在學校或公司旁邊（沒有另外給搭車時間時，「附近」也算）。 */
+export function wantsNearDestination(prompt: string, criteria: Pick<RentSearchCriteria, "commuteMinutes">): boolean {
+  return WALK_TO_DESTINATION.test(prompt) || (NEAR_DESTINATION.test(prompt) && !criteria.commuteMinutes);
+}
+
+/** 原文中的學校全名；模型漏填 destinationPlace 時的備援。「我的學校」這類泛稱不算。 */
+export function findNamedSchool(prompt: string): string | null {
+  const match = prompt.match(/[^\s，,。、；;：:（）()「」]{2,40}?(?:専門学校|專門學校|日本語学校|日本語學校|語言學校|大学院|大學院|大学|大學)/);
+  const name = match?.[0].replace(/^(?:且|因為|因为|目前|現在|想要|想|要|住|在|離|离|到|去|靠近|就讀|就读|讀|读|念|我的|我|學校是|学校是|是)+/, "") || "";
+  return name.replace(/(?:専門学校|專門學校|日本語学校|日本語學校|語言學校|大学院|大學院|大学|大學)$/, "").length >= 2 ? name : null;
 }
 
 /** 使用者常見的否定寫法；命中就代表「明確不需要」，不可當成需求。 */
@@ -298,6 +358,7 @@ function conditionPriority(prompt: string, keyword: RegExp): "required" | "prefe
  * 欄位沒值時不過濾——那代表模型只填了 otherNeeds，濾掉會讓條件整個消失。
  */
 const DEDICATED_NEED_PATTERNS: Array<[(criteria: RentSearchCriteria) => boolean, RegExp]> = [
+  [criteria => /非木|RC|鋼|钢|鐵骨|鉄骨/i.test(criteria.structure || ""), /^(?:非|不要|排除|避開)?木造(?:房|屋|物件|結構)?(?:除外)?$/],
   [criteria => criteria.petsAllowed === true, /可養|能養|可养|能养|寵物|宠物|貓|猫|狗|犬|ペット/],
   [criteria => criteria.furnished === true, /家具|家電|家电/],
   [criteria => criteria.washbasin === true, /獨立洗面台|独立洗面台|洗面台|洗面所/],
@@ -393,6 +454,15 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
       enriched.maxBudget = val < 1000 ? Math.round(val * 10000) + Number(monthlyAmount[2] || 0) * 1000 : val;
     }
   }
+  // 「公司補助一半，自己最多出 7 萬」：找得到的物件是總租金 14 萬，不是 7 萬。
+  const ownShare = /(?:補助|补助|負擔|负担|出|付)\s*(?:一半|50\s*%|五成)/.test(prompt)
+    ? prompt.match(/(?:自己|我)\s*(?:最多|大概|只能|可以|能)?\s*(?:出|付|負擔|负担)\s*(\d+(?:\.\d+)?)\s*[萬万]/) : null;
+  // 「8 萬上下」以 8 萬為準，保留一成彈性由評估處理，不讓模型自行放大。
+  const aroundBudget = prompt.match(/(\d+(?:\.\d+)?)\s*[萬万]\s*(?:円|圓|元|日圓|日幣|日元)?\s*(?:上下|左右)/);
+  if (aroundBudget && !budgetRange && enriched.maxBudget && Math.abs(enriched.maxBudget - Number(aroundBudget[1]) * 10000) <= 10000) {
+    enriched.maxBudget = Math.round(Number(aroundBudget[1]) * 10000);
+    enriched.minBudget = null;
+  }
   const idealBudget = prompt.match(/(?:理想|希望月租)\s*[¥￥]?\s*(\d+(?:\.\d+)?)\s*[萬万]/);
   if (idealBudget) enriched.minBudget = Math.round(Number(idealBudget[1]) * 10000);
   const promptWithoutInitialFees = promptClauses
@@ -403,6 +473,15 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
   if (mixedUnitCap?.[1]) {
     enriched.maxBudget = Number(mixedUnitCap[1]) * 10000 + Number(mixedUnitCap[2] || 0) * 1000;
   }
+  if (ownShare) enriched.maxBudget = Math.round(Number(ownShare[1]) * 2 * 10000);
+  // 只提到年收或薪水、沒有說月租時，模型給的預算是自行推算的，不採用。
+  const withoutIncome = promptClauses.filter(clause => !/年收|年薪|月薪|薪水|收入|存款/.test(clause)).join(" ");
+  if (/年收|年薪|月薪|薪水|收入|存款/.test(prompt) && !ownShare
+    && !/[\d一二兩两三四五六七八九十]\s*[萬万]|\d{1,3},\d{3}|\d{5,}|(?:月租|房租|租金|預算|预算)[^\d]{0,6}\d/.test(withoutIncome)) {
+    enriched.maxBudget = null;
+    enriched.minBudget = null;
+  }
+  if (!/非木|RC|鋼|钢|鐵骨|鉄骨/i.test(enriched.structure || "") && /木造\s*(?:真的|就|是|也)?\s*(?:不行|不要|不可|不考慮|不考虑|不能|NG)|(?:不要|不想|不住|非|拒絕|拒绝)\s*(?:住)?\s*木造/i.test(prompt)) enriched.structure = "非木造";
   if (/含管理費|含管理费|管理費込み|管理费込み/i.test(prompt)) enriched.budgetIncludesFees = true;
   if (/不含管理費|不含管理费|管理費另計|管理费另计/i.test(prompt)) enriched.budgetIncludesFees = false;
   if (!enriched.maxBudget) {
@@ -450,7 +529,8 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
   } else if (petRequested || petIntent === "required") {
     enriched.petsAllowed = true;
     if (!enriched.petType) enriched.petType = "寵物";
-  } else if (petIntent === "absent") {
+  } else if (petIntent === "absent" && !(enriched.petsAllowed && enriched.petType)) {
+    // 模型同時指出寵物種類，代表原文有提到（柯基、毛小孩…），不能因為沒寫「狗」就清掉。
     enriched.petsAllowed = false;
     enriched.petType = null;
   }
@@ -495,7 +575,8 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
       enriched.commuteMinutes = commuteValues[0];
     }
   }
-  enriched.commuteDirectRequired = /(?:一條線|一条线|不用換乘|不用换乘|不換乘|不换乘|直達|直达)/i.test(prompt);
+  enriched.commuteDirectRequired = /(?:一條線|一条线|(?:不用|不必|不想|不要|免)?(?:換乘|换乘|轉乘|转乘|換車|换车|轉車|转车)|直達|直达)/i.test(prompt)
+    && !/(?:可以|可|能接受|接受)\s*(?:換乘|换乘|轉乘|转乘|換車|换车|轉車|转车)|(?:換乘|换乘|轉乘|转乘|換車|换车|轉車|转车)\s*(?:一次|1次|兩次|2次|也|沒關係|没关系|都可以|OK)/i.test(prompt);
 
   // 居住地區：直接拿熱力地圖用的同一份 rentRates／districtStations 去比對原文，
   // 不需要另建對照表。少了這一步，estimateRequestedRent 會退回全市場樣本，
@@ -528,6 +609,40 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
   )];
   enriched.districts = [...new Set([...(enriched.districts || []), enriched.district, ...matchedDistricts].filter(Boolean) as string[])];
 
+  // 住在學校或公司附近：把目的地的車站改當成想住的範圍，不再以「可通往該站的沿線」擴大搜尋。
+  if (wantsNearDestination(prompt, enriched)) {
+    const destinations = [...(enriched.commuteStations || []), ...(enriched.commuteStation || "").split(/[、,，/／]/)].map(value => value.trim()).filter(Boolean);
+    const nearby = [...new Set(destinations.flatMap(value => nearbyStationNames(value).length ? [value] : [...matchCommuteStationNames([value])]))];
+    const hasArea = nearby.length || matchedDistricts.length || matchStationsInText(residenceText).length;
+    if (hasArea) {
+      enriched.stations = [...(enriched.stations || []), ...nearby];
+      enriched.commuteStation = null;
+      enriched.commuteStations = [];
+      enriched.livesNearDestination = true;
+    }
+  }
+
+  // 模型有時只截取站名的一部分（高田馬場→高田）或把校名、行政區當成車站（東京、新宿）。
+  // 原文裡這幾個字若只出現在更長的名稱中，就不是使用者指定的車站，連同它帶出的行政區一起移除。
+  const promptStationNames = new Set(matchStationsInText(prompt));
+  const promptText = normalizeStationText(prompt);
+  const embeddedNames = Object.values(districtStations).flat().map(station => station.name)
+    .filter(name => !promptStationNames.has(name) && stationEntityAliases(name).some(alias => promptText.includes(alias)));
+  const isEmbedded = (value?: string | null) => Boolean(value) && embeddedNames.some(name =>
+    stationEntityAliases(name).some(alias => stationEntityAliases(value!.replace(/[駅站]$/, "")).includes(alias)));
+  if (embeddedNames.length) {
+    const keptStations = (enriched.stations || []).filter(station => !isEmbedded(station));
+    const wrongDistricts = new Set([...(enriched.stations || []), enriched.station].filter(isEmbedded).flatMap(station =>
+      Object.entries(districtStations).filter(([, stations]) => stations.some(item => stationEntityAliases(item.name)
+        .some(alias => stationEntityAliases(station!).includes(alias)))).map(([district]) => district)));
+    const keepDistrict = (district?: string | null) => !district || matchedDistricts.includes(district)
+      || !(wrongDistricts.has(district) || isEmbedded(district));
+    enriched.stations = keptStations;
+    if (isEmbedded(enriched.station)) enriched.station = keptStations[0] || null;
+    enriched.districts = (enriched.districts || []).filter(keepDistrict);
+    if (!keepDistrict(enriched.district)) enriched.district = enriched.districts[0] || null;
+  }
+
   const commuteNames = new Set([...(enriched.commuteStations || []), enriched.commuteStation]
     .filter(Boolean)
     .flatMap(station => stationEntityAliases(station)));
@@ -552,13 +667,13 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
 
   // 家具家電：舊版只要全文出現「家具」就設為 true，連「不需要家具」也會中。
   // 改為判斷語氣，並在明確否定時清掉模型可能誤給的 true。
-  const furnishedIntent = mentionIntent(prompt, /家具|家電|家电/);
+  const furnishedIntent = mentionIntent(prompt, /家具|家電|家电|拎包入住/);
   if (furnishedIntent === "negated") {
     enriched.furnished = false;
     enriched.furnishedPriority = null;
   } else if (furnishedIntent === "required") {
     enriched.furnished = true;
-    enriched.furnishedPriority = conditionPriority(prompt, /家具|家電|家电/);
+    enriched.furnishedPriority = conditionPriority(prompt, /家具|家電|家电|拎包入住/);
   } else if (!enriched.furnished) {
     // 使用者沒提到就必須是「未提出」，不能留下模型硬填的 false/true。
     enriched.furnished = false;
@@ -605,6 +720,7 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
   }
   const residenceChannel = prompt.match(/(?:目前居住地|目前居住於|目前居住于|目前住在|目前人在|人在)\s*[:：]?\s*(海外|國外|国外|日本)/i);
   if (residenceChannel) enriched.applicationChannel = residenceChannel[1] === "日本" ? "domestic" : "overseas";
+  else if (/(?:人)?(?:還在|还在|目前在|現在在|现在在|人在)\s*(?:台灣|台湾|臺灣|香港|澳門|澳门|中國|中国|馬來西亞|马来西亚|新加坡)/.test(prompt)) enriched.applicationChannel = "overseas";
   if (!enriched.employmentStartTiming) {
     const employment = prompt.match(/(?:預計)?\s*(\d{1,2}\s*[\/／.-]\s*\d{1,2})\s*(?:入社|到職|到职)/i);
     if (employment?.[1]) enriched.employmentStartTiming = `${employment[1].replace(/\s/g, "")} 入社`;
@@ -698,7 +814,7 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
     [/(?:樑壓床|梁压床|橫樑|横梁)/i, "避免樑壓床"],
     [/(?:凶宅|事故屋|出事宅|心理瑕疵)/i, "排除事故屋／心理瑕疵物件"],
     [/(?:煮熱食|煮食|廚房|厨房)/i, "可煮食的廚房配置"]
-    , [/(?:隔音|安靜|安静|噪音)/i, "隔音與噪音環境"]
+    , [/(?:隔音|安靜|安静|噪音|太吵|很吵|超吵|怕吵|吵雜|吵杂)/i, "隔音與噪音環境"]
   ];
   enriched.unverifiedConditions = verificationRules.filter(([pattern]) => pattern.test(prompt)).map(([, label]) => label);
   const inferPriority = (sourceLine: string): "required" | "preferred" | "uncertain" => {
@@ -717,6 +833,19 @@ export function enrichRentCriteriaFromPrompt(criteria: RentSearchCriteria, promp
     if (priorities[need]) continue;
     const sourceLine = promptClauses.find(line => normalize(line).includes(normalize(need)));
     priorities[need] = inferPriority(sourceLine || need);
+  }
+  // 模型推論的言外之意必須附上原文依據；對不到原文就捨棄，且一律只當成偏好。
+  const compactPrompt = prompt.replace(/\s/g, "");
+  enriched.impliedNeeds = (enriched.impliedNeeds || []).filter(item => {
+    const evidence = item?.evidence?.replace(/\s/g, "");
+    // 已有專屬欄位的條件不重複列入。
+    if (/爐|炉|㎡|m2|坪|屋齡|格局|預算|月租|木造|樓以上|樓層/i.test(item?.need || "")) return false;
+    return Boolean(item?.need?.trim() && evidence && evidence.length >= 2 && compactPrompt.includes(evidence));
+  }).slice(0, 4);
+  for (const { need } of enriched.impliedNeeds) {
+    if ((enriched.otherNeeds || []).includes(need)) continue;
+    enriched.otherNeeds = [...(enriched.otherNeeds || []), need];
+    priorities[need] = "preferred";
   }
   enriched.otherNeedPriorities = priorities;
   return normalizeRentLocations(enriched);
@@ -821,10 +950,9 @@ export function buildRentRecommendations(criteria: RentSearchCriteria): RentReco
     .filter((value): value is string => Boolean(value?.trim()));
   const commuteTargets = [...(criteria.commuteStations || []), ...(criteria.commuteStation?.split(/[、,，/／或|・]/) || [])]
     .map(value => normalize(value)).filter(Boolean);
+  const commuteStationNames = matchCommuteStationNames(commuteTargets);
   const commuteStations = commuteTargets.length
-    ? Object.values(districtStations).flat().filter(station => commuteTargets.some(wanted =>
-      normalize(station.name).includes(wanted) || wanted.includes(normalize(station.name))
-    ))
+    ? Object.values(districtStations).flat().filter(station => commuteStationNames.has(station.name))
     : [];
 
   const candidates = rentRates.flatMap(rate => {

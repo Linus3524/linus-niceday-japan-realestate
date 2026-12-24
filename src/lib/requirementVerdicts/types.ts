@@ -34,7 +34,7 @@ export interface AxisVerdict {
    * 「沒填預算」要叫使用者補預算，「地區查無行情」叫他補預算沒有意義——
    * 他明明填了，只會反覆重填一個已經填好的欄位。
    */
-  pendingReason?: "missing-input" | "no-market-data";
+  pendingReason?: "missing-input" | "no-market-data" | "location-unclear";
 }
 
 export type AxisImpactLevel = "容易達成" | "需要取捨" | "較難兼顧" | "待補資料";
