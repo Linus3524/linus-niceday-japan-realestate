@@ -4,7 +4,7 @@ import type { StationInfo } from "../data/stationData.js";
 import { rentRates, districtStations } from "../data/housingMarket.js";
 import { TAMA_CITIES } from "./calcRules.js";
 import { toJapanesePlaceName, toJapaneseStationName } from "./transit.js";
-import { normalizeRentLocations, normalizeRentPrefecture } from "./rentLocations.js";
+import { matchRentDistricts, normalizeRentLocations, normalizeRentPrefecture } from "./rentLocations.js";
 
 export type RoomType = "r1" | "k1" | "ldk1" | "ldk2" | "ldk3";
 
@@ -814,6 +814,7 @@ export function buildRentRecommendations(criteria: RentSearchCriteria): RentReco
   criteria = normalizeRentLocations(criteria);
   const mods = getRentModifierIds(criteria);
   const districtQueries = [...(criteria.districts || []), criteria.district].filter(Boolean).map(value => normalize(value));
+  const matchedDistricts = new Set([...(criteria.districts || []), criteria.district].filter((value): value is string => Boolean(value)).flatMap(matchRentDistricts));
   const regionQueries = new Set(districtQueries.filter(query => rentRates.some(rate => normalize(rate.region) === query)));
   const wantedStations = [...(criteria.stations || []), criteria.station].filter(Boolean).map(value => normalize(value));
   const wantedLines = [...(criteria.lines || []), criteria.line]
@@ -838,9 +839,7 @@ export function buildRentRecommendations(criteria: RentSearchCriteria): RentReco
     const exactStation = Boolean(station && wantedStations.some(wanted => stationName === wanted));
     const normalizedDistrict = normalize(rate.district);
     const exactDistrictMatch = districtQueries.some(query => normalizedDistrict === query);
-    const districtMatch = exactDistrictMatch || districtQueries.some(query =>
-      normalizedDistrict.includes(query) || normalize(rate.region) === query
-    );
+    const districtMatch = exactDistrictMatch || matchedDistricts.has(rate.district) || regionQueries.has(normalize(rate.region));
     const matchedRequestedLine = station
       ? wantedLines.find(wantedLine => station.lines.some(line => lineMatches(line, wantedLine))) || null
       : null;

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { BarChart3, Building2, ChevronDown, Footprints, Home, SlidersHorizontal, TrainFront } from "lucide-react";
-import { rentRates } from "../data/housingMarket";
+import { buildRentBreakdown, type RentAlternative } from "../lib/rentBreakdown";
+import { ROOM_TYPE_LABEL } from "../lib/rentAnalysis";
+import { man } from "../lib/requirementVerdicts/shared";
 import type { CommuteRouteDetails, CommuteRouteSegment, RentRecommendation, RentSearchCriteria } from "../lib/rentAnalysis";
 import { buildCommuteDiagram, getStationCodeForLine, toJapaneseLineName, toJapanesePlaceName, toJapaneseStationName } from "../lib/transit";
 import { CommuteRouteCard, CommuteRouteSkeleton } from "./CommuteRouteCard";
@@ -11,188 +13,142 @@ interface Props {
   onApply: (item: RentRecommendation) => void;
 }
 
-const yen = (value: number) => `¥${Math.round(value / 1000) * 1000}`.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+/** 與左側評估相同，金額一律用「萬円」；圖表格子小，省略「円」。 */
+const yen = (value: number) => man(value);
+const compact = (value: number) => `${Math.round(value / 1000) / 10}萬`;
 
-function LayoutTiles({ items }: { items: Array<{ label: string; value: number }> }) {
-  // Unify with map colors & hovers:
-  // 1R (cheapest) -> Green (#dcfce7 -> #bbf7d0)
-  // 1K -> Yellow (#fef9c3 -> #fef08a)
-  // 1LDK -> Orange (#ffedd5 -> #fed7aa)
-  // 2LDK -> Red (#fee2e2 -> #fca5a5)
-  // 3LDK+ (most expensive) -> Pink (#fce7f3 -> #fbcfe8)
-  const colors = [
-    "bg-[#dcfce7] hover:bg-[#bbf7d0]",
-    "bg-[#fef9c3] hover:bg-[#fef08a]",
-    "bg-[#ffedd5] hover:bg-[#fed7aa]",
-    "bg-[#fee2e2] hover:bg-[#fca5a5]",
-    "bg-[#fce7f3] hover:bg-[#fbcfe8]"
-  ];
-  const baseline = items[0]?.value || 1;
+const signedYen = (value: number) => value === 0 ? "相同" : `${value > 0 ? "+" : "−"}${yen(Math.abs(value))}`;
+
+type ChartProps = { items: RentAlternative[] };
+
+/** 四張圖表共用的差額標示：與目前估價比較，綠色較便宜、紅色較貴。 */
+function DifferenceTag({ entry }: { entry: RentAlternative }) {
+  if (entry.current) return <span className="whitespace-nowrap text-[10px] font-bold text-[#00A174]">{entry.assumed ? "估算基準" : "目前條件"}</span>;
   return (
-    <div className="grid min-h-[230px] grid-cols-2 gap-2 font-sans">
-      {items.map((item, index) => (
-        <div key={item.label} className={`flex min-h-[108px] flex-col justify-between border border-[#DDE3DF] p-3 transition-colors duration-200 cursor-pointer ${colors[index]}`}>
-          <div className="flex items-start justify-between gap-2">
-            <span className="text-base font-black text-[#1A2A22]">{item.label}</span>
-            <span className="text-[9px] font-bold text-[#3F5147]">{index === 0 ? "基準" : `+${Math.round((item.value / baseline - 1) * 100)}%`}</span>
-          </div>
-          <span className="font-mono text-base font-bold text-[#1A2A22]">{yen(item.value)}</span>
-          <span className="text-[9px] text-[#3F5147]">行政區平均月租</span>
+    <span className={`whitespace-nowrap font-mono text-[10px] font-bold tabular-nums ${entry.difference < 0 ? "text-[#00A174]" : entry.difference > 0 ? "text-[#B13818]" : "text-[#66736C]"}`}>
+      {entry.difference === 0 ? "相同" : `${entry.difference > 0 ? "+" : "−"}${compact(Math.abs(entry.difference))}`}
+    </span>
+  );
+}
+
+const CHART_COLORS = {
+  red: "bg-[#fee2e2]", orange: "bg-[#ffedd5]", yellow: "bg-[#fef9c3]", green: "bg-[#dcfce7]", blue: "bg-[#D6EAF0]", pink: "bg-[#fce7f3]"
+};
+const currentOutline = "outline outline-2 -outline-offset-2 outline-[#00A174]";
+
+function LayoutTiles({ items }: ChartProps) {
+  const colors = [CHART_COLORS.green, CHART_COLORS.yellow, CHART_COLORS.orange, CHART_COLORS.red, CHART_COLORS.pink];
+  return (
+    <div className="grid min-h-[230px] grid-cols-2 gap-2">
+      {items.map((entry, index) => (
+        <div key={entry.label} className={`flex min-h-[88px] flex-col justify-between border border-[#DDE3DF] p-3 ${colors[index]} ${entry.current ? currentOutline : ""} ${index === items.length - 1 && items.length % 2 ? "col-span-2" : ""}`}>
+          <span className="flex flex-wrap items-start justify-between gap-x-2">
+            <span className="text-base font-black text-[#1A2A22]">{entry.label}</span>
+            <DifferenceTag entry={entry} />
+          </span>
+          <span className="font-mono text-base font-bold text-[#1A2A22]">{compact(entry.estimate)}</span>
         </div>
       ))}
     </div>
   );
 }
 
-function AgeTimeline({ items, baseline }: { items: Array<{ label: string; value: number }>; baseline: number }) {
-  // Unify with map colors & hovers:
-  // 築 5 年內 (+12%, highest price) -> Red (#fee2e2 -> #fca5a5)
-  // 築 6-10 年 (+6%) -> Orange (#ffedd5 -> #fed7aa)
-  // 築 11-20 年 (0%) -> Yellow (#fef9c3 -> #fef08a)
-  // 築 21-30 年 (-6%) -> Green (#dcfce7 -> #bbf7d0)
-  // 築 30 年+ (-12%) -> Blue/Light grey (#F2F8FA -> #D6EAF0)
-  const colors = [
-    "bg-[#fee2e2] hover:bg-[#fca5a5]",
-    "bg-[#ffedd5] hover:bg-[#fed7aa]",
-    "bg-[#fef9c3] hover:bg-[#fef08a]",
-    "bg-[#dcfce7] hover:bg-[#bbf7d0]",
-    "bg-[#F2F8FA] hover:bg-[#D6EAF0]"
-  ];
+function AgeTimeline({ items }: ChartProps) {
+  const colors = [CHART_COLORS.red, CHART_COLORS.orange, CHART_COLORS.yellow, CHART_COLORS.green, CHART_COLORS.blue];
   return (
-    <div className="relative flex min-h-[230px] flex-col justify-between py-1 font-sans">
-      <div className="absolute bottom-3 left-[92px] top-3 w-px bg-[#DDE3DF]" />
-      {items.map((entry, index) => {
-        const difference = Math.round((entry.value / baseline - 1) * 100);
-        return (
-          <div key={entry.label} className="relative grid grid-cols-[76px_20px_1fr] items-center gap-2">
-            <span className="text-right text-[10px] font-bold text-[#3F5147]">{entry.label}</span>
-            <span className={`z-10 h-4 w-4 rotate-45 border-2 border-white transition-colors duration-200 cursor-pointer ${colors[index]}`} />
-            <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#ECEFEC] py-2">
-              <span className="font-mono text-xs font-bold text-[#1A2A22]">{yen(entry.value)}</span>
-              <span className={`px-1.5 py-0.5 text-[9px] font-bold ${difference > 0 ? "bg-[#e6f6f1] text-[#00a174]" : difference < 0 ? "bg-[#FEE2E2] text-[#B13818]" : "bg-[#F5F8F6] text-[#3F5147]"}`}>{difference > 0 ? "+" : ""}{difference}%</span>
-            </div>
+    <div className="relative flex min-h-[230px] flex-col justify-between py-1">
+      <div className="absolute bottom-3 left-[83px] top-3 w-px bg-[#DDE3DF]" />
+      {items.map((entry, index) => (
+        <div key={entry.label} className={`relative grid grid-cols-[66px_18px_1fr] items-center gap-2 ${entry.current ? "bg-[#F0FAF6]" : ""}`}>
+          <span className="text-right text-[10px] font-bold text-[#3F5147]">{entry.label}</span>
+          <span className={`z-10 h-4 w-4 rotate-45 border-2 ${entry.current ? "border-[#00A174]" : "border-white"} ${colors[index]}`} />
+          <div className="flex items-center justify-between gap-2 border-b border-dashed border-[#ECEFEC] py-2.5 pr-2">
+            <span className="font-mono text-xs font-bold text-[#1A2A22]">{compact(entry.estimate)}</span>
+            <DifferenceTag entry={entry} />
           </div>
-        );
-      })}
+        </div>
+      ))}
     </div>
   );
 }
 
-function BuildingRange({ items, baseline }: { items: Array<{ label: string; value: number }>; baseline: number }) {
-  // Unify with map colors & hovers:
-  // 01 (木造/最便宜) -> Blue/Light grey (#F2F8FA -> #D6EAF0)
-  // 02 (鐵骨/RC) -> Green (#dcfce7 -> #bbf7d0)
-  // 03 (RC/SRC/電梯) -> Yellow (#fef9c3 -> #fef08a)
-  // 04 (RC/SRC/新築) -> Orange (#ffedd5 -> #fed7aa)
-  // 05 (塔樓/最貴) -> Red (#fee2e2 -> #fca5a5)
-  const colors = [
-    "bg-[#F2F8FA] hover:bg-[#D6EAF0]",
-    "bg-[#dcfce7] hover:bg-[#bbf7d0]",
-    "bg-[#fef9c3] hover:bg-[#fef08a]",
-    "bg-[#ffedd5] hover:bg-[#fed7aa]",
-    "bg-[#fee2e2] hover:bg-[#fca5a5]"
-  ];
-  const textColors = ["text-[#3F626D]", "text-[#15803d]", "text-[#854d0e]", "text-[#c2410c]", "text-[#991b1b]"];
-  const min = Math.min(...items.map(item => item.value));
-  const max = Math.max(...items.map(item => item.value));
+function WalkDistanceSteps({ items }: ChartProps) {
+  const colors = [CHART_COLORS.red, CHART_COLORS.orange, CHART_COLORS.yellow, CHART_COLORS.green];
   return (
-    <div className="min-h-[230px] font-sans">
+    <div>
+      <p className="mb-2 text-[10px] text-[#66736C]">距離車站越遠，租金越低 →</p>
+      <div className="grid h-[206px] grid-cols-4 items-end gap-1.5 border-b border-[#DDE3DF]">
+        {items.map((entry, index) => (
+          <div key={entry.label} className="flex h-full min-w-0 flex-col justify-end text-center">
+            <span className="mb-1 font-mono text-[10px] font-bold text-[#1A2A22]">{compact(entry.estimate)}</span>
+            <div className={`flex flex-col items-center justify-between border border-[#DDE3DF] px-0.5 py-2 ${colors[index]} ${entry.current ? currentOutline : ""}`} style={{ height: 172 - index * 26 }}>
+              <DifferenceTag entry={entry} />
+              <span className="text-[10px] font-bold leading-tight text-[#3F5147]">{entry.label}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BuildingRange({ items }: ChartProps) {
+  const colors = [CHART_COLORS.blue, CHART_COLORS.green, CHART_COLORS.yellow, CHART_COLORS.red];
+  const min = Math.min(...items.map(entry => entry.estimate));
+  const max = Math.max(...items.map(entry => entry.estimate));
+  return (
+    <div className="min-h-[230px]">
       <div className="mb-3 border border-[#DDE3DF] bg-[#FAFCFB] px-3 pb-2 pt-3">
         <div className="relative h-5">
           <div className="absolute left-0 right-0 top-1/2 h-2 -translate-y-1/2" style={{ background: "linear-gradient(90deg, #dcfce7 0%, #fef9c3 30%, #ffedd5 65%, #fee2e2 100%)" }} />
-          {items.map((entry, index) => {
-            const position = 4 + (entry.value - min) / Math.max(max - min, 1) * 92;
-            return <span key={entry.label} className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_#8A9590] transition-colors duration-200 cursor-pointer ${colors[index]}`} style={{ left: `${position}%` }} />;
-          })}
+          {items.map((entry, index) => (
+            <span key={entry.label} className={`absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white ${entry.current ? "z-10 shadow-[0_0_0_2px_#00A174]" : "shadow-[0_0_0_1px_#8A9590]"} ${colors[index]}`}
+              style={{ left: `${4 + (entry.estimate - min) / Math.max(max - min, 1) * 92}%` }} />
+          ))}
         </div>
-        <div className="mt-1 flex justify-between text-[8px] font-mono font-bold text-[#66736C]"><span>{yen(min)}</span><span>租金級距</span><span>{yen(max)}</span></div>
+        <div className="mt-1 flex justify-between font-mono text-[10px] font-bold text-[#66736C]"><span>{compact(min)}</span><span>{compact(max)}</span></div>
       </div>
       <div className="divide-y divide-[#ECEFEC] border-y border-[#DDE3DF]">
-        {items.map((entry, index) => {
-          const difference = Math.round((entry.value / baseline - 1) * 100);
-          return (
-            <div key={entry.label} className={`grid min-h-[34px] grid-cols-[26px_1fr_66px_40px] items-center gap-2 px-2 py-1.5 ${index % 2 ? "bg-[#FAFCFB]" : "bg-white"}`}>
-              <span className={`flex h-5 w-5 items-center justify-center text-[8px] font-mono font-bold transition-colors duration-200 cursor-pointer ${textColors[index]} ${colors[index]}`}>0{index + 1}</span>
-              <span className="text-[9px] font-bold leading-tight text-[#3F5147]">{entry.label}</span>
-              <span className="text-right font-mono text-[10px] font-bold text-[#1A2A22]">{yen(entry.value)}</span>
-              <span className={`text-right text-[9px] font-bold ${difference >= 0 ? "text-[#B13818]" : "text-[#00a174]"}`}>{difference > 0 ? "+" : ""}{difference}%</span>
-            </div>
-          );
-        })}
+        {items.map((entry, index) => (
+          <div key={entry.label} className={`grid min-h-[36px] grid-cols-[20px_minmax(0,1fr)_auto_48px] items-center gap-1.5 px-1.5 py-1.5 ${entry.current ? "bg-[#F0FAF6]" : ""}`}>
+            <span className={`flex h-5 w-5 items-center justify-center font-mono text-[9px] font-bold text-[#3F5147] ${colors[index]}`}>0{index + 1}</span>
+            <span className="text-[10px] font-bold leading-tight text-[#3F5147]">{entry.label}</span>
+            <span className="text-right font-mono text-[11px] font-bold text-[#1A2A22]">{compact(entry.estimate)}</span>
+            <span className="text-right"><DifferenceTag entry={entry} /></span>
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-function WalkDistanceSteps({ items, baseline }: { items: Array<{ label: string; value: number }>; baseline: number }) {
-  // Unify with map colors & hovers:
-  // 5分內 (+8%, highest price) -> Red (#fee2e2 -> #fca5a5)
-  // 6-10分 (+3%) -> Orange (#ffedd5 -> #fed7aa)
-  // 11-15分 (-3%) -> Yellow (#fef9c3 -> #fef08a)
-  // 16分+ (-8%) -> Green (#dcfce7 -> #bbf7d0)
-  const colors = [
-    "bg-[#fee2e2] hover:bg-[#fca5a5]",
-    "bg-[#ffedd5] hover:bg-[#fed7aa]",
-    "bg-[#fef9c3] hover:bg-[#fef08a]",
-    "bg-[#dcfce7] hover:bg-[#bbf7d0]"
-  ];
-  const textColors = ["text-[#991b1b]", "text-[#c2410c]", "text-[#854d0e]", "text-[#15803d]"];
+function EquipmentTiles({ items }: ChartProps) {
   return (
-    <div className="font-sans">
-      <div className="mb-3 flex items-center justify-between gap-2 text-[9px] font-bold">
-        <span className="bg-[#FEE2E2] px-2 py-1 text-[#B13818]">近站溢價 +8%</span>
-        <span className="text-[#8A9590]">距離增加，租金逐階下降 →</span>
-        <span className="bg-[#e6f6f1] px-2 py-1 text-[#00a174]">遠站折讓 −8%</span>
-      </div>
-      <div className="grid h-[210px] grid-cols-4 items-end gap-2 border-b border-[#DDE3DF] px-1" role="img" aria-label="不同車站步行距離的租金階梯比較">
-        {items.map((entry, index) => {
-          const difference = Math.round((entry.value / baseline - 1) * 100);
-          const blockHeight = 172 - index * 24;
-          return (
-            <div key={entry.label} className="flex h-full flex-col justify-end text-center">
-              <span className="mb-1 text-[9px] font-mono font-bold text-[#1A2A22]">{yen(entry.value)}</span>
-              <div className={`flex flex-col justify-between border border-[#DDE3DF] px-1 py-2 transition-colors duration-200 cursor-pointer ${colors[index]}`} style={{ height: blockHeight }}>
-                <span className={`text-xs font-mono font-bold ${textColors[index]}`}>{difference > 0 ? "+" : ""}{difference}%</span>
-                <span className={`text-[9px] font-bold leading-tight ${textColors[index]}`}>{entry.label.replace("步行 ", "")}</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      {items.map(entry => (
+        <div key={entry.label} className="flex items-center justify-between gap-2 border border-[#DDE3DF] bg-[#FAFCFB] px-3 py-2.5">
+          <span className="text-[11px] font-bold text-[#3F5147]">{entry.label}</span>
+          <DifferenceTag entry={entry} />
+        </div>
+      ))}
     </div>
   );
 }
+
+const CHARTS = {
+  layout: { icon: Home, chart: LayoutTiles },
+  age: { icon: Building2, chart: AgeTimeline },
+  walk: { icon: Footprints, chart: WalkDistanceSteps },
+  building: { icon: Building2, chart: BuildingRange },
+  equipment: { icon: SlidersHorizontal, chart: EquipmentTiles }
+} as const;
 
 function Report({ item, criteria, index, expanded, onToggle, onApply }: {
   key?: string; item: RentRecommendation; criteria: RentSearchCriteria; index: number; expanded: boolean; onToggle: () => void; onApply: () => void;
 }) {
-  const rate = rentRates.find(entry => entry.district === item.district);
-  const layouts = rate ? [
-    { label: "1R", value: parseFloat(rate.r1) * 10000 }, { label: "1K", value: parseFloat(rate.k1) * 10000 },
-    { label: "1LDK", value: parseFloat(rate.ldk1) * 10000 }, { label: "2LDK", value: parseFloat(rate.ldk2) * 10000 },
-    { label: "3LDK+", value: parseFloat(rate.ldk3 || rate.ldk2) * 10000 }
-  ] : [];
-  const ages = [
-    { label: "築 5 年內", value: item.estimate * 1.12 }, { label: "築 6-10 年", value: item.estimate * 1.06 },
-    { label: "築 11-20 年", value: item.estimate }, { label: "築 21-30 年", value: item.estimate * .94 },
-    { label: "築 30 年+", value: item.estimate * .88 }
-  ];
-  const walks = [
-    { label: "步行 5 分內", value: item.estimate * 1.08 }, { label: "步行 6-10 分", value: item.estimate * 1.03 },
-    { label: "步行 11-15 分", value: item.estimate * .97 }, { label: "步行 16 分+", value: item.estimate * .92 }
-  ];
-  const equipment = [
-    { label: "木造／輕量鐵骨・低層無電梯", value: item.estimate * .82 },
-    { label: "鐵骨／RC・一般設備", value: item.estimate * .92 },
-    { label: "RC／SRC・電梯＋自動門", value: item.estimate * 1.04 },
-    { label: "RC／SRC・新築／築淺", value: item.estimate * 1.16 },
-    { label: "塔樓型住宅", value: item.estimate * 1.28 }
-  ];
-  const budget = criteria.maxBudget || item.estimate;
-  const scaleMin = Math.min(item.rangeLow, budget) * .9;
-  const scaleMax = Math.max(item.rangeHigh, budget) * 1.1;
-  const pos = (value: number) => Math.max(0, Math.min(100, (value - scaleMin) / (scaleMax - scaleMin) * 100));
-
+  const breakdown = buildRentBreakdown(item, criteria);
+  const roomLabel = breakdown?.roomLabel || ROOM_TYPE_LABEL[criteria.roomType];
+  const budgetGap = criteria.maxBudget ? item.estimate - criteria.maxBudget : null;
   const estimatedWalk = criteria.walkMinutes || 10;
   const trainMinutes = item.commuteRoute?.totalDurationMinutes ?? 0;
   const doorToDoorMinutes = trainMinutes > 0 ? trainMinutes + estimatedWalk : 0;
@@ -227,7 +183,7 @@ function Report({ item, criteria, index, expanded, onToggle, onApply }: {
             <p lang="ja" className="font-jp font-medium text-[10px] text-[#8A9590] mt-0.5">{item.lines.map(toJapaneseLineName).join("・") || `${toJapanesePlaceName(item.region)}行政区行情`}</p>
           </div>
           <div className="flex items-center gap-3 shrink-0">
-            <div className="text-right"><div className="font-mono font-bold text-lg text-[#00a174]">{yen(item.estimate)}</div><div className="text-[10px] text-[#8A9590]">預估月租</div></div>
+            <div className="text-right"><div className="font-mono font-bold text-lg text-[#00a174]">{yen(item.estimate)}</div><div className="text-[10px] text-[#66736C]">{roomLabel} 預估月租</div></div>
             <ChevronDown className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""}`} />
           </div>
         </div>
@@ -262,29 +218,57 @@ function Report({ item, criteria, index, expanded, onToggle, onApply }: {
           ) : (
             <CommuteRouteSkeleton item={item} criteria={criteria} />
           )}
-          <section className="border border-[#DDE3DF] bg-white p-4">
-            <div className="flex items-center gap-2 font-bold text-xs mb-5"><BarChart3 className="w-4 h-4 text-[#00a174]" /> 預算 vs. 推估租金區間</div>
-            <div className="relative h-12 mx-3">
-              <div className="absolute left-0 right-0 top-5 h-2 bg-[#EEF2F0]" />
-              <div className="absolute top-5 h-2 bg-[#9ee2cf]" style={{ left: `${pos(item.rangeLow)}%`, width: `${pos(item.rangeHigh) - pos(item.rangeLow)}%` }} />
-              <div className="absolute top-1 bottom-1 w-0.5 bg-[#E94E2B]" style={{ left: `${pos(budget)}%` }}><span className="absolute -top-1 -translate-x-1/2 -translate-y-full whitespace-nowrap text-[9px] text-[#B13818] font-bold">預算 {yen(budget)}</span></div>
-              <span className="absolute top-8 -translate-x-1/2 text-[9px] text-[#3F5147]" style={{ left: `${pos(item.rangeLow)}%` }}>{yen(item.rangeLow)}</span>
-              <span className="absolute top-8 -translate-x-1/2 text-[9px] text-[#3F5147]" style={{ left: `${pos(item.rangeHigh)}%` }}>{yen(item.rangeHigh)}</span>
+          <section className="border border-[#DDE3DF] bg-white p-4 font-sans">
+            <div className="flex items-center gap-2 text-xs font-bold text-[#1A2A22]"><BarChart3 className="h-4 w-4 text-[#00a174]" /> {roomLabel}・依您的條件估算</div>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="font-mono text-xl font-bold text-[#1A2A22]">{yen(item.estimate)}</span>
+              {budgetGap !== null && (
+                <span className={`text-xs font-bold ${budgetGap > 0 ? "text-[#B13818]" : "text-[#00A174]"}`}>
+                  {budgetGap > 0 ? `比您的預算高 ${yen(budgetGap)}` : budgetGap < 0 ? `比您的預算低 ${yen(-budgetGap)}` : "與您的預算相同"}
+                </span>
+              )}
             </div>
+            {breakdown && (
+              <dl className="mt-3 grid grid-cols-1 border-t border-[#ECEFEC] text-[11px] sm:grid-cols-3 sm:gap-4">
+                {[
+                  { label: `${toJapanesePlaceName(item.district)} ${roomLabel} 平均`, value: yen(breakdown.districtAverage) },
+                  { label: "車站位置", value: signedYen(breakdown.stationAdjustment) },
+                  { label: "您指定的條件", value: signedYen(breakdown.conditionAdjustment) }
+                ].map(row => (
+                  <div key={row.label} className="flex justify-between gap-2 border-b border-[#ECEFEC] py-2 sm:block sm:border-b-0">
+                    <dt className="text-[#66736C]">{row.label}</dt>
+                    <dd className="font-mono font-bold tabular-nums text-[#1A2A22] sm:mt-0.5">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            <p className="mt-2 text-[10px] leading-relaxed text-[#66736C]">同條件的物件多落在 {yen(item.rangeLow)}～{yen(item.rangeHigh)}。</p>
           </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <section className="border border-[#DDE3DF] bg-white p-4"><div className="flex items-center gap-2 font-bold text-xs mb-4"><Home className="w-4 h-4 text-[#00a174]" /> 格局行情卡</div><LayoutTiles items={layouts} /></section>
-            <section className="border border-[#DDE3DF] bg-white p-4"><div className="flex items-center gap-2 font-bold text-xs mb-4"><Building2 className="w-4 h-4 text-[#00a174]" /> 屋齡租金時間軸</div><AgeTimeline items={ages} baseline={item.estimate} /></section>
-            <section className="border border-[#DDE3DF] bg-white p-4">
-              <div className="flex items-center gap-2 font-bold text-xs mb-3"><Footprints className="w-4 h-4 text-[#00a174]" /> 步行距離租金階梯</div>
-              <WalkDistanceSteps items={walks} baseline={item.estimate} />
+          {breakdown && (
+            <section data-rent-alternatives className="min-w-0 space-y-3 font-sans">
+              <div>
+                <h5 className="text-xs font-bold text-[#1A2A22]">改變一項條件，{roomLabel} 租金差多少</h5>
+                <p className="mt-1 text-[10px] leading-relaxed text-[#66736C]">
+                  以目前估算的 {yen(item.estimate)} 為基準，每次只改一項，其他條件不變。金額為依行情推估的參考值。
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                {breakdown.groups.map(group => {
+                  const { icon: Icon, chart: Chart } = CHARTS[group.key];
+                  return (
+                    <div key={group.key} data-chart={group.key} className={`min-w-0 border border-[#DDE3DF] bg-white p-3 sm:p-4 ${group.key === "equipment" ? "md:col-span-2" : ""}`}>
+                      <div className="mb-3 flex items-center justify-between gap-2">
+                        <span className="flex items-center gap-2 text-xs font-bold text-[#1A2A22]"><Icon className="h-4 w-4 text-[#00a174]" /> {group.title}與租金</span>
+                        {group.key !== "layout" && <span className="border border-[#D6EAF0] bg-[#F2F8FA] px-2 py-0.5 text-[10px] font-bold text-[#3F626D]">{roomLabel}</span>}
+                      </div>
+                      <Chart items={group.items} />
+                    </div>
+                  );
+                })}
+              </div>
             </section>
-            <section className="border border-[#DDE3DF] bg-white p-4">
-              <div className="flex items-center gap-2 font-bold text-xs mb-4"><SlidersHorizontal className="w-4 h-4 text-[#00a174]" /> 建物規格租金級距</div>
-              <BuildingRange items={equipment} baseline={item.estimate} />
-            </section>
-          </div>
+          )}
 
           <div className="flex flex-col sm:flex-row justify-between gap-3 items-start sm:items-center">
             <div className="max-w-xl">
@@ -421,6 +405,7 @@ export function RentMarketReports({ recommendations, criteria, onApply }: Props)
               </span>
               <span className="flex items-center gap-3">
                 <span className="font-mono text-[10px] font-bold text-[#3F5147]">
+                  <span className="mr-1.5 font-sans font-normal text-[#66736C]">{ROOM_TYPE_LABEL[criteria.roomType]} 預估</span>
                   {low === high ? yen(low) : `${yen(low)}～${yen(high)}`}
                 </span>
                 <ChevronDown className={`h-4 w-4 transition-transform ${districtExpanded ? "rotate-180" : ""}`} />

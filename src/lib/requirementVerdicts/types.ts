@@ -25,6 +25,8 @@ export interface AxisVerdict {
   nextStep?: string;
   /** 對房源數量的壓縮程度 0～3，用於疊加判斷整體可行性。 */
   supplyImpact: number;
+  /** supplyImpact 之中，因預算不足而加重的部分。預算軸已經計過，整體加總時要扣掉。 */
+  budgetLinkedImpact?: number;
   /**
    * status 為「待確認」時，說明是哪一種待確認。
    *
@@ -44,8 +46,20 @@ export interface OverallVerdict {
   headline: string;
   reasons: string[];
   loosenFirst?: string;
+  /** 預算與其他條件的衝突點。 */
+  conflict?: string;
+  /** 單項調整後的起跳租金試算。 */
+  adjustments?: AdjustmentOption[];
   /** 尚未補齊的評估面向。與難度分開顯示，避免把未知誤當成容易。 */
   pendingLabels?: string[];
+}
+
+export interface AdjustmentOption {
+  label: string;
+  /** 只改這一項後的起跳租金。 */
+  floor: number;
+  saving: number;
+  withinBudget: boolean;
 }
 
 /** 針對「使用者指定的範圍」重新估價，完全不參考推薦清單。 */

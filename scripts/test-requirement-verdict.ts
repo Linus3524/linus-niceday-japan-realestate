@@ -1,3 +1,4 @@
+import { estimateRequestedRent } from "../src/lib/requirementVerdicts/rentScope";
 import assert from "node:assert/strict";
 import { buildRentRecommendations, computeStackedEstimate, enrichRentCriteriaFromPrompt, getRentModifierIds, RECOMMENDATION_LIMIT, resolveUncoveredNeeds, type RentSearchCriteria } from "../src/lib/rentAnalysis";
 import { districtStations, rentRates } from "../src/data/housingMarket";
@@ -10,6 +11,7 @@ import {
   hasKnownCommuteStations,
   resolveSearchScope
 } from "../src/lib/requirementVerdict";
+import { buildRentBreakdown } from "../src/lib/rentBreakdown";
 import { commuteFitForTransfers } from "../src/lib/transitRouteApi";
 import { parseEffectiveRepairReserve, parseMandatoryMonthlyFees } from "../src/lib/listingExtraction";
 import {
@@ -119,6 +121,86 @@ const scenarios: Array<{ name: string; run: () => void }> = [
   {
     name: "一般條件可行",
     run: () => assert.equal(assess({ ...base, areaMin: 22 }).overall.level, "可行")
+  },
+  {
+    name: "北區只算東京北區，跨城市同名的區要請使用者補城市",
+    run: () => {
+      const scope = (district: string) => resolveSearchScope({ ...base, district });
+      assert.deepEqual([...scope("北區").districts], ["北區"]);
+      assert.deepEqual([...scope("港區").districts], ["港區"]);
+      assert.deepEqual([...scope("港北區").districts], ["橫濱市港北區"]);
+      assert.deepEqual([...scope("大阪北區").districts], ["大阪市北區"]);
+      assert.deepEqual([...scope("東京都新宿區").districts], ["新宿區"]);
+      assert.ok(scope("橫濱市").districts.size > 3);
+      assert.deepEqual(scope("中區").unresolvedLocations, ["中區"]);
+    }
+  },
+  {
+    name: "同樣的設備，預算充足時容易、預算不足時困難",
+    run: () => {
+      const equipment = { separateBath: true, washbasin: true, autoLock: true };
+      const floor = estimateRequestedRent({ ...base, ...equipment })!;
+      const bare = estimateRequestedRent(base)!;
+      const level = (maxBudget: number, key: string) => {
+        const axis = assess({ ...base, ...equipment, maxBudget }).axes.find(item => item.key === key)!;
+        return axisImpactLevel(axis);
+      };
+      assert.equal(level(floor.high + 50_000, "equipment"), "容易達成");
+      assert.equal(level(bare.low, "equipment"), "較難兼顧");
+      assert.equal(level(bare.low, "layout"), "容易達成", "只差在設備時不該怪房型");
+      assert.equal(level(Math.round(bare.low * 0.6), "layout") === "容易達成", false, "連基本行情都不到時房型也要取捨");
+    }
+  },
+  {
+    name: "留學簽證會依預算改變難度，永住不受影響",
+    run: () => {
+      const low = Math.round(estimateRequestedRent(base)!.low * 0.8);
+      const visa = (visaType: string, maxBudget: number) =>
+        axisImpactLevel(assess({ ...base, visaType, maxBudget }).axes.find(axis => axis.key === "visa")!);
+      assert.equal(visa("留學", 140_000), "需要取捨");
+      assert.equal(visa("留學", low), "較難兼顧");
+      assert.equal(visa("留學", 200_000), "較難兼顧");
+      assert.equal(visa("永住", low), "容易達成");
+    }
+  },
+  {
+    name: "總評的試算只列使用者設過的條件，且真的比較便宜",
+    run: () => {
+      const criteria: RentSearchCriteria = { ...base, washbasin: true, buildingAgeMax: 5, maxBudget: estimateRequestedRent(base)!.low };
+      const overall = buildOverallVerdict(buildAxisVerdicts(criteria, []), criteria);
+      assert.match(overall.conflict || "", /附加條件/);
+      assert.ok(overall.adjustments?.length);
+      const floor = estimateRequestedRent(criteria)!.low;
+      for (const option of overall.adjustments!) {
+        assert.ok(option.saving > 0 && option.floor + option.saving === floor);
+        assert.doesNotMatch(option.label, /乾濕|塔樓|家具|面積/);
+      }
+      const rich = { ...criteria, maxBudget: 300_000 };
+      const comfortable = buildOverallVerdict(buildAxisVerdicts(rich, []), rich);
+      assert.equal(comfortable.adjustments, undefined);
+      assert.equal(comfortable.conflict, undefined);
+    }
+  },
+  {
+    name: "圖卡的租金拆解加總等於估價，已指定的條件不會重複加價",
+    run: () => {
+      const criteria: RentSearchCriteria = { ...base, roomType: "ldk1", areaMin: 40, buildingAgeMax: 5, walkMinutes: 5, separateBath: true };
+      for (const item of buildRentRecommendations(criteria)) {
+        const breakdown = buildRentBreakdown(item, criteria)!;
+        assert.equal(breakdown.estimate, item.estimate);
+        assert.equal(breakdown.districtAverage + breakdown.stationAdjustment + breakdown.conditionAdjustment, item.estimate);
+        for (const key of ["layout", "age", "walk", "building"]) {
+          const current = breakdown.groups.find(group => group.key === key)!.items.filter(entry => entry.current);
+          assert.equal(current.length, 1);
+          assert.equal(current[0].difference, 0);
+        }
+        assert.ok(breakdown.groups.find(group => group.key === "age")!.items.every(entry => entry.difference <= 0), "已是最新屋齡，其他選項不可能更貴");
+        const age = breakdown.groups.find(group => group.key === "age")!.items;
+        assert.deepEqual(age.map(entry => entry.label), ["5 年內", "6～10 年", "11～30 年", "31～40 年", "40 年以上"]);
+        assert.ok(age.every((entry, index) => index === 0 || entry.estimate <= age[index - 1].estimate), "屋齡越老不可能越貴");
+        assert.equal(breakdown.groups.find(group => group.key === "building")!.items[1].assumed, true, "沒指定建物類型時要標為估算基準");
+      }
+    }
   },
   {
     name: "寵物是高影響但非單項否決",
@@ -381,16 +463,31 @@ const scenarios: Array<{ name: string; run: () => void }> = [
       const axis = buildAxisVerdicts(criteria, buildRentRecommendations(criteria)).find(item => item.key === "budget")!;
       const text = JSON.stringify(axis);
       assert.doesNotMatch(text, /足立/);
-      assert.match(axis.nextStep || "", /12\.9 萬円（文京區一帶的起跳價）/);
+      // 行情每月更新，不寫死金額與最低價的區；文字若點名區，必須是使用者指定的區。
+      assert.match(axis.nextStep || "", /[\d.]+ 萬円/);
+      const named = (axis.nextStep || "").match(/（([^（）]+區)/)?.[1];
+      if (named) assert.ok(scope.districts.has(named), `${named} 不在指定範圍`);
+
+      // 兩區價差大時，起跳價要標出較便宜的那一區。預算逐步往上找，避免依賴當月行情。
+      const steps = Array.from({ length: 80 }, (_, index) => {
+        const wide = { ...criteria, districts: ["澀谷區", "足立區"], lines: [], minBudget: null, maxBudget: 50_000 + index * 1_000 } as RentSearchCriteria;
+        return buildAxisVerdicts(wide, buildRentRecommendations(wide)).find(item => item.key === "budget")!.nextStep || "";
+      }).filter(step => step.includes("一帶的起跳價"));
+      assert.ok(steps.length > 0, "應有預算會落在起跳價附近");
+      assert.ok(steps.every(step => step.includes("足立區一帶的起跳價")), "起跳價必須標示較便宜的足立區");
     }
   },
   {
     name: "有區買得起時，不再同時說低於起跳行情",
     run: () => {
-      const criteria = {
-        ...base, district: null, roomType: "k1", maxBudget: 130_000,
+      const query = {
+        ...base, district: null, roomType: "k1", maxBudget: 200_000,
         districts: ["新宿區", "澀谷區", "目黑區", "文京區"], floorMin: 2, bidet: true, separateBath: true
       } as RentSearchCriteria;
+      // 預算取「最便宜那一區剛好構得到」的金額，隨每月行情調整。
+      const range = estimateRequestedRent(query)!;
+      const criteria = { ...query, maxBudget: Math.max(range.low, Math.min(...range.segments.map(item => item.low))) };
+      assert.ok(criteria.maxBudget < range.median, "測試預算應低於整體中位行情");
       const axis = buildAxisVerdicts(criteria, buildRentRecommendations(criteria)).find(item => item.key === "budget")!;
       assert.equal(axis.status, "部分符合");
       assert.doesNotMatch(axis.headline, /低於/);
@@ -399,15 +496,17 @@ const scenarios: Array<{ name: string; run: () => void }> = [
   {
     name: "同區優先挑最接近預算的車站，並保留一站在指定路線上",
     run: () => {
-      const recs = buildRentRecommendations({
+      const criteria = {
         ...base, district: null, roomType: "k1", maxBudget: 120_000,
         districts: ["文京區", "澀谷區"], lines: ["千代田線"], floorMin: 2, bidet: true, separateBath: true
-      } as RentSearchCriteria);
+      } as RentSearchCriteria;
+      const recs = buildRentRecommendations(criteria);
+      const bunkyoFloor = estimateRequestedRent({ ...criteria, districts: ["文京區"], lines: [] })!.low;
       const inDistrict = (district: string) => recs.filter(item => item.district === district && !item.isBudgetAlternative);
       const bunkyoHighest = Math.max(...inDistrict("文京區").map(item => item.estimate));
-      assert.equal(bunkyoHighest, 129_000, "文京區有三站 12.9 萬，不應再選更貴的車站");
+      assert.equal(bunkyoHighest, bunkyoFloor, "文京區有三站同為最低價位，不應再選更貴的車站");
       assert.ok(inDistrict("澀谷區").some(item => item.lines.some(line => line.includes("千代田"))), "澀谷區應保留千代田線上的車站");
-      assert.ok(inDistrict("澀谷區").every(item => item.station !== "原宿"), "17.2 萬的原宿不應佔名額");
+      assert.ok(inDistrict("澀谷區").every(item => item.station !== "原宿"), "明顯較貴的原宿不應佔名額");
     }
   },
   {
@@ -426,7 +525,7 @@ const scenarios: Array<{ name: string; run: () => void }> = [
       assert.ok(alternatives.some(item => item.station === "北千住"), "同線且預算內的北千住應列入");
       assert.equal(recs.at(-1)?.isBudgetAlternative, true, "替代方向要排在指定範圍之後");
 
-      const roomy = buildRentRecommendations({ ...criteria, maxBudget: 130_000 });
+      const roomy = buildRentRecommendations({ ...criteria, maxBudget: estimateRequestedRent(criteria)!.median });
       assert.ok(roomy.every(item => !item.isBudgetAlternative), "範圍內已有預算內車站就不補替代");
     }
   },

@@ -28,6 +28,34 @@ export function normalizeRentPrefecture(input: string): string | null {
   }) || null;
 }
 
+/**
+ * 把使用者寫的行政區對到行情資料的行政區。
+ *
+ * 完全相符一律優先：「北區」是東京的北區，不能連帶納入橫濱市港北區、名古屋市北區。
+ * 其次才是省略「市」的寫法（大阪北區）與整個城市（橫濱市）。
+ * 「中區」「西區」這類好幾個城市都有、東京卻沒有的名稱回傳空陣列，由畫面請使用者補上城市。
+ */
+export function matchRentDistricts(input: string): string[] {
+  const key = placeKey(input);
+  if (!key) return [];
+  const exact = districtNames.get(key);
+  if (exact) return [exact];
+  const names = [...districtNames];
+  const withoutCity = names.filter(([name]) => name.replace("市", "") === key).map(([, district]) => district);
+  if (withoutCity.length) return withoutCity;
+  // 前面多寫了都道府縣，例如「東京都新宿區」：取最長的相符名稱，避免「大阪府大阪市北區」被認成東京的北區。
+  // 前面剩下的字必須是都道府縣或城市，「港北區」才不會被認成「港＋北區」。
+  const embedded = names.filter(([name]) => {
+    const prefix = key.slice(0, -name.length);
+    return key.endsWith(name) && (/[都道府縣県市]$/.test(prefix) || normalizeRentPrefecture(prefix) !== null);
+  }).sort((a, b) => b[0].length - a[0].length)[0];
+  if (embedded) return [embedded[1]];
+  const partial = names.filter(([name]) => name.includes(key));
+  const cities = new Set(partial.map(([name]) => name.includes("市") ? name.slice(0, name.indexOf("市")) : name));
+  if (/^.区$/.test(key) && cities.size > 1) return [];
+  return partial.map(([, district]) => district);
+}
+
 /** 修正模型把車站放入行政區、合併多地點或使用日文漢字的情形；未知地點仍保留待確認。 */
 export function normalizeRentLocations(criteria: RentSearchCriteria): RentSearchCriteria {
   const districts = new Set<string>();

@@ -6,7 +6,7 @@ getRentModifierIds,
 type RentSearchCriteria
 } from "../rentAnalysis.js";
 import { toJapaneseStationName } from "../transit.js";
-import { normalizeRentLocations } from "../rentLocations.js";
+import { matchRentDistricts, normalizeRentLocations } from "../rentLocations.js";
 import { METRO_REGIONS, normalize, normalizeLine, normalizeStation } from './shared.js';
 import type { RentSegment, RequestedRentRange } from './types.js';
 
@@ -35,9 +35,10 @@ export function resolveSearchScope(criteria: RentSearchCriteria): {
     let hit = false;
     for (const input of districtInputs) {
       const query = normalize(input);
-      const matches = rentRates.filter(rate => normalize(rate.region) === query || normalize(rate.district).includes(query) || query.includes(normalize(rate.district)));
+      const regionMatches = rentRates.filter(rate => normalize(rate.region) === query).map(rate => rate.district);
+      const matches = regionMatches.length ? regionMatches : matchRentDistricts(input);
       if (matches.length) {
-        matches.forEach(rate => districts.add(normalize(rate.district)));
+        matches.forEach(district => districts.add(normalize(district)));
         hit = true;
       } else if (!unresolvedLocations.includes(input.trim())) {
         unresolvedLocations.push(input.trim());

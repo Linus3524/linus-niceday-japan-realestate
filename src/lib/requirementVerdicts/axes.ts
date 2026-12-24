@@ -6,6 +6,7 @@ type RentRecommendation,
 type RentSearchCriteria,
 type VisaCategory
 } from "../rentAnalysis.js";
+import { fits, smallerLayout, WITHOUT_EQUIPMENT, WITHOUT_EXTRAS, type CombinationContext } from './combination.js';
 import { MAX_MONTHLY_BUDGET } from './criteria.js';
 import { hasKnownCommuteStations, man, manBudget, SEGMENT_SHOWCASE, yen } from './shared.js';
 import type { AxisVerdict, RentSegment, RequestedRentRange } from './types.js';
@@ -237,7 +238,37 @@ export function commuteAxis(criteria: RentSearchCriteria, allRecommendations: Re
   };
 }
 
-export function layoutAxis(criteria: RentSearchCriteria): AxisVerdict {
+/** 單獨看不難、但與預算合看才有壓力時，把難度補上，並記下哪一部分來自預算。 */
+function withBudgetPressure(axis: AxisVerdict, level: number, change: Partial<AxisVerdict>): AxisVerdict {
+  if (axis.supplyImpact >= level) return axis;
+  return {
+    ...axis, ...change,
+    status: level >= 2 ? "需調整" : "部分符合",
+    supplyImpact: level,
+    budgetLinkedImpact: level - axis.supplyImpact
+  };
+}
+
+export function layoutAxis(criteria: RentSearchCriteria, context?: CombinationContext): AxisVerdict {
+  const axis = layoutAxisAlone(criteria);
+  if (!context || context.pressure !== "over") return axis;
+  // 只看地點與房型就付得起時，問題出在附加條件，不該怪到房型上。
+  if (fits(context, context.floorWith(WITHOUT_EXTRAS))) return axis;
+  const smaller = smallerLayout(criteria, context);
+  const room = ROOM_TYPE_LABEL[criteria.roomType];
+  if (!smaller) {
+    return withBudgetPressure(axis, 1, {
+      headline: `${room} 已是較小的房型，預算落差主要來自地點行情。`
+    });
+  }
+  return withBudgetPressure(axis, fits(context, smaller.floor) ? 2 : 1, {
+    headline: `以目前的預算，${room} 在指定範圍內較難找到。`,
+    drivers: [`同條件的 ${smaller.label} 約 ${man(smaller.floor)}起，${room} 約 ${man(context.floor!)}起`],
+    nextStep: fits(context, smaller.floor) ? `若地點優先，可考慮改為 ${smaller.label}。` : undefined
+  });
+}
+
+function layoutAxisAlone(criteria: RentSearchCriteria): AxisVerdict {
   const roomLabel = ROOM_TYPE_LABEL[criteria.roomType];
   const detail = `${roomLabel}${criteria.areaMin ? `・${criteria.areaMin}㎡以上` : ""}`;
   // 原文列出多套方案時要講清楚只分析了哪一套，否則使用者會以為另一套也被評估過。
@@ -286,7 +317,19 @@ export function layoutAxis(criteria: RentSearchCriteria): AxisVerdict {
   };
 }
 
-export function buildingAxis(criteria: RentSearchCriteria): AxisVerdict | null {
+export function buildingAxis(criteria: RentSearchCriteria, context?: CombinationContext): AxisVerdict | null {
+  const axis = buildingAxisAlone(criteria);
+  if (!axis || !context || context.floor === null || (context.pressure !== "over" && context.pressure !== "tight")) return axis;
+  const without = context.floorWith({ buildingAgeMax: null, floorMin: null, structure: null, tower: false });
+  if (without === null || without >= context.floor) return axis;
+  const level = context.pressure === "over" && fits(context, without) ? 2 : 1;
+  return withBudgetPressure(axis, level, {
+    headline: level === 2 ? "建物條件會讓租金超出目前的預算。" : "目前的預算較緊，建物條件會再縮小可選範圍。",
+    drivers: [`不指定建物條件約 ${man(without)}起，指定後約 ${man(context.floor)}起`]
+  });
+}
+
+function buildingAxisAlone(criteria: RentSearchCriteria): AxisVerdict | null {
   const parts = [
     criteria.structure,
     criteria.buildingAgeMax ? `屋齡 ${criteria.buildingAgeMax} 年內${criteria.buildingAgePriority === "preferred" ? "（希望）" : ""}` : null,
@@ -323,7 +366,32 @@ export function buildingAxis(criteria: RentSearchCriteria): AxisVerdict | null {
   };
 }
 
-export function equipmentAxis(criteria: RentSearchCriteria): AxisVerdict | null {
+export function equipmentAxis(criteria: RentSearchCriteria, context?: CombinationContext): AxisVerdict | null {
+  const axis = equipmentAxisAlone(criteria);
+  // 家具家電標為希望或未確定時，不當成預算衝突處理。
+  if (!axis || axis.status === "待確認" || !context || context.floor === null) return axis;
+  if (context.pressure !== "over" && context.pressure !== "tight") return axis;
+  const without = context.floorWith(WITHOUT_EQUIPMENT);
+  const extra = without === null ? 0 : context.floor - without;
+  if (without === null || extra <= 0) {
+    // 陽台、瓦斯爐口數等沒有明確的租金差額，只有在預算不足時才會形成取捨。
+    return context.pressure === "over"
+      ? withBudgetPressure(axis, 1, { headline: "預算低於行情時可選物件較少，設備條件會進一步縮小範圍。" })
+      : axis;
+  }
+  const over = context.pressure === "over";
+  return withBudgetPressure(axis, over ? 2 : 1, {
+    headline: !over
+      ? "目前的預算較緊，這些設備需要有所取捨。"
+      : fits(context, without)
+        ? "這些設備是租金超出預算的主要原因。"
+        : "以目前的預算，較難同時滿足這些設備。",
+    drivers: [`指定這些設備約增加 ${man(extra)}：不指定約 ${man(without)}起，指定後約 ${man(context.floor)}起`],
+    nextStep: "建議先保留最重視的一項，其餘改為希望條件。"
+  });
+}
+
+function equipmentAxisAlone(criteria: RentSearchCriteria): AxisVerdict | null {
   const equipment = [
     // 乾濕分離現在是獨立欄位（先前只會以自由文字落在 otherNeeds）。
     // 沒有列進來的話，它變成只影響估價、卻不影響「設備要求會篩掉多少房源」的判斷。
@@ -460,7 +528,13 @@ export function petAxis(criteria: RentSearchCriteria): AxisVerdict | null {
   return {
     key: "pet", label: "特殊條件", detail: petLabel, status: "難度高",
     headline: `${petLabel}會直接縮小可申請的房源範圍。`,
-    drivers: [`${petLabel}物件供給較少，常增加敷金或退租清潔費`],
+    drivers: [
+      `${petLabel}物件供給較少，常增加敷金或退租清潔費`,
+      // LIFULL HOME'S 刊登資料，2025 年 3 月全國 19.3%。
+      "全國刊登的租屋物件中，可養寵物的約占兩成（LIFULL HOME'S，2025 年 3 月）",
+      ["student", "workingHoliday"].includes(resolveVisaCategory(criteria.visaType)) || criteria.applicationChannel === "overseas"
+        ? "須同時符合寵物與簽證審查條件，可申請的物件會再減少" : ""
+    ].filter(Boolean),
     nextStep: "從一開始就以可養寵物物件篩選，避免找到後才被管理規約排除。",
     supplyImpact: 3
   };
@@ -584,7 +658,7 @@ export const VISA_COPY: Record<VisaCategory, { headline: string; drivers: string
   },
   student: {
     headline: "留學身分可正常申請，但要挑選接受留學生的物件。",
-    drivers: ["常備資料是入學證明、在留卡與財力證明", "多數需要日本國內的緊急聯絡人或連帶保證人"]
+    drivers: ["常備資料是入學證明、在留卡與財力證明", "通常會加入保證公司，並需要一位日本國內的緊急聯絡人"]
   },
   workingHoliday: {
     headline: "打工度假／J-Find 可申請長期租賃，但需篩選接受該簽證的管理公司。",
@@ -611,7 +685,39 @@ export const VISA_COPY: Record<VisaCategory, { headline: string; drivers: string
   }
 };
 
-export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
+/** 留學與打工度假的月租達此金額時，審查通常會更重視資金來源。 */
+const HIGH_RENT_FOR_LIMITED_INCOME = 150_000;
+
+export function visaAxis(criteria: RentSearchCriteria, context?: CombinationContext): AxisVerdict {
+  const axis = visaAxisAlone(criteria);
+  const category = resolveVisaCategory(criteria.visaType);
+  if (!context || category === "unknown" || category === "longTerm") return axis;
+  const limitedIncome = category === "student" || category === "workingHoliday";
+  const short = context.pressure === "over" || context.pressure === "tight";
+  const highRent = (context.budget || 0) >= HIGH_RENT_FOR_LIMITED_INCOME;
+  if (limitedIncome && short && !highRent) {
+    return {
+      ...withBudgetPressure(axis, 2, { headline: category === "student" ? "留學身分搭配低於行情的預算，可申請的物件會明顯減少。" : axis.headline }),
+      drivers: ["低租金物件的房東與管理公司，接受此類簽證的比例通常較低", ...axis.drivers]
+    };
+  }
+  if (limitedIncome && highRent) {
+    return {
+      ...withBudgetPressure(axis, 2, { headline: category === "student" ? "留學身分申請較高租金的物件，審查會更重視資金來源。" : axis.headline }),
+      budgetLinkedImpact: 0,
+      drivers: ["建議提前準備可負擔全年租金的存款證明，或家人的收入與匯款證明", ...axis.drivers]
+    };
+  }
+  if (context.pressure === "over") {
+    return withBudgetPressure(axis, 1, {
+      headline: "簽證本身可以申請，但目前的預算低於行情，可選物件較少。",
+      drivers: axis.drivers
+    });
+  }
+  return axis;
+}
+
+function visaAxisAlone(criteria: RentSearchCriteria): AxisVerdict {
   const category = resolveVisaCategory(criteria.visaType);
   const copy = VISA_COPY[category];
   const isOverseas = criteria.applicationChannel === "overseas";
@@ -652,7 +758,9 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
   }
 
   const overseasImpact = !isOverseas ? 0 : category === "longTerm" ? 1 : category === "workingHoliday" ? 3 : 2;
-  const baseImpact = category === "workingHoliday" ? 2 : 0;
+  // 等級依合作管理公司的簽證受理規則整理：工作簽證多數可受理，留學次之，
+  // 留學加海外審查約減半，打工度假最少。只用來排難易度，不對外顯示比例。
+  const baseImpact = category === "workingHoliday" ? 2 : category === "student" && !isOverseas ? 1 : 0;
   const supplyImpact = baseImpact + overseasImpact;
 
   let headline = copy.headline;
@@ -670,7 +778,7 @@ export function visaAxis(criteria: RentSearchCriteria): AxisVerdict {
     key: "visa",
     label: "在留與審查",
     detail,
-    status: category === "unknown" ? "待確認" : (category === "workingHoliday" && isOverseas) ? "需調整" : category === "workingHoliday" ? "部分符合" : "符合",
+    status: category === "unknown" ? "待確認" : (category === "workingHoliday" && isOverseas) ? "需調整" : category === "workingHoliday" || baseImpact > 0 ? "部分符合" : "符合",
     headline,
     drivers,
     nextStep,

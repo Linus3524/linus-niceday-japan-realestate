@@ -3,6 +3,7 @@ type RentRecommendation,
 type RentSearchCriteria
 } from "../rentAnalysis.js";
 import { budgetAxis, buildingAxis, commuteAxis, equipmentAxis, initialCostAxis, initialFeePreferenceAxis, layoutAxis, otherCoreNeedsAxis, petAxis, timingAxis, visaAxis } from './axes.js';
+import { buildAdjustmentOptions, buildCombinationContext, describeConflict } from './combination.js';
 import { budgetOutOfRange, sanitizeCriteria } from './criteria.js';
 import { estimateRequestedRent } from './rentScope.js';
 import type { AxisImpactLevel, AxisVerdict, OverallVerdict } from './types.js';
@@ -22,13 +23,14 @@ export function axisImpactLevel(axis: AxisVerdict): AxisImpactLevel {
 export function buildAxisVerdicts(rawCriteria: RentSearchCriteria, recommendations: RentRecommendation[]): AxisVerdict[] {
   const criteria = sanitizeCriteria(rawCriteria);
   const range = estimateRequestedRent(criteria);
+  const context = buildCombinationContext(criteria, range);
   return [
-    visaAxis(criteria),
+    visaAxis(criteria, context),
     budgetAxis(criteria, range, budgetOutOfRange(rawCriteria)),
     commuteAxis(criteria, recommendations),
-    layoutAxis(criteria),
-    buildingAxis(criteria),
-    equipmentAxis(criteria),
+    layoutAxis(criteria, context),
+    buildingAxis(criteria, context),
+    equipmentAxis(criteria, context),
     petAxis(criteria),
     otherCoreNeedsAxis(criteria),
     timingAxis(criteria),
@@ -37,9 +39,32 @@ export function buildAxisVerdicts(rawCriteria: RentSearchCriteria, recommendatio
   ].filter(Boolean) as AxisVerdict[];
 }
 
-export function buildOverallVerdict(axes: AxisVerdict[]): OverallVerdict {
+/** 傳入原始條件時，另外附上衝突點與單項調整試算。 */
+export function buildOverallVerdict(axes: AxisVerdict[], rawCriteria?: RentSearchCriteria): OverallVerdict {
+  const verdict = summarizeAxes(axes);
+  if (!rawCriteria || verdict.level === "資料不足") return verdict;
+  const criteria = sanitizeCriteria(rawCriteria);
+  const context = buildCombinationContext(criteria);
+  const adjustments = buildAdjustmentOptions(criteria, context);
+  const conflict = describeConflict(criteria, context);
+  if (!adjustments.length && !conflict) return verdict;
+  // 試算已經列出進得了預算的做法時，不再重複一句同樣談租金的建議；寵物、簽證等建議仍保留。
+  const solved = adjustments.some(option => option.withinBudget);
+  const priceLabels = axes.filter(axis => ["budget", "layout", "building", "equipment"].includes(axis.key)).map(axis => `${axis.label}：`);
+  const repeated = solved && priceLabels.some(label => verdict.loosenFirst?.startsWith(label));
+  return {
+    ...verdict,
+    loosenFirst: repeated ? undefined : verdict.loosenFirst,
+    conflict,
+    // 衝突句已經講了起跳租金，預算那一條不必再重複一次。
+    reasons: conflict ? verdict.reasons.filter(reason => reason !== axes.find(axis => axis.key === "budget")?.headline) : verdict.reasons,
+    adjustments: adjustments.length ? adjustments : undefined
+  };
+}
+
+function summarizeAxes(axes: AxisVerdict[]): OverallVerdict {
   // 待補資料只影響判斷完整度，不先當成市場阻力加分。
-  const totalImpact = axes.reduce((sum, axis) => sum + (axis.status === "待確認" ? 0 : axis.supplyImpact), 0);
+  const totalImpact = axes.reduce((sum, axis) => sum + (axis.status === "待確認" ? 0 : axis.supplyImpact - (axis.budgetLinkedImpact || 0)), 0);
   const highImpact = axes.filter(axis => axis.status !== "待確認" && axis.supplyImpact >= 2);
   const adjusting = axes.filter(axis => axis.status === "需調整");
   const stillPending = axes.filter(axis => axis.status === "待確認");
