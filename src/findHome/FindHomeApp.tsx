@@ -15,7 +15,7 @@ import { useOrderedSwap } from "../lib/motion";
 import {
   ADJUSTABLE_OPTIONS, FIELD_STEP, IF_NOT_FOUND_OPTIONS,
   AGE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, MIN_AREA_OPTIONS, GENDER_OPTIONS, LAYOUT_OPTIONS, LIMITS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, MUST_HAVE_OPTIONS, PET_COUNT_OPTIONS, PET_KIND_OPTIONS, STRUCTURE_OPTIONS, WALK_OPTIONS, ON_MATCH_OPTIONS, OTHER_AGENTS_OPTIONS, REASON_OPTIONS,
-  NO_VISA_PROCESS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, validateContactStep, validateDecision, validateRequirement,
+  NO_VISA_PROCESS, RESIDENCE_OPTIONS, VISA_TYPE_OPTIONS, visaProgressQuestion, labelOf, validateContactStep, validateDecision, validateRequirement,
   type ContactChannel, type FieldErrors, type Option, type Requirement, type StepId,
 } from "../lib/findHome/schema";
 
@@ -431,7 +431,11 @@ export function FindHomeApp() {
                 <Chips options={RESIDENCE_OPTIONS} selected={r.residence ? [r.residence] : []} onToggle={id => setReq({ residence: id })} />
               </Field>
               <Field id="visaType" label="您的簽證種類" hint="用來確認能申請的物件範圍；還在辦理中的話，選預計拿到的簽證就可以。" error={errors.visaType}>
-                <Chips options={VISA_TYPE_OPTIONS} selected={r.visaType ? [r.visaType] : []} onToggle={id => setReq({ visaType: id })} />
+                <Chips options={VISA_TYPE_OPTIONS} selected={r.visaType ? [r.visaType] : []} onToggle={id => setReq({
+                  visaType: id,
+                  // 題目換了（COE ↔ 護照簽證），原本的答案意思也不同，需要重新選擇。
+                  ...(visaProgressQuestion(id) !== visaProgressQuestion(r.visaType) ? { visa: "" } : {}),
+                })} />
                 {r.visaType === "other" && (
                   <div id="field-visaTypeOther" className="space-y-1.5">
                     <input className={inputClass} maxLength={LIMITS.visaTypeOther} value={r.visaTypeOther || ""} onChange={e => setReq({ visaTypeOther: e.target.value })} placeholder="例：配偶簽證、經營管理簽證" aria-label="其他簽證種類" />
@@ -449,8 +453,8 @@ export function FindHomeApp() {
                     <input type="date" className={inputClass} value={r.entryDate || ""} onChange={e => setReq({ entryDate: e.target.value })} />
                   </Field>
                   {!(r.visaType && NO_VISA_PROCESS.includes(r.visaType)) && (
-                    <Field id="visa" label="簽證辦理進度" error={errors.visa}>
-                      <Chips options={VISA_OPTIONS} selected={r.visa ? [r.visa] : []} onToggle={id => setReq({ visa: id })} />
+                    <Field id="visa" label={visaProgressQuestion(r.visaType).question} hint={visaProgressQuestion(r.visaType).hint} error={errors.visa}>
+                      <Chips options={visaProgressQuestion(r.visaType).options} selected={r.visa ? [r.visa] : []} onToggle={id => setReq({ visa: id })} />
                     </Field>
                   )}
                 </div>

@@ -4,7 +4,7 @@ import { evaluateRentGuardrails, type GuardrailTag } from "./guardrails.js";
 import type { LeadRadar } from "./radar.js";
 import {
   ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, petSummary, STRUCTURE_OPTIONS,
-  OTHER_AGENTS_OPTIONS, REASON_LABEL_OPTIONS, RESIDENCE_OPTIONS, VISA_OPTIONS, VISA_TYPE_OPTIONS, labelOf, labelsOf,
+  OTHER_AGENTS_OPTIONS, REASON_LABEL_OPTIONS, RESIDENCE_OPTIONS, VISA_TYPE_OPTIONS, visaProgressQuestion, labelOf, labelsOf,
   type ContactChannel, type ContactTime, type Decision, type LeadSource, type Requirement,
 } from "./schema.js";
 
@@ -227,7 +227,7 @@ export function toSummary(lead: Lead): LeadSummary {
 const yen = (man: number | undefined) => (man ? `¥${Math.round(man * 10000).toLocaleString("en-US")}` : "—");
 
 /** 需求欄位的顯示方式：變更紀錄與後台個案頁共用。 */
-export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; format: (req: Requirement) => string }[] = [
+export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; /** 名稱會隨內容改變時使用；匯出表格的欄名仍用 label。 */ labelFor?: (req: Requirement) => string; format: (req: Requirement) => string }[] = [
   { key: "gender", label: "性別", format: r => (r.gender ? labelOf(GENDER_OPTIONS, r.gender) : "—") },
   { key: "ageRange", label: "年齡層", format: r => (r.ageRange ? labelOf(AGE_RANGE_OPTIONS, r.ageRange) : "—") },
   { key: "moveIn", label: "入住時間", format: r => (r.moveIn === "date" ? `指定 ${r.moveInDate ?? "—"}` : labelOf(MOVE_IN_OPTIONS, r.moveIn)) },
@@ -236,7 +236,7 @@ export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; format
   { key: "visaType", label: "簽證種類", format: r => (r.visaType ? (r.visaType === "other" ? `其他（${r.visaTypeOther || "—"}）` : labelOf(VISA_TYPE_OPTIONS, r.visaType)) : "—") },
   { key: "nationality", label: "國籍", format: r => r.nationality || "—" },
   { key: "entryDate", label: "預計入境", format: r => r.entryDate || "—" },
-  { key: "visa", label: "簽證辦理進度", format: r => (r.visa ? labelOf(VISA_OPTIONS, r.visa) : "—") },
+  { key: "visa", label: "簽證辦理進度", labelFor: r => visaProgressQuestion(r.visaType).summaryLabel, format: r => (r.visa ? visaProgressQuestion(r.visaType).summary[r.visa] : "—") },
   { key: "areas", label: "希望地區", format: r => r.areas || "—" },
   { key: "commuteTarget", label: "通勤地點", format: r => r.commuteTarget || "—" },
   { key: "occupants", label: "入住人數", format: r => `${r.occupants} 人` },
@@ -269,7 +269,7 @@ export const DECISION_FIELDS: { key: keyof Decision; label: string; format: (d: 
 export function formattedRequirementFields(req: AnyRequirement): { key: string; label: string; value: string }[] {
   return isBuyRequirement(req)
     ? BUY_REQUIREMENT_FIELDS.map(f => ({ key: f.key, label: f.label, value: f.format(req) }))
-    : REQUIREMENT_FIELDS.map(f => ({ key: f.key, label: f.label, value: f.format(req) }));
+    : REQUIREMENT_FIELDS.map(f => ({ key: f.key, label: f.labelFor?.(req) ?? f.label, value: f.format(req) }));
 }
 
 export function formattedDecisionFields(req: AnyRequirement, decision: Decision) {

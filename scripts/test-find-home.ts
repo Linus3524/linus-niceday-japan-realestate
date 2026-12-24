@@ -58,6 +58,21 @@ function mockRes() {
   return res;
 }
 
+await test("簽證進度依種類分開問：文字版分別寫 COE 與護照簽證", () => {
+  const textOf = (visaType: string, visa: string) => {
+    const form = validInput();
+    Object.assign(form.requirement, { visaType, visa, ...(visaType === "other" ? { visaTypeOther: "配偶簽證" } : {}) });
+    const result = validateSubmission(form);
+    assert.ok(result.value, JSON.stringify(result));
+    return requirementText(null, result.value!.requirement);
+  };
+  assert.match(textOf("留學", "issued"), /COE（在留資格認定證明書）：已取得/);
+  assert.match(textOf("技術・人文知識・國際業務", "applying"), /COE（在留資格認定證明書）：尚未取得（申請中）/);
+  assert.match(textOf("打工度假", "issued"), /護照簽證：已貼簽證/);
+  assert.match(textOf("打工度假", "not-yet"), /護照簽證：尚未貼簽（尚未申請）/);
+  assert.match(textOf("other", "applying"), /簽證辦理進度：申請中/);
+});
+
 await test("房源雷達暫停時：收件不建立搜尋、Mac 拿不到工作、後台不能手動排隊", async () => {
   setLeadBackendForTests(new MemoryBackend());
   setLeadRadarEnabledForTests(false);

@@ -121,7 +121,12 @@ function toCsv(leads: Lead[]) {
       LEAD_STATUSES.find(item => item.id === lead.admin.status)?.label,
       FEASIBILITY_OPTIONS.find(item => item.id === lead.admin.feasibility)?.label,
       dims.urgency, dims.readiness, dims.flexibility, lead.admin.nextFollowUpAt,
-      ...REQUIREMENT_FIELDS.map(field => isBuyRequirement(lead.requirement) ? "" : field.format(lead.requirement)),
+      ...REQUIREMENT_FIELDS.map(field => {
+        if (isBuyRequirement(lead.requirement)) return "";
+        const value = field.format(lead.requirement);
+        const label = field.labelFor?.(lead.requirement) ?? field.label;
+        return value !== "—" && label !== field.label ? `${label}：${value}` : value;
+      }),
       ...BUY_REQUIREMENT_FIELDS.map(field => isBuyRequirement(lead.requirement) ? field.format(lead.requirement) : ""),
       ...DECISION_FIELDS.map(field => decisions.get(field.key) || ""),
       // 匯出檔不放聯絡方式：檔案會被下載、轉傳，留副本就違反「聯絡上就刪除」的承諾。

@@ -77,6 +77,46 @@ export const VISA_OPTIONS = [
   { id: "unsure", label: "不確定" },
 ] as const satisfies readonly Option[];
 
+type VisaProgressId = (typeof VISA_OPTIONS)[number]["id"];
+interface VisaProgressQuestion {
+  /** 問卷題目。 */
+  question: string;
+  hint?: string;
+  options: readonly { id: VisaProgressId; label: string }[];
+  /** 文字版與後台的欄位名稱、內容。 */
+  summaryLabel: string;
+  summary: Record<VisaProgressId, string>;
+}
+
+const VISA_PROGRESS_COE: VisaProgressQuestion = {
+  question: "是否已取得在留資格認定證明書（COE）？",
+  hint: "由日本的入管核發，通常由學校、公司或家人在日本代為申請。",
+  options: [{ id: "issued", label: "已取得" }, { id: "applying", label: "申請中" }, { id: "not-yet", label: "尚未申請" }, { id: "unsure", label: "不確定" }],
+  summaryLabel: "COE（在留資格認定證明書）",
+  summary: { issued: "已取得", applying: "尚未取得（申請中）", "not-yet": "尚未取得（尚未申請）", unsure: "不確定" },
+};
+
+const VISA_PROGRESS_STICKER: VisaProgressQuestion = {
+  question: "護照上是否已貼有簽證？",
+  hint: "打工度假或 J-Find 簽證核發後，會貼在護照內頁。",
+  options: [{ id: "issued", label: "已貼簽證" }, { id: "applying", label: "申請中" }, { id: "not-yet", label: "尚未申請" }, { id: "unsure", label: "不確定" }],
+  summaryLabel: "護照簽證",
+  summary: { issued: "已貼簽證", applying: "尚未貼簽（申請中）", "not-yet": "尚未貼簽（尚未申請）", unsure: "不確定" },
+};
+
+const VISA_PROGRESS_GENERAL: VisaProgressQuestion = {
+  question: "簽證辦理進度",
+  options: VISA_OPTIONS,
+  summaryLabel: "簽證辦理進度",
+  summary: { issued: "已核發", applying: "申請中", "not-yet": "還沒申請", unsure: "不確定" },
+};
+
+/** 依簽證種類決定要問 COE、護照簽證或一般進度；儲存的代號相同，舊資料可以照常顯示。 */
+export function visaProgressQuestion(visaType?: string): VisaProgressQuestion {
+  if (!visaType || visaType === "other" || NO_VISA_PROCESS.includes(visaType)) return VISA_PROGRESS_GENERAL;
+  return visaType === "打工度假" ? VISA_PROGRESS_STICKER : VISA_PROGRESS_COE;
+}
+
 export const LAYOUT_OPTIONS = [
   { id: "1R", label: "1R" },
   { id: "1K", label: "1K" },
@@ -448,7 +488,7 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
       else if (!lenient || input?.entryDate) errors.entryDate = "請選擇預計入境日期（大概的日期也可以）。";
       if (!value.visaType || !NO_VISA_PROCESS.includes(value.visaType)) {
         if (has(VISA_OPTIONS, input?.visa)) value.visa = input.visa;
-        else if (!lenient) errors.visa = "請選擇簽證辦理進度。";
+        else if (!lenient) errors.visa = visaProgressQuestion(value.visaType) === VISA_PROGRESS_GENERAL ? "請選擇簽證辦理進度。" : "請選擇目前的辦理狀況。";
       }
     }
     if (!value.areas) errors.areas = "請填想住的地區、路線或車站。";
