@@ -46,7 +46,7 @@ try {
   assert.throws(() => assertOnlySnapshotsChanged(["src/data/mlitBuySnapshot.ts", "src/lib/calculator/buyBudget.ts"]), /不是純資料更新/);
   const priceOnly = applyPriceOnlyUpdate("case", { price: 1, rent: 2 }, { price: 3, rent: 2 });
   assert.deepEqual(priceOnly, { updated: { price: 3, rent: 2 }, changed: ["price"] });
-  assert.throws(() => applyPriceOnlyUpdate("case", { price: 1, rent: 2 }, { price: 1, rent: 9 }), /價格以外/);
+  assert.throws(() => applyPriceOnlyUpdate("case", { price: 1, modifierPrice: 2 }, { price: 1, modifierPrice: 9 }), /行情以外/);
 
   const reportText = buildDataChangeReport(
     {

@@ -9,11 +9,11 @@ export interface AtHomeNationwideRentSnapshotRow {
 }
 
 export const atHomeNationwideRentSnapshotMeta = {
-  capturedAt: "2026-11-02",
+  capturedAt: "2026-12-02",
   sourceId: "athome-public" as const,
   sourceLabel: "At Home 刊登物件直近 3 個月租金平均",
-  municipalityCount: 1195,
-  layoutValueCount: 4751,
+  municipalityCount: 1191,
+  layoutValueCount: 4763,
   includesManagementFee: null as boolean | null
 };
 
@@ -23,11 +23,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya-city/",
     "rents": {
-      "r1": 53019,
-      "k1": 55644,
-      "ldk1": 73772,
-      "ldk2": 95011,
-      "ldk3": 113862
+      "r1": 53051,
+      "k1": 55607,
+      "ldk1": 74003,
+      "ldk2": 95527,
+      "ldk3": 115613
     }
   },
   {
@@ -35,11 +35,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市千種區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_chikusa-city/",
     "rents": {
-      "r1": 55347,
-      "k1": 59781,
-      "ldk1": 84401,
-      "ldk2": 113087,
-      "ldk3": 146242
+      "r1": 55830,
+      "k1": 60382,
+      "ldk1": 84831,
+      "ldk2": 113446,
+      "ldk3": 145190
     }
   },
   {
@@ -47,11 +47,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_higashi-city/",
     "rents": {
-      "r1": 67939,
-      "k1": 67555,
-      "ldk1": 92380,
-      "ldk2": 126707,
-      "ldk3": 168248
+      "r1": 68244,
+      "k1": 67806,
+      "ldk1": 92706,
+      "ldk2": 126970,
+      "ldk3": 169611
     }
   },
   {
@@ -59,11 +59,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_kita-city/",
     "rents": {
-      "r1": 55968,
-      "k1": 58524,
-      "ldk1": 72592,
-      "ldk2": 91081,
-      "ldk3": 103640
+      "r1": 55750,
+      "k1": 58074,
+      "ldk1": 71151,
+      "ldk2": 89851,
+      "ldk3": 103154
     }
   },
   {
@@ -71,11 +71,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_nishi-city/",
     "rents": {
-      "r1": 56000,
-      "k1": 57500,
-      "ldk1": 53000,
-      "ldk2": 75000,
-      "ldk3": 92000
+      "r1": 55968,
+      "k1": 57159,
+      "ldk1": 76303,
+      "ldk2": 95956,
+      "ldk3": 112464
     }
   },
   {
@@ -83,11 +83,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市中村區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_nakamura-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 59000,
-      "ldk1": 60000,
-      "ldk2": 97250,
-      "ldk3": 162000
+      "r1": 58061,
+      "k1": 60678,
+      "ldk1": 77391,
+      "ldk2": 106401,
+      "ldk3": 139397
     }
   },
   {
@@ -95,11 +95,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市中區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_naka-city/",
     "rents": {
-      "r1": 67263,
-      "k1": 68597,
-      "ldk1": 96160,
-      "ldk2": 129114,
-      "ldk3": 143133
+      "r1": 67343,
+      "k1": 68161,
+      "ldk1": 96488,
+      "ldk2": 130047,
+      "ldk3": 139740
     }
   },
   {
@@ -107,11 +107,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市昭和區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_showa-city/",
     "rents": {
-      "r1": 49392,
-      "k1": 53443,
-      "ldk1": 75346,
-      "ldk2": 95686,
-      "ldk3": 122747
+      "r1": 50373,
+      "k1": 54390,
+      "ldk1": 77624,
+      "ldk2": 103107,
+      "ldk3": 123439
     }
   },
   {
@@ -119,11 +119,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市瑞穗區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_mizuho-city/",
     "rents": {
-      "r1": 50939,
-      "k1": 54992,
-      "ldk1": 73406,
-      "ldk2": 98551,
-      "ldk3": 119042
+      "r1": 52216,
+      "k1": 56337,
+      "ldk1": 75628,
+      "ldk2": 100520,
+      "ldk3": 121734
     }
   },
   {
@@ -131,11 +131,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市熱田區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_atsuta-city/",
     "rents": {
-      "r1": 55136,
-      "k1": 57441,
-      "ldk1": 67995,
-      "ldk2": 96719,
-      "ldk3": 116803
+      "r1": 52000,
+      "k1": 56875,
+      "ldk1": 58500,
+      "ldk2": 86500,
+      "ldk3": 108150
     }
   },
   {
@@ -146,8 +146,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": 51000,
       "k1": 55000,
       "ldk1": 55000,
-      "ldk2": 66000,
-      "ldk3": 82750
+      "ldk2": 66500,
+      "ldk3": 84250
     }
   },
   {
@@ -156,10 +156,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_minato-city/",
     "rents": {
       "r1": 48000,
-      "k1": 52500,
-      "ldk1": 52500,
-      "ldk2": 55000,
-      "ldk3": 65000
+      "k1": 53000,
+      "ldk1": 53000,
+      "ldk2": 63000,
+      "ldk3": 66000
     }
   },
   {
@@ -168,8 +168,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_minami-city/",
     "rents": {
       "r1": 49000,
-      "k1": 53000,
-      "ldk1": 56000,
+      "k1": 52500,
+      "ldk1": 55500,
       "ldk2": 70000,
       "ldk3": 83000
     }
@@ -179,11 +179,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市守山區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_moriyama-city/",
     "rents": {
-      "r1": 47000,
-      "k1": 48000,
-      "ldk1": 52000,
-      "ldk2": 62000,
-      "ldk3": 80000
+      "r1": 46000,
+      "k1": 48500,
+      "ldk1": 53000,
+      "ldk2": 62100,
+      "ldk3": 75750
     }
   },
   {
@@ -191,11 +191,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市綠區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_midori-city/",
     "rents": {
-      "r1": 55000,
+      "r1": 53000,
       "k1": 53000,
       "ldk1": 55000,
-      "ldk2": 68000,
-      "ldk3": 75000
+      "ldk2": 67725,
+      "ldk3": 78725
     }
   },
   {
@@ -203,11 +203,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市名東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_meito-city/",
     "rents": {
-      "r1": 43062,
-      "k1": 45681,
-      "ldk1": 68885,
-      "ldk2": 85471,
-      "ldk3": 103046
+      "r1": 43853,
+      "k1": 46186,
+      "ldk1": 69982,
+      "ldk2": 86073,
+      "ldk3": 104459
     }
   },
   {
@@ -215,11 +215,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名古屋市天白區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagoya_tempaku-city/",
     "rents": {
-      "r1": 36381,
-      "k1": 41375,
-      "ldk1": 59910,
-      "ldk2": 73269,
-      "ldk3": 90851
+      "r1": 35107,
+      "k1": 40406,
+      "ldk1": 58770,
+      "ldk2": 74184,
+      "ldk3": 91931
     }
   },
   {
@@ -227,11 +227,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐橋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/toyohashi-city/",
     "rents": {
-      "r1": 40000,
+      "r1": 41000,
       "k1": 41500,
-      "ldk1": 44500,
+      "ldk1": 44000,
       "ldk2": 50000,
-      "ldk3": 72250
+      "ldk3": 71500
     }
   },
   {
@@ -239,11 +239,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岡崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/okazaki-city/",
     "rents": {
-      "r1": 49000,
+      "r1": 50000,
       "k1": 48750,
       "ldk1": 50000,
       "ldk2": 58000,
-      "ldk3": 67000
+      "ldk3": 68250
     }
   },
   {
@@ -251,11 +251,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "一宮市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/ichinomiya-city/",
     "rents": {
-      "r1": 48500,
-      "k1": 44000,
-      "ldk1": 45000,
+      "r1": 49000,
+      "k1": 45000,
+      "ldk1": 44500,
       "ldk2": 50000,
-      "ldk3": 70000
+      "ldk3": 67500
     }
   },
   {
@@ -263,11 +263,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "瀬戶市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/seto-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 49000,
-      "ldk1": 53875,
-      "ldk2": 59000,
-      "ldk3": 86000
+      "r1": 47500,
+      "k1": 46000,
+      "ldk1": 53125,
+      "ldk2": 57950,
+      "ldk3": 80000
     }
   },
   {
@@ -275,11 +275,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "半田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/handa-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 44500,
-      "ldk1": 45000,
-      "ldk2": 56000,
-      "ldk3": 72000
+      "r1": 45250,
+      "k1": 43750,
+      "ldk1": 51500,
+      "ldk2": 55250,
+      "ldk3": 70000
     }
   },
   {
@@ -288,8 +288,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/kasugai-city/",
     "rents": {
       "r1": 45000,
-      "k1": 45500,
-      "ldk1": 48000,
+      "k1": 45750,
+      "ldk1": 49000,
       "ldk2": 54000,
       "ldk3": 75500
     }
@@ -299,10 +299,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/toyokawa-city/",
     "rents": {
-      "r1": 43000,
-      "k1": 41750,
-      "ldk1": 43500,
-      "ldk2": 54000,
+      "r1": 42500,
+      "k1": 40500,
+      "ldk1": 43000,
+      "ldk2": 54500,
       "ldk3": 62500
     }
   },
@@ -312,9 +312,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/tsushima-city/",
     "rents": {
       "r1": null,
-      "k1": 49000,
-      "ldk1": 49300,
-      "ldk2": 52000,
+      "k1": 47000,
+      "ldk1": 49050,
+      "ldk2": 52250,
       "ldk3": 63000
     }
   },
@@ -323,11 +323,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "碧南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/hekinan-city/",
     "rents": {
-      "r1": 45500,
-      "k1": 45750,
-      "ldk1": 49500,
-      "ldk2": 54000,
-      "ldk3": 79000
+      "r1": 47000,
+      "k1": 45000,
+      "ldk1": 49000,
+      "ldk2": 55000,
+      "ldk3": 78000
     }
   },
   {
@@ -335,11 +335,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "刈谷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/kariya-city/",
     "rents": {
-      "r1": 51938,
-      "k1": 52922,
-      "ldk1": 62345,
-      "ldk2": 73983,
-      "ldk3": 81789
+      "r1": 54500,
+      "k1": 46000,
+      "ldk1": 55000,
+      "ldk2": 62500,
+      "ldk3": 105000
     }
   },
   {
@@ -347,11 +347,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/toyota-city/",
     "rents": {
-      "r1": 53250,
-      "k1": 52500,
-      "ldk1": 56000,
+      "r1": 53000,
+      "k1": 51500,
+      "ldk1": 55000,
       "ldk2": 59000,
-      "ldk3": 100000
+      "ldk3": 87500
     }
   },
   {
@@ -359,11 +359,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "安城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/anjo-city/",
     "rents": {
-      "r1": 57750,
+      "r1": 55500,
       "k1": 50000,
-      "ldk1": 54000,
-      "ldk2": 66000,
-      "ldk3": 112500
+      "ldk1": 55000,
+      "ldk2": 65000,
+      "ldk3": 100000
     }
   },
   {
@@ -371,10 +371,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西尾市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nishio-city/",
     "rents": {
-      "r1": 49000,
-      "k1": 45375,
+      "r1": 48000,
+      "k1": 44000,
       "ldk1": 45000,
-      "ldk2": 54750,
+      "ldk2": 54625,
       "ldk3": 65000
     }
   },
@@ -383,11 +383,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "蒲郡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/gamagori-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 39750,
-      "ldk1": 42000,
-      "ldk2": 50750,
-      "ldk3": 60000
+      "r1": 39000,
+      "k1": 39500,
+      "ldk1": 40000,
+      "ldk2": 50250,
+      "ldk3": 59000
     }
   },
   {
@@ -396,10 +396,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/inuyama-city/",
     "rents": {
       "r1": 40000,
-      "k1": 48000,
-      "ldk1": 55750,
-      "ldk2": 60500,
-      "ldk3": 77000
+      "k1": 47250,
+      "ldk1": 55500,
+      "ldk2": 61750,
+      "ldk3": 74000
     }
   },
   {
@@ -409,9 +409,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 48000,
       "k1": 46500,
-      "ldk1": 51000,
+      "ldk1": 52375,
       "ldk2": 54500,
-      "ldk3": 85000
+      "ldk3": 82500
     }
   },
   {
@@ -419,11 +419,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "江南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/konan-city/",
     "rents": {
-      "r1": 33500,
-      "k1": 45500,
-      "ldk1": 45000,
-      "ldk2": 44400,
-      "ldk3": 78000
+      "r1": 37500,
+      "k1": 46250,
+      "ldk1": 48000,
+      "ldk2": 45000,
+      "ldk3": 72000
     }
   },
   {
@@ -432,10 +432,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/komaki-city/",
     "rents": {
       "r1": 46500,
-      "k1": 49250,
-      "ldk1": 50350,
-      "ldk2": 61050,
-      "ldk3": 72300
+      "k1": 47250,
+      "ldk1": 50000,
+      "ldk2": 61500,
+      "ldk3": 75000
     }
   },
   {
@@ -443,11 +443,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "稻澤市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/inazawa-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 42875,
-      "ldk1": 54375,
-      "ldk2": 59350,
-      "ldk3": 84500
+      "r1": 48000,
+      "k1": 42500,
+      "ldk1": 56000,
+      "ldk2": 60500,
+      "ldk3": 84000
     }
   },
   {
@@ -457,8 +457,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 40000,
-      "ldk1": 44000,
-      "ldk2": 49875,
+      "ldk1": 47500,
+      "ldk2": 50250,
       "ldk3": 40250
     }
   },
@@ -467,11 +467,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東海市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/tokai-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 50000,
-      "ldk1": 52500,
-      "ldk2": 63250,
-      "ldk3": 70000
+      "r1": 53000,
+      "k1": 47000,
+      "ldk1": 54000,
+      "ldk2": 63000,
+      "ldk3": 72000
     }
   },
   {
@@ -479,11 +479,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大府市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/obu-city/",
     "rents": {
-      "r1": 51148,
-      "k1": 50061,
-      "ldk1": 60155,
-      "ldk2": 68763,
-      "ldk3": 75351
+      "r1": 51209,
+      "k1": 49583,
+      "ldk1": 61057,
+      "ldk2": 68576,
+      "ldk3": 77132
     }
   },
   {
@@ -491,11 +491,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "知多市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/chita-city/",
     "rents": {
-      "r1": 41500,
-      "k1": 48000,
-      "ldk1": 54125,
-      "ldk2": 57000,
-      "ldk3": 68000
+      "r1": 49000,
+      "k1": 46000,
+      "ldk1": 54500,
+      "ldk2": 56000,
+      "ldk3": 73000
     }
   },
   {
@@ -504,8 +504,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/chiryu-city/",
     "rents": {
       "r1": 54000,
-      "k1": 53500,
-      "ldk1": 64750,
+      "k1": 54000,
+      "ldk1": 65000,
       "ldk2": 60500,
       "ldk3": 70500
     }
@@ -515,11 +515,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "尾張旭市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/owariasahi-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 47000,
-      "ldk1": 57250,
-      "ldk2": 60250,
-      "ldk3": 79000
+      "r1": 40000,
+      "k1": 46000,
+      "ldk1": 57000,
+      "ldk2": 59500,
+      "ldk3": 78500
     }
   },
   {
@@ -527,11 +527,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "高濱市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/takahama-city/",
     "rents": {
-      "r1": 40750,
-      "k1": 43500,
-      "ldk1": 56250,
-      "ldk2": 60825,
-      "ldk3": 82100
+      "r1": 42500,
+      "k1": 43750,
+      "ldk1": 51000,
+      "ldk2": 60550,
+      "ldk3": 75200
     }
   },
   {
@@ -539,11 +539,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岩倉市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/iwakura-city/",
     "rents": {
-      "r1": 51000,
+      "r1": 45000,
       "k1": 42000,
-      "ldk1": 48000,
-      "ldk2": 60250,
-      "ldk3": 77000
+      "ldk1": 55500,
+      "ldk2": 60800,
+      "ldk3": 76000
     }
   },
   {
@@ -551,11 +551,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐明市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/toyoake-city/",
     "rents": {
-      "r1": 50000,
-      "k1": 56000,
-      "ldk1": 53000,
-      "ldk2": 65000,
-      "ldk3": 69000
+      "r1": 36000,
+      "k1": 49500,
+      "ldk1": 52000,
+      "ldk2": 64000,
+      "ldk3": 92000
     }
   },
   {
@@ -563,11 +563,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "日進市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nisshin-city/",
     "rents": {
-      "r1": 52189,
-      "k1": 48625,
-      "ldk1": 62937,
-      "ldk2": 71658,
-      "ldk3": 80787
+      "r1": 52061,
+      "k1": 47794,
+      "ldk1": 63202,
+      "ldk2": 72165,
+      "ldk3": 83332
     }
   },
   {
@@ -575,10 +575,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "田原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/tahara-city/",
     "rents": {
-      "r1": 49000,
-      "k1": 46500,
-      "ldk1": 50500,
-      "ldk2": 56250,
+      "r1": 55250,
+      "k1": 58000,
+      "ldk1": 52000,
+      "ldk2": 57000,
       "ldk3": null
     }
   },
@@ -588,10 +588,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/aisai-city/",
     "rents": {
       "r1": null,
-      "k1": 44000,
+      "k1": 43500,
       "ldk1": 53000,
-      "ldk2": 59000,
-      "ldk3": 68000
+      "ldk2": 59500,
+      "ldk3": 69000
     }
   },
   {
@@ -599,11 +599,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "清須市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/kiyosu-city/",
     "rents": {
-      "r1": 46750,
-      "k1": 48000,
-      "ldk1": 54000,
-      "ldk2": 61250,
-      "ldk3": 105000
+      "r1": 47000,
+      "k1": 46000,
+      "ldk1": 54250,
+      "ldk2": 61000,
+      "ldk3": 108000
     }
   },
   {
@@ -612,10 +612,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/kitanagoya-city/",
     "rents": {
       "r1": 48000,
-      "k1": 46000,
-      "ldk1": 52000,
-      "ldk2": 59500,
-      "ldk3": 70000
+      "k1": 45750,
+      "ldk1": 51000,
+      "ldk2": 59000,
+      "ldk3": 73000
     }
   },
   {
@@ -624,9 +624,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/yatomi-city/",
     "rents": {
       "r1": null,
-      "k1": 56500,
-      "ldk1": 59500,
-      "ldk2": 58500,
+      "k1": 54500,
+      "ldk1": 57000,
+      "ldk2": 58000,
       "ldk3": null
     }
   },
@@ -636,10 +636,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/miyoshi-city/",
     "rents": {
       "r1": 55000,
-      "k1": 49500,
-      "ldk1": 62625,
-      "ldk2": 71000,
-      "ldk3": 85200
+      "k1": 50000,
+      "ldk1": 75500,
+      "ldk2": 70000,
+      "ldk3": 85100
     }
   },
   {
@@ -647,11 +647,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "あま市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/ama-city/",
     "rents": {
-      "r1": 45500,
-      "k1": 50000,
-      "ldk1": 51000,
-      "ldk2": 53250,
-      "ldk3": 66000
+      "r1": 52500,
+      "k1": 48000,
+      "ldk1": 51500,
+      "ldk2": 53000,
+      "ldk3": 61000
     }
   },
   {
@@ -659,11 +659,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "長久手市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nagakute-city/",
     "rents": {
-      "r1": 46939,
-      "k1": 48653,
-      "ldk1": 63449,
-      "ldk2": 75961,
-      "ldk3": 95739
+      "r1": 47157,
+      "k1": 49005,
+      "ldk1": 61645,
+      "ldk2": 75364,
+      "ldk3": 92244
     }
   },
   {
@@ -671,11 +671,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "愛知郡東鄉町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/aichi_togo-city/",
     "rents": {
-      "r1": 45458,
-      "k1": 47713,
-      "ldk1": 54171,
-      "ldk2": 64548,
-      "ldk3": 75813
+      "r1": 47478,
+      "k1": 50812,
+      "ldk1": 57149,
+      "ldk2": 66161,
+      "ldk3": 76991
     }
   },
   {
@@ -683,10 +683,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西春日井郡豐山町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nishikasugai_toyoyama-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 50000,
+      "r1": 46000,
+      "k1": 49000,
       "ldk1": 59000,
-      "ldk2": 59500,
+      "ldk2": 59000,
       "ldk3": 59000
     }
   },
@@ -697,8 +697,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 41000,
-      "ldk1": 60150,
-      "ldk2": 54500,
+      "ldk1": 63500,
+      "ldk2": 57500,
       "ldk3": 70500
     }
   },
@@ -707,10 +707,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "丹羽郡扶桑町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/niwa_fuso-city/",
     "rents": {
-      "r1": 44500,
-      "k1": 53000,
-      "ldk1": 52500,
-      "ldk2": 58000,
+      "r1": 46000,
+      "k1": 50000,
+      "ldk1": 54500,
+      "ldk2": 58500,
       "ldk3": 63000
     }
   },
@@ -720,8 +720,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/ama_oharu-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 49500,
+      "k1": 43500,
+      "ldk1": 49250,
       "ldk2": 51500,
       "ldk3": 90000
     }
@@ -732,9 +732,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/ama_kanie-city/",
     "rents": {
       "r1": null,
-      "k1": 48500,
-      "ldk1": 53000,
-      "ldk2": 56250,
+      "k1": 49500,
+      "ldk1": 55500,
+      "ldk2": 55500,
       "ldk3": 66000
     }
   },
@@ -744,9 +744,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/chita_agui-city/",
     "rents": {
       "r1": null,
-      "k1": 43500,
+      "k1": 41000,
       "ldk1": 53000,
-      "ldk2": 58500,
+      "ldk2": 57000,
       "ldk3": null
     }
   },
@@ -755,11 +755,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "知多郡東浦町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/chita_higashiura-city/",
     "rents": {
-      "r1": 47826,
-      "k1": 46167,
-      "ldk1": 56143,
-      "ldk2": 62884,
-      "ldk3": 82624
+      "r1": 48620,
+      "k1": 47065,
+      "ldk1": 55701,
+      "ldk2": 63369,
+      "ldk3": 80754
     }
   },
   {
@@ -768,7 +768,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/chita_mihama-city/",
     "rents": {
       "r1": null,
-      "k1": 18000,
+      "k1": 20000,
       "ldk1": null,
       "ldk2": 47000,
       "ldk3": null
@@ -780,9 +780,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/chita_taketoyo-city/",
     "rents": {
       "r1": 49000,
-      "k1": 47000,
-      "ldk1": 51500,
-      "ldk2": 54250,
+      "k1": 43500,
+      "ldk1": 51250,
+      "ldk2": 54500,
       "ldk3": 75000
     }
   },
@@ -791,11 +791,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "額田郡幸田町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aichi/nukata_kota-city/",
     "rents": {
-      "r1": 41666,
-      "k1": 39870,
-      "ldk1": 50523,
-      "ldk2": 58907,
-      "ldk3": 63830
+      "r1": 41848,
+      "k1": 40996,
+      "ldk1": 50865,
+      "ldk2": 60532,
+      "ldk3": 64663
     }
   },
   {
@@ -803,11 +803,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "秋田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/akita-city/",
     "rents": {
-      "r1": 42000,
+      "r1": 44000,
       "k1": 40500,
-      "ldk1": 47500,
-      "ldk2": 50300,
-      "ldk3": 85000
+      "ldk1": 45500,
+      "ldk2": 50500,
+      "ldk3": 76000
     }
   },
   {
@@ -815,11 +815,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "能代市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/noshiro-city/",
     "rents": {
-      "r1": 39500,
-      "k1": 50000,
-      "ldk1": 44000,
-      "ldk2": 49125,
-      "ldk3": 55000
+      "r1": 39000,
+      "k1": 49000,
+      "ldk1": 43000,
+      "ldk2": 50375,
+      "ldk3": null
     }
   },
   {
@@ -828,7 +828,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/yokote-city/",
     "rents": {
       "r1": null,
-      "k1": 59000,
+      "k1": 58000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -841,21 +841,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 50000,
       "k1": 40000,
-      "ldk1": 52500,
-      "ldk2": 54000,
-      "ldk3": 61750
-    }
-  },
-  {
-    "region": "秋田",
-    "district": "鹿角市",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/kazuno-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 56000,
-      "ldk2": null,
-      "ldk3": null
+      "ldk1": 51500,
+      "ldk2": 55250,
+      "ldk3": 60250
     }
   },
   {
@@ -864,8 +852,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/yurihonjo-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 51000,
+      "k1": 55000,
+      "ldk1": 52250,
       "ldk2": 60750,
       "ldk3": null
     }
@@ -877,7 +865,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 45000,
+      "ldk1": 46000,
       "ldk2": null,
       "ldk3": null
     }
@@ -888,9 +876,21 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/daisen-city/",
     "rents": {
       "r1": null,
-      "k1": 56000,
-      "ldk1": 52750,
+      "k1": 54500,
+      "ldk1": 51000,
       "ldk2": 62000,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "秋田",
+    "district": "北秋田市",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/akita/kitaakita-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": 53500,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -902,7 +902,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 52000,
+      "ldk2": 51250,
       "ldk3": null
     }
   },
@@ -912,9 +912,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aomori/aomori-city/",
     "rents": {
       "r1": 20000,
-      "k1": 42500,
+      "k1": 43000,
       "ldk1": 45000,
-      "ldk2": 51425,
+      "ldk2": 50450,
       "ldk3": 70000
     }
   },
@@ -923,11 +923,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "弘前市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aomori/hirosaki-city/",
     "rents": {
-      "r1": 38500,
-      "k1": 36000,
-      "ldk1": 41000,
-      "ldk2": 55500,
-      "ldk3": null
+      "r1": 35000,
+      "k1": 35500,
+      "ldk1": 42000,
+      "ldk2": 51350,
+      "ldk3": 60000
     }
   },
   {
@@ -935,11 +935,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八戶市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aomori/hachinohe-city/",
     "rents": {
-      "r1": 45500,
-      "k1": 42500,
+      "r1": 45000,
+      "k1": 43500,
       "ldk1": 40000,
       "ldk2": 45000,
-      "ldk3": 77000
+      "ldk3": 78000
     }
   },
   {
@@ -948,7 +948,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aomori/kuroishi-city/",
     "rents": {
       "r1": null,
-      "k1": 39500,
+      "k1": 42500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -960,8 +960,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/aomori/goshogawara-city/",
     "rents": {
       "r1": null,
-      "k1": 57000,
-      "ldk1": 45250,
+      "k1": 57500,
+      "ldk1": 45000,
       "ldk2": null,
       "ldk3": null
     }
@@ -974,6 +974,18 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 60000,
       "ldk1": 60000,
+      "ldk2": null,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "青森",
+    "district": "三澤市",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/aomori/misawa-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": 55500,
       "ldk2": null,
       "ldk3": null
     }
@@ -996,10 +1008,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba-city/",
     "rents": {
       "r1": 58000,
-      "k1": 65000,
+      "k1": 66000,
       "ldk1": 59000,
       "ldk2": 65000,
-      "ldk3": 106750
+      "ldk3": 78000
     }
   },
   {
@@ -1007,11 +1019,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千葉市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba_chuo-city/",
     "rents": {
-      "r1": 61261,
-      "k1": 63906,
-      "ldk1": 82452,
-      "ldk2": 101487,
-      "ldk3": 129390
+      "r1": 61716,
+      "k1": 65212,
+      "ldk1": 82862,
+      "ldk2": 104007,
+      "ldk3": 128038
     }
   },
   {
@@ -1019,10 +1031,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千葉市花見川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba_hanamigawa-city/",
     "rents": {
-      "r1": 63000,
-      "k1": 67500,
-      "ldk1": 60000,
-      "ldk2": 77000,
+      "r1": 60000,
+      "k1": 68125,
+      "ldk1": 59000,
+      "ldk2": 78000,
       "ldk3": 106500
     }
   },
@@ -1031,11 +1043,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千葉市稻毛區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba_inage-city/",
     "rents": {
-      "r1": 56099,
-      "k1": 60846,
-      "ldk1": 76226,
-      "ldk2": 92428,
-      "ldk3": 119510
+      "r1": 51000,
+      "k1": 64750,
+      "ldk1": 60000,
+      "ldk2": 79500,
+      "ldk3": 104250
     }
   },
   {
@@ -1043,11 +1055,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千葉市若葉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba_wakaba-city/",
     "rents": {
-      "r1": 48663,
-      "k1": 52062,
-      "ldk1": 67461,
-      "ldk2": 80164,
-      "ldk3": 105517
+      "r1": 53098,
+      "k1": 53323,
+      "ldk1": 69238,
+      "ldk2": 82908,
+      "ldk3": 104792
     }
   },
   {
@@ -1055,11 +1067,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千葉市綠區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba_midori-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 45000,
+      "r1": 55000,
+      "k1": 47250,
       "ldk1": 56000,
-      "ldk2": 66250,
-      "ldk3": 92500
+      "ldk2": 69000,
+      "ldk3": 90000
     }
   },
   {
@@ -1067,11 +1079,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千葉市美濱區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chiba_mihama-city/",
     "rents": {
-      "r1": 71224,
-      "k1": 69437,
-      "ldk1": 86270,
-      "ldk2": 107751,
-      "ldk3": 162138
+      "r1": 71263,
+      "k1": 69973,
+      "ldk1": 85831,
+      "ldk2": 100689,
+      "ldk3": 161189
     }
   },
   {
@@ -1080,9 +1092,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/choshi-city/",
     "rents": {
       "r1": 40000,
-      "k1": 43000,
-      "ldk1": 48000,
-      "ldk2": 56000,
+      "k1": 42000,
+      "ldk1": 43000,
+      "ldk2": 51500,
       "ldk3": null
     }
   },
@@ -1091,11 +1103,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "市川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/ichikawa-city/",
     "rents": {
-      "r1": 65126,
-      "k1": 73716,
-      "ldk1": 97907,
-      "ldk2": 119666,
-      "ldk3": 149021
+      "r1": 66802,
+      "k1": 75213,
+      "ldk1": 99961,
+      "ldk2": 121374,
+      "ldk3": 153704
     }
   },
   {
@@ -1103,11 +1115,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "船橋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/funabashi-city/",
     "rents": {
-      "r1": 56000,
+      "r1": 57000,
       "k1": 71500,
-      "ldk1": 65000,
-      "ldk2": 75000,
-      "ldk3": 87500
+      "ldk1": 66000,
+      "ldk2": 73300,
+      "ldk3": 86500
     }
   },
   {
@@ -1115,11 +1127,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "館山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/tateyama-city/",
     "rents": {
-      "r1": 50000,
-      "k1": 47250,
-      "ldk1": 51500,
-      "ldk2": 55000,
-      "ldk3": 109000
+      "r1": 49000,
+      "k1": 46250,
+      "ldk1": 50000,
+      "ldk2": 57500,
+      "ldk3": null
     }
   },
   {
@@ -1127,11 +1139,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "木更津市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/kisarazu-city/",
     "rents": {
-      "r1": 58000,
-      "k1": 48500,
+      "r1": 59000,
+      "k1": 48750,
       "ldk1": 48000,
-      "ldk2": 61500,
-      "ldk3": 129500
+      "ldk2": 62000,
+      "ldk3": 128000
     }
   },
   {
@@ -1139,11 +1151,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "松戶市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/matsudo-city/",
     "rents": {
-      "r1": 58250,
-      "k1": 66500,
-      "ldk1": 61000,
-      "ldk2": 74000,
-      "ldk3": 100000
+      "r1": 60000,
+      "k1": 67500,
+      "ldk1": 63000,
+      "ldk2": 75000,
+      "ldk3": 113500
     }
   },
   {
@@ -1151,11 +1163,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "野田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/noda-city/",
     "rents": {
-      "r1": 43958,
-      "k1": 49911,
-      "ldk1": 67420,
-      "ldk2": 74415,
-      "ldk3": 114818
+      "r1": 43818,
+      "k1": 50275,
+      "ldk1": 67252,
+      "ldk2": 74838,
+      "ldk3": 105427
     }
   },
   {
@@ -1163,11 +1175,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "茂原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/mobara-city/",
     "rents": {
-      "r1": 29500,
-      "k1": 40625,
+      "r1": 31000,
+      "k1": 40000,
       "ldk1": 40000,
       "ldk2": 45000,
-      "ldk3": 63500
+      "ldk3": 64000
     }
   },
   {
@@ -1175,11 +1187,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "成田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/narita-city/",
     "rents": {
-      "r1": 62000,
+      "r1": 60000,
       "k1": 60750,
       "ldk1": 56000,
-      "ldk2": 81250,
-      "ldk3": 142500
+      "ldk2": 80000,
+      "ldk3": 150000
     }
   },
   {
@@ -1187,11 +1199,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "佐倉市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/sakura-city/",
     "rents": {
-      "r1": 41500,
-      "k1": 51000,
+      "r1": 45000,
+      "k1": 50000,
       "ldk1": 52000,
       "ldk2": 72000,
-      "ldk3": 93000
+      "ldk3": 94000
     }
   },
   {
@@ -1199,10 +1211,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東金市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/togane-city/",
     "rents": {
-      "r1": 33000,
-      "k1": 37500,
+      "r1": 30000,
+      "k1": 38000,
       "ldk1": 45000,
-      "ldk2": 53500,
+      "ldk2": 54750,
       "ldk3": 61500
     }
   },
@@ -1212,10 +1224,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/asahi-city/",
     "rents": {
       "r1": null,
-      "k1": 55500,
-      "ldk1": 51250,
-      "ldk2": 57125,
-      "ldk3": 67750
+      "k1": 55250,
+      "ldk1": 50500,
+      "ldk2": 56750,
+      "ldk3": 65625
     }
   },
   {
@@ -1223,11 +1235,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "習志野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/narashino-city/",
     "rents": {
-      "r1": 56784,
-      "k1": 62605,
-      "ldk1": 82988,
-      "ldk2": 98446,
-      "ldk3": 120725
+      "r1": 59229,
+      "k1": 63006,
+      "ldk1": 84991,
+      "ldk2": 101168,
+      "ldk3": 125819
     }
   },
   {
@@ -1235,11 +1247,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "柏市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/kashiwa-city/",
     "rents": {
-      "r1": 57053,
-      "k1": 62310,
-      "ldk1": 79237,
-      "ldk2": 92283,
-      "ldk3": 116252
+      "r1": 61556,
+      "k1": 65931,
+      "ldk1": 82477,
+      "ldk2": 95922,
+      "ldk3": 121550
     }
   },
   {
@@ -1248,8 +1260,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/katsura-city/",
     "rents": {
       "r1": null,
-      "k1": 28500,
-      "ldk1": 57000,
+      "k1": 30000,
+      "ldk1": 57500,
       "ldk2": null,
       "ldk3": null
     }
@@ -1259,11 +1271,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "市原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/ichihara-city/",
     "rents": {
-      "r1": 38500,
-      "k1": 50000,
+      "r1": 39000,
+      "k1": 50500,
       "ldk1": 49000,
-      "ldk2": 53000,
-      "ldk3": 69500
+      "ldk2": 51000,
+      "ldk3": 70500
     }
   },
   {
@@ -1271,11 +1283,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "流山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/nagareyama-city/",
     "rents": {
-      "r1": 71361,
-      "k1": 74230,
-      "ldk1": 97003,
-      "ldk2": 116105,
-      "ldk3": 141479
+      "r1": 72443,
+      "k1": 75167,
+      "ldk1": 96968,
+      "ldk2": 115860,
+      "ldk3": 135342
     }
   },
   {
@@ -1283,11 +1295,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八千代市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/yachiyo-city/",
     "rents": {
-      "r1": 56000,
-      "k1": 59500,
-      "ldk1": 55000,
-      "ldk2": 63000,
-      "ldk3": 107500
+      "r1": 54000,
+      "k1": 58000,
+      "ldk1": 56500,
+      "ldk2": 74500,
+      "ldk3": 105500
     }
   },
   {
@@ -1296,10 +1308,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/abiko-city/",
     "rents": {
       "r1": 45000,
-      "k1": 54000,
-      "ldk1": 55000,
-      "ldk2": 69750,
-      "ldk3": 100000
+      "k1": 55000,
+      "ldk1": 57000,
+      "ldk2": 72250,
+      "ldk3": 105000
     }
   },
   {
@@ -1307,11 +1319,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鴨川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/kamogawa-city/",
     "rents": {
-      "r1": 53000,
-      "k1": 51000,
+      "r1": 54000,
+      "k1": 53500,
       "ldk1": 50000,
-      "ldk2": 57500,
-      "ldk3": 125000
+      "ldk2": 60000,
+      "ldk3": 120000
     }
   },
   {
@@ -1319,11 +1331,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鎌ケ谷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/kamagaya-city/",
     "rents": {
-      "r1": 48000,
+      "r1": 52000,
       "k1": 62500,
       "ldk1": 52000,
-      "ldk2": 75000,
-      "ldk3": 89250
+      "ldk2": 76750,
+      "ldk3": 89750
     }
   },
   {
@@ -1332,10 +1344,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/kimitsu-city/",
     "rents": {
       "r1": 51000,
-      "k1": 58000,
-      "ldk1": 46000,
-      "ldk2": 61000,
-      "ldk3": 92000
+      "k1": 52000,
+      "ldk1": 45000,
+      "ldk2": 55000,
+      "ldk3": 85000
     }
   },
   {
@@ -1344,9 +1356,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/futtsu-city/",
     "rents": {
       "r1": null,
-      "k1": 76000,
+      "k1": 71000,
       "ldk1": 54000,
-      "ldk2": 55000,
+      "ldk2": 53875,
       "ldk3": null
     }
   },
@@ -1355,11 +1367,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "浦安市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/urayasu-city/",
     "rents": {
-      "r1": 64031,
-      "k1": 73870,
-      "ldk1": 103234,
-      "ldk2": 131799,
-      "ldk3": 166696
+      "r1": 65985,
+      "k1": 75866,
+      "ldk1": 105509,
+      "ldk2": 133058,
+      "ldk3": 167202
     }
   },
   {
@@ -1367,11 +1379,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "四街道市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/yotsukaido-city/",
     "rents": {
-      "r1": 56870,
-      "k1": 51724,
-      "ldk1": 66886,
-      "ldk2": 78307,
-      "ldk3": 97052
+      "r1": 69000,
+      "k1": 56500,
+      "ldk1": 51500,
+      "ldk2": 69000,
+      "ldk3": 101000
     }
   },
   {
@@ -1380,10 +1392,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/sodegaura-city/",
     "rents": {
       "r1": 57000,
-      "k1": 54500,
+      "k1": 53750,
       "ldk1": 50000,
-      "ldk2": 63500,
-      "ldk3": 127500
+      "ldk2": 64000,
+      "ldk3": 126500
     }
   },
   {
@@ -1394,8 +1406,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 59000,
       "ldk1": 42000,
-      "ldk2": 61875,
-      "ldk3": 63000
+      "ldk2": 63225,
+      "ldk3": 64500
     }
   },
   {
@@ -1403,11 +1415,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "印西市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/inzai-city/",
     "rents": {
-      "r1": 51823,
-      "k1": 53536,
-      "ldk1": 72298,
-      "ldk2": 87252,
-      "ldk3": 112856
+      "r1": 55042,
+      "k1": 56627,
+      "ldk1": 73583,
+      "ldk2": 89534,
+      "ldk3": 110184
     }
   },
   {
@@ -1417,9 +1429,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 71000,
-      "ldk1": 64750,
-      "ldk2": 71000,
-      "ldk3": 80500
+      "ldk1": 64500,
+      "ldk2": 71750,
+      "ldk3": 79000
     }
   },
   {
@@ -1427,11 +1439,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "富里市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/tomisato-city/",
     "rents": {
-      "r1": 41500,
-      "k1": 65000,
-      "ldk1": 50000,
-      "ldk2": 68000,
-      "ldk3": 70000
+      "r1": 42500,
+      "k1": 64000,
+      "ldk1": 48000,
+      "ldk2": 68125,
+      "ldk3": 64450
     }
   },
   {
@@ -1452,9 +1464,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/sosa-city/",
     "rents": {
       "r1": null,
-      "k1": 46500,
-      "ldk1": 48500,
-      "ldk2": 67000,
+      "k1": 48000,
+      "ldk1": 48250,
+      "ldk2": 60000,
       "ldk3": null
     }
   },
@@ -1464,9 +1476,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/katori-city/",
     "rents": {
       "r1": null,
-      "k1": 67000,
+      "k1": 61000,
       "ldk1": 45000,
-      "ldk2": 58000,
+      "ldk2": 48500,
       "ldk3": null
     }
   },
@@ -1476,10 +1488,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/sammu-city/",
     "rents": {
       "r1": 29000,
-      "k1": 41000,
-      "ldk1": 49000,
-      "ldk2": 53750,
-      "ldk3": 61250
+      "k1": 39000,
+      "ldk1": 47000,
+      "ldk2": 55500,
+      "ldk3": 59750
     }
   },
   {
@@ -1487,10 +1499,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "いすみ市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/isumi-city/",
     "rents": {
-      "r1": 29000,
+      "r1": 35000,
       "k1": null,
       "ldk1": 40000,
-      "ldk2": 57500,
+      "ldk2": 60000,
       "ldk3": null
     }
   },
@@ -1499,11 +1511,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大網白里市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/oamishirasato-city/",
     "rents": {
-      "r1": 37573,
-      "k1": 35636,
-      "ldk1": 44057,
-      "ldk2": 52244,
-      "ldk3": 64704
+      "r1": 35500,
+      "k1": 36250,
+      "ldk1": 42000,
+      "ldk2": 55000,
+      "ldk3": 64000
     }
   },
   {
@@ -1511,9 +1523,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "印旛郡酒々井町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/imba_shisui-city/",
     "rents": {
-      "r1": 37000,
+      "r1": 39000,
       "k1": 50000,
-      "ldk1": 63125,
+      "ldk1": 62500,
       "ldk2": 81000,
       "ldk3": null
     }
@@ -1524,7 +1536,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/imba_sakae-city/",
     "rents": {
       "r1": null,
-      "k1": 62000,
+      "k1": 48500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -1537,8 +1549,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48000,
-      "ldk2": null,
+      "ldk1": 48250,
+      "ldk2": 67000,
       "ldk3": null
     }
   },
@@ -1548,9 +1560,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/chiba/chosei_ichinomiya-city/",
     "rents": {
       "r1": null,
-      "k1": 61000,
-      "ldk1": 61000,
-      "ldk2": 134000,
+      "k1": 60000,
+      "ldk1": 60000,
+      "ldk2": 128000,
       "ldk3": null
     }
   },
@@ -1571,11 +1583,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "松山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/matsuyama-city/",
     "rents": {
-      "r1": 34591,
-      "k1": 34240,
-      "ldk1": 46001,
-      "ldk2": 55525,
-      "ldk3": 67208
+      "r1": 34209,
+      "k1": 34249,
+      "ldk1": 45874,
+      "ldk2": 55549,
+      "ldk3": 66362
     }
   },
   {
@@ -1583,9 +1595,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "今治市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/imabari-city/",
     "rents": {
-      "r1": 42500,
+      "r1": 42000,
       "k1": 41500,
-      "ldk1": 47000,
+      "ldk1": 45000,
       "ldk2": 52875,
       "ldk3": 65000
     }
@@ -1595,11 +1607,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宇和島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/uwajima-city/",
     "rents": {
-      "r1": 47000,
+      "r1": 45000,
       "k1": 39500,
-      "ldk1": 50750,
-      "ldk2": 52500,
-      "ldk3": 69000
+      "ldk1": 50000,
+      "ldk2": 53000,
+      "ldk3": 65500
     }
   },
   {
@@ -1608,8 +1620,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/yawatahama-city/",
     "rents": {
       "r1": null,
-      "k1": 41500,
-      "ldk1": 52250,
+      "k1": 42000,
+      "ldk1": 52000,
       "ldk2": 50000,
       "ldk3": 65000
     }
@@ -1619,11 +1631,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "新居濱市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/niihama-city/",
     "rents": {
-      "r1": 39250,
+      "r1": 39000,
       "k1": 37500,
-      "ldk1": 42000,
+      "ldk1": 42500,
       "ldk2": 45000,
-      "ldk3": 54250
+      "ldk3": 54750
     }
   },
   {
@@ -1632,8 +1644,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/saijo-city/",
     "rents": {
       "r1": 35500,
-      "k1": 39500,
-      "ldk1": 42500,
+      "k1": 40000,
+      "ldk1": 42000,
       "ldk2": 44000,
       "ldk3": 63000
     }
@@ -1645,7 +1657,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 60000,
-      "ldk1": 53750,
+      "ldk1": 53250,
       "ldk2": 50000,
       "ldk3": null
     }
@@ -1656,10 +1668,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/iyo-city/",
     "rents": {
       "r1": null,
-      "k1": 39000,
-      "ldk1": 45000,
-      "ldk2": 50000,
-      "ldk3": 62000
+      "k1": 37000,
+      "ldk1": 45500,
+      "ldk2": 49500,
+      "ldk3": 67500
     }
   },
   {
@@ -1667,10 +1679,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "四国中央市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/shikokuchuo-city/",
     "rents": {
-      "r1": null,
-      "k1": 41500,
-      "ldk1": 47500,
-      "ldk2": 52250,
+      "r1": 41750,
+      "k1": 41000,
+      "ldk1": 47000,
+      "ldk2": 52000,
       "ldk3": 58000
     }
   },
@@ -1680,9 +1692,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/seiyo-city/",
     "rents": {
       "r1": null,
-      "k1": 39000,
+      "k1": null,
       "ldk1": 51000,
-      "ldk2": 59500,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -1691,11 +1703,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東温市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/toon-city/",
     "rents": {
-      "r1": 32000,
-      "k1": 34500,
-      "ldk1": 50000,
-      "ldk2": 51125,
-      "ldk3": 60250
+      "r1": 35927,
+      "k1": 37508,
+      "ldk1": 46193,
+      "ldk2": 52927,
+      "ldk3": 64156
     }
   },
   {
@@ -1703,11 +1715,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊予郡松前町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/iyo_masaki-city/",
     "rents": {
-      "r1": 46208,
-      "k1": 43301,
-      "ldk1": 53111,
-      "ldk2": 56482,
-      "ldk3": 62420
+      "r1": 44500,
+      "k1": 41000,
+      "ldk1": 52250,
+      "ldk2": 54500,
+      "ldk3": 62000
     }
   },
   {
@@ -1715,10 +1727,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊予郡砥部町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ehime/iyo_tobe-city/",
     "rents": {
-      "r1": 32000,
+      "r1": 34000,
       "k1": 34000,
-      "ldk1": 46750,
-      "ldk2": 47500,
+      "ldk1": 45500,
+      "ldk2": 48000,
       "ldk3": 56000
     }
   },
@@ -1727,11 +1739,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福井市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukui/fukui-city/",
     "rents": {
-      "r1": 45792,
-      "k1": 44367,
-      "ldk1": 53718,
-      "ldk2": 62239,
-      "ldk3": 75427
+      "r1": 46000,
+      "k1": 44250,
+      "ldk1": 53741,
+      "ldk2": 62588,
+      "ldk3": 75347
     }
   },
   {
@@ -1739,11 +1751,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "敦賀市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukui/tsuruga-city/",
     "rents": {
-      "r1": 47000,
-      "k1": 47650,
+      "r1": 45000,
+      "k1": 48250,
       "ldk1": 55000,
-      "ldk2": 59500,
-      "ldk3": 65000
+      "ldk2": 58000,
+      "ldk3": 67500
     }
   },
   {
@@ -1765,8 +1777,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 60000,
-      "ldk2": 67000,
+      "ldk1": 59500,
+      "ldk2": 65000,
       "ldk3": null
     }
   },
@@ -1777,7 +1789,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 54000,
+      "ldk1": 54500,
       "ldk2": null,
       "ldk3": null
     }
@@ -1787,10 +1799,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鯖江市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukui/sabae-city/",
     "rents": {
-      "r1": 47000,
+      "r1": 47250,
       "k1": 53000,
-      "ldk1": 57500,
-      "ldk2": 68000,
+      "ldk1": 56250,
+      "ldk2": 67500,
       "ldk3": null
     }
   },
@@ -1801,8 +1813,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 55625,
-      "ldk2": 50250,
+      "ldk1": 55250,
+      "ldk2": 48350,
       "ldk3": null
     }
   },
@@ -1811,10 +1823,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "越前市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukui/echizen-city/",
     "rents": {
-      "r1": 49000,
-      "k1": 60000,
-      "ldk1": 58000,
-      "ldk2": 74500,
+      "r1": null,
+      "k1": 61000,
+      "ldk1": 58750,
+      "ldk2": 72500,
       "ldk3": null
     }
   },
@@ -1824,9 +1836,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukui/sakai-city/",
     "rents": {
       "r1": null,
-      "k1": 57000,
-      "ldk1": 53500,
-      "ldk2": 62000,
+      "k1": 59000,
+      "ldk1": 54500,
+      "ldk2": 61000,
       "ldk3": null
     }
   },
@@ -1836,8 +1848,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukui/yoshida_eiheiji-city/",
     "rents": {
       "r1": null,
-      "k1": 49000,
-      "ldk1": 56875,
+      "k1": 48500,
+      "ldk1": 57625,
       "ldk2": null,
       "ldk3": null
     }
@@ -1847,11 +1859,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu-city/",
     "rents": {
-      "r1": 37501,
-      "k1": 40190,
-      "ldk1": 50264,
-      "ldk2": 61998,
-      "ldk3": 73921
+      "r1": 37241,
+      "k1": 39958,
+      "ldk1": 50160,
+      "ldk2": 61887,
+      "ldk3": 73764
     }
   },
   {
@@ -1859,11 +1871,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市門司區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_moji-city/",
     "rents": {
-      "r1": 30000,
-      "k1": 47300,
+      "r1": 32000,
+      "k1": 42750,
       "ldk1": 40000,
-      "ldk2": 48000,
-      "ldk3": 63500
+      "ldk2": 56500,
+      "ldk3": 61000
     }
   },
   {
@@ -1871,11 +1883,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市若松區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_wakamatsu-city/",
     "rents": {
-      "r1": 41000,
-      "k1": 46000,
+      "r1": 39000,
+      "k1": 45750,
       "ldk1": 42000,
-      "ldk2": 51000,
-      "ldk3": 61300
+      "ldk2": 49750,
+      "ldk3": 60500
     }
   },
   {
@@ -1883,11 +1895,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市戶畑區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_tobata-city/",
     "rents": {
-      "r1": 38556,
-      "k1": 42066,
-      "ldk1": 49931,
-      "ldk2": 67956,
-      "ldk3": 77170
+      "r1": 38789,
+      "k1": 42310,
+      "ldk1": 50205,
+      "ldk2": 68871,
+      "ldk3": 78464
     }
   },
   {
@@ -1895,11 +1907,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市小倉北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_kokurakita-city/",
     "rents": {
-      "r1": 42508,
-      "k1": 44832,
-      "ldk1": 56669,
-      "ldk2": 74266,
-      "ldk3": 92122
+      "r1": 41889,
+      "k1": 44728,
+      "ldk1": 56942,
+      "ldk2": 74212,
+      "ldk3": 91883
     }
   },
   {
@@ -1907,11 +1919,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市小倉南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_kokuraminami-city/",
     "rents": {
-      "r1": 33343,
-      "k1": 37293,
-      "ldk1": 46144,
-      "ldk2": 56730,
-      "ldk3": 66744
+      "r1": 33516,
+      "k1": 36549,
+      "ldk1": 45909,
+      "ldk2": 56593,
+      "ldk3": 67181
     }
   },
   {
@@ -1919,11 +1931,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市八幡東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_yahatahigashi-city/",
     "rents": {
-      "r1": 35498,
-      "k1": 38207,
-      "ldk1": 47184,
-      "ldk2": 57347,
-      "ldk3": 73383
+      "r1": 35941,
+      "k1": 39123,
+      "ldk1": 48247,
+      "ldk2": 59506,
+      "ldk3": 75381
     }
   },
   {
@@ -1931,11 +1943,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北九州市八幡西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kitakyushu_yahatanishi-city/",
     "rents": {
-      "r1": 34934,
-      "k1": 38050,
-      "ldk1": 47478,
-      "ldk2": 57109,
-      "ldk3": 67371
+      "r1": 34978,
+      "k1": 38084,
+      "ldk1": 47469,
+      "ldk2": 57200,
+      "ldk3": 67524
     }
   },
   {
@@ -1944,9 +1956,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka-city/",
     "rents": {
       "r1": 55000,
-      "k1": 59500,
-      "ldk1": 61000,
-      "ldk2": 119000,
+      "k1": 60000,
+      "ldk1": 62500,
+      "ldk2": 75000,
       "ldk3": 112500
     }
   },
@@ -1955,11 +1967,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福岡市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_higashi-city/",
     "rents": {
-      "r1": 50705,
-      "k1": 54938,
-      "ldk1": 66284,
-      "ldk2": 94069,
-      "ldk3": 131488
+      "r1": 52264,
+      "k1": 56111,
+      "ldk1": 67278,
+      "ldk2": 93550,
+      "ldk3": 122482
     }
   },
   {
@@ -1968,10 +1980,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_hakata-city/",
     "rents": {
       "r1": 67000,
-      "k1": 65500,
+      "k1": 66000,
       "ldk1": 65000,
-      "ldk2": 96000,
-      "ldk3": 112500
+      "ldk2": 97000,
+      "ldk3": 108500
     }
   },
   {
@@ -1979,11 +1991,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福岡市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_chuo-city/",
     "rents": {
-      "r1": 67962,
-      "k1": 72436,
-      "ldk1": 92424,
-      "ldk2": 142863,
-      "ldk3": 194288
+      "r1": 66833,
+      "k1": 71895,
+      "ldk1": 91983,
+      "ldk2": 147919,
+      "ldk3": 193656
     }
   },
   {
@@ -1991,11 +2003,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福岡市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_minami-city/",
     "rents": {
-      "r1": 53217,
-      "k1": 55595,
-      "ldk1": 67863,
-      "ldk2": 97655,
-      "ldk3": 121338
+      "r1": 54181,
+      "k1": 56675,
+      "ldk1": 68823,
+      "ldk2": 98740,
+      "ldk3": 122676
     }
   },
   {
@@ -2003,11 +2015,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福岡市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_nishi-city/",
     "rents": {
-      "r1": 48487,
-      "k1": 52286,
-      "ldk1": 62904,
-      "ldk2": 86472,
-      "ldk3": 104314
+      "r1": 49090,
+      "k1": 52789,
+      "ldk1": 63565,
+      "ldk2": 87126,
+      "ldk3": 104428
     }
   },
   {
@@ -2015,11 +2027,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福岡市城南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_jonan-city/",
     "rents": {
-      "r1": 42075,
-      "k1": 46169,
-      "ldk1": 62704,
-      "ldk2": 90734,
-      "ldk3": 114028
+      "r1": 42912,
+      "k1": 46254,
+      "ldk1": 63210,
+      "ldk2": 92302,
+      "ldk3": 118408
     }
   },
   {
@@ -2027,11 +2039,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福岡市早良區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukuoka_sawara-city/",
     "rents": {
-      "r1": 50662,
-      "k1": 52537,
-      "ldk1": 68370,
-      "ldk2": 100407,
-      "ldk3": 134192
+      "r1": 52137,
+      "k1": 53956,
+      "ldk1": 70516,
+      "ldk2": 101722,
+      "ldk3": 133754
     }
   },
   {
@@ -2039,11 +2051,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大牟田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/omuta-city/",
     "rents": {
-      "r1": 37500,
-      "k1": 45000,
-      "ldk1": 36000,
+      "r1": 36500,
+      "k1": 45500,
+      "ldk1": 37000,
       "ldk2": 42000,
-      "ldk3": 51000
+      "ldk3": 50500
     }
   },
   {
@@ -2051,11 +2063,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "久留米市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kurume-city/",
     "rents": {
-      "r1": 37641,
-      "k1": 38880,
-      "ldk1": 46743,
-      "ldk2": 56156,
-      "ldk3": 65050
+      "r1": 37787,
+      "k1": 38946,
+      "ldk1": 46812,
+      "ldk2": 56311,
+      "ldk3": 65227
     }
   },
   {
@@ -2063,10 +2075,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "直方市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/nogata-city/",
     "rents": {
-      "r1": 53000,
-      "k1": 45500,
-      "ldk1": 46000,
-      "ldk2": 49000,
+      "r1": 54000,
+      "k1": 45000,
+      "ldk1": 47250,
+      "ldk2": 49050,
       "ldk3": 58900
     }
   },
@@ -2075,11 +2087,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "飯塚市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/iizuka-city/",
     "rents": {
-      "r1": 36803,
-      "k1": 36834,
-      "ldk1": 43853,
-      "ldk2": 51563,
-      "ldk3": 59678
+      "r1": 36948,
+      "k1": 37327,
+      "ldk1": 44307,
+      "ldk2": 51763,
+      "ldk3": 58980
     }
   },
   {
@@ -2087,11 +2099,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "田川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/tagawa-city/",
     "rents": {
-      "r1": 33500,
-      "k1": 39000,
-      "ldk1": 49500,
-      "ldk2": 52000,
-      "ldk3": 61500
+      "r1": 39283,
+      "k1": 40801,
+      "ldk1": 47602,
+      "ldk2": 51791,
+      "ldk3": 68622
     }
   },
   {
@@ -2099,11 +2111,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "柳川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/yanagawa-city/",
     "rents": {
-      "r1": 43500,
-      "k1": 32000,
+      "r1": 42500,
+      "k1": 31825,
       "ldk1": 44500,
-      "ldk2": 46250,
-      "ldk3": 87500
+      "ldk2": 47000,
+      "ldk3": 85000
     }
   },
   {
@@ -2112,10 +2124,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/yame-city/",
     "rents": {
       "r1": null,
-      "k1": 37000,
-      "ldk1": 44500,
-      "ldk2": 50500,
-      "ldk3": 66000
+      "k1": 37250,
+      "ldk1": 43625,
+      "ldk2": 51000,
+      "ldk3": 65000
     }
   },
   {
@@ -2124,10 +2136,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/chikugo-city/",
     "rents": {
       "r1": 29000,
-      "k1": 35500,
-      "ldk1": 44000,
-      "ldk2": 47500,
-      "ldk3": 60000
+      "k1": 36000,
+      "ldk1": 43500,
+      "ldk2": 47000,
+      "ldk3": 59000
     }
   },
   {
@@ -2137,9 +2149,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 37000,
       "k1": 38000,
-      "ldk1": 39950,
-      "ldk2": 48500,
-      "ldk3": 68000
+      "ldk1": 40700,
+      "ldk2": 49000,
+      "ldk3": 69000
     }
   },
   {
@@ -2147,11 +2159,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "行橋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/yukuhashi-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 50750,
-      "ldk1": 48500,
-      "ldk2": 50875,
-      "ldk3": 71500
+      "r1": 45000,
+      "k1": 47000,
+      "ldk1": 48375,
+      "ldk2": 51000,
+      "ldk3": 70000
     }
   },
   {
@@ -2160,9 +2172,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/buzen-city/",
     "rents": {
       "r1": null,
-      "k1": 41000,
-      "ldk1": 45875,
-      "ldk2": 48250,
+      "k1": 41500,
+      "ldk1": 45750,
+      "ldk2": 47750,
       "ldk3": null
     }
   },
@@ -2171,11 +2183,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "中間市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/nakama-city/",
     "rents": {
-      "r1": null,
-      "k1": 35000,
-      "ldk1": 45375,
+      "r1": 46000,
+      "k1": 36000,
+      "ldk1": 45250,
       "ldk2": 43000,
-      "ldk3": 55500
+      "ldk3": 60000
     }
   },
   {
@@ -2183,10 +2195,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小郡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/ogori-city/",
     "rents": {
-      "r1": 38500,
+      "r1": 43000,
       "k1": 37250,
-      "ldk1": 51250,
-      "ldk2": 51500,
+      "ldk1": 50000,
+      "ldk2": 51000,
       "ldk3": 71000
     }
   },
@@ -2195,11 +2207,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "筑紫野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/chikushino-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 48500,
-      "ldk1": 56500,
-      "ldk2": 60500,
-      "ldk3": 77000
+      "r1": 45000,
+      "k1": 49250,
+      "ldk1": 57000,
+      "ldk2": 61000,
+      "ldk3": 78000
     }
   },
   {
@@ -2207,11 +2219,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "春日市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kasuga-city/",
     "rents": {
-      "r1": 42744,
-      "k1": 42666,
-      "ldk1": 54873,
-      "ldk2": 73649,
-      "ldk3": 88395
+      "r1": 43556,
+      "k1": 45762,
+      "ldk1": 56680,
+      "ldk2": 76721,
+      "ldk3": 107294
     }
   },
   {
@@ -2219,11 +2231,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大野城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/onojo-city/",
     "rents": {
-      "r1": 50518,
-      "k1": 52842,
-      "ldk1": 62997,
-      "ldk2": 80155,
-      "ldk3": 91691
+      "r1": 46510,
+      "k1": 51455,
+      "ldk1": 61562,
+      "ldk2": 78529,
+      "ldk3": 90651
     }
   },
   {
@@ -2231,11 +2243,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宗像市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/munakata-city/",
     "rents": {
-      "r1": 29428,
-      "k1": 37277,
-      "ldk1": 45726,
-      "ldk2": 56065,
-      "ldk3": 66735
+      "r1": 31297,
+      "k1": 36686,
+      "ldk1": 46121,
+      "ldk2": 56698,
+      "ldk3": 68048
     }
   },
   {
@@ -2243,11 +2255,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "太宰府市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/dazaifu-city/",
     "rents": {
-      "r1": 38448,
-      "k1": 40788,
-      "ldk1": 50203,
-      "ldk2": 63128,
-      "ldk3": 84292
+      "r1": 37747,
+      "k1": 39328,
+      "ldk1": 50850,
+      "ldk2": 64285,
+      "ldk3": 89079
     }
   },
   {
@@ -2255,10 +2267,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "古賀市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/koga-city/",
     "rents": {
-      "r1": 49000,
-      "k1": 45500,
+      "r1": 37000,
+      "k1": 50375,
       "ldk1": 56000,
-      "ldk2": 57500,
+      "ldk2": 57050,
       "ldk3": 75000
     }
   },
@@ -2267,11 +2279,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福津市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/fukutsu-city/",
     "rents": {
-      "r1": 43000,
-      "k1": 49500,
-      "ldk1": 45000,
-      "ldk2": 67000,
-      "ldk3": 81000
+      "r1": 43500,
+      "k1": 49250,
+      "ldk1": 46500,
+      "ldk2": 57000,
+      "ldk3": 77000
     }
   },
   {
@@ -2279,11 +2291,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "うきは市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/ukiha-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 38000,
-      "ldk1": 50250,
+      "r1": 40000,
+      "k1": 37000,
+      "ldk1": 49750,
       "ldk2": 51250,
-      "ldk3": 60000
+      "ldk3": 63000
     }
   },
   {
@@ -2292,9 +2304,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/miyawaka-city/",
     "rents": {
       "r1": null,
-      "k1": 41000,
-      "ldk1": 40000,
-      "ldk2": 52000,
+      "k1": 62000,
+      "ldk1": 43000,
+      "ldk2": 53500,
       "ldk3": null
     }
   },
@@ -2305,8 +2317,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 43000,
-      "ldk2": 47500,
+      "ldk1": 46000,
+      "ldk2": 49500,
       "ldk3": null
     }
   },
@@ -2315,11 +2327,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "朝倉市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/asakura-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 46000,
-      "ldk1": 44000,
+      "r1": 49500,
+      "k1": 48500,
+      "ldk1": 45500,
       "ldk2": 47500,
-      "ldk3": 63000
+      "ldk3": 63500
     }
   },
   {
@@ -2328,9 +2340,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/miyama-city/",
     "rents": {
       "r1": null,
-      "k1": 32000,
+      "k1": 37500,
       "ldk1": 51000,
-      "ldk2": 45500,
+      "ldk2": 43250,
       "ldk3": null
     }
   },
@@ -2340,10 +2352,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/itoshima-city/",
     "rents": {
       "r1": 45000,
-      "k1": 49500,
-      "ldk1": 54500,
-      "ldk2": 64750,
-      "ldk3": 79000
+      "k1": 50000,
+      "ldk1": 57500,
+      "ldk2": 63800,
+      "ldk3": 78000
     }
   },
   {
@@ -2351,11 +2363,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "那珂川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/nakagawa-city/",
     "rents": {
-      "r1": null,
-      "k1": 54000,
-      "ldk1": 58250,
+      "r1": 46000,
+      "k1": 53000,
+      "ldk1": 58000,
       "ldk2": 64500,
-      "ldk3": 72500
+      "ldk3": 93000
     }
   },
   {
@@ -2364,10 +2376,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kasuya_umi-city/",
     "rents": {
       "r1": null,
-      "k1": 58500,
-      "ldk1": 56875,
-      "ldk2": 66000,
-      "ldk3": 104500
+      "k1": 59000,
+      "ldk1": 57500,
+      "ldk2": 65000,
+      "ldk3": 84000
     }
   },
   {
@@ -2377,9 +2389,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 65000,
-      "ldk1": 52000,
+      "ldk1": 58000,
       "ldk2": 66500,
-      "ldk3": 64000
+      "ldk3": 69000
     }
   },
   {
@@ -2388,9 +2400,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kasuya_shime-city/",
     "rents": {
       "r1": 40000,
-      "k1": 56250,
-      "ldk1": 61750,
-      "ldk2": 76000,
+      "k1": 58750,
+      "ldk1": 62000,
+      "ldk2": 65500,
       "ldk3": 74000
     }
   },
@@ -2400,10 +2412,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kasuya_sue-city/",
     "rents": {
       "r1": null,
-      "k1": 62000,
-      "ldk1": 64750,
-      "ldk2": 76000,
-      "ldk3": 95000
+      "k1": 64000,
+      "ldk1": 62500,
+      "ldk2": 75000,
+      "ldk3": 79000
     }
   },
   {
@@ -2411,11 +2423,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "糟屋郡新宮町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kasuya_shingu-city/",
     "rents": {
-      "r1": 42193,
-      "k1": 48383,
-      "ldk1": 61248,
-      "ldk2": 71565,
-      "ldk3": 86226
+      "r1": 42491,
+      "k1": 48604,
+      "ldk1": 62536,
+      "ldk2": 74825,
+      "ldk3": 92696
     }
   },
   {
@@ -2426,7 +2438,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 78000,
+      "ldk2": 68000,
       "ldk3": null
     }
   },
@@ -2435,11 +2447,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "糟屋郡粕屋町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/kasuya_kasuya-city/",
     "rents": {
-      "r1": 56823,
-      "k1": 59456,
-      "ldk1": 73808,
-      "ldk2": 85015,
-      "ldk3": 102295
+      "r1": 58230,
+      "k1": 60955,
+      "ldk1": 74881,
+      "ldk2": 88479,
+      "ldk3": 107905
     }
   },
   {
@@ -2449,8 +2461,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 30000,
       "k1": null,
-      "ldk1": 46000,
-      "ldk2": 50000,
+      "ldk1": 42000,
+      "ldk2": 48375,
       "ldk3": null
     }
   },
@@ -2460,10 +2472,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/onga_mizumaki-city/",
     "rents": {
       "r1": null,
-      "k1": 42000,
-      "ldk1": 47500,
-      "ldk2": 48250,
-      "ldk3": 50000
+      "k1": 41000,
+      "ldk1": 47000,
+      "ldk2": 48750,
+      "ldk3": 59500
     }
   },
   {
@@ -2472,9 +2484,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/onga_okagaki-city/",
     "rents": {
       "r1": null,
-      "k1": 38000,
-      "ldk1": 40750,
-      "ldk2": 47750,
+      "k1": 35500,
+      "ldk1": 40500,
+      "ldk2": 49250,
       "ldk3": 60000
     }
   },
@@ -2484,9 +2496,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/onga_onga-city/",
     "rents": {
       "r1": null,
-      "k1": 42000,
+      "k1": 41500,
       "ldk1": 45000,
-      "ldk2": 45750,
+      "ldk2": 44500,
       "ldk3": 68250
     }
   },
@@ -2498,7 +2510,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 53000,
+      "ldk2": 51500,
       "ldk3": null
     }
   },
@@ -2533,9 +2545,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 40000,
-      "ldk1": 49250,
+      "ldk1": 50500,
       "ldk2": 54000,
-      "ldk3": 60000
+      "ldk3": 69000
     }
   },
   {
@@ -2545,9 +2557,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 40000,
-      "ldk1": 47500,
-      "ldk2": 54500,
-      "ldk3": null
+      "ldk1": 48250,
+      "ldk2": 55000,
+      "ldk3": 61000
     }
   },
   {
@@ -2558,7 +2570,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 40000,
-      "ldk2": 50500,
+      "ldk2": 50000,
       "ldk3": 63000
     }
   },
@@ -2567,11 +2579,35 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八女郡廣川町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/yame_hirokawa-city/",
     "rents": {
-      "r1": 31000,
-      "k1": 33000,
-      "ldk1": 41375,
-      "ldk2": 43500,
-      "ldk3": 61500
+      "r1": 34917,
+      "k1": 34414,
+      "ldk1": 41293,
+      "ldk2": 47679,
+      "ldk3": 60123
+    }
+  },
+  {
+    "region": "福岡",
+    "district": "田川郡香春町",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/tagawa_kawara-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": null,
+      "ldk2": 55000,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "福岡",
+    "district": "田川郡川崎町",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/tagawa_kawasaki-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": null,
+      "ldk2": 58000,
+      "ldk3": null
     }
   },
   {
@@ -2580,8 +2616,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/miyako_kanda-city/",
     "rents": {
       "r1": 30000,
-      "k1": 51500,
-      "ldk1": 51950,
+      "k1": 51000,
+      "ldk1": 52000,
       "ldk2": 55500,
       "ldk3": 72000
     }
@@ -2592,10 +2628,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukuoka/chikujo_yoshitomi-city/",
     "rents": {
       "r1": null,
-      "k1": 38621,
-      "ldk1": 45804,
-      "ldk2": 51360,
-      "ldk3": 68357
+      "k1": 42000,
+      "ldk1": 43250,
+      "ldk2": 46500,
+      "ldk3": null
     }
   },
   {
@@ -2617,7 +2653,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 45500,
+      "ldk1": 45750,
       "ldk2": 52000,
       "ldk3": null
     }
@@ -2628,10 +2664,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/fukushima-city/",
     "rents": {
       "r1": 42000,
-      "k1": 40000,
+      "k1": 38500,
       "ldk1": 45000,
-      "ldk2": 50000,
-      "ldk3": 70500
+      "ldk2": 49000,
+      "ldk3": 65000
     }
   },
   {
@@ -2639,11 +2675,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "会津若松市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/aizuwakamatsu-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 38000,
-      "ldk1": 49000,
-      "ldk2": 50000,
-      "ldk3": 64000
+      "r1": 43000,
+      "k1": 37000,
+      "ldk1": 50000,
+      "ldk2": 53000,
+      "ldk3": 63250
     }
   },
   {
@@ -2651,10 +2687,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "郡山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/koriyama-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 40000,
+      "r1": 42500,
+      "k1": 40250,
       "ldk1": 46000,
-      "ldk2": 55000,
+      "ldk2": 54000,
       "ldk3": 75000
     }
   },
@@ -2663,11 +2699,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "磐城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/iwaki-city/",
     "rents": {
-      "r1": 37000,
+      "r1": 39500,
       "k1": 36500,
       "ldk1": 42000,
-      "ldk2": 47550,
-      "ldk3": 71750
+      "ldk2": 48000,
+      "ldk3": 71250
     }
   },
   {
@@ -2676,9 +2712,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/shirakawa-city/",
     "rents": {
       "r1": null,
-      "k1": 55000,
-      "ldk1": 48000,
-      "ldk2": 52625,
+      "k1": 63000,
+      "ldk1": 45000,
+      "ldk2": 52500,
       "ldk3": null
     }
   },
@@ -2687,10 +2723,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "須賀川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/sukagawa-city/",
     "rents": {
-      "r1": 47000,
+      "r1": 48250,
       "k1": 45000,
-      "ldk1": 48000,
-      "ldk2": 55000,
+      "ldk1": 47250,
+      "ldk2": 56250,
       "ldk3": null
     }
   },
@@ -2700,9 +2736,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/kitakata-city/",
     "rents": {
       "r1": null,
-      "k1": 35000,
+      "k1": 33000,
       "ldk1": 45000,
-      "ldk2": 55000,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -2712,9 +2748,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/soma-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
-      "ldk1": 41500,
-      "ldk2": 57500,
+      "k1": 49000,
+      "ldk1": 40000,
+      "ldk2": 56000,
       "ldk3": null
     }
   },
@@ -2724,8 +2760,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/nihommatsu-city/",
     "rents": {
       "r1": 41000,
-      "k1": 38500,
-      "ldk1": 44500,
+      "k1": 39500,
+      "ldk1": 45000,
       "ldk2": 50000,
       "ldk3": null
     }
@@ -2735,11 +2771,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "田村市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/tamura-city/",
     "rents": {
-      "r1": null,
-      "k1": 42000,
-      "ldk1": 51000,
-      "ldk2": 57000,
-      "ldk3": null
+      "r1": 42479,
+      "k1": 38781,
+      "ldk1": 51122,
+      "ldk2": 59470,
+      "ldk3": 68923
     }
   },
   {
@@ -2747,10 +2783,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "南相馬市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/minamisoma-city/",
     "rents": {
-      "r1": 42500,
-      "k1": 40500,
-      "ldk1": 42000,
-      "ldk2": 46800,
+      "r1": 41500,
+      "k1": 41000,
+      "ldk1": 43000,
+      "ldk2": 48000,
       "ldk3": 65000
     }
   },
@@ -2759,7 +2795,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊達市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/date-city/",
     "rents": {
-      "r1": 45000,
+      "r1": null,
       "k1": 45000,
       "ldk1": 45000,
       "ldk2": 50000,
@@ -2774,7 +2810,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 51000,
       "ldk1": 43000,
-      "ldk2": 55000,
+      "ldk2": 55250,
       "ldk3": null
     }
   },
@@ -2785,8 +2821,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48000,
-      "ldk2": 45700,
+      "ldk1": 50000,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -2797,8 +2833,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 45000,
-      "ldk2": 42000,
+      "ldk1": 46000,
+      "ldk2": 48750,
       "ldk3": null
     }
   },
@@ -2820,8 +2856,20 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/iwase_kagamiishi-city/",
     "rents": {
       "r1": null,
-      "k1": 64000,
+      "k1": 60000,
       "ldk1": 45000,
+      "ldk2": null,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "福島",
+    "district": "大沼郡会津美里町",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/onuma_aizumisato-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": 45500,
       "ldk2": null,
       "ldk3": null
     }
@@ -2844,8 +2892,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/nishishirakawa_yabuki-city/",
     "rents": {
       "r1": null,
-      "k1": 70000,
-      "ldk1": 46500,
+      "k1": 68000,
+      "ldk1": 48000,
       "ldk2": null,
       "ldk3": null
     }
@@ -2857,7 +2905,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 35000,
-      "ldk1": 45500,
+      "ldk1": 43500,
       "ldk2": null,
       "ldk3": null
     }
@@ -2879,10 +2927,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "双葉郡富岡町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/fukushima/futaba_tomioka-city/",
     "rents": {
-      "r1": null,
-      "k1": 53000,
-      "ldk1": 51500,
-      "ldk2": 60000,
+      "r1": 51000,
+      "k1": 49500,
+      "ldk1": 51750,
+      "ldk2": 60500,
       "ldk3": null
     }
   },
@@ -2894,7 +2942,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 70000,
+      "ldk2": 72000,
       "ldk3": null
     }
   },
@@ -2905,7 +2953,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 52500,
-      "ldk1": 55000,
+      "ldk1": 54500,
       "ldk2": null,
       "ldk3": null
     }
@@ -2915,9 +2963,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岐阜市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/gifu-city/",
     "rents": {
-      "r1": 37500,
-      "k1": 36250,
-      "ldk1": 41750,
+      "r1": 39000,
+      "k1": 36000,
+      "ldk1": 41000,
       "ldk2": 45000,
       "ldk3": 55500
     }
@@ -2927,11 +2975,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大垣市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/ogaki-city/",
     "rents": {
-      "r1": 40250,
-      "k1": 39000,
-      "ldk1": 40000,
+      "r1": 40000,
+      "k1": 38500,
+      "ldk1": 41000,
       "ldk2": 45000,
-      "ldk3": 59650
+      "ldk3": 58000
     }
   },
   {
@@ -2940,8 +2988,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/takayama-city/",
     "rents": {
       "r1": null,
-      "k1": null,
-      "ldk1": 43500,
+      "k1": 48000,
+      "ldk1": 36000,
       "ldk2": null,
       "ldk3": null
     }
@@ -2951,10 +2999,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "多治見市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/tajimi-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 50000,
+      "r1": 46500,
+      "k1": 52500,
       "ldk1": 46000,
-      "ldk2": 55000,
+      "ldk2": 56125,
       "ldk3": 70000
     }
   },
@@ -2963,11 +3011,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "関市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/seki-city/",
     "rents": {
-      "r1": 31000,
+      "r1": 30000,
       "k1": 33000,
-      "ldk1": 39500,
-      "ldk2": 48500,
-      "ldk3": 52000
+      "ldk1": 40000,
+      "ldk2": 48000,
+      "ldk3": 49500
     }
   },
   {
@@ -2976,9 +3024,21 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/nakatsugawa-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 50000,
-      "ldk2": 52375,
+      "k1": 46000,
+      "ldk1": 51250,
+      "ldk2": 52850,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "岐阜",
+    "district": "美濃市",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/mino-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": null,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -2988,8 +3048,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/mizunami-city/",
     "rents": {
       "r1": 42500,
-      "k1": 48500,
-      "ldk1": 48000,
+      "k1": 47000,
+      "ldk1": 48125,
       "ldk2": 60000,
       "ldk3": null
     }
@@ -2999,10 +3059,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "羽島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/hashima-city/",
     "rents": {
-      "r1": 42250,
-      "k1": 43250,
-      "ldk1": 42750,
-      "ldk2": 50000,
+      "r1": null,
+      "k1": 42750,
+      "ldk1": 43500,
+      "ldk2": 51000,
       "ldk3": 75000
     }
   },
@@ -3012,9 +3072,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/ena-city/",
     "rents": {
       "r1": null,
-      "k1": 76000,
-      "ldk1": 41000,
-      "ldk2": null,
+      "k1": 75000,
+      "ldk1": 33900,
+      "ldk2": 35100,
       "ldk3": null
     }
   },
@@ -3023,11 +3083,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "美濃加茂市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/minokamo-city/",
     "rents": {
-      "r1": 39000,
-      "k1": 37500,
-      "ldk1": 45250,
+      "r1": 36000,
+      "k1": 37000,
+      "ldk1": 41000,
       "ldk2": 48500,
-      "ldk3": 53500
+      "ldk3": 55000
     }
   },
   {
@@ -3035,9 +3095,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "土岐市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/toki-city/",
     "rents": {
-      "r1": 45500,
-      "k1": 55000,
-      "ldk1": 40000,
+      "r1": 43500,
+      "k1": 55500,
+      "ldk1": 43000,
       "ldk2": 51500,
       "ldk3": null
     }
@@ -3047,11 +3107,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "各務原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/kakamigahara-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 44000,
+      "r1": 43000,
+      "k1": 43500,
       "ldk1": 45000,
       "ldk2": 52000,
-      "ldk3": 58750
+      "ldk3": 59250
     }
   },
   {
@@ -3059,11 +3119,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "可兒市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/kani-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 37000,
+      "r1": 43000,
+      "k1": 38000,
       "ldk1": 46500,
-      "ldk2": 52250,
-      "ldk3": 60500
+      "ldk2": 51750,
+      "ldk3": 59250
     }
   },
   {
@@ -3074,7 +3134,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 42000,
-      "ldk2": null,
+      "ldk2": 43750,
       "ldk3": null
     }
   },
@@ -3084,10 +3144,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/mizuho-city/",
     "rents": {
       "r1": 25000,
-      "k1": 29500,
-      "ldk1": 39000,
+      "k1": 30500,
+      "ldk1": 38500,
       "ldk2": 40000,
-      "ldk3": 55500
+      "ldk3": 55000
     }
   },
   {
@@ -3096,9 +3156,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/motosu-city/",
     "rents": {
       "r1": null,
-      "k1": 35000,
-      "ldk1": 43500,
-      "ldk2": 48500,
+      "k1": 39000,
+      "ldk1": 47000,
+      "ldk2": 50250,
       "ldk3": null
     }
   },
@@ -3110,7 +3170,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 51000,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -3119,11 +3179,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "羽島郡岐南町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/hashima_ginan-city/",
     "rents": {
-      "r1": null,
-      "k1": 45000,
-      "ldk1": 49250,
-      "ldk2": 56000,
-      "ldk3": 77500
+      "r1": 44242,
+      "k1": 47428,
+      "ldk1": 54001,
+      "ldk2": 65435,
+      "ldk3": 62597
     }
   },
   {
@@ -3133,9 +3193,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 38000,
-      "ldk1": 48500,
-      "ldk2": 49250,
-      "ldk3": 65000
+      "ldk1": 47500,
+      "ldk2": 50000,
+      "ldk3": 61500
     }
   },
   {
@@ -3145,7 +3205,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 45000,
+      "ldk1": 46500,
       "ldk2": 49000,
       "ldk3": null
     }
@@ -3157,8 +3217,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 46375,
-      "ldk2": 54000,
+      "ldk1": 44250,
+      "ldk2": 52500,
       "ldk3": null
     }
   },
@@ -3168,9 +3228,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/ampachi_godo-city/",
     "rents": {
       "r1": null,
-      "k1": null,
-      "ldk1": 36000,
-      "ldk2": 44000,
+      "k1": 31500,
+      "ldk1": 43000,
+      "ldk2": 48000,
       "ldk3": null
     }
   },
@@ -3182,7 +3242,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 48000,
+      "ldk2": 47250,
       "ldk3": null
     }
   },
@@ -3192,10 +3252,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/ampachi_ampachi-city/",
     "rents": {
       "r1": null,
-      "k1": 33288,
-      "ldk1": 35541,
-      "ldk2": 36143,
-      "ldk3": 41739
+      "k1": 31000,
+      "ldk1": 49000,
+      "ldk2": 44000,
+      "ldk3": 63000
     }
   },
   {
@@ -3218,7 +3278,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 47250,
+      "ldk2": 46000,
       "ldk3": null
     }
   },
@@ -3240,10 +3300,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/motosu_kitagata-city/",
     "rents": {
       "r1": null,
-      "k1": 35000,
-      "ldk1": 45250,
-      "ldk2": 44750,
-      "ldk3": 62000
+      "k1": 36500,
+      "ldk1": 44750,
+      "ldk2": 45250,
+      "ldk3": 58500
     }
   },
   {
@@ -3253,7 +3313,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 36000,
-      "ldk1": 41500,
+      "ldk1": 42375,
       "ldk2": 50000,
       "ldk3": null
     }
@@ -3266,7 +3326,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 55000,
+      "ldk2": 55500,
       "ldk3": null
     }
   },
@@ -3277,7 +3337,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 46000,
+      "ldk1": 47000,
       "ldk2": 49000,
       "ldk3": null
     }
@@ -3287,11 +3347,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "可兒郡御嵩町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gifu/kani_mitake-city/",
     "rents": {
-      "r1": 40412,
-      "k1": 35855,
-      "ldk1": 45716,
-      "ldk2": 52154,
-      "ldk3": 71607
+      "r1": null,
+      "k1": 34500,
+      "ldk1": 45000,
+      "ldk2": 49500,
+      "ldk3": null
     }
   },
   {
@@ -3300,10 +3360,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/maebashi-city/",
     "rents": {
       "r1": 35000,
-      "k1": 37000,
-      "ldk1": 41000,
-      "ldk2": 51000,
-      "ldk3": 77000
+      "k1": 39000,
+      "ldk1": 42000,
+      "ldk2": 52000,
+      "ldk3": 75500
     }
   },
   {
@@ -3312,10 +3372,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/takasaki-city/",
     "rents": {
       "r1": 45000,
-      "k1": 43250,
+      "k1": 43500,
       "ldk1": 45000,
       "ldk2": 49000,
-      "ldk3": 75250
+      "ldk3": 74500
     }
   },
   {
@@ -3323,9 +3383,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "桐生市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/kiryu-city/",
     "rents": {
-      "r1": 25000,
-      "k1": 28500,
-      "ldk1": 39000,
+      "r1": 24500,
+      "k1": 28000,
+      "ldk1": 40000,
       "ldk2": 45000,
       "ldk3": 65000
     }
@@ -3335,11 +3395,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊勢崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/isesaki-city/",
     "rents": {
-      "r1": 39917,
-      "k1": 40762,
-      "ldk1": 50376,
-      "ldk2": 55283,
-      "ldk3": 68745
+      "r1": 39584,
+      "k1": 39757,
+      "ldk1": 49678,
+      "ldk2": 55233,
+      "ldk3": 67835
     }
   },
   {
@@ -3348,10 +3408,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/ota-city/",
     "rents": {
       "r1": 50000,
-      "k1": 44000,
+      "k1": 44250,
       "ldk1": 45000,
-      "ldk2": 51000,
-      "ldk3": 74500
+      "ldk2": 50750,
+      "ldk3": 75000
     }
   },
   {
@@ -3360,9 +3420,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/numata-city/",
     "rents": {
       "r1": 32500,
-      "k1": 56000,
-      "ldk1": 50000,
-      "ldk2": 45000,
+      "k1": 52000,
+      "ldk1": 50625,
+      "ldk2": 46000,
       "ldk3": null
     }
   },
@@ -3371,11 +3431,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "館林市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/tatebayashi-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 34750,
-      "ldk1": 41000,
-      "ldk2": 51500,
-      "ldk3": 67500
+      "r1": 43000,
+      "k1": 34000,
+      "ldk1": 41500,
+      "ldk2": 52000,
+      "ldk3": 65500
     }
   },
   {
@@ -3384,9 +3444,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/shibukawa-city/",
     "rents": {
       "r1": null,
-      "k1": 47000,
+      "k1": 52000,
       "ldk1": 45000,
-      "ldk2": 47750,
+      "ldk2": 46000,
       "ldk3": null
     }
   },
@@ -3395,11 +3455,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "藤岡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/fujioka-city/",
     "rents": {
-      "r1": 39848,
-      "k1": 39498,
-      "ldk1": 47404,
-      "ldk2": 52138,
-      "ldk3": 78096
+      "r1": 40047,
+      "k1": 39749,
+      "ldk1": 47517,
+      "ldk2": 52246,
+      "ldk3": 76842
     }
   },
   {
@@ -3409,8 +3469,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 42500,
-      "ldk1": 43750,
-      "ldk2": 62000,
+      "ldk1": 45000,
+      "ldk2": 61500,
       "ldk3": null
     }
   },
@@ -3420,9 +3480,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/annaka-city/",
     "rents": {
       "r1": null,
-      "k1": 39000,
+      "k1": 36000,
       "ldk1": 47500,
-      "ldk2": 48000,
+      "ldk2": 45500,
       "ldk3": null
     }
   },
@@ -3433,8 +3493,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 35000,
-      "ldk1": 42750,
-      "ldk2": 46500,
+      "ldk1": 41875,
+      "ldk2": 47000,
       "ldk3": null
     }
   },
@@ -3445,8 +3505,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 43000,
-      "ldk2": 56500,
+      "ldk1": 48000,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -3457,8 +3517,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 47500,
-      "ldk1": 45250,
-      "ldk2": 54000,
+      "ldk1": 48000,
+      "ldk2": 55000,
       "ldk3": null
     }
   },
@@ -3476,26 +3536,14 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
   },
   {
     "region": "群馬",
-    "district": "吾妻郡草津町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/agatsuma_kusatsu-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 85000,
-      "ldk2": null,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "群馬",
     "district": "佐波郡玉村町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/sawa_tamamura-city/",
     "rents": {
-      "r1": 32458,
-      "k1": 31772,
-      "ldk1": 46500,
-      "ldk2": 48016,
-      "ldk3": 60238
+      "r1": 32910,
+      "k1": 32243,
+      "ldk1": 46559,
+      "ldk2": 49638,
+      "ldk3": 59913
     }
   },
   {
@@ -3524,26 +3572,14 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
   },
   {
     "region": "群馬",
-    "district": "邑楽郡千代田町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/ora_chiyoda-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 51000,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "群馬",
     "district": "邑楽郡大泉町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/oura_oizumi-city/",
     "rents": {
-      "r1": null,
-      "k1": 41250,
+      "r1": 45000,
+      "k1": 43000,
       "ldk1": 40000,
-      "ldk2": 57125,
-      "ldk3": 82000
+      "ldk2": 57000,
+      "ldk3": 78000
     }
   },
   {
@@ -3552,9 +3588,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/gunma/ora_ora-city/",
     "rents": {
       "r1": null,
-      "k1": 47000,
-      "ldk1": 46125,
-      "ldk2": 53125,
+      "k1": 49000,
+      "ldk1": 46500,
+      "ldk2": 49625,
       "ldk3": null
     }
   },
@@ -3563,11 +3599,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 44750,
+      "r1": 43000,
+      "k1": 45000,
       "ldk1": 53000,
       "ldk2": 60000,
-      "ldk3": 69500
+      "ldk3": 68500
     }
   },
   {
@@ -3575,11 +3611,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市中區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_naka-city/",
     "rents": {
-      "r1": 50542,
-      "k1": 53616,
-      "ldk1": 69922,
-      "ldk2": 91370,
-      "ldk3": 103055
+      "r1": 50941,
+      "k1": 53651,
+      "ldk1": 70479,
+      "ldk2": 92633,
+      "ldk3": 114389
     }
   },
   {
@@ -3587,11 +3623,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_higashi-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 48250,
-      "ldk1": 51500,
-      "ldk2": 55000,
-      "ldk3": 74500
+      "r1": 49500,
+      "k1": 49000,
+      "ldk1": 55000,
+      "ldk2": 62500,
+      "ldk3": 76500
     }
   },
   {
@@ -3599,11 +3635,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_minami-city/",
     "rents": {
-      "r1": 43610,
-      "k1": 47344,
-      "ldk1": 62122,
-      "ldk2": 77768,
-      "ldk3": 92159
+      "r1": 43543,
+      "k1": 47389,
+      "ldk1": 62309,
+      "ldk2": 77615,
+      "ldk3": 93411
     }
   },
   {
@@ -3611,11 +3647,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_nishi-city/",
     "rents": {
-      "r1": 37199,
-      "k1": 39398,
-      "ldk1": 54170,
-      "ldk2": 68961,
-      "ldk3": 80587
+      "r1": 37007,
+      "k1": 39225,
+      "ldk1": 54749,
+      "ldk2": 70478,
+      "ldk3": 81052
     }
   },
   {
@@ -3623,11 +3659,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市安佐南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_asaminami-city/",
     "rents": {
-      "r1": 40794,
-      "k1": 43427,
-      "ldk1": 57688,
-      "ldk2": 69313,
-      "ldk3": 83239
+      "r1": 41327,
+      "k1": 43885,
+      "ldk1": 57621,
+      "ldk2": 69438,
+      "ldk3": 82955
     }
   },
   {
@@ -3636,10 +3672,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_asakita-city/",
     "rents": {
       "r1": 30000,
-      "k1": 35750,
+      "k1": 35500,
       "ldk1": 46000,
-      "ldk2": 55000,
-      "ldk3": 58500
+      "ldk2": 54750,
+      "ldk3": 59750
     }
   },
   {
@@ -3647,11 +3683,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市安藝區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_aki-city/",
     "rents": {
-      "r1": 49000,
+      "r1": 50000,
       "k1": 49500,
-      "ldk1": 55250,
+      "ldk1": 55500,
       "ldk2": 55000,
-      "ldk3": 64000
+      "ldk3": 68000
     }
   },
   {
@@ -3659,11 +3695,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廣島市佐伯區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hiroshima_saeki-city/",
     "rents": {
-      "r1": 35313,
-      "k1": 38873,
-      "ldk1": 49709,
-      "ldk2": 66796,
-      "ldk3": 73265
+      "r1": 35423,
+      "k1": 39632,
+      "ldk1": 48004,
+      "ldk2": 67464,
+      "ldk3": 73170
     }
   },
   {
@@ -3671,11 +3707,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "呉市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/kure-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 50000,
+      "r1": 47000,
+      "k1": 50500,
       "ldk1": 45000,
       "ldk2": 50000,
-      "ldk3": 61750
+      "ldk3": 64500
     }
   },
   {
@@ -3684,8 +3720,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/takehara-city/",
     "rents": {
       "r1": null,
-      "k1": 57000,
-      "ldk1": 48000,
+      "k1": 61000,
+      "ldk1": 49750,
       "ldk2": 46000,
       "ldk3": null
     }
@@ -3695,11 +3731,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/mihara-city/",
     "rents": {
-      "r1": 43500,
-      "k1": 40500,
+      "r1": 43000,
+      "k1": 40250,
       "ldk1": 45000,
-      "ldk2": 52500,
-      "ldk3": 75500
+      "ldk2": 52750,
+      "ldk3": 64750
     }
   },
   {
@@ -3707,11 +3743,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "尾道市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/onomichi-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 44000,
-      "ldk1": 49000,
-      "ldk2": 53000,
-      "ldk3": 57250
+      "r1": 46000,
+      "k1": 43750,
+      "ldk1": 48000,
+      "ldk2": 55000,
+      "ldk3": 58500
     }
   },
   {
@@ -3719,11 +3755,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "福山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/fukuyama-city/",
     "rents": {
-      "r1": 43000,
+      "r1": 44000,
       "k1": 41000,
-      "ldk1": 45000,
+      "ldk1": 44500,
       "ldk2": 49000,
-      "ldk3": 66000
+      "ldk3": 65000
     }
   },
   {
@@ -3731,10 +3767,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "府中市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/fuchu-city/",
     "rents": {
-      "r1": 32000,
-      "k1": 34000,
-      "ldk1": 42875,
-      "ldk2": 48000,
+      "r1": 32250,
+      "k1": 34500,
+      "ldk1": 43500,
+      "ldk2": 47625,
       "ldk3": null
     }
   },
@@ -3744,8 +3780,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/miyoshi-city/",
     "rents": {
       "r1": null,
-      "k1": 47000,
-      "ldk1": 56250,
+      "k1": 48000,
+      "ldk1": 56000,
       "ldk2": null,
       "ldk3": null
     }
@@ -3756,8 +3792,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/shobara-city/",
     "rents": {
       "r1": null,
-      "k1": 44000,
-      "ldk1": 49500,
+      "k1": 41500,
+      "ldk1": 50000,
       "ldk2": 55000,
       "ldk3": null
     }
@@ -3768,8 +3804,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/otake-city/",
     "rents": {
       "r1": 46000,
-      "k1": 41000,
-      "ldk1": 52250,
+      "k1": 42375,
+      "ldk1": 52750,
       "ldk2": 53500,
       "ldk3": null
     }
@@ -3779,10 +3815,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東廣島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/higashihiroshima-city/",
     "rents": {
-      "r1": 41750,
-      "k1": 36750,
-      "ldk1": 50000,
-      "ldk2": 59000,
+      "r1": 40000,
+      "k1": 36500,
+      "ldk1": 49500,
+      "ldk2": 58500,
       "ldk3": 75000
     }
   },
@@ -3791,11 +3827,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "廿日市市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/hatsukaichi-city/",
     "rents": {
-      "r1": 47500,
-      "k1": 49750,
-      "ldk1": 52500,
-      "ldk2": 60000,
-      "ldk3": 90000
+      "r1": 46000,
+      "k1": 50000,
+      "ldk1": 53000,
+      "ldk2": 60750,
+      "ldk3": 87000
     }
   },
   {
@@ -3805,8 +3841,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 43250,
-      "ldk2": 50000,
+      "ldk1": 41500,
+      "ldk2": 49750,
       "ldk3": null
     }
   },
@@ -3818,7 +3854,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 50500,
-      "ldk2": 60000,
+      "ldk2": 58500,
       "ldk3": null
     }
   },
@@ -3827,11 +3863,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "安藝郡府中町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/aki_fuchu-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 47500,
-      "ldk1": 52000,
-      "ldk2": 72500,
-      "ldk3": 77500
+      "r1": 50000,
+      "k1": 50750,
+      "ldk1": 50000,
+      "ldk2": 73000,
+      "ldk3": 84000
     }
   },
   {
@@ -3839,11 +3875,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "安藝郡海田町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/aki_kaita-city/",
     "rents": {
-      "r1": 40500,
-      "k1": 47500,
+      "r1": 40000,
+      "k1": 47000,
       "ldk1": 57250,
-      "ldk2": 62750,
-      "ldk3": 72000
+      "ldk2": 63000,
+      "ldk3": 71000
     }
   },
   {
@@ -3854,7 +3890,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 45000,
-      "ldk2": 55250,
+      "ldk2": 55500,
       "ldk3": null
     }
   },
@@ -3864,9 +3900,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/aki_saka-city/",
     "rents": {
       "r1": null,
-      "k1": 56500,
-      "ldk1": 70000,
-      "ldk2": null,
+      "k1": 61000,
+      "ldk1": 69500,
+      "ldk2": 74000,
       "ldk3": null
     }
   },
@@ -3876,7 +3912,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hiroshima/yamagata_kitahiroshima-city/",
     "rents": {
       "r1": null,
-      "k1": 38000,
+      "k1": null,
       "ldk1": 52000,
       "ldk2": 48000,
       "ldk3": null
@@ -3887,11 +3923,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo-city/",
     "rents": {
-      "r1": 39907,
-      "k1": 43294,
-      "ldk1": 53939,
-      "ldk2": 78496,
-      "ldk3": 119893
+      "r1": 39974,
+      "k1": 43331,
+      "ldk1": 53834,
+      "ldk2": 79168,
+      "ldk3": 97731
     }
   },
   {
@@ -3899,11 +3935,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_chuo-city/",
     "rents": {
-      "r1": 42900,
-      "k1": 47800,
-      "ldk1": 59533,
-      "ldk2": 92594,
-      "ldk3": 115217
+      "r1": 42683,
+      "k1": 47525,
+      "ldk1": 59320,
+      "ldk2": 91707,
+      "ldk3": 115811
     }
   },
   {
@@ -3911,11 +3947,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_kita-city/",
     "rents": {
-      "r1": 38990,
-      "k1": 42594,
-      "ldk1": 52175,
-      "ldk2": 72285,
-      "ldk3": 89920
+      "r1": 40325,
+      "k1": 43148,
+      "ldk1": 52652,
+      "ldk2": 71882,
+      "ldk3": 89393
     }
   },
   {
@@ -3923,11 +3959,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_higashi-city/",
     "rents": {
-      "r1": 37211,
-      "k1": 41537,
-      "ldk1": 54285,
-      "ldk2": 71818,
-      "ldk3": 89059
+      "r1": 38038,
+      "k1": 41817,
+      "ldk1": 54796,
+      "ldk2": 73528,
+      "ldk3": 90373
     }
   },
   {
@@ -3935,11 +3971,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市白石區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_shiroishi-city/",
     "rents": {
-      "r1": 39527,
-      "k1": 42690,
-      "ldk1": 52576,
-      "ldk2": 77765,
-      "ldk3": 91440
+      "r1": 40192,
+      "k1": 43153,
+      "ldk1": 53207,
+      "ldk2": 78393,
+      "ldk3": 91907
     }
   },
   {
@@ -3947,11 +3983,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市豐平區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_toyohira-city/",
     "rents": {
-      "r1": 39670,
-      "k1": 43210,
-      "ldk1": 57089,
-      "ldk2": 73965,
-      "ldk3": 92623
+      "r1": 39611,
+      "k1": 42867,
+      "ldk1": 57751,
+      "ldk2": 76110,
+      "ldk3": 95695
     }
   },
   {
@@ -3959,11 +3995,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_minami-city/",
     "rents": {
-      "r1": 33400,
-      "k1": 35940,
-      "ldk1": 44745,
-      "ldk2": 58654,
-      "ldk3": 67761
+      "r1": 34475,
+      "k1": 37018,
+      "ldk1": 42515,
+      "ldk2": 60205,
+      "ldk3": 72890
     }
   },
   {
@@ -3971,11 +4007,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_nishi-city/",
     "rents": {
-      "r1": 40347,
-      "k1": 44400,
-      "ldk1": 57984,
-      "ldk2": 74354,
-      "ldk3": 113735
+      "r1": 39640,
+      "k1": 44287,
+      "ldk1": 57508,
+      "ldk2": 75243,
+      "ldk3": 93119
     }
   },
   {
@@ -3983,11 +4019,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市厚別區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_atsubetsu-city/",
     "rents": {
-      "r1": 39493,
-      "k1": 44055,
-      "ldk1": 57678,
-      "ldk2": 75899,
-      "ldk3": 88931
+      "r1": 39154,
+      "k1": 44584,
+      "ldk1": 58225,
+      "ldk2": 77882,
+      "ldk3": 91916
     }
   },
   {
@@ -3995,11 +4031,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "札幌市手稻區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_teine-city/",
     "rents": {
-      "r1": 36920,
-      "k1": 38548,
-      "ldk1": 46558,
-      "ldk2": 56760,
-      "ldk3": 68582
+      "r1": 36000,
+      "k1": 40500,
+      "ldk1": 45000,
+      "ldk2": 55000,
+      "ldk3": 74000
     }
   },
   {
@@ -4008,10 +4044,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sapporo_kiyota-city/",
     "rents": {
       "r1": null,
-      "k1": 31964,
-      "ldk1": 41526,
-      "ldk2": 55214,
-      "ldk3": 73331
+      "k1": 32165,
+      "ldk1": 40326,
+      "ldk2": 54204,
+      "ldk3": 71378
     }
   },
   {
@@ -4019,9 +4055,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "函館市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/hakodate-city/",
     "rents": {
-      "r1": 33000,
-      "k1": 41500,
-      "ldk1": 46000,
+      "r1": 32000,
+      "k1": 40500,
+      "ldk1": 46500,
       "ldk2": 48500,
       "ldk3": 65000
     }
@@ -4032,10 +4068,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/otaru-city/",
     "rents": {
       "r1": 28000,
-      "k1": 39500,
+      "k1": 40000,
       "ldk1": 46500,
       "ldk2": 50000,
-      "ldk3": 63000
+      "ldk3": 65000
     }
   },
   {
@@ -4043,11 +4079,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "旭川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/asahikawa-city/",
     "rents": {
-      "r1": 33274,
-      "k1": 33045,
-      "ldk1": 40560,
-      "ldk2": 48644,
-      "ldk3": 57122
+      "r1": 32730,
+      "k1": 32737,
+      "ldk1": 40536,
+      "ldk2": 48850,
+      "ldk3": 57586
     }
   },
   {
@@ -4056,9 +4092,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/muroran-city/",
     "rents": {
       "r1": 32000,
-      "k1": 44250,
-      "ldk1": 46000,
-      "ldk2": 44500,
+      "k1": 44500,
+      "ldk1": 45500,
+      "ldk2": 46500,
       "ldk3": 60000
     }
   },
@@ -4068,10 +4104,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/kushiro-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
+      "k1": 48750,
       "ldk1": 40000,
-      "ldk2": 45000,
-      "ldk3": null
+      "ldk2": 45100,
+      "ldk3": 45000
     }
   },
   {
@@ -4079,9 +4115,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "帯廣市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/obihiro-city/",
     "rents": {
-      "r1": null,
-      "k1": 56000,
-      "ldk1": 39000,
+      "r1": 28000,
+      "k1": 58000,
+      "ldk1": 38750,
       "ldk2": 54000,
       "ldk3": null
     }
@@ -4091,11 +4127,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北見市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/kitami-city/",
     "rents": {
-      "r1": 35566,
-      "k1": 36807,
-      "ldk1": 44341,
-      "ldk2": 58998,
-      "ldk3": 61475
+      "r1": 36543,
+      "k1": 37502,
+      "ldk1": 44523,
+      "ldk2": 58128,
+      "ldk3": 60681
     }
   },
   {
@@ -4104,10 +4140,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/iwamizawa-city/",
     "rents": {
       "r1": 30000,
-      "k1": 40000,
-      "ldk1": 40500,
-      "ldk2": 49000,
-      "ldk3": 55000
+      "k1": 39500,
+      "ldk1": 40375,
+      "ldk2": 49500,
+      "ldk3": 56500
     }
   },
   {
@@ -4118,8 +4154,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": 33000,
       "k1": 40000,
       "ldk1": null,
-      "ldk2": 35000,
-      "ldk3": 63000
+      "ldk2": 37000,
+      "ldk3": 49000
     }
   },
   {
@@ -4128,10 +4164,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/tomakomai-city/",
     "rents": {
       "r1": null,
-      "k1": 72000,
-      "ldk1": 50500,
+      "k1": 70000,
+      "ldk1": 50000,
       "ldk2": 52000,
-      "ldk3": 61500
+      "ldk3": 61000
     }
   },
   {
@@ -4151,11 +4187,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "美唄市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/bibai-city/",
     "rents": {
-      "r1": 28806,
-      "k1": 30685,
-      "ldk1": 35440,
-      "ldk2": 38149,
-      "ldk3": 42940
+      "r1": 28573,
+      "k1": 30639,
+      "ldk1": 36066,
+      "ldk2": 39748,
+      "ldk3": 49581
     }
   },
   {
@@ -4163,23 +4199,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "江別市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/ebetsu-city/",
     "rents": {
-      "r1": 25000,
-      "k1": 30250,
+      "r1": 26000,
+      "k1": 31250,
       "ldk1": 44000,
-      "ldk2": 53675,
-      "ldk3": 74000
-    }
-  },
-  {
-    "region": "北海道",
-    "district": "赤平市",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/akabira-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 38800,
-      "ldk3": null
+      "ldk2": 53300,
+      "ldk3": 70500
     }
   },
   {
@@ -4189,7 +4213,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48000,
+      "ldk1": 45000,
       "ldk2": null,
       "ldk3": null
     }
@@ -4199,11 +4223,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "名寄市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/nayoro-city/",
     "rents": {
-      "r1": 37168,
-      "k1": 43608,
-      "ldk1": 48144,
-      "ldk2": 55596,
-      "ldk3": 61419
+      "r1": 37723,
+      "k1": 44208,
+      "ldk1": 48474,
+      "ldk2": 56280,
+      "ldk3": 62144
     }
   },
   {
@@ -4214,8 +4238,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 55000,
-      "ldk3": 65000
+      "ldk2": 54500,
+      "ldk3": 60000
     }
   },
   {
@@ -4224,10 +4248,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/chitose-city/",
     "rents": {
       "r1": 40000,
-      "k1": 61250,
+      "k1": 59000,
       "ldk1": 55500,
-      "ldk2": 76500,
-      "ldk3": 87250
+      "ldk2": 75000,
+      "ldk3": 89000
     }
   },
   {
@@ -4235,23 +4259,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "滝川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/takikawa-city/",
     "rents": {
-      "r1": 28500,
-      "k1": 35500,
-      "ldk1": 46250,
-      "ldk2": 50000,
+      "r1": 30000,
+      "k1": 35000,
+      "ldk1": 44500,
+      "ldk2": 55000,
       "ldk3": 62000
-    }
-  },
-  {
-    "region": "北海道",
-    "district": "砂川市",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/sunagawa-city/",
-    "rents": {
-      "r1": 42641,
-      "k1": 45198,
-      "ldk1": 48294,
-      "ldk2": 50722,
-      "ldk3": 53911
     }
   },
   {
@@ -4259,11 +4271,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "深川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/fukagawa-city/",
     "rents": {
-      "r1": 27975,
-      "k1": 28472,
-      "ldk1": 33218,
-      "ldk2": 40572,
-      "ldk3": 44658
+      "r1": 20000,
+      "k1": 26500,
+      "ldk1": 30000,
+      "ldk2": 52000,
+      "ldk3": null
     }
   },
   {
@@ -4273,8 +4285,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 64000,
-      "ldk2": null,
+      "ldk1": null,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -4285,9 +4297,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 30000,
       "k1": 40500,
-      "ldk1": 47500,
-      "ldk2": 50000,
-      "ldk3": 65000
+      "ldk1": 45000,
+      "ldk2": 49000,
+      "ldk3": 62500
     }
   },
   {
@@ -4296,10 +4308,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/eniwa-city/",
     "rents": {
       "r1": 37000,
-      "k1": 52000,
-      "ldk1": 57000,
-      "ldk2": 69000,
-      "ldk3": 89000
+      "k1": 52500,
+      "ldk1": 56500,
+      "ldk2": 72500,
+      "ldk3": 88500
     }
   },
   {
@@ -4309,8 +4321,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": null,
-      "ldk2": 59500,
+      "ldk1": 52500,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -4319,11 +4331,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北廣島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/kitahiroshima-city/",
     "rents": {
-      "r1": 36500,
+      "r1": 40250,
       "k1": 49500,
-      "ldk1": 60000,
+      "ldk1": 59000,
       "ldk2": 60000,
-      "ldk3": 100000
+      "ldk3": 104500
     }
   },
   {
@@ -4332,9 +4344,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/ishikari-city/",
     "rents": {
       "r1": null,
-      "k1": 46500,
+      "k1": 47000,
       "ldk1": 47000,
-      "ldk2": 46000,
+      "ldk2": 47000,
       "ldk3": 72000
     }
   },
@@ -4343,8 +4355,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北斗市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/hokuto-city/",
     "rents": {
-      "r1": null,
-      "k1": 42000,
+      "r1": 33000,
+      "k1": 47500,
       "ldk1": 47500,
       "ldk2": 50000,
       "ldk3": 57500
@@ -4355,10 +4367,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "石狩郡当別町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/ishikari_tobetsu-city/",
     "rents": {
-      "r1": 28500,
-      "k1": 30000,
-      "ldk1": 45000,
-      "ldk2": 53000,
+      "r1": 29000,
+      "k1": 30250,
+      "ldk1": 44500,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -4369,9 +4381,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 42000,
-      "ldk1": 52000,
+      "ldk1": 48000,
       "ldk2": 55000,
-      "ldk3": 61000
+      "ldk3": 60500
     }
   },
   {
@@ -4393,7 +4405,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": null,
+      "ldk1": 64000,
       "ldk2": 55000,
       "ldk3": 50000
     }
@@ -4415,23 +4427,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "夕張郡栗山町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/yubari_kuriyama-city/",
     "rents": {
-      "r1": 33000,
-      "k1": null,
-      "ldk1": 43000,
-      "ldk2": 61000,
-      "ldk3": 69000
-    }
-  },
-  {
-    "region": "北海道",
-    "district": "樺戶郡新十津川町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/kabato_shintotsukawa-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 64000,
-      "ldk3": null
+      "r1": 41871,
+      "k1": 41544,
+      "ldk1": 46122,
+      "ldk2": 55132,
+      "ldk3": 60379
     }
   },
   {
@@ -4441,8 +4441,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 62000,
-      "ldk2": 62000,
+      "ldk1": 58000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -4452,10 +4452,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/kato_otofuke-city/",
     "rents": {
       "r1": null,
-      "k1": 41750,
-      "ldk1": 45000,
-      "ldk2": 51000,
-      "ldk3": 55000
+      "k1": 44000,
+      "ldk1": 45500,
+      "ldk2": 52000,
+      "ldk3": 60000
     }
   },
   {
@@ -4464,7 +4464,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/kasai_memuro-city/",
     "rents": {
       "r1": null,
-      "k1": 46500,
+      "k1": 48000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -4476,7 +4476,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hokkaido/nakagawa_makubetsu-city/",
     "rents": {
       "r1": null,
-      "k1": 41500,
+      "k1": 44500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -4487,10 +4487,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神戶市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 60500,
+      "r1": 49000,
+      "k1": 61000,
       "ldk1": 60000,
-      "ldk2": 55450,
+      "ldk2": 55000,
       "ldk3": 60000
     }
   },
@@ -4499,11 +4499,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神戶市東灘區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_higashinada-city/",
     "rents": {
-      "r1": 52397,
-      "k1": 59744,
-      "ldk1": 83264,
-      "ldk2": 103741,
-      "ldk3": 122550
+      "r1": 53162,
+      "k1": 60603,
+      "ldk1": 83209,
+      "ldk2": 103770,
+      "ldk3": 128272
     }
   },
   {
@@ -4511,11 +4511,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神戶市灘區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_nada-city/",
     "rents": {
-      "r1": 50053,
-      "k1": 57928,
-      "ldk1": 78333,
-      "ldk2": 99671,
-      "ldk3": 125492
+      "r1": 49872,
+      "k1": 57859,
+      "ldk1": 78152,
+      "ldk2": 100079,
+      "ldk3": 126096
     }
   },
   {
@@ -4524,10 +4524,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_hyogo-city/",
     "rents": {
       "r1": 50000,
-      "k1": 65500,
+      "k1": 65875,
       "ldk1": 65000,
-      "ldk2": 65000,
-      "ldk3": 83125
+      "ldk2": 63500,
+      "ldk3": 63000
     }
   },
   {
@@ -4535,11 +4535,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神戶市長田區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_nagata-city/",
     "rents": {
-      "r1": 50000,
+      "r1": 48000,
       "k1": 56000,
       "ldk1": 55000,
       "ldk2": 55000,
-      "ldk3": 66000
+      "ldk3": 64750
     }
   },
   {
@@ -4548,10 +4548,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_suma-city/",
     "rents": {
       "r1": 42000,
-      "k1": 51500,
+      "k1": 52000,
       "ldk1": 58000,
-      "ldk2": 62000,
-      "ldk3": 52000
+      "ldk2": 60000,
+      "ldk3": 52500
     }
   },
   {
@@ -4572,10 +4572,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_kita-city/",
     "rents": {
       "r1": 52000,
-      "k1": 52550,
-      "ldk1": 49500,
-      "ldk2": 52000,
-      "ldk3": 64000
+      "k1": 53150,
+      "ldk1": 53000,
+      "ldk2": 48100,
+      "ldk3": 65000
     }
   },
   {
@@ -4583,11 +4583,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神戶市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_chuo-city/",
     "rents": {
-      "r1": 68010,
-      "k1": 72278,
-      "ldk1": 95377,
-      "ldk2": 125781,
-      "ldk3": 154497
+      "r1": 67994,
+      "k1": 72032,
+      "ldk1": 94973,
+      "ldk2": 126421,
+      "ldk3": 155429
     }
   },
   {
@@ -4596,10 +4596,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kobe_nishi-city/",
     "rents": {
       "r1": 32000,
-      "k1": 47500,
+      "k1": 46500,
       "ldk1": 50000,
-      "ldk2": 60250,
-      "ldk3": 70000
+      "ldk2": 60000,
+      "ldk3": 73750
     }
   },
   {
@@ -4607,9 +4607,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "姬路市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/himeji-city/",
     "rents": {
-      "r1": 42000,
+      "r1": 43000,
       "k1": 46000,
-      "ldk1": 45750,
+      "ldk1": 45000,
       "ldk2": 48000,
       "ldk3": 50000
     }
@@ -4622,8 +4622,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": 43000,
       "k1": 62500,
       "ldk1": 62000,
-      "ldk2": 65000,
-      "ldk3": 80000
+      "ldk2": 67000,
+      "ldk3": 78000
     }
   },
   {
@@ -4635,7 +4635,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 55000,
       "ldk1": 53000,
       "ldk2": 57000,
-      "ldk3": 72000
+      "ldk3": 72500
     }
   },
   {
@@ -4643,11 +4643,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西宮市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/nishinomiya-city/",
     "rents": {
-      "r1": 49111,
-      "k1": 58295,
-      "ldk1": 76871,
-      "ldk2": 101224,
-      "ldk3": 125547
+      "r1": 49766,
+      "k1": 58776,
+      "ldk1": 76753,
+      "ldk2": 99013,
+      "ldk3": 124368
     }
   },
   {
@@ -4657,9 +4657,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 60000,
-      "ldk2": 69500,
-      "ldk3": 85000
+      "ldk1": null,
+      "ldk2": 72500,
+      "ldk3": 81500
     }
   },
   {
@@ -4667,11 +4667,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "芦屋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/ashiya-city/",
     "rents": {
-      "r1": 58380,
-      "k1": 59177,
-      "ldk1": 95682,
-      "ldk2": 113237,
-      "ldk3": 164132
+      "r1": 55396,
+      "k1": 58264,
+      "ldk1": 91433,
+      "ldk2": 114360,
+      "ldk3": 166433
     }
   },
   {
@@ -4679,11 +4679,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊丹市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/itami-city/",
     "rents": {
-      "r1": 56000,
-      "k1": 59125,
-      "ldk1": 59000,
-      "ldk2": 58000,
-      "ldk3": 83000
+      "r1": 55000,
+      "k1": 59000,
+      "ldk1": 60000,
+      "ldk2": 56000,
+      "ldk3": 81250
     }
   },
   {
@@ -4692,10 +4692,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/aioi-city/",
     "rents": {
       "r1": 45000,
-      "k1": 41000,
+      "k1": 40500,
       "ldk1": 49375,
-      "ldk2": 46375,
-      "ldk3": 55000
+      "ldk2": 45750,
+      "ldk3": 61000
     }
   },
   {
@@ -4704,10 +4704,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/toyoka-city/",
     "rents": {
       "r1": 35000,
-      "k1": 46000,
-      "ldk1": 46000,
+      "k1": 47500,
+      "ldk1": 45000,
       "ldk2": 56000,
-      "ldk3": 76000
+      "ldk3": 74000
     }
   },
   {
@@ -4715,11 +4715,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "加古川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kakogawa-city/",
     "rents": {
-      "r1": 42000,
+      "r1": 43000,
       "k1": 54500,
       "ldk1": 48000,
       "ldk2": 50000,
-      "ldk3": 64000
+      "ldk3": 63000
     }
   },
   {
@@ -4727,9 +4727,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "赤穗市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/ako-city/",
     "rents": {
-      "r1": 36500,
+      "r1": 33500,
       "k1": 35000,
-      "ldk1": 50500,
+      "ldk1": 50750,
       "ldk2": 48000,
       "ldk3": 59000
     }
@@ -4739,11 +4739,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西脇市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/nishiwaki-city/",
     "rents": {
-      "r1": 37500,
+      "r1": 39000,
       "k1": 37000,
-      "ldk1": 42000,
-      "ldk2": 49125,
-      "ldk3": 58250
+      "ldk1": 42500,
+      "ldk2": 49250,
+      "ldk3": 56250
     }
   },
   {
@@ -4751,11 +4751,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宝塚市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/takarazuka-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 59750,
-      "ldk1": 55000,
-      "ldk2": 59700,
-      "ldk3": 77500
+      "r1": 49998,
+      "k1": 51343,
+      "ldk1": 66277,
+      "ldk2": 78920,
+      "ldk3": 96329
     }
   },
   {
@@ -4763,11 +4763,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三木市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/miki-city/",
     "rents": {
-      "r1": 50000,
-      "k1": 56500,
-      "ldk1": 62250,
-      "ldk2": 66550,
-      "ldk3": 73000
+      "r1": 49000,
+      "k1": 56000,
+      "ldk1": 58000,
+      "ldk2": 66800,
+      "ldk3": 74000
     }
   },
   {
@@ -4776,10 +4776,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/takasago-city/",
     "rents": {
       "r1": 39000,
-      "k1": 50750,
+      "k1": 50250,
       "ldk1": 45000,
-      "ldk2": 48500,
-      "ldk3": 56000
+      "ldk2": 46500,
+      "ldk3": 54750
     }
   },
   {
@@ -4788,10 +4788,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kawanishi-city/",
     "rents": {
       "r1": 60000,
-      "k1": 54500,
+      "k1": 56000,
       "ldk1": 60000,
-      "ldk2": 65000,
-      "ldk3": 70000
+      "ldk2": 61000,
+      "ldk3": 71000
     }
   },
   {
@@ -4799,11 +4799,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/ono-city/",
     "rents": {
-      "r1": 37000,
-      "k1": 54000,
-      "ldk1": 49500,
-      "ldk2": 61000,
-      "ldk3": 77000
+      "r1": 45502,
+      "k1": 49881,
+      "ldk1": 55488,
+      "ldk2": 62147,
+      "ldk3": 74750
     }
   },
   {
@@ -4811,10 +4811,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/sanda-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 63000,
-      "ldk1": 62250,
-      "ldk2": 73500,
+      "r1": 53000,
+      "k1": 58500,
+      "ldk1": 55000,
+      "ldk2": 76375,
       "ldk3": 80000
     }
   },
@@ -4823,11 +4823,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "加西市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kasai-city/",
     "rents": {
-      "r1": 49500,
+      "r1": 51000,
       "k1": 42000,
-      "ldk1": 46000,
-      "ldk2": 56000,
-      "ldk3": 74500
+      "ldk1": 53500,
+      "ldk2": 56750,
+      "ldk3": 77500
     }
   },
   {
@@ -4836,7 +4836,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/tambasasayama-city/",
     "rents": {
       "r1": null,
-      "k1": 44500,
+      "k1": 43750,
       "ldk1": 54250,
       "ldk2": 60500,
       "ldk3": 66000
@@ -4850,7 +4850,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 37700,
+      "ldk2": 36700,
       "ldk3": null
     }
   },
@@ -4860,9 +4860,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/tamba-city/",
     "rents": {
       "r1": null,
-      "k1": 40500,
+      "k1": 41000,
       "ldk1": 50000,
-      "ldk2": 53750,
+      "ldk2": 54000,
       "ldk3": 65000
     }
   },
@@ -4872,9 +4872,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/asago-city/",
     "rents": {
       "r1": null,
-      "k1": 50000,
-      "ldk1": 57500,
-      "ldk2": 61750,
+      "k1": 48000,
+      "ldk1": 56500,
+      "ldk2": 61500,
       "ldk3": null
     }
   },
@@ -4885,8 +4885,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 46750,
-      "ldk2": 55000,
+      "ldk1": 43000,
+      "ldk2": 54500,
       "ldk3": null
     }
   },
@@ -4895,11 +4895,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "加東市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kato-city/",
     "rents": {
-      "r1": 29000,
+      "r1": 30000,
       "k1": 35000,
-      "ldk1": 45500,
-      "ldk2": 50000,
-      "ldk3": 57500
+      "ldk1": 44500,
+      "ldk2": 51500,
+      "ldk3": 56500
     }
   },
   {
@@ -4908,22 +4908,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/tatsuno-city/",
     "rents": {
       "r1": 42000,
-      "k1": 44250,
+      "k1": 45000,
       "ldk1": 47500,
-      "ldk2": 51750,
-      "ldk3": 62000
-    }
-  },
-  {
-    "region": "兵庫",
-    "district": "多可郡多可町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/taka_taka-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 48000,
-      "ldk3": null
+      "ldk2": 51500,
+      "ldk3": 65000
     }
   },
   {
@@ -4931,11 +4919,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "加古郡稻美町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kako_inami-city/",
     "rents": {
-      "r1": 53002,
-      "k1": 52897,
-      "ldk1": 63302,
-      "ldk2": 69275,
-      "ldk3": 81050
+      "r1": null,
+      "k1": 63000,
+      "ldk1": 63500,
+      "ldk2": 73000,
+      "ldk3": null
     }
   },
   {
@@ -4945,8 +4933,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 53000,
       "k1": 53000,
-      "ldk1": 57000,
-      "ldk2": 61000,
+      "ldk1": 55000,
+      "ldk2": 60750,
       "ldk3": 72000
     }
   },
@@ -4958,7 +4946,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 50000,
+      "ldk2": 49000,
       "ldk3": 59000
     }
   },
@@ -4967,10 +4955,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神崎郡福崎町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/kanzaki_fukusaki-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 47000,
-      "ldk1": 54250,
-      "ldk2": 56000,
+      "r1": 37500,
+      "k1": 45250,
+      "ldk1": 54750,
+      "ldk2": 56250,
       "ldk3": 64000
     }
   },
@@ -4980,10 +4968,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/ibo_taishi-city/",
     "rents": {
       "r1": 36000,
-      "k1": 52000,
+      "k1": 50000,
       "ldk1": 44000,
       "ldk2": 54500,
-      "ldk3": 68500
+      "ldk3": 65000
     }
   },
   {
@@ -4992,9 +4980,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/hyogo/ako_kamigori-city/",
     "rents": {
       "r1": null,
-      "k1": 25500,
+      "k1": null,
       "ldk1": 42750,
-      "ldk2": 45000,
+      "ldk2": 49000,
       "ldk3": null
     }
   },
@@ -5003,11 +4991,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "水戶市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/mito-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 40500,
+      "r1": 39000,
+      "k1": 39000,
       "ldk1": 45000,
-      "ldk2": 51500,
-      "ldk3": 71000
+      "ldk2": 50000,
+      "ldk3": 71750
     }
   },
   {
@@ -5015,8 +5003,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "日立市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/hitachi-city/",
     "rents": {
-      "r1": 51000,
-      "k1": 46000,
+      "r1": 50000,
+      "k1": 42500,
       "ldk1": 40000,
       "ldk2": 49000,
       "ldk3": 65000
@@ -5027,10 +5015,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "土浦市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/tsuchiura-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 44000,
-      "ldk1": 43000,
-      "ldk2": 49500,
+      "r1": 45000,
+      "k1": 42500,
+      "ldk1": 44500,
+      "ldk2": 48850,
       "ldk3": 69500
     }
   },
@@ -5039,11 +5027,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "古河市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/koga-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 44000,
+      "r1": 49500,
+      "k1": 44500,
       "ldk1": 40500,
       "ldk2": 47000,
-      "ldk3": 61500
+      "ldk3": 63000
     }
   },
   {
@@ -5053,9 +5041,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 25000,
       "k1": 43000,
-      "ldk1": 40000,
+      "ldk1": 40500,
       "ldk2": 50000,
-      "ldk3": 52500
+      "ldk3": 53000
     }
   },
   {
@@ -5064,9 +5052,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/yuki-city/",
     "rents": {
       "r1": null,
-      "k1": 57000,
-      "ldk1": 46450,
-      "ldk2": 54350,
+      "k1": 53000,
+      "ldk1": 45850,
+      "ldk2": 52300,
       "ldk3": null
     }
   },
@@ -5075,11 +5063,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "龍ケ崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/ryugasaki-city/",
     "rents": {
-      "r1": 29000,
-      "k1": 32000,
-      "ldk1": 43000,
-      "ldk2": 53900,
-      "ldk3": 65000
+      "r1": 34634,
+      "k1": 35169,
+      "ldk1": 45187,
+      "ldk2": 52823,
+      "ldk3": 63954
     }
   },
   {
@@ -5087,10 +5075,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "下妻市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/shimotsuma-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 50500,
-      "ldk1": 47375,
-      "ldk2": 55000,
+      "r1": null,
+      "k1": 54000,
+      "ldk1": 46125,
+      "ldk2": 53950,
       "ldk3": null
     }
   },
@@ -5100,9 +5088,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/joso-city/",
     "rents": {
       "r1": null,
-      "k1": 51000,
-      "ldk1": 49625,
-      "ldk2": 66000,
+      "k1": 56000,
+      "ldk1": 49000,
+      "ldk2": 64000,
       "ldk3": null
     }
   },
@@ -5112,7 +5100,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/hitachiota-city/",
     "rents": {
       "r1": null,
-      "k1": 46500,
+      "k1": 38500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -5124,10 +5112,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/takahagi-city/",
     "rents": {
       "r1": null,
-      "k1": 43500,
+      "k1": 47000,
       "ldk1": 40000,
       "ldk2": 45000,
-      "ldk3": 50000
+      "ldk3": 49000
     }
   },
   {
@@ -5136,9 +5124,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/kitaibaraki-city/",
     "rents": {
       "r1": null,
-      "k1": 42000,
-      "ldk1": 44750,
-      "ldk2": 44500,
+      "k1": 44000,
+      "ldk1": 44625,
+      "ldk2": 43500,
       "ldk3": 68000
     }
   },
@@ -5148,9 +5136,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/kasama-city/",
     "rents": {
       "r1": null,
-      "k1": 42500,
+      "k1": 45000,
       "ldk1": 42000,
-      "ldk2": 52125,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -5159,11 +5147,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "取手市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/toride-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 44125,
-      "ldk1": 47000,
-      "ldk2": 50000,
-      "ldk3": 66500
+      "r1": 47500,
+      "k1": 44250,
+      "ldk1": 48250,
+      "ldk2": 62500,
+      "ldk3": 63500
     }
   },
   {
@@ -5171,11 +5159,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "牛久市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/ushiku-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 41000,
-      "ldk1": 53000,
+      "r1": 50000,
+      "k1": 41500,
+      "ldk1": 53500,
       "ldk2": 56000,
-      "ldk3": 67500
+      "ldk3": 79500
     }
   },
   {
@@ -5183,11 +5171,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "筑波市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/tsukuba-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 49125,
-      "ldk1": 48000,
+      "r1": 56000,
+      "k1": 50375,
+      "ldk1": 47000,
       "ldk2": 71500,
-      "ldk3": 110000
+      "ldk3": 100000
     }
   },
   {
@@ -5195,10 +5183,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "ひたちなか市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/hitachinaka-city/",
     "rents": {
-      "r1": 50000,
-      "k1": 46500,
-      "ldk1": 56000,
-      "ldk2": 61500,
+      "r1": 53000,
+      "k1": 46750,
+      "ldk1": 55000,
+      "ldk2": 61000,
       "ldk3": 75000
     }
   },
@@ -5207,11 +5195,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鹿嶋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/kashima-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 44000,
-      "ldk1": 43000,
+      "r1": 48500,
+      "k1": 43500,
+      "ldk1": 42000,
       "ldk2": 50000,
-      "ldk3": 55000
+      "ldk3": 55500
     }
   },
   {
@@ -5219,11 +5207,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "潮来市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/itako-city/",
     "rents": {
-      "r1": null,
-      "k1": 32000,
-      "ldk1": 43000,
-      "ldk2": 52750,
-      "ldk3": null
+      "r1": 31721,
+      "k1": 34081,
+      "ldk1": 41377,
+      "ldk2": 47808,
+      "ldk3": 59104
     }
   },
   {
@@ -5231,11 +5219,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "守谷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/moriya-city/",
     "rents": {
-      "r1": 59959,
-      "k1": 57642,
-      "ldk1": 74446,
-      "ldk2": 88235,
-      "ldk3": 107748
+      "r1": 64000,
+      "k1": 57000,
+      "ldk1": 68250,
+      "ldk2": 95000,
+      "ldk3": 168000
     }
   },
   {
@@ -5243,11 +5231,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "常陸大宮市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/hitachiomiya-city/",
     "rents": {
-      "r1": 41540,
-      "k1": 43747,
-      "ldk1": 51309,
-      "ldk2": 56748,
-      "ldk3": 59394
+      "r1": null,
+      "k1": 44000,
+      "ldk1": 46875,
+      "ldk2": 60000,
+      "ldk3": null
     }
   },
   {
@@ -5256,9 +5244,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/naka-city/",
     "rents": {
       "r1": null,
-      "k1": 49000,
-      "ldk1": 51500,
-      "ldk2": 62000,
+      "k1": 51000,
+      "ldk1": 53250,
+      "ldk2": 60500,
       "ldk3": null
     }
   },
@@ -5267,8 +5255,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "筑西市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/chikusei-city/",
     "rents": {
-      "r1": null,
-      "k1": 54000,
+      "r1": 47000,
+      "k1": 58000,
       "ldk1": 40000,
       "ldk2": 49500,
       "ldk3": null
@@ -5280,9 +5268,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/bando-city/",
     "rents": {
       "r1": null,
-      "k1": 51000,
-      "ldk1": 49750,
-      "ldk2": 66000,
+      "k1": 50000,
+      "ldk1": 55000,
+      "ldk2": 64000,
       "ldk3": null
     }
   },
@@ -5292,10 +5280,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/inashiki-city/",
     "rents": {
       "r1": null,
-      "k1": 29898,
-      "ldk1": 37594,
-      "ldk2": 43366,
-      "ldk3": 66251
+      "k1": 29000,
+      "ldk1": 40000,
+      "ldk2": 46250,
+      "ldk3": 58000
     }
   },
   {
@@ -5304,10 +5292,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/kasumigaura-city/",
     "rents": {
       "r1": null,
-      "k1": 42517,
-      "ldk1": 51248,
-      "ldk2": 57006,
-      "ldk3": 65047
+      "k1": 42630,
+      "ldk1": 51273,
+      "ldk2": 57954,
+      "ldk3": 65782
     }
   },
   {
@@ -5316,9 +5304,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/sakuragawa-city/",
     "rents": {
       "r1": null,
-      "k1": 50500,
-      "ldk1": 45000,
-      "ldk2": 53000,
+      "k1": 49500,
+      "ldk1": 42500,
+      "ldk2": 57500,
       "ldk3": null
     }
   },
@@ -5327,11 +5315,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神栖市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/kamisu-city/",
     "rents": {
-      "r1": 47323,
-      "k1": 43222,
-      "ldk1": 52162,
-      "ldk2": 60493,
-      "ldk3": 71265
+      "r1": 45000,
+      "k1": 40250,
+      "ldk1": 44000,
+      "ldk2": 46500,
+      "ldk3": 66000
     }
   },
   {
@@ -5340,9 +5328,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/hokota-city/",
     "rents": {
       "r1": null,
-      "k1": 46500,
-      "ldk1": 44750,
-      "ldk2": 54250,
+      "k1": 48000,
+      "ldk1": 42500,
+      "ldk2": 53500,
       "ldk3": null
     }
   },
@@ -5352,9 +5340,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/tsukubamirai-city/",
     "rents": {
       "r1": null,
-      "k1": 67000,
-      "ldk1": 58750,
-      "ldk2": 75000,
+      "k1": 60000,
+      "ldk1": 55750,
+      "ldk2": 74500,
       "ldk3": null
     }
   },
@@ -5364,10 +5352,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/omitama-city/",
     "rents": {
       "r1": null,
-      "k1": 43500,
+      "k1": 41000,
       "ldk1": 40000,
-      "ldk2": 51000,
-      "ldk3": 64000
+      "ldk2": 52000,
+      "ldk3": null
     }
   },
   {
@@ -5377,8 +5365,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 55000,
-      "ldk2": 63750,
+      "ldk1": 53500,
+      "ldk2": 61000,
       "ldk3": null
     }
   },
@@ -5389,7 +5377,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 53875,
+      "ldk1": 56000,
       "ldk2": null,
       "ldk3": null
     }
@@ -5400,7 +5388,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/naka_tokai-city/",
     "rents": {
       "r1": null,
-      "k1": 49000,
+      "k1": 62000,
       "ldk1": 55000,
       "ldk2": 60000,
       "ldk3": null
@@ -5414,8 +5402,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 40000,
-      "ldk2": 50000,
-      "ldk3": null
+      "ldk2": null,
+      "ldk3": 50000
     }
   },
   {
@@ -5424,10 +5412,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ibaraki/inashiki_ami-city/",
     "rents": {
       "r1": 39000,
-      "k1": 38750,
-      "ldk1": 50750,
-      "ldk2": 47000,
-      "ldk3": 107500
+      "k1": 39500,
+      "ldk1": 51000,
+      "ldk2": 46500,
+      "ldk3": 115000
     }
   },
   {
@@ -5437,8 +5425,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 49500,
-      "ldk2": 62000,
+      "ldk1": 50375,
+      "ldk2": 64000,
       "ldk3": null
     }
   },
@@ -5447,11 +5435,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "金澤市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/kanazawa-city/",
     "rents": {
-      "r1": 45652,
-      "k1": 45380,
-      "ldk1": 56371,
-      "ldk2": 66628,
-      "ldk3": 82012
+      "r1": 46468,
+      "k1": 46105,
+      "ldk1": 57781,
+      "ldk2": 68279,
+      "ldk3": 84095
     }
   },
   {
@@ -5459,11 +5447,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小松市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/komatsu-city/",
     "rents": {
-      "r1": 45500,
+      "r1": 47250,
       "k1": 45500,
-      "ldk1": 45000,
-      "ldk2": 57500,
-      "ldk3": null
+      "ldk1": 46000,
+      "ldk2": 59000,
+      "ldk3": 68000
     }
   },
   {
@@ -5471,11 +5459,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "加賀市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/kaga-city/",
     "rents": {
-      "r1": 29500,
-      "k1": 40000,
+      "r1": 27000,
+      "k1": 46000,
       "ldk1": 43000,
-      "ldk2": 44900,
-      "ldk3": 60000
+      "ldk2": 44550,
+      "ldk3": null
     }
   },
   {
@@ -5484,8 +5472,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/kahoku-city/",
     "rents": {
       "r1": null,
-      "k1": 59000,
-      "ldk1": 55000,
+      "k1": 58000,
+      "ldk1": 58000,
       "ldk2": 65000,
       "ldk3": null
     }
@@ -5496,10 +5484,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/hakusan-city/",
     "rents": {
       "r1": null,
-      "k1": 57500,
-      "ldk1": 54750,
-      "ldk2": 64000,
-      "ldk3": null
+      "k1": 58000,
+      "ldk1": 56250,
+      "ldk2": 59000,
+      "ldk3": 73000
     }
   },
   {
@@ -5508,9 +5496,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/nomi-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
-      "ldk1": 49375,
-      "ldk2": 56000,
+      "k1": 46000,
+      "ldk1": 49750,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -5519,11 +5507,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "野々市市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/nonoichi-city/",
     "rents": {
-      "r1": 46482,
-      "k1": 50090,
-      "ldk1": 58000,
-      "ldk2": 74962,
-      "ldk3": 78955
+      "r1": 48843,
+      "k1": 51214,
+      "ldk1": 58915,
+      "ldk2": 72358,
+      "ldk3": 80757
     }
   },
   {
@@ -5532,9 +5520,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/kahoku_tsubata-city/",
     "rents": {
       "r1": null,
-      "k1": 62000,
-      "ldk1": 45500,
-      "ldk2": 59900,
+      "k1": 61000,
+      "ldk1": 44000,
+      "ldk2": 59500,
       "ldk3": null
     }
   },
@@ -5544,9 +5532,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/ishikawa/kahoku_uchinada-city/",
     "rents": {
       "r1": null,
-      "k1": 60000,
-      "ldk1": 58000,
-      "ldk2": 81000,
+      "k1": 63000,
+      "ldk1": 68000,
+      "ldk2": 73000,
       "ldk3": null
     }
   },
@@ -5555,11 +5543,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "盛岡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/morioka-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 41500,
+      "r1": 44000,
+      "k1": 41750,
       "ldk1": 49000,
       "ldk2": 55000,
-      "ldk3": 76713
+      "ldk3": 80000
     }
   },
   {
@@ -5568,9 +5556,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/miyako-city/",
     "rents": {
       "r1": null,
-      "k1": 49000,
+      "k1": 50000,
       "ldk1": 53000,
-      "ldk2": 55400,
+      "ldk2": 55000,
       "ldk3": null
     }
   },
@@ -5579,11 +5567,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大船渡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/ofunato-city/",
     "rents": {
-      "r1": 41998,
-      "k1": 41622,
-      "ldk1": 46971,
-      "ldk2": 51256,
-      "ldk3": 72328
+      "r1": null,
+      "k1": 40000,
+      "ldk1": 44000,
+      "ldk2": 50000,
+      "ldk3": null
     }
   },
   {
@@ -5591,11 +5579,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "花巻市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/hanamaki-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 34000,
+      "r1": 39000,
+      "k1": 33500,
       "ldk1": 40000,
-      "ldk2": 50525,
-      "ldk3": null
+      "ldk2": 50175,
+      "ldk3": 71000
     }
   },
   {
@@ -5603,10 +5591,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北上市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/kitakami-city/",
     "rents": {
-      "r1": 47500,
-      "k1": 44750,
+      "r1": 49000,
+      "k1": 45000,
       "ldk1": 45000,
-      "ldk2": 55000,
+      "ldk2": 56000,
       "ldk3": 77000
     }
   },
@@ -5617,8 +5605,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 57000,
-      "ldk2": 63500,
+      "ldk1": null,
+      "ldk2": 63000,
       "ldk3": null
     }
   },
@@ -5627,11 +5615,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "一関市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/ichinoseki-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 37000,
-      "ldk1": 45000,
-      "ldk2": 48000,
-      "ldk3": 65000
+      "r1": 43000,
+      "k1": 36500,
+      "ldk1": 43000,
+      "ldk2": 45000,
+      "ldk3": 70000
     }
   },
   {
@@ -5641,8 +5629,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48650,
-      "ldk2": 59000,
+      "ldk1": 49750,
+      "ldk2": 57000,
       "ldk3": null
     }
   },
@@ -5654,7 +5642,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 41950,
+      "ldk2": 41400,
       "ldk3": null
     }
   },
@@ -5677,7 +5665,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 41000,
+      "ldk1": 39000,
       "ldk2": null,
       "ldk3": null
     }
@@ -5687,8 +5675,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "奥州市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/oshu-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 38500,
+      "r1": 44750,
+      "k1": 36500,
       "ldk1": 42000,
       "ldk2": 44000,
       "ldk3": 60000
@@ -5699,7 +5687,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "滝澤市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/takizawa-city/",
     "rents": {
-      "r1": null,
+      "r1": 20000,
       "k1": 32000,
       "ldk1": 45000,
       "ldk2": 48000,
@@ -5712,8 +5700,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/shiwa_shiwa-city/",
     "rents": {
       "r1": null,
-      "k1": 44500,
-      "ldk1": 48875,
+      "k1": 46000,
+      "ldk1": 54500,
       "ldk2": null,
       "ldk3": null
     }
@@ -5723,11 +5711,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "紫波郡矢巾町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/shiwa_yahaba-city/",
     "rents": {
-      "r1": 58163,
-      "k1": 47420,
-      "ldk1": 59598,
-      "ldk2": 68457,
-      "ldk3": 84875
+      "r1": 57266,
+      "k1": 46686,
+      "ldk1": 58691,
+      "ldk2": 67438,
+      "ldk3": 82587
     }
   },
   {
@@ -5738,31 +5726,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 43000,
       "ldk1": 45000,
-      "ldk2": 55000,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "岩手",
-    "district": "西磐井郡平泉町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/nishiiwai_hiraizumi-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 34000,
-      "ldk2": null,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "岩手",
-    "district": "上閉伊郡大槌町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/iwate/kamihei_otsuchi-city/",
-    "rents": {
-      "r1": null,
-      "k1": 39000,
-      "ldk1": null,
-      "ldk2": null,
+      "ldk2": 53750,
       "ldk3": null
     }
   },
@@ -5771,11 +5735,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "高松市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/takamatsu-city/",
     "rents": {
-      "r1": 35000,
+      "r1": 34750,
       "k1": 36500,
       "ldk1": 40000,
-      "ldk2": 45000,
-      "ldk3": 50000
+      "ldk2": 46000,
+      "ldk3": 53000
     }
   },
   {
@@ -5795,11 +5759,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "坂出市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/sakaide-city/",
     "rents": {
-      "r1": 37750,
-      "k1": 39400,
+      "r1": 37000,
+      "k1": 38950,
       "ldk1": 39000,
       "ldk2": 46000,
-      "ldk3": 71000
+      "ldk3": 60000
     }
   },
   {
@@ -5811,7 +5775,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 28000,
       "ldk1": 39000,
       "ldk2": 49000,
-      "ldk3": 71250
+      "ldk3": 74000
     }
   },
   {
@@ -5820,9 +5784,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/kanonji-city/",
     "rents": {
       "r1": 39000,
-      "k1": 39000,
-      "ldk1": 45500,
-      "ldk2": 47250,
+      "k1": 38250,
+      "ldk1": 45000,
+      "ldk2": 46475,
       "ldk3": 71000
     }
   },
@@ -5831,11 +5795,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "さぬき市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/sanuki-city/",
     "rents": {
-      "r1": 20890,
-      "k1": 25073,
-      "ldk1": 34648,
-      "ldk2": 40922,
-      "ldk3": 57591
+      "r1": 25000,
+      "k1": 26000,
+      "ldk1": 33500,
+      "ldk2": 35000,
+      "ldk3": null
     }
   },
   {
@@ -5845,8 +5809,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 34225,
-      "ldk2": 42750,
+      "ldk1": 33425,
+      "ldk2": 43250,
       "ldk3": null
     }
   },
@@ -5856,9 +5820,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/mitoyo-city/",
     "rents": {
       "r1": null,
-      "k1": 37500,
-      "ldk1": 43250,
-      "ldk2": 46000,
+      "k1": 37000,
+      "ldk1": 43500,
+      "ldk2": 45500,
       "ldk3": null
     }
   },
@@ -5867,11 +5831,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "木田郡三木町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/kita_miki-city/",
     "rents": {
-      "r1": 26609,
-      "k1": 29875,
-      "ldk1": 34432,
-      "ldk2": 44070,
-      "ldk3": 51821
+      "r1": 27076,
+      "k1": 30007,
+      "ldk1": 35797,
+      "ldk2": 44323,
+      "ldk3": 53368
     }
   },
   {
@@ -5879,11 +5843,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "綾歌郡宇多津町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/ayauta_utazu-city/",
     "rents": {
-      "r1": 33000,
-      "k1": 37500,
-      "ldk1": 48000,
-      "ldk2": 50500,
-      "ldk3": 59500
+      "r1": 31000,
+      "k1": 37625,
+      "ldk1": 47750,
+      "ldk2": 50000,
+      "ldk3": 60000
     }
   },
   {
@@ -5893,7 +5857,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48750,
+      "ldk1": 48250,
       "ldk2": 54250,
       "ldk3": null
     }
@@ -5906,7 +5870,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 36500,
-      "ldk2": 45000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -5916,10 +5880,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagawa/nakatado_tadotsu-city/",
     "rents": {
       "r1": null,
-      "k1": 34500,
-      "ldk1": 43375,
-      "ldk2": 44375,
-      "ldk3": 68500
+      "k1": 35000,
+      "ldk1": 44375,
+      "ldk2": 44750,
+      "ldk3": 67000
     }
   },
   {
@@ -5929,8 +5893,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": null,
-      "ldk2": 49500,
+      "ldk1": 45000,
+      "ldk2": 48000,
       "ldk3": null
     }
   },
@@ -5939,11 +5903,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鹿兒島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/kagoshima-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 41000,
-      "ldk1": 48000,
-      "ldk2": 55000,
-      "ldk3": 63000
+      "r1": 39470,
+      "k1": 40913,
+      "ldk1": 50633,
+      "ldk2": 63407,
+      "ldk3": 78806
     }
   },
   {
@@ -5951,11 +5915,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鹿屋市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/kanoya-city/",
     "rents": {
-      "r1": 32000,
-      "k1": 33250,
+      "r1": 32500,
+      "k1": 33750,
       "ldk1": 42000,
-      "ldk2": 42500,
-      "ldk3": 53250
+      "ldk2": 42000,
+      "ldk3": 53750
     }
   },
   {
@@ -5965,8 +5929,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 55250,
-      "ldk2": 49750,
+      "ldk1": 54500,
+      "ldk2": 48750,
       "ldk3": null
     }
   },
@@ -5977,8 +5941,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 49250,
-      "ldk2": 54000,
+      "ldk1": 48750,
+      "ldk2": 54500,
       "ldk3": null
     }
   },
@@ -5987,11 +5951,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "薩摩川内市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/satsumasendai-city/",
     "rents": {
-      "r1": 36000,
+      "r1": 31500,
       "k1": 36500,
       "ldk1": 40000,
-      "ldk2": 49750,
-      "ldk3": 60500
+      "ldk2": 50125,
+      "ldk3": 60000
     }
   },
   {
@@ -6003,7 +5967,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": null,
       "ldk1": 50000,
       "ldk2": 48000,
-      "ldk3": 49000
+      "ldk3": null
     }
   },
   {
@@ -6013,8 +5977,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 46000,
-      "ldk2": 49500,
+      "ldk1": 44000,
+      "ldk2": 49000,
       "ldk3": null
     }
   },
@@ -6023,11 +5987,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "霧島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/kirishima-city/",
     "rents": {
-      "r1": 36988,
-      "k1": 36872,
-      "ldk1": 44057,
-      "ldk2": 52410,
-      "ldk3": 67214
+      "r1": 36828,
+      "k1": 35691,
+      "ldk1": 43079,
+      "ldk2": 50099,
+      "ldk3": 65933
     }
   },
   {
@@ -6036,9 +6000,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/ichikikushikino-city/",
     "rents": {
       "r1": null,
-      "k1": 38000,
-      "ldk1": 41750,
-      "ldk2": 45500,
+      "k1": 40500,
+      "ldk1": 41250,
+      "ldk2": 46000,
       "ldk3": null
     }
   },
@@ -6049,9 +6013,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 42250,
-      "ldk2": 46000,
-      "ldk3": 55000
+      "ldk1": 42000,
+      "ldk2": 46500,
+      "ldk3": 57000
     }
   },
   {
@@ -6060,20 +6024,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/minamikyushu-city/",
     "rents": {
       "r1": null,
-      "k1": 35000,
+      "k1": 36000,
       "ldk1": 42000,
-      "ldk2": null,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "鹿兒島",
-    "district": "伊佐市",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/isa-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 35000,
       "ldk2": null,
       "ldk3": null
     }
@@ -6084,22 +6036,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/aira-city/",
     "rents": {
       "r1": 40000,
-      "k1": 39500,
+      "k1": 39000,
       "ldk1": 43000,
-      "ldk2": 51250,
+      "ldk2": 52250,
       "ldk3": 64500
-    }
-  },
-  {
-    "region": "鹿兒島",
-    "district": "薩摩郡さつま町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/kagoshima/satsuma_satsuma-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 45000,
-      "ldk2": null,
-      "ldk3": null
     }
   },
   {
@@ -6107,11 +6047,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama-city/",
     "rents": {
-      "r1": 56955,
-      "k1": 72822,
-      "ldk1": 100618,
-      "ldk2": 122706,
-      "ldk3": 158215
+      "r1": 57376,
+      "k1": 73326,
+      "ldk1": 100709,
+      "ldk2": 123775,
+      "ldk3": 158853
     }
   },
   {
@@ -6119,11 +6059,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市鶴見區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_tsurumi-city/",
     "rents": {
-      "r1": 59079,
-      "k1": 78892,
-      "ldk1": 107604,
-      "ldk2": 132905,
-      "ldk3": 173548
+      "r1": 58727,
+      "k1": 78070,
+      "ldk1": 106811,
+      "ldk2": 138261,
+      "ldk3": 172878
     }
   },
   {
@@ -6131,11 +6071,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市神奈川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_kanagawa-city/",
     "rents": {
-      "r1": 58164,
-      "k1": 76986,
-      "ldk1": 109471,
-      "ldk2": 134063,
-      "ldk3": 177914
+      "r1": 57661,
+      "k1": 77102,
+      "ldk1": 109036,
+      "ldk2": 137844,
+      "ldk3": 183020
     }
   },
   {
@@ -6143,11 +6083,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_nishi-city/",
     "rents": {
-      "r1": 65091,
-      "k1": 87595,
-      "ldk1": 125402,
-      "ldk2": 152567,
-      "ldk3": 229106
+      "r1": 68318,
+      "k1": 90757,
+      "ldk1": 126169,
+      "ldk2": 154442,
+      "ldk3": 210966
     }
   },
   {
@@ -6155,11 +6095,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市中區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_naka-city/",
     "rents": {
-      "r1": 82994,
-      "k1": 96160,
-      "ldk1": 129729,
-      "ldk2": 163091,
-      "ldk3": 211417
+      "r1": 83215,
+      "k1": 96330,
+      "ldk1": 129773,
+      "ldk2": 162347,
+      "ldk3": 210829
     }
   },
   {
@@ -6167,11 +6107,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_minami-city/",
     "rents": {
-      "r1": 58343,
-      "k1": 73964,
-      "ldk1": 98447,
-      "ldk2": 121198,
-      "ldk3": 155923
+      "r1": 59478,
+      "k1": 75260,
+      "ldk1": 100501,
+      "ldk2": 124977,
+      "ldk3": 157002
     }
   },
   {
@@ -6179,11 +6119,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市保土ケ谷區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_hodogaya-city/",
     "rents": {
-      "r1": 47400,
-      "k1": 64231,
-      "ldk1": 89174,
-      "ldk2": 109591,
-      "ldk3": 138454
+      "r1": 48566,
+      "k1": 64395,
+      "ldk1": 90753,
+      "ldk2": 111665,
+      "ldk3": 138403
     }
   },
   {
@@ -6191,11 +6131,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市磯子區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_isogo-city/",
     "rents": {
-      "r1": 46753,
-      "k1": 61601,
-      "ldk1": 83873,
-      "ldk2": 102650,
-      "ldk3": 134963
+      "r1": 47227,
+      "k1": 61869,
+      "ldk1": 85565,
+      "ldk2": 106189,
+      "ldk3": 137806
     }
   },
   {
@@ -6203,11 +6143,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市金澤區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_kanazawa-city/",
     "rents": {
-      "r1": 47568,
-      "k1": 58434,
-      "ldk1": 79562,
-      "ldk2": 97074,
-      "ldk3": 122804
+      "r1": 47430,
+      "k1": 59207,
+      "ldk1": 78462,
+      "ldk2": 98369,
+      "ldk3": 122747
     }
   },
   {
@@ -6215,11 +6155,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市港北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_kohoku-city/",
     "rents": {
-      "r1": 62426,
-      "k1": 77218,
-      "ldk1": 110233,
-      "ldk2": 136122,
-      "ldk3": 174798
+      "r1": 63026,
+      "k1": 78070,
+      "ldk1": 110227,
+      "ldk2": 136079,
+      "ldk3": 171613
     }
   },
   {
@@ -6227,11 +6167,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市戶塚區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_totsuka-city/",
     "rents": {
-      "r1": 55580,
-      "k1": 65586,
-      "ldk1": 86167,
-      "ldk2": 103976,
-      "ldk3": 128884
+      "r1": 58304,
+      "k1": 69603,
+      "ldk1": 90538,
+      "ldk2": 109389,
+      "ldk3": 134543
     }
   },
   {
@@ -6239,11 +6179,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市港南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_konan-city/",
     "rents": {
-      "r1": 47439,
-      "k1": 57882,
-      "ldk1": 84481,
-      "ldk2": 101645,
-      "ldk3": 134466
+      "r1": 50033,
+      "k1": 60461,
+      "ldk1": 85850,
+      "ldk2": 103781,
+      "ldk3": 138584
     }
   },
   {
@@ -6251,11 +6191,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市旭區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_asahi-city/",
     "rents": {
-      "r1": 46845,
-      "k1": 58835,
-      "ldk1": 80640,
-      "ldk2": 100439,
-      "ldk3": 118681
+      "r1": 47935,
+      "k1": 59532,
+      "ldk1": 82377,
+      "ldk2": 101551,
+      "ldk3": 131466
     }
   },
   {
@@ -6263,11 +6203,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市綠區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_midori-city/",
     "rents": {
-      "r1": 57000,
-      "k1": 70500,
-      "ldk1": 72000,
-      "ldk2": 103500,
-      "ldk3": 139500
+      "r1": 58333,
+      "k1": 66618,
+      "ldk1": 87400,
+      "ldk2": 106769,
+      "ldk3": 139916
     }
   },
   {
@@ -6275,11 +6215,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市瀬谷區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_seya-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 60500,
+      "r1": 39500,
+      "k1": 61500,
       "ldk1": 62000,
-      "ldk2": 73000,
-      "ldk3": 112000
+      "ldk2": 74000,
+      "ldk3": 117500
     }
   },
   {
@@ -6289,9 +6229,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 55000,
       "k1": 68000,
-      "ldk1": 68000,
-      "ldk2": 79000,
-      "ldk3": 135000
+      "ldk1": 67500,
+      "ldk2": 90750,
+      "ldk3": 136500
     }
   },
   {
@@ -6299,11 +6239,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市泉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_izumi-city/",
     "rents": {
-      "r1": 66000,
-      "k1": 70500,
-      "ldk1": 66000,
-      "ldk2": 91000,
-      "ldk3": 114000
+      "r1": 68000,
+      "k1": 69500,
+      "ldk1": 67000,
+      "ldk2": 92250,
+      "ldk3": 109000
     }
   },
   {
@@ -6311,11 +6251,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市青葉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_aoba-city/",
     "rents": {
-      "r1": 57443,
-      "k1": 66127,
-      "ldk1": 96679,
-      "ldk2": 113534,
-      "ldk3": 148826
+      "r1": 60286,
+      "k1": 70386,
+      "ldk1": 97983,
+      "ldk2": 115594,
+      "ldk3": 148938
     }
   },
   {
@@ -6323,11 +6263,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橫濱市都筑區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokohama_tsuzuki-city/",
     "rents": {
-      "r1": 64163,
-      "k1": 70841,
-      "ldk1": 98291,
-      "ldk2": 125254,
-      "ldk3": 157370
+      "r1": 63983,
+      "k1": 73087,
+      "ldk1": 98999,
+      "ldk2": 122512,
+      "ldk3": 158629
     }
   },
   {
@@ -6335,11 +6275,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki-city/",
     "rents": {
-      "r1": 63482,
-      "k1": 77834,
-      "ldk1": 108374,
-      "ldk2": 133781,
-      "ldk3": 166907
+      "r1": 63092,
+      "k1": 78429,
+      "ldk1": 110049,
+      "ldk2": 136545,
+      "ldk3": 170118
     }
   },
   {
@@ -6347,11 +6287,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市川崎區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_kawasaki-city/",
     "rents": {
-      "r1": 62947,
-      "k1": 82138,
-      "ldk1": 112777,
-      "ldk2": 136215,
-      "ldk3": 178222
+      "r1": 62412,
+      "k1": 82790,
+      "ldk1": 113533,
+      "ldk2": 133252,
+      "ldk3": 184894
     }
   },
   {
@@ -6359,11 +6299,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市幸區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_saiwai-city/",
     "rents": {
-      "r1": 62679,
-      "k1": 82701,
-      "ldk1": 111801,
-      "ldk2": 132878,
-      "ldk3": 163359
+      "r1": 63079,
+      "k1": 82823,
+      "ldk1": 114847,
+      "ldk2": 140390,
+      "ldk3": 170575
     }
   },
   {
@@ -6371,11 +6311,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市中原區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_nakahara-city/",
     "rents": {
-      "r1": 71252,
+      "r1": 70680,
       "k1": 87812,
-      "ldk1": 127485,
-      "ldk2": 164754,
-      "ldk3": 198429
+      "ldk1": 125030,
+      "ldk2": 162798,
+      "ldk3": 194228
     }
   },
   {
@@ -6383,11 +6323,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市高津區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_takatsu-city/",
     "rents": {
-      "r1": 69378,
-      "k1": 81270,
-      "ldk1": 112639,
-      "ldk2": 139858,
-      "ldk3": 165165
+      "r1": 70866,
+      "k1": 81976,
+      "ldk1": 114783,
+      "ldk2": 141361,
+      "ldk3": 169240
     }
   },
   {
@@ -6395,11 +6335,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市多摩區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_tama-city/",
     "rents": {
-      "r1": 56471,
-      "k1": 70018,
-      "ldk1": 97792,
-      "ldk2": 121784,
-      "ldk3": 153873
+      "r1": 55389,
+      "k1": 70131,
+      "ldk1": 100425,
+      "ldk2": 126467,
+      "ldk3": 161388
     }
   },
   {
@@ -6407,11 +6347,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市宮前區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_miyamae-city/",
     "rents": {
-      "r1": 59367,
-      "k1": 69638,
-      "ldk1": 96409,
-      "ldk2": 122854,
-      "ldk3": 126046
+      "r1": 60326,
+      "k1": 70605,
+      "ldk1": 97422,
+      "ldk2": 123462,
+      "ldk3": 143945
     }
   },
   {
@@ -6419,11 +6359,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "川崎市麻生區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kawasaki_asao-city/",
     "rents": {
-      "r1": 49821,
-      "k1": 59289,
-      "ldk1": 88181,
-      "ldk2": 106182,
-      "ldk3": 146119
+      "r1": 51502,
+      "k1": 62552,
+      "ldk1": 89279,
+      "ldk2": 107363,
+      "ldk3": 146741
     }
   },
   {
@@ -6431,11 +6371,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "相模原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/sagamihara-city/",
     "rents": {
-      "r1": 49924,
-      "k1": 56101,
-      "ldk1": 76042,
-      "ldk2": 91653,
-      "ldk3": 112729
+      "r1": 50678,
+      "k1": 56896,
+      "ldk1": 77033,
+      "ldk2": 93531,
+      "ldk3": 114259
     }
   },
   {
@@ -6443,11 +6383,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "相模原市綠區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/sagamihara_midori-city/",
     "rents": {
-      "r1": 55012,
-      "k1": 61096,
-      "ldk1": 79719,
-      "ldk2": 92990,
-      "ldk3": 117906
+      "r1": 52000,
+      "k1": 60250,
+      "ldk1": 60000,
+      "ldk2": 80000,
+      "ldk3": 103000
     }
   },
   {
@@ -6455,11 +6395,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "相模原市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/sagamihara_chuo-city/",
     "rents": {
-      "r1": 49457,
-      "k1": 54971,
-      "ldk1": 73425,
-      "ldk2": 86389,
-      "ldk3": 106459
+      "r1": 50704,
+      "k1": 55514,
+      "ldk1": 74528,
+      "ldk2": 87893,
+      "ldk3": 111255
     }
   },
   {
@@ -6467,11 +6407,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "相模原市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/sagamihara_minami-city/",
     "rents": {
-      "r1": 48887,
-      "k1": 55602,
-      "ldk1": 76796,
-      "ldk2": 94998,
-      "ldk3": 116808
+      "r1": 49105,
+      "k1": 55959,
+      "ldk1": 77097,
+      "ldk2": 96688,
+      "ldk3": 117887
     }
   },
   {
@@ -6480,10 +6420,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yokosuka-city/",
     "rents": {
       "r1": 45000,
-      "k1": 54250,
+      "k1": 53250,
       "ldk1": 59000,
       "ldk2": 70000,
-      "ldk3": 74500
+      "ldk3": 93000
     }
   },
   {
@@ -6491,11 +6431,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "平塚市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/hiratsuka-city/",
     "rents": {
-      "r1": 48500,
-      "k1": 56500,
+      "r1": 52000,
+      "k1": 56250,
       "ldk1": 55000,
-      "ldk2": 60000,
-      "ldk3": 93000
+      "ldk2": 63000,
+      "ldk3": 92250
     }
   },
   {
@@ -6503,11 +6443,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鎌倉市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/kamakura-city/",
     "rents": {
-      "r1": 69705,
-      "k1": 70757,
-      "ldk1": 95484,
-      "ldk2": 117170,
-      "ldk3": 163199
+      "r1": 70204,
+      "k1": 72418,
+      "ldk1": 97836,
+      "ldk2": 119728,
+      "ldk3": 168601
     }
   },
   {
@@ -6515,11 +6455,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "藤澤市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/fujisawa-city/",
     "rents": {
-      "r1": 62499,
-      "k1": 69935,
-      "ldk1": 93740,
-      "ldk2": 115406,
-      "ldk3": 161591
+      "r1": 63302,
+      "k1": 70023,
+      "ldk1": 93881,
+      "ldk2": 116197,
+      "ldk3": 163070
     }
   },
   {
@@ -6528,10 +6468,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/odawara-city/",
     "rents": {
       "r1": 51500,
-      "k1": 54125,
+      "k1": 53500,
       "ldk1": 53500,
       "ldk2": 60000,
-      "ldk3": 91500
+      "ldk3": 93250
     }
   },
   {
@@ -6539,11 +6479,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "茅ヶ崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/chigasaki-city/",
     "rents": {
-      "r1": 57639,
-      "k1": 65527,
-      "ldk1": 83918,
-      "ldk2": 103162,
-      "ldk3": 134686
+      "r1": 59417,
+      "k1": 64905,
+      "ldk1": 84796,
+      "ldk2": 103903,
+      "ldk3": 136165
     }
   },
   {
@@ -6551,11 +6491,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "逗子市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/zushi-city/",
     "rents": {
-      "r1": 70000,
-      "k1": 66750,
-      "ldk1": 70000,
-      "ldk2": 109250,
-      "ldk3": 160000
+      "r1": 66000,
+      "k1": 66000,
+      "ldk1": 74000,
+      "ldk2": 112250,
+      "ldk3": 162500
     }
   },
   {
@@ -6563,11 +6503,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三浦市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/miura-city/",
     "rents": {
-      "r1": 54000,
-      "k1": 65500,
+      "r1": 53000,
+      "k1": 58500,
       "ldk1": 55000,
-      "ldk2": 67500,
-      "ldk3": 90000
+      "ldk2": 67750,
+      "ldk3": 92500
     }
   },
   {
@@ -6575,11 +6515,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "秦野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/hadano-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 46500,
-      "ldk1": 53000,
-      "ldk2": 55000,
-      "ldk3": 74000
+      "r1": 38204,
+      "k1": 42926,
+      "ldk1": 54735,
+      "ldk2": 61305,
+      "ldk3": 79727
     }
   },
   {
@@ -6587,11 +6527,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "厚木市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/atsugi-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 58625,
+      "r1": 49000,
+      "k1": 58250,
       "ldk1": 58000,
-      "ldk2": 65000,
-      "ldk3": 95750
+      "ldk2": 66000,
+      "ldk3": 96500
     }
   },
   {
@@ -6599,11 +6539,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大和市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/yamato-city/",
     "rents": {
-      "r1": 54219,
-      "k1": 62889,
-      "ldk1": 84613,
-      "ldk2": 100914,
-      "ldk3": 128363
+      "r1": 55131,
+      "k1": 62943,
+      "ldk1": 84311,
+      "ldk2": 100976,
+      "ldk3": 124860
     }
   },
   {
@@ -6611,11 +6551,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊勢原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/isehara-city/",
     "rents": {
-      "r1": 46352,
-      "k1": 46974,
-      "ldk1": 60042,
-      "ldk2": 70649,
-      "ldk3": 87211
+      "r1": 45449,
+      "k1": 45686,
+      "ldk1": 59553,
+      "ldk2": 70550,
+      "ldk3": 87865
     }
   },
   {
@@ -6624,10 +6564,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/ebina-city/",
     "rents": {
       "r1": 61000,
-      "k1": 63500,
-      "ldk1": 62500,
+      "k1": 65250,
+      "ldk1": 63000,
       "ldk2": 72000,
-      "ldk3": 112000
+      "ldk3": 114000
     }
   },
   {
@@ -6635,11 +6575,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "座間市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/zama-city/",
     "rents": {
-      "r1": 35000,
-      "k1": 53000,
-      "ldk1": 58000,
+      "r1": 36000,
+      "k1": 54000,
+      "ldk1": 58500,
       "ldk2": 79750,
-      "ldk3": 94000
+      "ldk3": 100000
     }
   },
   {
@@ -6649,9 +6589,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 55000,
-      "ldk1": 54000,
+      "ldk1": 53750,
       "ldk2": 50000,
-      "ldk3": 74000
+      "ldk3": 69000
     }
   },
   {
@@ -6659,11 +6599,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "綾瀬市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/ayase-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 53250,
-      "ldk1": 58000,
-      "ldk2": 72000,
-      "ldk3": 90000
+      "r1": 41500,
+      "k1": 52500,
+      "ldk1": 60000,
+      "ldk2": 74000,
+      "ldk3": 94000
     }
   },
   {
@@ -6673,8 +6613,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 91750,
-      "ldk2": 105000,
+      "ldk1": 86000,
+      "ldk2": 93000,
       "ldk3": 180000
     }
   },
@@ -6683,11 +6623,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "高座郡寒川町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/koza_samukawa-city/",
     "rents": {
-      "r1": 54000,
-      "k1": 70000,
-      "ldk1": 67000,
-      "ldk2": 74500,
-      "ldk3": 87000
+      "r1": 70000,
+      "k1": 69500,
+      "ldk1": 68500,
+      "ldk2": 75000,
+      "ldk3": 85000
     }
   },
   {
@@ -6696,10 +6636,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/naka_oiso-city/",
     "rents": {
       "r1": null,
-      "k1": 53500,
-      "ldk1": 67750,
-      "ldk2": 68000,
-      "ldk3": 98500
+      "k1": 49500,
+      "ldk1": 66500,
+      "ldk2": 69000,
+      "ldk3": 101500
     }
   },
   {
@@ -6708,10 +6648,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/naka_ninomiya-city/",
     "rents": {
       "r1": 40000,
-      "k1": 45750,
+      "k1": 44750,
       "ldk1": 50000,
-      "ldk2": 67500,
-      "ldk3": 93000
+      "ldk2": 66500,
+      "ldk3": 91000
     }
   },
   {
@@ -6721,7 +6661,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 53000,
+      "ldk1": 51000,
       "ldk2": null,
       "ldk3": null
     }
@@ -6732,8 +6672,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/ashigarakami_oi-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 53500,
+      "k1": 46000,
+      "ldk1": 60000,
       "ldk2": 60500,
       "ldk3": null
     }
@@ -6746,7 +6686,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 51000,
       "ldk1": null,
-      "ldk2": 62000,
+      "ldk2": 64500,
       "ldk3": null
     }
   },
@@ -6755,10 +6695,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "足柄上郡開成町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/ashigarakami_kaisei-city/",
     "rents": {
-      "r1": null,
+      "r1": 49000,
       "k1": null,
-      "ldk1": 62000,
-      "ldk2": 61250,
+      "ldk1": 62750,
+      "ldk2": 65750,
       "ldk3": null
     }
   },
@@ -6767,10 +6707,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "足柄下郡箱根町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/ashigarashimo_hakone-city/",
     "rents": {
-      "r1": 75000,
+      "r1": 65000,
       "k1": null,
-      "ldk1": 74000,
-      "ldk2": 98000,
+      "ldk1": 67500,
+      "ldk2": 110000,
       "ldk3": null
     }
   },
@@ -6779,11 +6719,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "足柄下郡湯河原町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/ashigarashimo_yugawara-city/",
     "rents": {
-      "r1": 41000,
-      "k1": 61500,
+      "r1": 45000,
+      "k1": 62000,
       "ldk1": 60000,
       "ldk2": 63000,
-      "ldk3": 86000
+      "ldk3": 87000
     }
   },
   {
@@ -6792,9 +6732,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kanagawa/aiko_aikawa-city/",
     "rents": {
       "r1": null,
-      "k1": 59500,
-      "ldk1": 52500,
-      "ldk2": 59750,
+      "k1": 64000,
+      "ldk1": 50000,
+      "ldk2": 63500,
       "ldk3": null
     }
   },
@@ -6803,11 +6743,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "高知市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kochi/kochi-city/",
     "rents": {
-      "r1": 38027,
-      "k1": 39943,
-      "ldk1": 51892,
-      "ldk2": 61849,
-      "ldk3": 72845
+      "r1": 37801,
+      "k1": 39811,
+      "ldk1": 51757,
+      "ldk2": 61660,
+      "ldk3": 72227
     }
   },
   {
@@ -6815,11 +6755,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "南国市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kochi/nankoku-city/",
     "rents": {
-      "r1": 39416,
-      "k1": 41421,
-      "ldk1": 55631,
-      "ldk2": 59624,
-      "ldk3": 69127
+      "r1": null,
+      "k1": 40500,
+      "ldk1": 55750,
+      "ldk2": 58250,
+      "ldk3": null
     }
   },
   {
@@ -6829,8 +6769,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 47000,
-      "ldk2": 56000,
+      "ldk1": 46500,
+      "ldk2": 56500,
       "ldk3": null
     }
   },
@@ -6853,7 +6793,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48000,
+      "ldk1": 46500,
       "ldk2": 56500,
       "ldk3": null
     }
@@ -6864,9 +6804,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kochi/konan-city/",
     "rents": {
       "r1": null,
-      "k1": 40500,
-      "ldk1": 57000,
-      "ldk2": 60500,
+      "k1": 40000,
+      "ldk1": 56750,
+      "ldk2": 62000,
       "ldk3": null
     }
   },
@@ -6876,9 +6816,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kochi/kami-city/",
     "rents": {
       "r1": null,
-      "k1": 39000,
-      "ldk1": 54500,
-      "ldk2": 63000,
+      "k1": 38000,
+      "ldk1": 56500,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -6890,7 +6830,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 40000,
-      "ldk2": 56500,
+      "ldk2": 56000,
       "ldk3": null
     }
   },
@@ -6900,10 +6840,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kumamoto-city/",
     "rents": {
       "r1": 45000,
-      "k1": 38250,
-      "ldk1": 43000,
+      "k1": 37250,
+      "ldk1": 42750,
       "ldk2": 49000,
-      "ldk3": 69500
+      "ldk3": 67500
     }
   },
   {
@@ -6911,11 +6851,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熊本市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kumamoto_chuo-city/",
     "rents": {
-      "r1": 44869,
-      "k1": 43095,
-      "ldk1": 57644,
-      "ldk2": 72668,
-      "ldk3": 90677
+      "r1": 44937,
+      "k1": 43148,
+      "ldk1": 57672,
+      "ldk2": 72612,
+      "ldk3": 88530
     }
   },
   {
@@ -6923,11 +6863,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熊本市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kumamoto_higashi-city/",
     "rents": {
-      "r1": 42034,
-      "k1": 41027,
-      "ldk1": 50976,
-      "ldk2": 62788,
-      "ldk3": 76631
+      "r1": 41989,
+      "k1": 40880,
+      "ldk1": 50951,
+      "ldk2": 62832,
+      "ldk3": 75707
     }
   },
   {
@@ -6935,11 +6875,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熊本市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kumamoto_nishi-city/",
     "rents": {
-      "r1": 48746,
-      "k1": 45795,
-      "ldk1": 58900,
-      "ldk2": 70650,
-      "ldk3": 85988
+      "r1": 49513,
+      "k1": 46210,
+      "ldk1": 59731,
+      "ldk2": 71550,
+      "ldk3": 87094
     }
   },
   {
@@ -6947,11 +6887,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熊本市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kumamoto_minami-city/",
     "rents": {
-      "r1": 46250,
+      "r1": 48000,
       "k1": 43500,
       "ldk1": 45000,
-      "ldk2": 48000,
-      "ldk3": 60500
+      "ldk2": 54625,
+      "ldk3": 60000
     }
   },
   {
@@ -6959,11 +6899,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熊本市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kumamoto_kita-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 38000,
-      "ldk1": 42000,
+      "r1": 44000,
+      "k1": 37500,
+      "ldk1": 40900,
       "ldk2": 50500,
-      "ldk3": 66250
+      "ldk3": 68500
     }
   },
   {
@@ -6971,11 +6911,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八代市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/yatsushiro-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 39750,
-      "ldk1": 40500,
-      "ldk2": 45000,
-      "ldk3": 53500
+      "r1": 37000,
+      "k1": 40500,
+      "ldk1": 35000,
+      "ldk2": 43000,
+      "ldk3": 56000
     }
   },
   {
@@ -6986,7 +6926,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 40000,
       "ldk1": 45000,
-      "ldk2": 45000,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -6995,11 +6935,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "荒尾市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/arao-city/",
     "rents": {
-      "r1": 39000,
+      "r1": 41000,
       "k1": 57000,
       "ldk1": 41000,
       "ldk2": 42000,
-      "ldk3": 57750
+      "ldk3": 59000
     }
   },
   {
@@ -7009,8 +6949,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 45000,
-      "ldk1": 43750,
-      "ldk2": 46000,
+      "ldk1": 42000,
+      "ldk2": 49000,
       "ldk3": null
     }
   },
@@ -7020,9 +6960,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/yamaga-city/",
     "rents": {
       "r1": null,
-      "k1": 64000,
-      "ldk1": 40750,
-      "ldk2": 48250,
+      "k1": 63500,
+      "ldk1": 39000,
+      "ldk2": 47500,
       "ldk3": null
     }
   },
@@ -7032,10 +6972,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kikuchi-city/",
     "rents": {
       "r1": null,
-      "k1": 35000,
-      "ldk1": 45500,
-      "ldk2": 51000,
-      "ldk3": 70000
+      "k1": 35948,
+      "ldk1": 36752,
+      "ldk2": 49034,
+      "ldk3": 75721
     }
   },
   {
@@ -7044,9 +6984,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/uto-city/",
     "rents": {
       "r1": null,
-      "k1": 50000,
+      "k1": 54000,
       "ldk1": 45000,
-      "ldk2": 49500,
+      "ldk2": 48000,
       "ldk3": null
     }
   },
@@ -7056,9 +6996,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/uki-city/",
     "rents": {
       "r1": null,
-      "k1": 40750,
-      "ldk1": 42000,
-      "ldk2": 45950,
+      "k1": null,
+      "ldk1": 50750,
+      "ldk2": 47750,
       "ldk3": null
     }
   },
@@ -7068,8 +7008,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/aso-city/",
     "rents": {
       "r1": null,
-      "k1": 35250,
-      "ldk1": 45500,
+      "k1": 34250,
+      "ldk1": 45000,
       "ldk2": 51000,
       "ldk3": 65000
     }
@@ -7082,7 +7022,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 40000,
-      "ldk2": 58000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -7092,10 +7032,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/koshi-city/",
     "rents": {
       "r1": null,
-      "k1": 43500,
-      "ldk1": 46500,
-      "ldk2": 51000,
-      "ldk3": 72000
+      "k1": 40000,
+      "ldk1": 47000,
+      "ldk2": 51250,
+      "ldk3": 73000
     }
   },
   {
@@ -7118,7 +7058,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 51500,
+      "ldk2": 48500,
       "ldk3": null
     }
   },
@@ -7128,10 +7068,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kikuchi_ozu-city/",
     "rents": {
       "r1": null,
-      "k1": 55000,
-      "ldk1": 51250,
+      "k1": 53500,
+      "ldk1": 51625,
       "ldk2": 57000,
-      "ldk3": 82000
+      "ldk3": 85000
     }
   },
   {
@@ -7139,11 +7079,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "菊池郡菊陽町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kikuchi_kikuyo-city/",
     "rents": {
-      "r1": 46000,
+      "r1": 48000,
       "k1": 48000,
-      "ldk1": 51000,
-      "ldk2": 58250,
-      "ldk3": 98500
+      "ldk1": 52000,
+      "ldk2": 64000,
+      "ldk3": 97000
     }
   },
   {
@@ -7153,8 +7093,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 44000,
-      "ldk1": 46000,
-      "ldk2": 52250,
+      "ldk1": null,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -7164,9 +7104,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kumamoto/kamimashiki_kashima-city/",
     "rents": {
       "r1": null,
-      "k1": 49500,
-      "ldk1": 50500,
-      "ldk2": 57500,
+      "k1": 49000,
+      "ldk1": 51000,
+      "ldk2": 57250,
       "ldk3": null
     }
   },
@@ -7177,8 +7117,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 68000,
-      "ldk1": 54875,
-      "ldk2": 53000,
+      "ldk1": 53625,
+      "ldk2": 53500,
       "ldk3": 55000
     }
   },
@@ -7190,7 +7130,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 51000,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -7202,7 +7142,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 51500,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -7211,11 +7151,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto-city/",
     "rents": {
-      "r1": 50473,
-      "k1": 58739,
-      "ldk1": 81366,
-      "ldk2": 101702,
-      "ldk3": 121379
+      "r1": 50430,
+      "k1": 58499,
+      "ldk1": 81093,
+      "ldk2": 101834,
+      "ldk3": 122471
     }
   },
   {
@@ -7223,11 +7163,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_kita-city/",
     "rents": {
-      "r1": 41062,
-      "k1": 49929,
-      "ldk1": 69154,
-      "ldk2": 87296,
-      "ldk3": 108170
+      "r1": 41221,
+      "k1": 50481,
+      "ldk1": 72014,
+      "ldk2": 92205,
+      "ldk3": 111889
     }
   },
   {
@@ -7235,11 +7175,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市上京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_kamigyo-city/",
     "rents": {
-      "r1": 48159,
-      "k1": 58812,
-      "ldk1": 88608,
-      "ldk2": 118413,
-      "ldk3": 142849
+      "r1": 48596,
+      "k1": 58780,
+      "ldk1": 89966,
+      "ldk2": 118799,
+      "ldk3": 137198
     }
   },
   {
@@ -7247,11 +7187,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市左京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_sakyo-city/",
     "rents": {
-      "r1": 41399,
-      "k1": 53732,
-      "ldk1": 76567,
-      "ldk2": 96485,
-      "ldk3": 129191
+      "r1": 41457,
+      "k1": 53601,
+      "ldk1": 75708,
+      "ldk2": 94654,
+      "ldk3": 129216
     }
   },
   {
@@ -7259,11 +7199,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市中京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_nakagyo-city/",
     "rents": {
-      "r1": 57272,
-      "k1": 70214,
-      "ldk1": 110173,
-      "ldk2": 150156,
-      "ldk3": 162063
+      "r1": 59002,
+      "k1": 70146,
+      "ldk1": 108121,
+      "ldk2": 148451,
+      "ldk3": 176902
     }
   },
   {
@@ -7271,11 +7211,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市東山區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_higashiyama-city/",
     "rents": {
-      "r1": 54073,
-      "k1": 64586,
-      "ldk1": 83705,
-      "ldk2": 120358,
-      "ldk3": 145951
+      "r1": 51263,
+      "k1": 62215,
+      "ldk1": 85135,
+      "ldk2": 97303,
+      "ldk3": 146316
     }
   },
   {
@@ -7283,11 +7223,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市下京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_shimogyo-city/",
     "rents": {
-      "r1": 62731,
-      "k1": 72903,
-      "ldk1": 103041,
-      "ldk2": 132513,
-      "ldk3": 160524
+      "r1": 63097,
+      "k1": 72874,
+      "ldk1": 103771,
+      "ldk2": 131568,
+      "ldk3": 162802
     }
   },
   {
@@ -7296,10 +7236,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_minami-city/",
     "rents": {
       "r1": 54000,
-      "k1": 69750,
-      "ldk1": 75000,
-      "ldk2": 82000,
-      "ldk3": 112000
+      "k1": 69400,
+      "ldk1": 73500,
+      "ldk2": 80000,
+      "ldk3": 90000
     }
   },
   {
@@ -7307,11 +7247,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市右京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_ukyo-city/",
     "rents": {
-      "r1": 46601,
-      "k1": 53423,
-      "ldk1": 72587,
-      "ldk2": 92541,
-      "ldk3": 108525
+      "r1": 47600,
+      "k1": 54162,
+      "ldk1": 72237,
+      "ldk2": 94662,
+      "ldk3": 109873
     }
   },
   {
@@ -7319,11 +7259,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市伏見區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_fushimi-city/",
     "rents": {
-      "r1": 46068,
-      "k1": 51639,
-      "ldk1": 69048,
-      "ldk2": 81955,
-      "ldk3": 93595
+      "r1": 46792,
+      "k1": 52178,
+      "ldk1": 69218,
+      "ldk2": 83506,
+      "ldk3": 94573
     }
   },
   {
@@ -7331,11 +7271,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市山科區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_yamashina-city/",
     "rents": {
-      "r1": 47046,
-      "k1": 51058,
-      "ldk1": 64712,
-      "ldk2": 78758,
-      "ldk3": 90935
+      "r1": 47984,
+      "k1": 52319,
+      "ldk1": 66608,
+      "ldk2": 80567,
+      "ldk3": 93322
     }
   },
   {
@@ -7343,11 +7283,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京都市西京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyoto_nishikyo-city/",
     "rents": {
-      "r1": 45307,
-      "k1": 50340,
-      "ldk1": 66571,
-      "ldk2": 81229,
-      "ldk3": 82185
+      "r1": 44953,
+      "k1": 50916,
+      "ldk1": 67191,
+      "ldk2": 83430,
+      "ldk3": 85298
     }
   },
   {
@@ -7357,9 +7297,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 52000,
       "k1": 58000,
-      "ldk1": 52000,
-      "ldk2": 59000,
-      "ldk3": 69500
+      "ldk1": 54000,
+      "ldk2": 60000,
+      "ldk3": 72750
     }
   },
   {
@@ -7367,10 +7307,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "舞鶴市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/maizuru-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 43250,
+      "r1": 39000,
+      "k1": 40500,
       "ldk1": 48000,
-      "ldk2": 55000,
+      "ldk2": 58750,
       "ldk3": 70000
     }
   },
@@ -7381,8 +7321,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 50000,
-      "ldk1": 60500,
-      "ldk2": 63000,
+      "ldk1": 47500,
+      "ldk2": 57000,
       "ldk3": null
     }
   },
@@ -7391,11 +7331,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宇治市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/uji-city/",
     "rents": {
-      "r1": 36500,
-      "k1": 48500,
-      "ldk1": 55000,
-      "ldk2": 63000,
-      "ldk3": 69000
+      "r1": 39000,
+      "k1": 47750,
+      "ldk1": 58000,
+      "ldk2": 65000,
+      "ldk3": 70000
     }
   },
   {
@@ -7404,9 +7344,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kameoka-city/",
     "rents": {
       "r1": 30000,
-      "k1": 51250,
-      "ldk1": 65250,
-      "ldk2": 54900,
+      "k1": 50500,
+      "ldk1": 60000,
+      "ldk2": 55000,
       "ldk3": 67500
     }
   },
@@ -7415,11 +7355,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "城陽市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/joyo-city/",
     "rents": {
-      "r1": 39500,
-      "k1": 49000,
+      "r1": 56000,
+      "k1": 54375,
       "ldk1": 62000,
-      "ldk2": 70000,
-      "ldk3": 70250
+      "ldk2": 69200,
+      "ldk3": 70500
     }
   },
   {
@@ -7427,11 +7367,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "向日市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/muko-city/",
     "rents": {
-      "r1": 44214,
-      "k1": 52765,
-      "ldk1": 63532,
-      "ldk2": 82761,
-      "ldk3": 96180
+      "r1": 43535,
+      "k1": 52718,
+      "ldk1": 64225,
+      "ldk2": 83755,
+      "ldk3": 96904
     }
   },
   {
@@ -7439,11 +7379,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "長岡京市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/nagaokakyo-city/",
     "rents": {
-      "r1": 48188,
-      "k1": 55067,
-      "ldk1": 63944,
-      "ldk2": 82185,
-      "ldk3": 88324
+      "r1": 47526,
+      "k1": 54617,
+      "ldk1": 63679,
+      "ldk2": 82575,
+      "ldk3": 88447
     }
   },
   {
@@ -7451,10 +7391,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八幡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/yawata-city/",
     "rents": {
-      "r1": 33000,
-      "k1": 58000,
-      "ldk1": 54950,
-      "ldk2": 58500,
+      "r1": 32000,
+      "k1": 58250,
+      "ldk1": 55325,
+      "ldk2": 67500,
       "ldk3": 66500
     }
   },
@@ -7463,11 +7403,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "京田邊市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyotanabe-city/",
     "rents": {
-      "r1": 54082,
-      "k1": 54018,
-      "ldk1": 59340,
-      "ldk2": 85124,
-      "ldk3": 99664
+      "r1": 51500,
+      "k1": 54500,
+      "ldk1": 61000,
+      "ldk2": 77500,
+      "ldk3": 100000
     }
   },
   {
@@ -7476,8 +7416,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kyotango-city/",
     "rents": {
       "r1": null,
-      "k1": 68000,
-      "ldk1": 56750,
+      "k1": 69500,
+      "ldk1": 57500,
       "ldk2": 62000,
       "ldk3": null
     }
@@ -7499,10 +7439,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "木津川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kizugawa-city/",
     "rents": {
-      "r1": 59000,
+      "r1": 90500,
       "k1": 50000,
-      "ldk1": 52500,
-      "ldk2": 54000,
+      "ldk1": 56375,
+      "ldk2": 55000,
       "ldk3": 77500
     }
   },
@@ -7512,9 +7452,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/otokuni_oyamazaki-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 60000,
-      "ldk2": 77000,
+      "k1": 52000,
+      "ldk1": 59000,
+      "ldk2": 78750,
       "ldk3": 87000
     }
   },
@@ -7523,11 +7463,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "久世郡久御山町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/kuse_kumiyama-city/",
     "rents": {
-      "r1": 54632,
-      "k1": 55824,
-      "ldk1": 70189,
-      "ldk2": 77291,
-      "ldk3": 91560
+      "r1": 56158,
+      "k1": 57161,
+      "ldk1": 74083,
+      "ldk2": 77476,
+      "ldk3": 87730
     }
   },
   {
@@ -7538,7 +7478,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 73500,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -7547,11 +7487,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "相楽郡精華町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/kyoto/soraku_seika-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 58000,
+      "r1": null,
+      "k1": 57000,
       "ldk1": 61500,
-      "ldk2": 72000,
-      "ldk3": 79000
+      "ldk2": 64750,
+      "ldk3": 79500
     }
   },
   {
@@ -7571,11 +7511,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "津市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/tsu-city/",
     "rents": {
-      "r1": 34990,
-      "k1": 34042,
-      "ldk1": 44789,
-      "ldk2": 53210,
-      "ldk3": 64461
+      "r1": 35600,
+      "k1": 34500,
+      "ldk1": 42000,
+      "ldk2": 45000,
+      "ldk3": 63500
     }
   },
   {
@@ -7583,11 +7523,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "四日市市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/yokkaichi-city/",
     "rents": {
-      "r1": 49250,
-      "k1": 50000,
-      "ldk1": 44000,
-      "ldk2": 46500,
-      "ldk3": 63500
+      "r1": 50000,
+      "k1": 49125,
+      "ldk1": 46000,
+      "ldk2": 48000,
+      "ldk3": 62500
     }
   },
   {
@@ -7595,11 +7535,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊勢市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/ise-city/",
     "rents": {
-      "r1": 32500,
-      "k1": 35500,
+      "r1": 32000,
+      "k1": 37750,
       "ldk1": 42000,
-      "ldk2": 44000,
-      "ldk3": 56500
+      "ldk2": 43900,
+      "ldk3": 57500
     }
   },
   {
@@ -7607,10 +7547,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "松阪市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/matsusaka-city/",
     "rents": {
-      "r1": 35000,
+      "r1": 33500,
       "k1": 37000,
       "ldk1": 39000,
-      "ldk2": 46000,
+      "ldk2": 47000,
       "ldk3": 57500
     }
   },
@@ -7621,9 +7561,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 46000,
       "k1": 47000,
-      "ldk1": 45000,
+      "ldk1": 47000,
       "ldk2": 48000,
-      "ldk3": 70500
+      "ldk3": 74000
     }
   },
   {
@@ -7631,11 +7571,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鈴鹿市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/suzuka-city/",
     "rents": {
-      "r1": 39500,
+      "r1": 40000,
       "k1": 36000,
-      "ldk1": 38500,
-      "ldk2": 44000,
-      "ldk3": 63000
+      "ldk1": 38000,
+      "ldk2": 49000,
+      "ldk3": 62000
     }
   },
   {
@@ -7644,9 +7584,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/nabari-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
-      "ldk1": 41000,
-      "ldk2": 50000,
+      "k1": 50000,
+      "ldk1": 40000,
+      "ldk2": 50500,
       "ldk3": null
     }
   },
@@ -7656,7 +7596,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/kameyama-city/",
     "rents": {
       "r1": 35000,
-      "k1": 40000,
+      "k1": 43000,
       "ldk1": null,
       "ldk2": 55000,
       "ldk3": null
@@ -7669,7 +7609,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 52000,
+      "ldk1": 50500,
       "ldk2": null,
       "ldk3": null
     }
@@ -7680,8 +7620,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/inabe-city/",
     "rents": {
       "r1": null,
-      "k1": 45750,
-      "ldk1": 53000,
+      "k1": 46500,
+      "ldk1": 53750,
       "ldk2": 59000,
       "ldk3": null
     }
@@ -7692,9 +7632,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/shima-city/",
     "rents": {
       "r1": null,
-      "k1": null,
-      "ldk1": 40000,
-      "ldk2": 38050,
+      "k1": 37000,
+      "ldk1": 41000,
+      "ldk2": 36000,
       "ldk3": null
     }
   },
@@ -7704,10 +7644,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/iga-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
+      "k1": 44000,
       "ldk1": 50000,
-      "ldk2": 55000,
-      "ldk3": null
+      "ldk2": 52050,
+      "ldk3": 72000
     }
   },
   {
@@ -7716,9 +7656,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/inabe_toin-city/",
     "rents": {
       "r1": null,
-      "k1": 51500,
-      "ldk1": 60150,
-      "ldk2": 67750,
+      "k1": 51000,
+      "ldk1": 59000,
+      "ldk2": 66000,
       "ldk3": null
     }
   },
@@ -7729,8 +7669,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 43000,
-      "ldk1": 48250,
-      "ldk2": 53000,
+      "ldk1": 48000,
+      "ldk2": 53500,
       "ldk3": null
     }
   },
@@ -7740,9 +7680,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/mie_asahi-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 48750,
-      "ldk2": 62000,
+      "k1": 43500,
+      "ldk1": 49000,
+      "ldk2": 61500,
       "ldk3": null
     }
   },
@@ -7751,11 +7691,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三重郡川越町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/mie_kawagoe-city/",
     "rents": {
-      "r1": 43000,
-      "k1": 44000,
-      "ldk1": 50500,
-      "ldk2": 54250,
-      "ldk3": null
+      "r1": 45877,
+      "k1": 43308,
+      "ldk1": 51356,
+      "ldk2": 55346,
+      "ldk3": 68043
     }
   },
   {
@@ -7764,21 +7704,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/taki_meiwa-city/",
     "rents": {
       "r1": null,
-      "k1": 43000,
-      "ldk1": 49625,
+      "k1": 39500,
+      "ldk1": 48000,
       "ldk2": 58000,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "三重",
-    "district": "多気郡大台町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/mie/taki_odai-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 38000,
-      "ldk2": null,
       "ldk3": null
     }
   },
@@ -7802,7 +7730,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 51000,
+      "ldk2": 50500,
       "ldk3": null
     }
   },
@@ -7811,11 +7739,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "仙台市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/sendai-city/",
     "rents": {
-      "r1": 45872,
-      "k1": 47560,
-      "ldk1": 59712,
-      "ldk2": 72735,
-      "ldk3": 88725
+      "r1": 45746,
+      "k1": 47708,
+      "ldk1": 59779,
+      "ldk2": 72783,
+      "ldk3": 85561
     }
   },
   {
@@ -7823,11 +7751,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "仙台市青葉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/sendai_aoba-city/",
     "rents": {
-      "r1": 44425,
-      "k1": 46595,
-      "ldk1": 59804,
-      "ldk2": 74879,
-      "ldk3": 94059
+      "r1": 44389,
+      "k1": 46777,
+      "ldk1": 60440,
+      "ldk2": 75818,
+      "ldk3": 95676
     }
   },
   {
@@ -7835,11 +7763,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "仙台市宮城野區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/sendai_miyagino-city/",
     "rents": {
-      "r1": 47913,
-      "k1": 49210,
-      "ldk1": 59975,
-      "ldk2": 71051,
-      "ldk3": 82399
+      "r1": 47226,
+      "k1": 49118,
+      "ldk1": 59552,
+      "ldk2": 70439,
+      "ldk3": 81149
     }
   },
   {
@@ -7847,11 +7775,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "仙台市若林區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/sendai_wakabayashi-city/",
     "rents": {
-      "r1": 51460,
-      "k1": 53208,
-      "ldk1": 67070,
-      "ldk2": 85341,
-      "ldk3": 101403
+      "r1": 51999,
+      "k1": 53746,
+      "ldk1": 67535,
+      "ldk2": 85522,
+      "ldk3": 100950
     }
   },
   {
@@ -7859,11 +7787,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "仙台市太白區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/sendai_taihaku-city/",
     "rents": {
-      "r1": 43996,
-      "k1": 44345,
-      "ldk1": 56419,
-      "ldk2": 68087,
-      "ldk3": 82241
+      "r1": 44078,
+      "k1": 44387,
+      "ldk1": 56035,
+      "ldk2": 67741,
+      "ldk3": 81113
     }
   },
   {
@@ -7871,11 +7799,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "仙台市泉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/sendai_izumi-city/",
     "rents": {
-      "r1": 39168,
-      "k1": 42719,
-      "ldk1": 54941,
-      "ldk2": 67555,
-      "ldk3": 80184
+      "r1": 39070,
+      "k1": 43066,
+      "ldk1": 55735,
+      "ldk2": 68550,
+      "ldk3": 81595
     }
   },
   {
@@ -7883,11 +7811,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "石巻市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/ishinomaki-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 38750,
+      "r1": 43500,
+      "k1": 37500,
       "ldk1": 45000,
       "ldk2": 50000,
-      "ldk3": 66000
+      "ldk3": 65125
     }
   },
   {
@@ -7896,10 +7824,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/shiogama-city/",
     "rents": {
       "r1": null,
-      "k1": 40000,
+      "k1": 39000,
       "ldk1": 45000,
       "ldk2": 49500,
-      "ldk3": 73000
+      "ldk3": 76000
     }
   },
   {
@@ -7908,9 +7836,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/kesennuma-city/",
     "rents": {
       "r1": 50000,
-      "k1": 46500,
-      "ldk1": 48250,
-      "ldk2": 51000,
+      "k1": 46000,
+      "ldk1": 48000,
+      "ldk2": 50000,
       "ldk3": 68000
     }
   },
@@ -7920,7 +7848,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/shiroishi-city/",
     "rents": {
       "r1": null,
-      "k1": 42000,
+      "k1": 43000,
       "ldk1": 42000,
       "ldk2": 44500,
       "ldk3": null
@@ -7944,9 +7872,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/kakuda-city/",
     "rents": {
       "r1": null,
-      "k1": 43000,
-      "ldk1": 40000,
-      "ldk2": 55500,
+      "k1": 43500,
+      "ldk1": 44000,
+      "ldk2": 51000,
       "ldk3": null
     }
   },
@@ -7955,11 +7883,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "多賀城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/tagajo-city/",
     "rents": {
-      "r1": 40759,
-      "k1": 43498,
-      "ldk1": 52318,
-      "ldk2": 61560,
-      "ldk3": 92899
+      "r1": 40306,
+      "k1": 42837,
+      "ldk1": 51338,
+      "ldk2": 60862,
+      "ldk3": 94079
     }
   },
   {
@@ -7967,11 +7895,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岩沼市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/iwanuma-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 40000,
-      "ldk1": 48500,
-      "ldk2": 55000,
-      "ldk3": 70000
+      "r1": 42937,
+      "k1": 39546,
+      "ldk1": 49930,
+      "ldk2": 58272,
+      "ldk3": 85089
     }
   },
   {
@@ -7980,9 +7908,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/tome-city/",
     "rents": {
       "r1": null,
-      "k1": 43500,
+      "k1": 42500,
       "ldk1": 42000,
-      "ldk2": 49500,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -7992,9 +7920,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/kurihara-city/",
     "rents": {
       "r1": null,
-      "k1": 40250,
+      "k1": 40000,
       "ldk1": 45000,
-      "ldk2": 49000,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -8003,10 +7931,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東松島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/higashimatsushima-city/",
     "rents": {
-      "r1": 44750,
+      "r1": 43000,
       "k1": 38000,
-      "ldk1": 44500,
-      "ldk2": 50750,
+      "ldk1": 44000,
+      "ldk2": 51000,
       "ldk3": null
     }
   },
@@ -8015,10 +7943,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/osaki-city/",
     "rents": {
-      "r1": 38750,
+      "r1": 37750,
       "k1": 37000,
       "ldk1": 39000,
-      "ldk2": 50000,
+      "ldk2": 55000,
       "ldk3": 70000
     }
   },
@@ -8028,10 +7956,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/tomiya-city/",
     "rents": {
       "r1": 45000,
-      "k1": 43500,
+      "k1": 44000,
       "ldk1": 45000,
-      "ldk2": 61000,
-      "ldk3": 89500
+      "ldk2": 64500,
+      "ldk3": 88000
     }
   },
   {
@@ -8039,11 +7967,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "柴田郡大河原町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/shibata_ogawara-city/",
     "rents": {
-      "r1": 36829,
-      "k1": 37891,
-      "ldk1": 42153,
-      "ldk2": 49698,
-      "ldk3": 65484
+      "r1": 36496,
+      "k1": 37991,
+      "ldk1": 43428,
+      "ldk2": 52698,
+      "ldk3": 66238
     }
   },
   {
@@ -8065,8 +7993,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 43000,
       "k1": 39000,
-      "ldk1": 43250,
-      "ldk2": 55500,
+      "ldk1": 44000,
+      "ldk2": 55000,
       "ldk3": null
     }
   },
@@ -8077,8 +8005,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 44000,
-      "ldk1": 43250,
-      "ldk2": 54000,
+      "ldk1": 40500,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -8090,7 +8018,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 47000,
-      "ldk2": 57000,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -8100,7 +8028,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/miyagi_shichigahama-city/",
     "rents": {
       "r1": null,
-      "k1": null,
+      "k1": 56000,
       "ldk1": 39000,
       "ldk2": null,
       "ldk3": null
@@ -8112,10 +8040,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/miyagi_rifu-city/",
     "rents": {
       "r1": null,
-      "k1": 65000,
+      "k1": 64000,
       "ldk1": 50000,
-      "ldk2": 67000,
-      "ldk3": 92000
+      "ldk2": 69000,
+      "ldk3": 85000
     }
   },
   {
@@ -8123,10 +8051,22 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "黑川郡大和町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/kurokawa_taiwa-city/",
     "rents": {
-      "r1": 46750,
-      "k1": 43500,
+      "r1": null,
+      "k1": 40000,
       "ldk1": 47000,
-      "ldk2": 54500,
+      "ldk2": 54250,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "宮城",
+    "district": "黑川郡大衡村",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/kurokawa_ohira-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": 52000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -8136,10 +8076,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/kami_kami-city/",
     "rents": {
       "r1": null,
-      "k1": 32690,
-      "ldk1": 42296,
-      "ldk2": 49299,
-      "ldk3": 77265
+      "k1": 32886,
+      "ldk1": 41659,
+      "ldk2": 47747,
+      "ldk3": 72059
     }
   },
   {
@@ -8149,8 +8089,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 53000,
-      "ldk1": 41625,
-      "ldk2": 53000,
+      "ldk1": 40250,
+      "ldk2": 54000,
       "ldk3": null
     }
   },
@@ -8159,11 +8099,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "遠田郡美里町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyagi/toda_misato-city/",
     "rents": {
-      "r1": 41964,
-      "k1": 37504,
-      "ldk1": 44117,
-      "ldk2": 51595,
-      "ldk3": 63824
+      "r1": null,
+      "k1": 40000,
+      "ldk1": 43500,
+      "ldk2": 57000,
+      "ldk3": null
     }
   },
   {
@@ -8171,11 +8111,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宮崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyazaki/miyazaki-city/",
     "rents": {
-      "r1": 42662,
-      "k1": 38829,
-      "ldk1": 51358,
-      "ldk2": 60788,
-      "ldk3": 72594
+      "r1": 43250,
+      "k1": 35000,
+      "ldk1": 45000,
+      "ldk2": 56500,
+      "ldk3": 64500
     }
   },
   {
@@ -8186,8 +8126,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": 33000,
       "k1": 30000,
       "ldk1": 42500,
-      "ldk2": 45250,
-      "ldk3": 75000
+      "ldk2": 45500,
+      "ldk3": 69000
     }
   },
   {
@@ -8195,22 +8135,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "延岡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyazaki/nobeoka-city/",
     "rents": {
-      "r1": 38500,
-      "k1": 57000,
-      "ldk1": 49250,
-      "ldk2": 58000,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "宮崎",
-    "district": "日南市",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyazaki/nichinan-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 41500,
-      "ldk2": 48500,
+      "r1": 39000,
+      "k1": 41000,
+      "ldk1": 46250,
+      "ldk2": 57500,
       "ldk3": null
     }
   },
@@ -8219,11 +8147,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小林市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/miyazaki/kobayashi-city/",
     "rents": {
-      "r1": 37123,
-      "k1": 36761,
-      "ldk1": 41611,
-      "ldk2": 44620,
-      "ldk3": 50737
+      "r1": 45500,
+      "k1": 41750,
+      "ldk1": 43000,
+      "ldk2": 45750,
+      "ldk3": 55000
     }
   },
   {
@@ -8233,8 +8161,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 50000,
-      "ldk1": 49000,
-      "ldk2": 55000,
+      "ldk1": 49450,
+      "ldk2": 55500,
       "ldk3": null
     }
   },
@@ -8245,8 +8173,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 46000,
-      "ldk2": 51200,
+      "ldk1": 43750,
+      "ldk2": 52250,
       "ldk3": null
     }
   },
@@ -8257,7 +8185,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 36000,
+      "ldk1": 38000,
       "ldk2": 48000,
       "ldk3": null
     }
@@ -8267,11 +8195,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "長野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/nagano-city/",
     "rents": {
-      "r1": 44782,
-      "k1": 43762,
-      "ldk1": 53831,
-      "ldk2": 62952,
-      "ldk3": 74941
+      "r1": 50000,
+      "k1": 45500,
+      "ldk1": 50000,
+      "ldk2": 57000,
+      "ldk3": 79000
     }
   },
   {
@@ -8279,11 +8207,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "松本市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/matsumoto-city/",
     "rents": {
-      "r1": 48575,
-      "k1": 47464,
-      "ldk1": 58364,
-      "ldk2": 69168,
-      "ldk3": 83569
+      "r1": 56000,
+      "k1": 46500,
+      "ldk1": 53000,
+      "ldk2": 60000,
+      "ldk3": 95000
     }
   },
   {
@@ -8291,10 +8219,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "上田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/ueda-city/",
     "rents": {
-      "r1": 29500,
-      "k1": 41750,
+      "r1": 30000,
+      "k1": 42000,
       "ldk1": 45000,
-      "ldk2": 49000,
+      "ldk2": 48500,
       "ldk3": 100000
     }
   },
@@ -8304,7 +8232,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/okaya-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
+      "k1": 46500,
       "ldk1": 42500,
       "ldk2": 71000,
       "ldk3": null
@@ -8315,10 +8243,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "飯田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/iida-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 46500,
+      "r1": 42500,
+      "k1": 45000,
       "ldk1": 47000,
-      "ldk2": 55000,
+      "ldk2": 56000,
       "ldk3": 70000
     }
   },
@@ -8330,7 +8258,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 50000,
       "ldk1": 46000,
-      "ldk2": 57500,
+      "ldk2": 58500,
       "ldk3": null
     }
   },
@@ -8339,11 +8267,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "須坂市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/suzaka-city/",
     "rents": {
-      "r1": 56515,
-      "k1": 55265,
-      "ldk1": 60214,
-      "ldk2": 66166,
-      "ldk3": 71927
+      "r1": 55829,
+      "k1": 54103,
+      "ldk1": 59949,
+      "ldk2": 66913,
+      "ldk3": 71547
     }
   },
   {
@@ -8352,10 +8280,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/komoro-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
+      "k1": 47000,
       "ldk1": 45000,
-      "ldk2": 56000,
-      "ldk3": 95000
+      "ldk2": 54750,
+      "ldk3": 125000
     }
   },
   {
@@ -8363,11 +8291,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊那市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/ina-city/",
     "rents": {
-      "r1": 37955,
-      "k1": 39657,
-      "ldk1": 49367,
-      "ldk2": 55570,
-      "ldk3": 64388
+      "r1": 36598,
+      "k1": 37387,
+      "ldk1": 49982,
+      "ldk2": 56281,
+      "ldk3": 65105
     }
   },
   {
@@ -8376,9 +8304,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/komagane-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
-      "ldk1": 45500,
-      "ldk2": 63000,
+      "k1": 49000,
+      "ldk1": 47750,
+      "ldk2": 58500,
       "ldk3": null
     }
   },
@@ -8387,10 +8315,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "中野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/nakano-city/",
     "rents": {
-      "r1": null,
-      "k1": 47500,
-      "ldk1": 54000,
-      "ldk2": 62000,
+      "r1": 32000,
+      "k1": 53000,
+      "ldk1": 56500,
+      "ldk2": 57500,
       "ldk3": null
     }
   },
@@ -8402,7 +8330,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 70000,
-      "ldk2": null,
+      "ldk2": 77500,
       "ldk3": null
     }
   },
@@ -8411,11 +8339,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "飯山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/iiyama-city/",
     "rents": {
-      "r1": null,
-      "k1": 45000,
-      "ldk1": 56000,
-      "ldk2": 60000,
-      "ldk3": null
+      "r1": 49023,
+      "k1": 49367,
+      "ldk1": 53340,
+      "ldk2": 83501,
+      "ldk3": 64255
     }
   },
   {
@@ -8424,9 +8352,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/chino-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
-      "ldk1": 52125,
-      "ldk2": 65500,
+      "k1": 49000,
+      "ldk1": 55000,
+      "ldk2": 61750,
       "ldk3": null
     }
   },
@@ -8435,11 +8363,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鹽尻市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/shiojiri-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 44500,
-      "ldk1": 51000,
-      "ldk2": 61000,
-      "ldk3": 140000
+      "r1": 52500,
+      "k1": 47000,
+      "ldk1": 50000,
+      "ldk2": 61250,
+      "ldk3": 127500
     }
   },
   {
@@ -8447,11 +8375,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "佐久市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/saku-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 47250,
-      "ldk1": 45000,
-      "ldk2": 52600,
-      "ldk3": 125000
+      "r1": 51000,
+      "k1": 48500,
+      "ldk1": 43500,
+      "ldk2": 54000,
+      "ldk3": 127500
     }
   },
   {
@@ -8460,7 +8388,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/chikuma-city/",
     "rents": {
       "r1": 45000,
-      "k1": 48000,
+      "k1": 49500,
       "ldk1": 45000,
       "ldk2": 50000,
       "ldk3": null
@@ -8472,7 +8400,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/tomi-city/",
     "rents": {
       "r1": null,
-      "k1": 36950,
+      "k1": 37500,
       "ldk1": 47750,
       "ldk2": 57000,
       "ldk3": null
@@ -8484,10 +8412,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/azumino-city/",
     "rents": {
       "r1": null,
-      "k1": 56500,
+      "k1": 53500,
       "ldk1": 55000,
-      "ldk2": 66000,
-      "ldk3": 112500
+      "ldk2": 68250,
+      "ldk3": 111000
     }
   },
   {
@@ -8498,8 +8426,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 70000,
-      "ldk2": 157000,
-      "ldk3": 250000
+      "ldk2": 180750,
+      "ldk3": 332500
     }
   },
   {
@@ -8508,9 +8436,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/kitasaku_miyota-city/",
     "rents": {
       "r1": null,
-      "k1": 62000,
+      "k1": 64000,
       "ldk1": 50000,
-      "ldk2": 60075,
+      "ldk2": 62525,
       "ldk3": 180000
     }
   },
@@ -8520,7 +8448,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/suwa_shimosuwa-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
+      "k1": 50000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -8532,7 +8460,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/suwa_fujimi-city/",
     "rents": {
       "r1": null,
-      "k1": 61000,
+      "k1": 59500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -8544,7 +8472,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/kamiina_tatsuno-city/",
     "rents": {
       "r1": null,
-      "k1": 35500,
+      "k1": 35000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -8555,11 +8483,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "上伊那郡箕輪町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/kamiina_minowa-city/",
     "rents": {
-      "r1": 38241,
-      "k1": 39769,
-      "ldk1": 46352,
-      "ldk2": 52906,
-      "ldk3": 72313
+      "r1": 37105,
+      "k1": 38351,
+      "ldk1": 45602,
+      "ldk2": 53143,
+      "ldk3": 74511
     }
   },
   {
@@ -8568,9 +8496,21 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/kamiina_minamiminowa-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 50500,
+      "k1": 34000,
+      "ldk1": 51500,
       "ldk2": null,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "長野",
+    "district": "東筑摩郡山形村",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagano/higashichikuma_yamagata-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": null,
+      "ldk2": 60000,
       "ldk3": null
     }
   },
@@ -8581,7 +8521,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 42000,
+      "ldk1": 40500,
       "ldk2": 50000,
       "ldk3": null
     }
@@ -8595,7 +8535,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 45000,
       "ldk1": 50000,
       "ldk2": 55000,
-      "ldk3": 59000
+      "ldk3": 60000
     }
   },
   {
@@ -8604,10 +8544,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/sasebo-city/",
     "rents": {
       "r1": 45000,
-      "k1": 43000,
-      "ldk1": 48000,
+      "k1": 42750,
+      "ldk1": 47000,
       "ldk2": 52000,
-      "ldk3": 61500
+      "ldk3": 57500
     }
   },
   {
@@ -8617,7 +8557,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": null,
+      "ldk1": 59000,
       "ldk2": 54000,
       "ldk3": null
     }
@@ -8628,10 +8568,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/isahaya-city/",
     "rents": {
       "r1": 43000,
-      "k1": 46250,
-      "ldk1": 50000,
-      "ldk2": 48500,
-      "ldk3": 68000
+      "k1": 45500,
+      "ldk1": 48000,
+      "ldk2": 49000,
+      "ldk3": 67000
     }
   },
   {
@@ -8639,11 +8579,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大村市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/omura-city/",
     "rents": {
-      "r1": 41500,
+      "r1": 41000,
       "k1": 41500,
       "ldk1": 45000,
       "ldk2": 49000,
-      "ldk3": 76500
+      "ldk3": 78000
     }
   },
   {
@@ -8666,7 +8606,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 60000,
+      "ldk2": 60250,
       "ldk3": null
     }
   },
@@ -8676,9 +8616,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/unzen-city/",
     "rents": {
       "r1": null,
-      "k1": 52500,
-      "ldk1": 50500,
-      "ldk2": 53675,
+      "k1": 59000,
+      "ldk1": 50750,
+      "ldk2": 52750,
       "ldk3": null
     }
   },
@@ -8687,10 +8627,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西彼杵郡長与町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/nishisonogi_nagayo-city/",
     "rents": {
-      "r1": 43500,
+      "r1": 44000,
       "k1": 47000,
       "ldk1": 53000,
-      "ldk2": 55000,
+      "ldk2": 54000,
       "ldk3": 60000
     }
   },
@@ -8699,23 +8639,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西彼杵郡時津町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/nishisonogi_togitsu-city/",
     "rents": {
-      "r1": 42250,
-      "k1": 49500,
-      "ldk1": 55000,
+      "r1": 36500,
+      "k1": 50000,
+      "ldk1": 55500,
       "ldk2": 58000,
-      "ldk3": 80000
-    }
-  },
-  {
-    "region": "長崎",
-    "district": "東彼杵郡東彼杵町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/higashisonogi_higashisonogi-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 58000,
-      "ldk3": null
+      "ldk3": 77000
     }
   },
   {
@@ -8726,7 +8654,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 47500,
-      "ldk2": 51250,
+      "ldk2": 51500,
       "ldk3": null
     }
   },
@@ -8736,9 +8664,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/higashisonogi_hasami-city/",
     "rents": {
       "r1": null,
-      "k1": null,
-      "ldk1": 48000,
-      "ldk2": 50500,
+      "k1": 38000,
+      "ldk1": 52625,
+      "ldk2": 51000,
       "ldk3": null
     }
   },
@@ -8747,11 +8675,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北松浦郡佐々町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nagasaki/kitamatsura_saza-city/",
     "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": 52750,
-      "ldk2": 54975,
-      "ldk3": null
+      "r1": 47973,
+      "k1": 39731,
+      "ldk1": 49883,
+      "ldk2": 56629,
+      "ldk3": 64189
     }
   },
   {
@@ -8760,10 +8688,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/nara-city/",
     "rents": {
       "r1": 37000,
-      "k1": 46750,
+      "k1": 47500,
       "ldk1": 48000,
-      "ldk2": 51850,
-      "ldk3": 75750
+      "ldk2": 51700,
+      "ldk3": 75000
     }
   },
   {
@@ -8771,11 +8699,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大和高田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/yamatotakada-city/",
     "rents": {
-      "r1": 35000,
-      "k1": 36500,
+      "r1": 36000,
+      "k1": 38375,
       "ldk1": 40000,
       "ldk2": 45000,
-      "ldk3": 52500
+      "ldk3": 55000
     }
   },
   {
@@ -8783,11 +8711,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大和郡山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/yamatokoriyama-city/",
     "rents": {
-      "r1": 40000,
+      "r1": 41000,
       "k1": 48000,
-      "ldk1": 55500,
-      "ldk2": 50750,
-      "ldk3": 62500
+      "ldk1": 55750,
+      "ldk2": 50000,
+      "ldk3": 63750
     }
   },
   {
@@ -8795,11 +8723,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "天理市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/tenri-city/",
     "rents": {
-      "r1": 33000,
-      "k1": 33500,
-      "ldk1": 47000,
-      "ldk2": 55250,
-      "ldk3": 65000
+      "r1": 39419,
+      "k1": 40203,
+      "ldk1": 50525,
+      "ldk2": 57445,
+      "ldk3": 64528
     }
   },
   {
@@ -8807,11 +8735,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橿原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/kashihara-city/",
     "rents": {
-      "r1": 37637,
-      "k1": 40745,
-      "ldk1": 52438,
-      "ldk2": 59047,
-      "ldk3": 73508
+      "r1": 36407,
+      "k1": 39999,
+      "ldk1": 51163,
+      "ldk2": 57643,
+      "ldk3": 75571
     }
   },
   {
@@ -8819,11 +8747,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "櫻井市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/sakurai-city/",
     "rents": {
-      "r1": 35500,
-      "k1": 41250,
-      "ldk1": 45500,
-      "ldk2": 50000,
-      "ldk3": 60000
+      "r1": 32500,
+      "k1": 42000,
+      "ldk1": 46000,
+      "ldk2": 51000,
+      "ldk3": 55000
     }
   },
   {
@@ -8831,11 +8759,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "五條市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/gojo-city/",
     "rents": {
-      "r1": 44058,
-      "k1": 42338,
-      "ldk1": 48300,
-      "ldk2": 54803,
-      "ldk3": 56710
+      "r1": 46253,
+      "k1": 44752,
+      "ldk1": 50087,
+      "ldk2": 52046,
+      "ldk3": 60110
     }
   },
   {
@@ -8845,8 +8773,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 45000,
-      "ldk1": 49375,
-      "ldk2": 47250,
+      "ldk1": 48375,
+      "ldk2": 43250,
       "ldk3": null
     }
   },
@@ -8855,11 +8783,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "生駒市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/ikoma-city/",
     "rents": {
-      "r1": 37000,
-      "k1": 38000,
-      "ldk1": 48000,
-      "ldk2": 64000,
-      "ldk3": 68000
+      "r1": 36000,
+      "k1": 37750,
+      "ldk1": 49000,
+      "ldk2": 61500,
+      "ldk3": 67000
     }
   },
   {
@@ -8867,11 +8795,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "香芝市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/kashiba-city/",
     "rents": {
-      "r1": 47000,
+      "r1": 46500,
       "k1": 44500,
       "ldk1": 48750,
-      "ldk2": 54750,
-      "ldk3": 63000
+      "ldk2": 55500,
+      "ldk3": 57500
     }
   },
   {
@@ -8879,11 +8807,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "葛城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/katsuragi-city/",
     "rents": {
-      "r1": null,
-      "k1": 44500,
-      "ldk1": 49000,
-      "ldk2": 52000,
-      "ldk3": 55000
+      "r1": 52027,
+      "k1": 43274,
+      "ldk1": 52386,
+      "ldk2": 57313,
+      "ldk3": 64041
     }
   },
   {
@@ -8894,7 +8822,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 50000,
-      "ldk2": 62000,
+      "ldk2": 57000,
       "ldk3": null
     }
   },
@@ -8916,10 +8844,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/ikoma_sango-city/",
     "rents": {
       "r1": 30000,
-      "k1": 27000,
-      "ldk1": 44500,
+      "k1": 26000,
+      "ldk1": 46000,
       "ldk2": 53000,
-      "ldk3": 56000
+      "ldk3": 59500
     }
   },
   {
@@ -8927,11 +8855,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "生駒郡斑鳩町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/ikoma_ikaruga-city/",
     "rents": {
-      "r1": 30000,
-      "k1": 43000,
-      "ldk1": 49000,
-      "ldk2": 57500,
-      "ldk3": 54000
+      "r1": 31500,
+      "k1": 42000,
+      "ldk1": 49750,
+      "ldk2": 57000,
+      "ldk3": 55000
     }
   },
   {
@@ -8941,7 +8869,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 63000,
+      "ldk1": 64000,
       "ldk2": 57000,
       "ldk3": null
     }
@@ -8966,7 +8894,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 58000,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -8975,11 +8903,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "磯城郡田原本町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/shiki_tawaramoto-city/",
     "rents": {
-      "r1": 47902,
-      "k1": 41207,
-      "ldk1": 52962,
-      "ldk2": 57451,
-      "ldk3": 69474
+      "r1": 46736,
+      "k1": 40292,
+      "ldk1": 52812,
+      "ldk2": 57629,
+      "ldk3": 70487
     }
   },
   {
@@ -8989,8 +8917,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 43800,
-      "ldk2": 60500,
+      "ldk1": 44800,
+      "ldk2": 60000,
       "ldk3": null
     }
   },
@@ -9000,10 +8928,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/nara/kitakatsuragi_oji-city/",
     "rents": {
       "r1": null,
-      "k1": 39500,
-      "ldk1": 53750,
-      "ldk2": 58750,
-      "ldk3": 86750
+      "k1": 47750,
+      "ldk1": 53000,
+      "ldk2": 65000,
+      "ldk3": 90000
     }
   },
   {
@@ -9014,8 +8942,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 56000,
-      "ldk2": 57500,
-      "ldk3": 78000
+      "ldk2": 56000,
+      "ldk3": 75000
     }
   },
   {
@@ -9025,8 +8953,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 47750,
-      "ldk2": 61500,
+      "ldk1": 47325,
+      "ldk2": 57000,
       "ldk3": null
     }
   },
@@ -9037,8 +8965,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 39500,
-      "ldk2": 47775,
+      "ldk1": 40350,
+      "ldk2": 48025,
       "ldk3": null
     }
   },
@@ -9047,9 +8975,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "新潟市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 43000,
-      "ldk1": 49000,
+      "r1": 39000,
+      "k1": 43500,
+      "ldk1": 50000,
       "ldk2": 55000,
       "ldk3": 65000
     }
@@ -9060,9 +8988,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata_kita-city/",
     "rents": {
       "r1": null,
-      "k1": 41750,
-      "ldk1": 49375,
-      "ldk2": 57000,
+      "k1": 41000,
+      "ldk1": 49875,
+      "ldk2": 54875,
       "ldk3": null
     }
   },
@@ -9071,11 +8999,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "新潟市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata_higashi-city/",
     "rents": {
-      "r1": 49590,
-      "k1": 45406,
-      "ldk1": 54486,
-      "ldk2": 64272,
-      "ldk3": 75768
+      "r1": 48921,
+      "k1": 44999,
+      "ldk1": 54314,
+      "ldk2": 64316,
+      "ldk3": 75850
     }
   },
   {
@@ -9083,11 +9011,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "新潟市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata_chuo-city/",
     "rents": {
-      "r1": 47492,
-      "k1": 51799,
-      "ldk1": 63391,
-      "ldk2": 82001,
-      "ldk3": 93467
+      "r1": 46941,
+      "k1": 51054,
+      "ldk1": 62445,
+      "ldk2": 80420,
+      "ldk3": 91570
     }
   },
   {
@@ -9097,7 +9025,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 41000,
-      "ldk1": 51000,
+      "ldk1": 53000,
       "ldk2": 60000,
       "ldk3": null
     }
@@ -9108,8 +9036,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata_akiha-city/",
     "rents": {
       "r1": null,
-      "k1": 35500,
-      "ldk1": 39000,
+      "k1": 36000,
+      "ldk1": 37000,
       "ldk2": null,
       "ldk3": null
     }
@@ -9120,8 +9048,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata_minami-city/",
     "rents": {
       "r1": null,
-      "k1": 41000,
-      "ldk1": 39500,
+      "k1": 40000,
+      "ldk1": 40000,
       "ldk2": null,
       "ldk3": null
     }
@@ -9133,9 +9061,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 30000,
       "k1": 34000,
-      "ldk1": 49000,
-      "ldk2": 54000,
-      "ldk3": 72000
+      "ldk1": 48000,
+      "ldk2": 55500,
+      "ldk3": 70000
     }
   },
   {
@@ -9144,8 +9072,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/niigata_nishikan-city/",
     "rents": {
       "r1": null,
-      "k1": 38000,
-      "ldk1": 40000,
+      "k1": 37000,
+      "ldk1": 41500,
       "ldk2": null,
       "ldk3": null
     }
@@ -9156,10 +9084,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/nagaoka-city/",
     "rents": {
       "r1": 35000,
-      "k1": 41750,
+      "k1": 42500,
       "ldk1": 45000,
-      "ldk2": 59250,
-      "ldk3": 83500
+      "ldk2": 60000,
+      "ldk3": 89000
     }
   },
   {
@@ -9171,7 +9099,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 41500,
       "ldk1": 46000,
       "ldk2": 53500,
-      "ldk3": null
+      "ldk3": 48000
     }
   },
   {
@@ -9180,8 +9108,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/kashiwazaki-city/",
     "rents": {
       "r1": null,
-      "k1": 70000,
-      "ldk1": 41000,
+      "k1": 69000,
+      "ldk1": 42000,
       "ldk2": null,
       "ldk3": null
     }
@@ -9192,9 +9120,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/shibata-city/",
     "rents": {
       "r1": null,
-      "k1": 63500,
-      "ldk1": 43000,
-      "ldk2": null,
+      "k1": 64000,
+      "ldk1": 44000,
+      "ldk2": 53500,
       "ldk3": null
     }
   },
@@ -9204,9 +9132,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/ojiya-city/",
     "rents": {
       "r1": null,
-      "k1": 44000,
-      "ldk1": 50250,
-      "ldk2": 53000,
+      "k1": 43500,
+      "ldk1": 49500,
+      "ldk2": 50700,
       "ldk3": null
     }
   },
@@ -9216,7 +9144,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/kamo-city/",
     "rents": {
       "r1": null,
-      "k1": 43500,
+      "k1": 44500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -9228,8 +9156,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/mitsuke-city/",
     "rents": {
       "r1": null,
-      "k1": 41500,
-      "ldk1": 48000,
+      "k1": 43500,
+      "ldk1": 46500,
       "ldk2": 59000,
       "ldk3": null
     }
@@ -9240,9 +9168,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/murakami-city/",
     "rents": {
       "r1": null,
-      "k1": 50500,
+      "k1": 69000,
       "ldk1": null,
-      "ldk2": 40000,
+      "ldk2": 40300,
       "ldk3": null
     }
   },
@@ -9251,10 +9179,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "燕市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/tsubame-city/",
     "rents": {
-      "r1": null,
-      "k1": 49000,
-      "ldk1": 49125,
-      "ldk2": 52500,
+      "r1": 47000,
+      "k1": 49500,
+      "ldk1": 47250,
+      "ldk2": 49000,
       "ldk3": null
     }
   },
@@ -9264,7 +9192,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/gosen-city/",
     "rents": {
       "r1": null,
-      "k1": 44000,
+      "k1": 45000,
       "ldk1": 40000,
       "ldk2": null,
       "ldk3": null
@@ -9289,7 +9217,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 38750,
+      "ldk1": 40000,
       "ldk2": null,
       "ldk3": null
     }
@@ -9312,7 +9240,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/minamiuonuma-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
+      "k1": 45000,
       "ldk1": 53500,
       "ldk2": 58000,
       "ldk3": null
@@ -9324,7 +9252,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/niigata/minamiuonuma_yuzawa-city/",
     "rents": {
       "r1": null,
-      "k1": 52500,
+      "k1": 57500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -9335,11 +9263,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大分市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/oita-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 37625,
-      "ldk1": 43000,
-      "ldk2": 50000,
-      "ldk3": 69000
+      "r1": 38357,
+      "k1": 38605,
+      "ldk1": 48232,
+      "ldk2": 56954,
+      "ldk3": 69648
     }
   },
   {
@@ -9347,11 +9275,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "別府市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/beppu-city/",
     "rents": {
-      "r1": 36334,
-      "k1": 39153,
-      "ldk1": 49045,
-      "ldk2": 57607,
-      "ldk3": 68141
+      "r1": 37182,
+      "k1": 38916,
+      "ldk1": 48972,
+      "ldk2": 57505,
+      "ldk3": 67499
     }
   },
   {
@@ -9363,7 +9291,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 43625,
       "ldk1": 40000,
       "ldk2": 43000,
-      "ldk3": 64000
+      "ldk3": 59250
     }
   },
   {
@@ -9372,10 +9300,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/hita-city/",
     "rents": {
       "r1": 40000,
-      "k1": 42350,
-      "ldk1": 43500,
+      "k1": 41700,
+      "ldk1": 44000,
       "ldk2": 45000,
-      "ldk3": 56000
+      "ldk3": 55000
     }
   },
   {
@@ -9383,11 +9311,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "佐伯市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/saiki-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 37750,
+      "r1": 46250,
+      "k1": 37500,
       "ldk1": 42000,
       "ldk2": 50000,
-      "ldk3": 56750
+      "ldk3": 56000
     }
   },
   {
@@ -9397,9 +9325,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 44500,
+      "ldk1": 45500,
       "ldk2": 45000,
-      "ldk3": 60000
+      "ldk3": 61500
     }
   },
   {
@@ -9409,8 +9337,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 44500,
-      "ldk2": 54000,
+      "ldk1": 46750,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -9433,8 +9361,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 50750,
-      "ldk2": 53000,
+      "ldk1": 50500,
+      "ldk2": 52500,
       "ldk3": null
     }
   },
@@ -9443,11 +9371,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "杵築市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/kitsuki-city/",
     "rents": {
-      "r1": 16543,
-      "k1": 23779,
-      "ldk1": 31870,
-      "ldk2": 38695,
-      "ldk3": 47740
+      "r1": 17068,
+      "k1": 24113,
+      "ldk1": 32695,
+      "ldk2": 39347,
+      "ldk3": 47437
     }
   },
   {
@@ -9455,11 +9383,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宇佐市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/usa-city/",
     "rents": {
-      "r1": 37500,
-      "k1": 39250,
-      "ldk1": 45500,
-      "ldk2": 47000,
-      "ldk3": 71000
+      "r1": 37250,
+      "k1": 39375,
+      "ldk1": 45000,
+      "ldk2": 47250,
+      "ldk3": 66800
     }
   },
   {
@@ -9469,8 +9397,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 35000,
-      "ldk1": 43125,
-      "ldk2": 47250,
+      "ldk1": 42250,
+      "ldk2": 46000,
       "ldk3": null
     }
   },
@@ -9479,11 +9407,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "由布市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/yufu-city/",
     "rents": {
-      "r1": 47000,
-      "k1": 32000,
-      "ldk1": 49250,
-      "ldk2": 54250,
-      "ldk3": null
+      "r1": 38375,
+      "k1": 39115,
+      "ldk1": 47514,
+      "ldk2": 53523,
+      "ldk3": 66049
     }
   },
   {
@@ -9491,9 +9419,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "国東市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/kunisaki-city/",
     "rents": {
-      "r1": 20500,
+      "r1": 20000,
       "k1": 19500,
-      "ldk1": 39000,
+      "ldk1": 35000,
       "ldk2": 43250,
       "ldk3": null
     }
@@ -9504,10 +9432,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/oita/hayami_hiji-city/",
     "rents": {
       "r1": null,
-      "k1": 30000,
-      "ldk1": 45250,
-      "ldk2": 47500,
-      "ldk3": 75000
+      "k1": 31348,
+      "ldk1": 41001,
+      "ldk2": 49193,
+      "ldk3": 60533
     }
   },
   {
@@ -9518,7 +9446,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 49000,
-      "ldk2": 52500,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -9527,11 +9455,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岡山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/okayama-city/",
     "rents": {
-      "r1": 42168,
-      "k1": 42183,
-      "ldk1": 53116,
-      "ldk2": 63142,
-      "ldk3": 76616
+      "r1": 42988,
+      "k1": 43798,
+      "ldk1": 54729,
+      "ldk2": 64697,
+      "ldk3": 78123
     }
   },
   {
@@ -9539,11 +9467,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岡山市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/okayama_kita-city/",
     "rents": {
-      "r1": 43961,
-      "k1": 45511,
-      "ldk1": 56665,
-      "ldk2": 69955,
-      "ldk3": 86071
+      "r1": 43559,
+      "k1": 45677,
+      "ldk1": 57105,
+      "ldk2": 70168,
+      "ldk3": 86159
     }
   },
   {
@@ -9551,11 +9479,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岡山市中區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/okayama_naka-city/",
     "rents": {
-      "r1": 39475,
-      "k1": 38496,
-      "ldk1": 50360,
-      "ldk2": 58784,
-      "ldk3": 71636
+      "r1": 38686,
+      "k1": 38398,
+      "ldk1": 50275,
+      "ldk2": 58540,
+      "ldk3": 71606
     }
   },
   {
@@ -9563,9 +9491,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岡山市東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/okayama_higashi-city/",
     "rents": {
-      "r1": 45500,
-      "k1": 40500,
-      "ldk1": 44500,
+      "r1": 44500,
+      "k1": 40000,
+      "ldk1": 45000,
       "ldk2": 49000,
       "ldk3": 75000
     }
@@ -9575,8 +9503,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岡山市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/okayama_minami-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 42500,
+      "r1": 47000,
+      "k1": 43000,
       "ldk1": 45000,
       "ldk2": 51000,
       "ldk3": 65500
@@ -9587,11 +9515,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "倉敷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/kurashiki-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 40500,
-      "ldk1": 44000,
+      "r1": 41000,
+      "k1": 41000,
+      "ldk1": 44500,
       "ldk2": 48000,
-      "ldk3": 70500
+      "ldk3": 71250
     }
   },
   {
@@ -9602,7 +9530,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": 41000,
       "k1": 44000,
       "ldk1": 45000,
-      "ldk2": 50375,
+      "ldk2": 49525,
       "ldk3": null
     }
   },
@@ -9613,7 +9541,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 39000,
-      "ldk1": 47750,
+      "ldk1": 48500,
       "ldk2": 53000,
       "ldk3": null
     }
@@ -9624,9 +9552,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/kasaoka-city/",
     "rents": {
       "r1": null,
-      "k1": 55500,
-      "ldk1": 50000,
-      "ldk2": 53000,
+      "k1": 54000,
+      "ldk1": 49875,
+      "ldk2": 54000,
       "ldk3": null
     }
   },
@@ -9637,8 +9565,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 47625,
-      "ldk2": 54000,
+      "ldk1": 48750,
+      "ldk2": 53500,
       "ldk3": null
     }
   },
@@ -9647,11 +9575,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "総社市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/soja-city/",
     "rents": {
-      "r1": 39000,
+      "r1": 43000,
       "k1": 36000,
-      "ldk1": 53000,
-      "ldk2": 55500,
-      "ldk3": 66000
+      "ldk1": 54000,
+      "ldk2": 56500,
+      "ldk3": 69000
     }
   },
   {
@@ -9660,7 +9588,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/takahashi-city/",
     "rents": {
       "r1": null,
-      "k1": 41000,
+      "k1": 40000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -9672,9 +9600,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/bizen-city/",
     "rents": {
       "r1": null,
-      "k1": 40000,
+      "k1": 45500,
       "ldk1": 42500,
-      "ldk2": 44450,
+      "ldk2": 43450,
       "ldk3": null
     }
   },
@@ -9684,8 +9612,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/setouchi-city/",
     "rents": {
       "r1": null,
-      "k1": 45000,
-      "ldk1": 46750,
+      "k1": 51000,
+      "ldk1": 46500,
       "ldk2": 50000,
       "ldk3": null
     }
@@ -9696,7 +9624,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/akaiwa-city/",
     "rents": {
       "r1": null,
-      "k1": 45500,
+      "k1": 44500,
       "ldk1": 48000,
       "ldk2": 53000,
       "ldk3": 65000
@@ -9716,13 +9644,25 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
   },
   {
     "region": "岡山",
+    "district": "美作市",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/mimasaka-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": null,
+      "ldk2": 53000,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "岡山",
     "district": "浅口市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/asakuchi-city/",
     "rents": {
       "r1": null,
-      "k1": 36000,
-      "ldk1": 46625,
-      "ldk2": 54250,
+      "k1": 37000,
+      "ldk1": 46750,
+      "ldk2": 51000,
       "ldk3": null
     }
   },
@@ -9733,8 +9673,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 44000,
-      "ldk2": 47500,
+      "ldk1": 44125,
+      "ldk2": 45000,
       "ldk3": null
     }
   },
@@ -9743,11 +9683,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "都窪郡早島町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/tsukubo_hayashima-city/",
     "rents": {
-      "r1": 45388,
-      "k1": 38725,
-      "ldk1": 52884,
-      "ldk2": 62811,
-      "ldk3": 80297
+      "r1": 45936,
+      "k1": 40899,
+      "ldk1": 52104,
+      "ldk2": 59195,
+      "ldk3": 74643
     }
   },
   {
@@ -9758,19 +9698,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 42000,
-      "ldk2": 52000,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "岡山",
-    "district": "勝田郡勝央町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/okayama/katsuta_shoo-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 52000,
+      "ldk2": 54000,
       "ldk3": null
     }
   },
@@ -9780,10 +9708,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/naha-city/",
     "rents": {
       "r1": 48000,
-      "k1": 68000,
-      "ldk1": 49000,
-      "ldk2": 91500,
-      "ldk3": 145000
+      "k1": 69500,
+      "ldk1": 50000,
+      "ldk2": 89000,
+      "ldk3": 142000
     }
   },
   {
@@ -9791,11 +9719,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宜野湾市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/ginowan-city/",
     "rents": {
-      "r1": 61553,
-      "k1": 67857,
-      "ldk1": 78458,
-      "ldk2": 86868,
-      "ldk3": 96156
+      "r1": 33500,
+      "k1": 57500,
+      "ldk1": 58000,
+      "ldk2": 78000,
+      "ldk3": 80000
     }
   },
   {
@@ -9803,11 +9731,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "浦添市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/urasoe-city/",
     "rents": {
-      "r1": 62597,
-      "k1": 67597,
-      "ldk1": 80325,
-      "ldk2": 104905,
-      "ldk3": 124719
+      "r1": 41500,
+      "k1": 65250,
+      "ldk1": 60000,
+      "ldk2": 107500,
+      "ldk3": 140000
     }
   },
   {
@@ -9817,8 +9745,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 69000,
-      "ldk1": 79000,
-      "ldk2": 93000,
+      "ldk1": 78500,
+      "ldk2": 93500,
       "ldk3": null
     }
   },
@@ -9828,9 +9756,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/itoman-city/",
     "rents": {
       "r1": null,
-      "k1": 66000,
+      "k1": 59000,
       "ldk1": 55750,
-      "ldk2": 65000,
+      "ldk2": 69000,
       "ldk3": null
     }
   },
@@ -9841,9 +9769,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 60000,
-      "ldk1": 65500,
-      "ldk2": 99000,
-      "ldk3": null
+      "ldk1": 82000,
+      "ldk2": 105500,
+      "ldk3": 119500
     }
   },
   {
@@ -9851,11 +9779,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐見城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/tomigusuku-city/",
     "rents": {
-      "r1": null,
-      "k1": 55413,
-      "ldk1": 68954,
-      "ldk2": 78318,
-      "ldk3": 121104
+      "r1": 43000,
+      "k1": 62000,
+      "ldk1": 59250,
+      "ldk2": 77000,
+      "ldk3": 126000
     }
   },
   {
@@ -9865,9 +9793,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 65000,
-      "ldk1": 76500,
-      "ldk2": 95250,
-      "ldk3": 115500
+      "ldk1": 78500,
+      "ldk2": 99500,
+      "ldk3": 116500
     }
   },
   {
@@ -9877,8 +9805,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": null,
-      "ldk2": 67000,
+      "ldk1": 60000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -9888,9 +9816,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/nakagami_yomitan-city/",
     "rents": {
       "r1": null,
-      "k1": 71000,
+      "k1": 70000,
       "ldk1": null,
-      "ldk2": 93500,
+      "ldk2": 96750,
       "ldk3": null
     }
   },
@@ -9900,9 +9828,21 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/nakagami_chatan-city/",
     "rents": {
       "r1": null,
-      "k1": 80000,
+      "k1": 79000,
       "ldk1": null,
-      "ldk2": 164000,
+      "ldk2": 179000,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "沖繩",
+    "district": "中頭郡北中城村",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/okinawa_nakagami_kitanakagusuku-city/",
+    "rents": {
+      "r1": null,
+      "k1": 62000,
+      "ldk1": null,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -9912,7 +9852,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/okinawa_nakagami_nakagusuku-city/",
     "rents": {
       "r1": null,
-      "k1": 60000,
+      "k1": 55000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -9924,8 +9864,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/nakagami_nishihara-city/",
     "rents": {
       "r1": null,
-      "k1": 61000,
-      "ldk1": 57000,
+      "k1": 59000,
+      "ldk1": 45000,
       "ldk2": null,
       "ldk3": null
     }
@@ -9936,22 +9876,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/shimajiri_haebaru-city/",
     "rents": {
       "r1": null,
-      "k1": 63000,
-      "ldk1": 45000,
-      "ldk2": 93000,
+      "k1": 64000,
+      "ldk1": 46500,
+      "ldk2": 114000,
       "ldk3": null
-    }
-  },
-  {
-    "region": "沖繩",
-    "district": "島尻郡八重瀬町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/okinawa/shimajiri_yaese-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": null,
-      "ldk3": 86000
     }
   },
   {
@@ -9959,11 +9887,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka-city/",
     "rents": {
-      "r1": 66308,
-      "k1": 74258,
-      "ldk1": 95867,
-      "ldk2": 131184,
-      "ldk3": 154079
+      "r1": 66047,
+      "k1": 74330,
+      "ldk1": 95649,
+      "ldk2": 130861,
+      "ldk3": 156301
     }
   },
   {
@@ -9971,11 +9899,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市都島區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_miyakojima-city/",
     "rents": {
-      "r1": 63791,
-      "k1": 74423,
-      "ldk1": 95779,
-      "ldk2": 145731,
-      "ldk3": 168057
+      "r1": 63964,
+      "k1": 75096,
+      "ldk1": 95830,
+      "ldk2": 145091,
+      "ldk3": 171182
     }
   },
   {
@@ -9983,11 +9911,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市福島區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_fukushima-city/",
     "rents": {
-      "r1": 75789,
-      "k1": 81358,
-      "ldk1": 116045,
-      "ldk2": 154978,
-      "ldk3": 210021
+      "r1": 75750,
+      "k1": 82956,
+      "ldk1": 117591,
+      "ldk2": 158401,
+      "ldk3": 191104
     }
   },
   {
@@ -9995,11 +9923,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市此花區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_konohana-city/",
     "rents": {
-      "r1": 53001,
-      "k1": 63370,
-      "ldk1": 85903,
-      "ldk2": 110563,
-      "ldk3": 139775
+      "r1": 57694,
+      "k1": 67442,
+      "ldk1": 81831,
+      "ldk2": 112869,
+      "ldk3": 131062
     }
   },
   {
@@ -10007,11 +9935,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_nishi-city/",
     "rents": {
-      "r1": 82284,
-      "k1": 83977,
-      "ldk1": 110840,
-      "ldk2": 173161,
-      "ldk3": 200278
+      "r1": 81409,
+      "k1": 82838,
+      "ldk1": 110198,
+      "ldk2": 171729,
+      "ldk3": 199310
     }
   },
   {
@@ -10019,11 +9947,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市港區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_minato-city/",
     "rents": {
-      "r1": 65638,
-      "k1": 72238,
-      "ldk1": 92156,
-      "ldk2": 123704,
-      "ldk3": 156294
+      "r1": 68077,
+      "k1": 71745,
+      "ldk1": 92525,
+      "ldk2": 124908,
+      "ldk3": 162160
     }
   },
   {
@@ -10031,10 +9959,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市大正區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_taisho-city/",
     "rents": {
-      "r1": 50000,
-      "k1": 65000,
-      "ldk1": 57000,
-      "ldk2": 77500,
+      "r1": 51500,
+      "k1": 65050,
+      "ldk1": 57500,
+      "ldk2": 73250,
       "ldk3": 121000
     }
   },
@@ -10043,11 +9971,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市天王寺區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_tennoji-city/",
     "rents": {
-      "r1": 67568,
-      "k1": 79257,
-      "ldk1": 117669,
-      "ldk2": 149433,
-      "ldk3": 250590
+      "r1": 64773,
+      "k1": 79406,
+      "ldk1": 117061,
+      "ldk2": 151911,
+      "ldk3": 246713
     }
   },
   {
@@ -10055,11 +9983,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市浪速區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_naniwa-city/",
     "rents": {
-      "r1": 74314,
-      "k1": 81687,
-      "ldk1": 108769,
-      "ldk2": 156659,
-      "ldk3": 188586
+      "r1": 73228,
+      "k1": 81035,
+      "ldk1": 108713,
+      "ldk2": 156893,
+      "ldk3": 187883
     }
   },
   {
@@ -10068,10 +9996,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_nishiyodogawa-city/",
     "rents": {
       "r1": 55000,
-      "k1": 69563,
+      "k1": 70500,
       "ldk1": 65000,
-      "ldk2": 88750,
-      "ldk3": 116000
+      "ldk2": 86000,
+      "ldk3": 130000
     }
   },
   {
@@ -10079,11 +10007,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市東淀川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_higashiyodogawa-city/",
     "rents": {
-      "r1": 47380,
-      "k1": 56636,
-      "ldk1": 71869,
-      "ldk2": 98220,
-      "ldk3": 95175
+      "r1": 48267,
+      "k1": 57703,
+      "ldk1": 72731,
+      "ldk2": 99791,
+      "ldk3": 103953
     }
   },
   {
@@ -10091,11 +10019,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市東成區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_higashinari-city/",
     "rents": {
-      "r1": 60536,
-      "k1": 73959,
-      "ldk1": 91418,
-      "ldk2": 132649,
-      "ldk3": 169946
+      "r1": 60807,
+      "k1": 73269,
+      "ldk1": 90631,
+      "ldk2": 130347,
+      "ldk3": 160509
     }
   },
   {
@@ -10103,11 +10031,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市生野區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_ikuno-city/",
     "rents": {
-      "r1": 51695,
-      "k1": 61649,
-      "ldk1": 74923,
-      "ldk2": 102808,
-      "ldk3": 114084
+      "r1": 53032,
+      "k1": 62218,
+      "ldk1": 75571,
+      "ldk2": 102209,
+      "ldk3": 118372
     }
   },
   {
@@ -10115,11 +10043,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市旭區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_asahi-city/",
     "rents": {
-      "r1": 46145,
-      "k1": 55458,
-      "ldk1": 78279,
-      "ldk2": 97725,
-      "ldk3": 127494
+      "r1": 46493,
+      "k1": 55796,
+      "ldk1": 77868,
+      "ldk2": 98296,
+      "ldk3": 137758
     }
   },
   {
@@ -10127,11 +10055,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市城東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_joto-city/",
     "rents": {
-      "r1": 50491,
-      "k1": 64600,
-      "ldk1": 82282,
-      "ldk2": 114425,
-      "ldk3": 125797
+      "r1": 50173,
+      "k1": 65410,
+      "ldk1": 83023,
+      "ldk2": 114702,
+      "ldk3": 135914
     }
   },
   {
@@ -10139,11 +10067,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市阿倍野區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_abeno-city/",
     "rents": {
-      "r1": 60029,
-      "k1": 69854,
-      "ldk1": 93789,
-      "ldk2": 140676,
-      "ldk3": 152251
+      "r1": 59080,
+      "k1": 71624,
+      "ldk1": 99447,
+      "ldk2": 145941,
+      "ldk3": 157516
     }
   },
   {
@@ -10151,11 +10079,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市住吉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_sumiyoshi-city/",
     "rents": {
-      "r1": 41565,
-      "k1": 53098,
-      "ldk1": 71601,
-      "ldk2": 94168,
-      "ldk3": 90809
+      "r1": 42272,
+      "k1": 53555,
+      "ldk1": 70239,
+      "ldk2": 97002,
+      "ldk3": 90349
     }
   },
   {
@@ -10163,11 +10091,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市東住吉區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_higashisumiyoshi-city/",
     "rents": {
-      "r1": 45365,
-      "k1": 55222,
-      "ldk1": 70983,
-      "ldk2": 99858,
-      "ldk3": 119682
+      "r1": 46493,
+      "k1": 55925,
+      "ldk1": 71795,
+      "ldk2": 96865,
+      "ldk3": 120805
     }
   },
   {
@@ -10175,11 +10103,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市西成區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_nishinari-city/",
     "rents": {
-      "r1": 40500,
-      "k1": 56000,
-      "ldk1": 60000,
-      "ldk2": 91500,
-      "ldk3": 130000
+      "r1": 49182,
+      "k1": 58069,
+      "ldk1": 70297,
+      "ldk2": 90569,
+      "ldk3": 110989
     }
   },
   {
@@ -10187,11 +10115,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市淀川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_yodogawa-city/",
     "rents": {
-      "r1": 65031,
-      "k1": 72249,
-      "ldk1": 93843,
-      "ldk2": 124544,
-      "ldk3": 159780
+      "r1": 65470,
+      "k1": 72664,
+      "ldk1": 93164,
+      "ldk2": 124990,
+      "ldk3": 159602
     }
   },
   {
@@ -10199,11 +10127,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市鶴見區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_tsurumi-city/",
     "rents": {
-      "r1": 59241,
-      "k1": 58374,
-      "ldk1": 75245,
-      "ldk2": 100020,
-      "ldk3": 109007
+      "r1": 58924,
+      "k1": 60056,
+      "ldk1": 75505,
+      "ldk2": 100705,
+      "ldk3": 110146
     }
   },
   {
@@ -10212,10 +10140,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_suminoe-city/",
     "rents": {
       "r1": 40000,
-      "k1": 56000,
+      "k1": 56500,
       "ldk1": 58000,
-      "ldk2": 79850,
-      "ldk3": 111500
+      "ldk2": 78550,
+      "ldk3": 112200
     }
   },
   {
@@ -10223,11 +10151,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市平野區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_hirano-city/",
     "rents": {
-      "r1": 48157,
-      "k1": 52615,
-      "ldk1": 62866,
-      "ldk2": 83816,
-      "ldk3": 96163
+      "r1": 48543,
+      "k1": 51965,
+      "ldk1": 64025,
+      "ldk2": 84343,
+      "ldk3": 94497
     }
   },
   {
@@ -10235,11 +10163,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_kita-city/",
     "rents": {
-      "r1": 81929,
-      "k1": 89066,
-      "ldk1": 126060,
-      "ldk2": 191044,
-      "ldk3": 225641
+      "r1": 83999,
+      "k1": 88618,
+      "ldk1": 124654,
+      "ldk2": 178170,
+      "ldk3": 220375
     }
   },
   {
@@ -10247,11 +10175,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osaka_chuo-city/",
     "rents": {
-      "r1": 86156,
-      "k1": 90396,
-      "ldk1": 128585,
-      "ldk2": 178590,
-      "ldk3": 231984
+      "r1": 87648,
+      "k1": 90414,
+      "ldk1": 128623,
+      "ldk2": 179504,
+      "ldk3": 233360
     }
   },
   {
@@ -10259,11 +10187,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "堺市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai-city/",
     "rents": {
-      "r1": 52062,
-      "k1": 54916,
-      "ldk1": 70556,
-      "ldk2": 85027,
-      "ldk3": 97977
+      "r1": 50500,
+      "k1": 58000,
+      "ldk1": 57000,
+      "ldk2": 58000,
+      "ldk3": 61500
     }
   },
   {
@@ -10271,11 +10199,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "堺市堺區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai_sakai-city/",
     "rents": {
-      "r1": 58728,
-      "k1": 61658,
-      "ldk1": 78205,
-      "ldk2": 100469,
-      "ldk3": 120378
+      "r1": 58919,
+      "k1": 62140,
+      "ldk1": 77754,
+      "ldk2": 99564,
+      "ldk3": 119122
     }
   },
   {
@@ -10284,9 +10212,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai_naka-city/",
     "rents": {
       "r1": 40000,
-      "k1": 48250,
+      "k1": 49250,
       "ldk1": 55000,
-      "ldk2": 58000,
+      "ldk2": 62725,
       "ldk3": 70000
     }
   },
@@ -10296,10 +10224,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai_higashi-city/",
     "rents": {
       "r1": 40000,
-      "k1": 51750,
-      "ldk1": 56000,
+      "k1": 51250,
+      "ldk1": 55500,
       "ldk2": 56000,
-      "ldk3": 60000
+      "ldk3": 58000
     }
   },
   {
@@ -10307,11 +10235,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "堺市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai_nishi-city/",
     "rents": {
-      "r1": 51592,
-      "k1": 53095,
-      "ldk1": 69525,
-      "ldk2": 84287,
-      "ldk3": 99278
+      "r1": 50956,
+      "k1": 53111,
+      "ldk1": 69346,
+      "ldk2": 83639,
+      "ldk3": 97505
     }
   },
   {
@@ -10319,11 +10247,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "堺市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai_minami-city/",
     "rents": {
-      "r1": 48200,
-      "k1": 44908,
-      "ldk1": 56287,
-      "ldk2": 62711,
-      "ldk3": 86398
+      "r1": null,
+      "k1": 52000,
+      "ldk1": 58950,
+      "ldk2": 56150,
+      "ldk3": 86500
     }
   },
   {
@@ -10331,11 +10259,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "堺市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sakai_kita-city/",
     "rents": {
-      "r1": 52570,
-      "k1": 57572,
-      "ldk1": 77323,
-      "ldk2": 93504,
-      "ldk3": 109369
+      "r1": 52714,
+      "k1": 57162,
+      "ldk1": 76469,
+      "ldk2": 94278,
+      "ldk3": 109339
     }
   },
   {
@@ -10347,7 +10275,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 48500,
       "ldk1": 63000,
       "ldk2": 63000,
-      "ldk3": 63500
+      "ldk3": 84000
     }
   },
   {
@@ -10359,7 +10287,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 46500,
       "ldk1": 47000,
       "ldk2": 53000,
-      "ldk3": 61500
+      "ldk3": 63000
     }
   },
   {
@@ -10367,11 +10295,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐中市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/toyonaka-city/",
     "rents": {
-      "r1": 49143,
-      "k1": 53082,
-      "ldk1": 73911,
-      "ldk2": 97367,
-      "ldk3": 119885
+      "r1": 49258,
+      "k1": 53186,
+      "ldk1": 73594,
+      "ldk2": 97202,
+      "ldk3": 118235
     }
   },
   {
@@ -10379,11 +10307,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "池田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/ikeda-city/",
     "rents": {
-      "r1": 46157,
-      "k1": 50745,
-      "ldk1": 69024,
-      "ldk2": 87882,
-      "ldk3": 105953
+      "r1": 45253,
+      "k1": 49787,
+      "ldk1": 67646,
+      "ldk2": 85390,
+      "ldk3": 103682
     }
   },
   {
@@ -10391,11 +10319,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "吹田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/suita-city/",
     "rents": {
-      "r1": 62806,
-      "k1": 67138,
-      "ldk1": 81669,
-      "ldk2": 110193,
-      "ldk3": 133634
+      "r1": 62337,
+      "k1": 66972,
+      "ldk1": 81798,
+      "ldk2": 108159,
+      "ldk3": 134790
     }
   },
   {
@@ -10403,11 +10331,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "泉大津市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/izumiotsu-city/",
     "rents": {
-      "r1": 53069,
-      "k1": 51382,
-      "ldk1": 62743,
-      "ldk2": 72223,
-      "ldk3": 87128
+      "r1": 52000,
+      "k1": 52500,
+      "ldk1": 52000,
+      "ldk2": 60000,
+      "ldk3": 86000
     }
   },
   {
@@ -10415,11 +10343,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "高槻市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/takatsuki-city/",
     "rents": {
-      "r1": 46500,
-      "k1": 54000,
-      "ldk1": 59000,
+      "r1": 48000,
+      "k1": 53000,
+      "ldk1": 60000,
       "ldk2": 65000,
-      "ldk3": 87000
+      "ldk3": 84000
     }
   },
   {
@@ -10427,11 +10355,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "貝塚市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/kaizuka-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 46250,
-      "ldk1": 60250,
-      "ldk2": 56000,
-      "ldk3": 71000
+      "r1": 35000,
+      "k1": 47250,
+      "ldk1": 59750,
+      "ldk2": 55000,
+      "ldk3": 65000
     }
   },
   {
@@ -10439,11 +10367,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "守口市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/moriguchi-city/",
     "rents": {
-      "r1": 49121,
-      "k1": 53434,
-      "ldk1": 71617,
-      "ldk2": 82954,
-      "ldk3": 99513
+      "r1": 43500,
+      "k1": 57750,
+      "ldk1": 57000,
+      "ldk2": 55000,
+      "ldk3": 100000
     }
   },
   {
@@ -10451,11 +10379,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "枚方市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/hirakata-city/",
     "rents": {
-      "r1": 41537,
-      "k1": 47477,
-      "ldk1": 58923,
-      "ldk2": 73984,
-      "ldk3": 87364
+      "r1": 43566,
+      "k1": 48624,
+      "ldk1": 58934,
+      "ldk2": 75938,
+      "ldk3": 88255
     }
   },
   {
@@ -10463,11 +10391,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "茨木市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/ibaraki-city/",
     "rents": {
-      "r1": 52582,
-      "k1": 55787,
-      "ldk1": 70330,
-      "ldk2": 85805,
-      "ldk3": 99738
+      "r1": 53039,
+      "k1": 56173,
+      "ldk1": 71266,
+      "ldk2": 86312,
+      "ldk3": 101298
     }
   },
   {
@@ -10475,11 +10403,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八尾市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/yao-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 50000,
+      "r1": 42000,
+      "k1": 53000,
       "ldk1": 55000,
       "ldk2": 60000,
-      "ldk3": 56500
+      "ldk3": 65000
     }
   },
   {
@@ -10487,11 +10415,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "泉佐野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/izumisano-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 56250,
-      "ldk1": 50000,
+      "r1": 46500,
+      "k1": 57625,
+      "ldk1": 54000,
       "ldk2": 67500,
-      "ldk3": 72000
+      "ldk3": 65000
     }
   },
   {
@@ -10499,11 +10427,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "富田林市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/tondabayashi-city/",
     "rents": {
-      "r1": 32000,
-      "k1": 45000,
-      "ldk1": 45100,
-      "ldk2": 51850,
-      "ldk3": 62900
+      "r1": 33369,
+      "k1": 36218,
+      "ldk1": 48286,
+      "ldk2": 58280,
+      "ldk3": 71661
     }
   },
   {
@@ -10511,11 +10439,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "寝屋川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/neyagawa-city/",
     "rents": {
-      "r1": 36250,
-      "k1": 42183,
-      "ldk1": 52889,
-      "ldk2": 68273,
-      "ldk3": 77652
+      "r1": 36658,
+      "k1": 42422,
+      "ldk1": 53249,
+      "ldk2": 67434,
+      "ldk3": 77571
     }
   },
   {
@@ -10524,10 +10452,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/kawachinagano-city/",
     "rents": {
       "r1": 30000,
-      "k1": 37000,
-      "ldk1": 51125,
-      "ldk2": 60500,
-      "ldk3": 55250
+      "k1": 38200,
+      "ldk1": 42000,
+      "ldk2": 61250,
+      "ldk3": 57500
     }
   },
   {
@@ -10535,11 +10463,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "松原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/matsubara-city/",
     "rents": {
-      "r1": 39000,
-      "k1": 50500,
-      "ldk1": 52000,
-      "ldk2": 50000,
-      "ldk3": 49000
+      "r1": 42632,
+      "k1": 44574,
+      "ldk1": 58659,
+      "ldk2": 65577,
+      "ldk3": 69716
     }
   },
   {
@@ -10547,11 +10475,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大東市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/daito-city/",
     "rents": {
-      "r1": 40954,
-      "k1": 48272,
-      "ldk1": 57838,
-      "ldk2": 67436,
-      "ldk3": 81832
+      "r1": 41478,
+      "k1": 49013,
+      "ldk1": 57390,
+      "ldk2": 66955,
+      "ldk3": 81826
     }
   },
   {
@@ -10560,10 +10488,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/izumi-city/",
     "rents": {
       "r1": 52000,
-      "k1": 45000,
+      "k1": 44125,
       "ldk1": 52000,
       "ldk2": 54000,
-      "ldk3": 76000
+      "ldk3": 78000
     }
   },
   {
@@ -10571,11 +10499,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "箕面市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/mino-city/",
     "rents": {
-      "r1": 44041,
-      "k1": 46975,
-      "ldk1": 62546,
-      "ldk2": 84842,
-      "ldk3": 114357
+      "r1": 43535,
+      "k1": 46309,
+      "ldk1": 63840,
+      "ldk2": 84500,
+      "ldk3": 108728
     }
   },
   {
@@ -10583,11 +10511,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "柏原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/kashiwara-city/",
     "rents": {
-      "r1": 32500,
-      "k1": 45500,
+      "r1": 35000,
+      "k1": 44600,
       "ldk1": 49000,
-      "ldk2": 53750,
-      "ldk3": 54000
+      "ldk2": 55500,
+      "ldk3": 54500
     }
   },
   {
@@ -10595,11 +10523,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "羽曳野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/habikino-city/",
     "rents": {
-      "r1": 39197,
-      "k1": 42174,
-      "ldk1": 52719,
-      "ldk2": 57861,
-      "ldk3": 67065
+      "r1": 38000,
+      "k1": 48625,
+      "ldk1": 52000,
+      "ldk2": 50000,
+      "ldk3": 58000
     }
   },
   {
@@ -10607,11 +10535,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "門真市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/kadoma-city/",
     "rents": {
-      "r1": 37864,
-      "k1": 45592,
-      "ldk1": 57120,
-      "ldk2": 73392,
-      "ldk3": 84782
+      "r1": 38513,
+      "k1": 46009,
+      "ldk1": 56611,
+      "ldk2": 74067,
+      "ldk3": 79632
     }
   },
   {
@@ -10619,11 +10547,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "摂津市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/settsu-city/",
     "rents": {
-      "r1": 53000,
-      "k1": 55000,
+      "r1": 52500,
+      "k1": 57500,
       "ldk1": 58000,
-      "ldk2": 65000,
-      "ldk3": 87000
+      "ldk2": 68950,
+      "ldk3": 85000
     }
   },
   {
@@ -10631,11 +10559,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "高石市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/takaishi-city/",
     "rents": {
-      "r1": 57000,
-      "k1": 54500,
+      "r1": 56000,
+      "k1": 55750,
       "ldk1": 57750,
-      "ldk2": 69000,
-      "ldk3": 68250
+      "ldk2": 67500,
+      "ldk3": 69750
     }
   },
   {
@@ -10644,10 +10572,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/fujiidera-city/",
     "rents": {
       "r1": 39000,
-      "k1": 49500,
+      "k1": 50750,
       "ldk1": 50000,
-      "ldk2": 59750,
-      "ldk3": 64000
+      "ldk2": 54000,
+      "ldk3": 63000
     }
   },
   {
@@ -10655,11 +10583,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東大阪市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/higashiosaka-city/",
     "rents": {
-      "r1": 41795,
-      "k1": 50362,
-      "ldk1": 62602,
-      "ldk2": 81604,
-      "ldk3": 93409
+      "r1": 42379,
+      "k1": 50587,
+      "ldk1": 62614,
+      "ldk2": 81261,
+      "ldk3": 93209
     }
   },
   {
@@ -10667,10 +10595,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "泉南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sennan-city/",
     "rents": {
-      "r1": 43000,
-      "k1": 50500,
-      "ldk1": 53500,
-      "ldk2": 49000,
+      "r1": 43500,
+      "k1": 50000,
+      "ldk1": 53875,
+      "ldk2": 48000,
       "ldk3": 62000
     }
   },
@@ -10680,10 +10608,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/shijonawate-city/",
     "rents": {
       "r1": 35000,
-      "k1": 51750,
-      "ldk1": 55000,
-      "ldk2": 63250,
-      "ldk3": 73000
+      "k1": 52250,
+      "ldk1": 54000,
+      "ldk2": 63000,
+      "ldk3": 75000
     }
   },
   {
@@ -10691,10 +10619,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "交野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/katano-city/",
     "rents": {
-      "r1": 62000,
-      "k1": 58000,
-      "ldk1": 64000,
-      "ldk2": 71000,
+      "r1": 63000,
+      "k1": 60000,
+      "ldk1": 62000,
+      "ldk2": 71375,
       "ldk3": 82000
     }
   },
@@ -10703,11 +10631,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大阪狭山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/osakasayama-city/",
     "rents": {
-      "r1": 41774,
-      "k1": 44681,
-      "ldk1": 55661,
-      "ldk2": 66567,
-      "ldk3": 77474
+      "r1": 41740,
+      "k1": 44663,
+      "ldk1": 55486,
+      "ldk2": 65079,
+      "ldk3": 77528
     }
   },
   {
@@ -10715,11 +10643,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "阪南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/hannan-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 42500,
-      "ldk1": 50125,
-      "ldk2": 51500,
-      "ldk3": 56500
+      "r1": null,
+      "k1": 43500,
+      "ldk1": 50375,
+      "ldk2": 53050,
+      "ldk3": 58750
     }
   },
   {
@@ -10728,9 +10656,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/mishima_shimamoto-city/",
     "rents": {
       "r1": 62000,
-      "k1": 57000,
-      "ldk1": 89000,
-      "ldk2": 113000,
+      "k1": 56000,
+      "ldk1": 84000,
+      "ldk2": 101500,
       "ldk3": 85000
     }
   },
@@ -10741,7 +10669,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 56000,
-      "ldk1": 62000,
+      "ldk1": 62500,
       "ldk2": 60000,
       "ldk3": null
     }
@@ -10751,11 +10679,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "泉南郡熊取町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sennan_kumatori-city/",
     "rents": {
-      "r1": 26500,
+      "r1": 26000,
       "k1": 52000,
-      "ldk1": 62000,
-      "ldk2": 69000,
-      "ldk3": 64000
+      "ldk1": 60000,
+      "ldk2": 68500,
+      "ldk3": 67000
     }
   },
   {
@@ -10766,19 +10694,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 70000,
       "ldk1": null,
-      "ldk2": 75000,
-      "ldk3": null
-    }
-  },
-  {
-    "region": "大阪",
-    "district": "泉南郡岬町",
-    "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/sennan_misaki-city/",
-    "rents": {
-      "r1": null,
-      "k1": null,
-      "ldk1": null,
-      "ldk2": 70000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -10787,11 +10703,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "南河内郡太子町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/minamikawachi_taishi-city/",
     "rents": {
-      "r1": null,
-      "k1": 30000,
-      "ldk1": 35000,
-      "ldk2": 46500,
-      "ldk3": null
+      "r1": 25251,
+      "k1": 30481,
+      "ldk1": 45498,
+      "ldk2": 50429,
+      "ldk3": 54534
     }
   },
   {
@@ -10799,11 +10715,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "南河内郡河南町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/osaka/minamikawachi_kanan-city/",
     "rents": {
-      "r1": 30000,
-      "k1": 31500,
-      "ldk1": null,
-      "ldk2": null,
-      "ldk3": null
+      "r1": 28668,
+      "k1": 33013,
+      "ldk1": 44421,
+      "ldk2": 46811,
+      "ldk3": 58998
     }
   },
   {
@@ -10811,11 +10727,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "佐賀市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/saga-city/",
     "rents": {
-      "r1": 39375,
-      "k1": 39184,
-      "ldk1": 48977,
-      "ldk2": 58353,
-      "ldk3": 69855
+      "r1": 40740,
+      "k1": 39938,
+      "ldk1": 49733,
+      "ldk2": 58884,
+      "ldk3": 71474
     }
   },
   {
@@ -10825,9 +10741,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 43000,
       "k1": 42000,
-      "ldk1": 44250,
-      "ldk2": 49500,
-      "ldk3": 67500
+      "ldk1": 45000,
+      "ldk2": 48000,
+      "ldk3": 66625
     }
   },
   {
@@ -10835,10 +10751,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鳥栖市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/tosu-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 42250,
-      "ldk1": 46000,
-      "ldk2": 54500,
+      "r1": 43000,
+      "k1": 42125,
+      "ldk1": 47500,
+      "ldk2": 54000,
       "ldk3": 68000
     }
   },
@@ -10849,8 +10765,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 45000,
-      "ldk2": 52500,
+      "ldk1": null,
+      "ldk2": 50000,
       "ldk3": null
     }
   },
@@ -10860,10 +10776,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/imari-city/",
     "rents": {
       "r1": 45000,
-      "k1": 45750,
-      "ldk1": 42500,
-      "ldk2": 49050,
-      "ldk3": 71000
+      "k1": 45500,
+      "ldk1": 42750,
+      "ldk2": 49250,
+      "ldk3": 70000
     }
   },
   {
@@ -10872,10 +10788,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/takeo-city/",
     "rents": {
       "r1": 45000,
-      "k1": 48750,
-      "ldk1": 46000,
-      "ldk2": 48000,
-      "ldk3": 67000
+      "k1": 49000,
+      "ldk1": 46500,
+      "ldk2": 45000,
+      "ldk3": 68000
     }
   },
   {
@@ -10884,10 +10800,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/kashima-city/",
     "rents": {
       "r1": null,
-      "k1": 43000,
-      "ldk1": 47000,
-      "ldk2": 48500,
-      "ldk3": 44000
+      "k1": 46000,
+      "ldk1": 46625,
+      "ldk2": 49250,
+      "ldk3": 43000
     }
   },
   {
@@ -10896,9 +10812,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/ogi-city/",
     "rents": {
       "r1": null,
-      "k1": 41000,
-      "ldk1": 42000,
-      "ldk2": 47000,
+      "k1": 42000,
+      "ldk1": 42250,
+      "ldk2": 48500,
       "ldk3": 66000
     }
   },
@@ -10909,9 +10825,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 47000,
-      "ldk2": 48750,
-      "ldk3": 68000
+      "ldk1": 46250,
+      "ldk2": 54500,
+      "ldk3": 71500
     }
   },
   {
@@ -10919,10 +10835,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "神埼市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/kanzaki-city/",
     "rents": {
-      "r1": null,
-      "k1": 37000,
-      "ldk1": 46000,
-      "ldk2": 52000,
+      "r1": 37500,
+      "k1": 35000,
+      "ldk1": 45625,
+      "ldk2": 45000,
       "ldk3": null
     }
   },
@@ -10933,9 +10849,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 40000,
-      "ldk1": 46875,
-      "ldk2": 47500,
-      "ldk3": 50500
+      "ldk1": 44875,
+      "ldk2": 47125,
+      "ldk3": 53000
     }
   },
   {
@@ -10944,9 +10860,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/miyaki_kiyama-city/",
     "rents": {
       "r1": null,
-      "k1": 47000,
-      "ldk1": 48750,
-      "ldk2": 61500,
+      "k1": 50000,
+      "ldk1": 50250,
+      "ldk2": 62000,
       "ldk3": null
     }
   },
@@ -10957,9 +10873,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 47875,
-      "ldk2": 48000,
-      "ldk3": 61000
+      "ldk1": 47750,
+      "ldk2": 48875,
+      "ldk3": 58000
     }
   },
   {
@@ -10969,9 +10885,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 35000,
-      "ldk1": 43750,
+      "ldk1": 44000,
       "ldk2": 51000,
-      "ldk3": 75000
+      "ldk3": 72600
     }
   },
   {
@@ -10981,8 +10897,20 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48500,
+      "ldk1": 48375,
       "ldk2": 51000,
+      "ldk3": null
+    }
+  },
+  {
+    "region": "佐賀",
+    "district": "杵島郡大町町",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/saga/kishima_omachi-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": null,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -10993,8 +10921,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 48500,
-      "ldk2": 52000,
+      "ldk1": 47875,
+      "ldk2": 54000,
       "ldk3": null
     }
   },
@@ -11005,7 +10933,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 51750,
+      "ldk1": 52000,
       "ldk2": 50000,
       "ldk3": null
     }
@@ -11016,10 +10944,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama-city/",
     "rents": {
       "r1": 58000,
-      "k1": 69000,
+      "k1": 68500,
       "ldk1": 65000,
-      "ldk2": 76000,
-      "ldk3": 105000
+      "ldk2": 78000,
+      "ldk3": 107500
     }
   },
   {
@@ -11027,11 +10955,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市西區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_nishi-city/",
     "rents": {
-      "r1": 50000,
-      "k1": 67500,
-      "ldk1": 61000,
-      "ldk2": 65000,
-      "ldk3": 155000
+      "r1": 52000,
+      "k1": 68000,
+      "ldk1": 62000,
+      "ldk2": 77500,
+      "ldk3": 165000
     }
   },
   {
@@ -11039,11 +10967,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_kita-city/",
     "rents": {
-      "r1": 58547,
-      "k1": 64299,
-      "ldk1": 83204,
-      "ldk2": 102142,
-      "ldk3": 126081
+      "r1": 58228,
+      "k1": 63783,
+      "ldk1": 83812,
+      "ldk2": 104302,
+      "ldk3": 123201
     }
   },
   {
@@ -11051,11 +10979,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市大宮區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_omiya-city/",
     "rents": {
-      "r1": 69039,
-      "k1": 75149,
-      "ldk1": 97724,
-      "ldk2": 122551,
-      "ldk3": 165839
+      "r1": 73073,
+      "k1": 76500,
+      "ldk1": 98654,
+      "ldk2": 125011,
+      "ldk3": 174173
     }
   },
   {
@@ -11064,10 +10992,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_minuma-city/",
     "rents": {
       "r1": 52000,
-      "k1": 64000,
+      "k1": 63000,
       "ldk1": 58000,
-      "ldk2": 68500,
-      "ldk3": 115000
+      "ldk2": 67000,
+      "ldk3": 120000
     }
   },
   {
@@ -11075,11 +11003,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_chuo-city/",
     "rents": {
-      "r1": 68434,
-      "k1": 73043,
-      "ldk1": 99376,
-      "ldk2": 118369,
-      "ldk3": 139870
+      "r1": 65361,
+      "k1": 73767,
+      "ldk1": 98647,
+      "ldk2": 117333,
+      "ldk3": 138240
     }
   },
   {
@@ -11087,11 +11015,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市櫻區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_sakura-city/",
     "rents": {
-      "r1": 52557,
-      "k1": 63252,
-      "ldk1": 80309,
-      "ldk2": 94763,
-      "ldk3": 125945
+      "r1": 40000,
+      "k1": 63250,
+      "ldk1": 63000,
+      "ldk2": 82000,
+      "ldk3": 137500
     }
   },
   {
@@ -11099,11 +11027,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市浦和區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_urawa-city/",
     "rents": {
-      "r1": 69284,
-      "k1": 77240,
-      "ldk1": 105406,
-      "ldk2": 132337,
-      "ldk3": 166146
+      "r1": 69510,
+      "k1": 76824,
+      "ldk1": 105041,
+      "ldk2": 132938,
+      "ldk3": 167992
     }
   },
   {
@@ -11111,11 +11039,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市南區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_minami-city/",
     "rents": {
-      "r1": 58872,
-      "k1": 69727,
-      "ldk1": 98024,
-      "ldk2": 116227,
-      "ldk3": 135639
+      "r1": 58896,
+      "k1": 70347,
+      "ldk1": 97672,
+      "ldk2": 116253,
+      "ldk3": 135405
     }
   },
   {
@@ -11123,11 +11051,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市綠區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_midori-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 69500,
-      "ldk1": 65000,
-      "ldk2": 97000,
-      "ldk3": 126500
+      "r1": 69216,
+      "k1": 77312,
+      "ldk1": 91170,
+      "ldk2": 107316,
+      "ldk3": 124227
     }
   },
   {
@@ -11135,11 +11063,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "埼玉市岩槻區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/saitama_iwatsuki-city/",
     "rents": {
-      "r1": 52000,
-      "k1": 58000,
-      "ldk1": 55000,
-      "ldk2": 65000,
-      "ldk3": 135000
+      "r1": 49830,
+      "k1": 56068,
+      "ldk1": 70371,
+      "ldk2": 85308,
+      "ldk3": 113578
     }
   },
   {
@@ -11148,9 +11076,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kawagoe-city/",
     "rents": {
       "r1": 42000,
-      "k1": 51000,
+      "k1": 52250,
       "ldk1": 56000,
-      "ldk2": 66000,
+      "ldk2": 65000,
       "ldk3": 102500
     }
   },
@@ -11159,11 +11087,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熊谷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kumagaya-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 46500,
-      "ldk1": 48000,
-      "ldk2": 59500,
-      "ldk3": 73000
+      "r1": 43000,
+      "k1": 46250,
+      "ldk1": 47000,
+      "ldk2": 52000,
+      "ldk3": 78000
     }
   },
   {
@@ -11175,7 +11103,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 70000,
       "ldk1": 70000,
       "ldk2": 85000,
-      "ldk3": 136750
+      "ldk3": 135500
     }
   },
   {
@@ -11183,11 +11111,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "行田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/gyoda-city/",
     "rents": {
-      "r1": 36000,
+      "r1": 42000,
       "k1": 44000,
-      "ldk1": 48000,
-      "ldk2": 55000,
-      "ldk3": 61500
+      "ldk1": 47000,
+      "ldk2": 56250,
+      "ldk3": 65000
     }
   },
   {
@@ -11197,8 +11125,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 56250,
-      "ldk2": 75000,
+      "ldk1": 55250,
+      "ldk2": 76000,
       "ldk3": null
     }
   },
@@ -11207,11 +11135,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "所澤市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/tokorozawa-city/",
     "rents": {
-      "r1": 41000,
-      "k1": 57500,
+      "r1": 42000,
+      "k1": 60500,
       "ldk1": 63000,
       "ldk2": 75000,
-      "ldk3": 99000
+      "ldk3": 104000
     }
   },
   {
@@ -11220,9 +11148,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hanno-city/",
     "rents": {
       "r1": 41000,
-      "k1": 55500,
-      "ldk1": 52000,
-      "ldk2": 71500,
+      "k1": 58000,
+      "ldk1": 53000,
+      "ldk2": 70000,
       "ldk3": 77000
     }
   },
@@ -11231,11 +11159,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "加須市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kazo-city/",
     "rents": {
-      "r1": null,
-      "k1": 45750,
-      "ldk1": 50750,
-      "ldk2": 57000,
-      "ldk3": 72000
+      "r1": 49000,
+      "k1": 45500,
+      "ldk1": 52750,
+      "ldk2": 57250,
+      "ldk3": 70500
     }
   },
   {
@@ -11243,11 +11171,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "本庄市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/honjo-city/",
     "rents": {
-      "r1": 38500,
-      "k1": 47000,
-      "ldk1": 49500,
-      "ldk2": 54000,
-      "ldk3": 72500
+      "r1": 48250,
+      "k1": 44000,
+      "ldk1": 47750,
+      "ldk2": 53500,
+      "ldk3": 70000
     }
   },
   {
@@ -11255,11 +11183,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東松山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/higashimatsuyama-city/",
     "rents": {
-      "r1": 41795,
-      "k1": 42718,
-      "ldk1": 53430,
-      "ldk2": 61172,
-      "ldk3": 69510
+      "r1": 45067,
+      "k1": 45365,
+      "ldk1": 55845,
+      "ldk2": 63449,
+      "ldk3": 71423
     }
   },
   {
@@ -11267,11 +11195,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "春日部市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kasukabe-city/",
     "rents": {
-      "r1": 45750,
-      "k1": 54000,
-      "ldk1": 52000,
-      "ldk2": 60000,
-      "ldk3": 88500
+      "r1": 50500,
+      "k1": 57000,
+      "ldk1": 54000,
+      "ldk2": 60500,
+      "ldk3": 90000
     }
   },
   {
@@ -11280,10 +11208,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/sayama-city/",
     "rents": {
       "r1": 39000,
-      "k1": 57000,
-      "ldk1": 52000,
-      "ldk2": 69500,
-      "ldk3": 108000
+      "k1": 57500,
+      "ldk1": 52700,
+      "ldk2": 67500,
+      "ldk3": 102500
     }
   },
   {
@@ -11291,10 +11219,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "羽生市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hanyu-city/",
     "rents": {
-      "r1": null,
-      "k1": 53500,
-      "ldk1": 53200,
-      "ldk2": 55000,
+      "r1": 47000,
+      "k1": 59000,
+      "ldk1": 51500,
+      "ldk2": 56500,
       "ldk3": 90000
     }
   },
@@ -11303,11 +11231,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鴻巣市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/konosu-city/",
     "rents": {
-      "r1": 55000,
+      "r1": 55500,
       "k1": 57000,
-      "ldk1": 56500,
-      "ldk2": 62250,
-      "ldk3": 80000
+      "ldk1": 50500,
+      "ldk2": 64000,
+      "ldk3": 80200
     }
   },
   {
@@ -11315,11 +11243,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "深谷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/fukaya-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 46000,
-      "ldk1": 45500,
-      "ldk2": 56750,
-      "ldk3": 69000
+      "r1": 44500,
+      "k1": 45000,
+      "ldk1": 46000,
+      "ldk2": 57125,
+      "ldk3": 74000
     }
   },
   {
@@ -11327,11 +11255,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "上尾市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/ageo-city/",
     "rents": {
-      "r1": 56940,
-      "k1": 59251,
-      "ldk1": 71304,
-      "ldk2": 82633,
-      "ldk3": 104277
+      "r1": 58762,
+      "k1": 59944,
+      "ldk1": 71715,
+      "ldk2": 83149,
+      "ldk3": 103728
     }
   },
   {
@@ -11340,10 +11268,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/soka-city/",
     "rents": {
       "r1": 55000,
-      "k1": 59500,
-      "ldk1": 64000,
+      "k1": 59000,
+      "ldk1": 65000,
       "ldk2": 75000,
-      "ldk3": 131000
+      "ldk3": 125000
     }
   },
   {
@@ -11351,11 +11279,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "越谷市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/koshigaya-city/",
     "rents": {
-      "r1": 58000,
-      "k1": 57000,
+      "r1": 58500,
+      "k1": 59500,
       "ldk1": 58000,
-      "ldk2": 67500,
-      "ldk3": 130000
+      "ldk2": 67000,
+      "ldk3": 135000
     }
   },
   {
@@ -11363,11 +11291,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "蕨市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/warabi-city/",
     "rents": {
-      "r1": 64367,
-      "k1": 71560,
-      "ldk1": 93928,
-      "ldk2": 113621,
-      "ldk3": 127419
+      "r1": 64939,
+      "k1": 72399,
+      "ldk1": 95019,
+      "ldk2": 114751,
+      "ldk3": 123941
     }
   },
   {
@@ -11375,11 +11303,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "戶田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/toda-city/",
     "rents": {
-      "r1": 67444,
-      "k1": 75852,
-      "ldk1": 96909,
-      "ldk2": 115905,
-      "ldk3": 135256
+      "r1": 68155,
+      "k1": 76670,
+      "ldk1": 96680,
+      "ldk2": 113536,
+      "ldk3": 133491
     }
   },
   {
@@ -11387,11 +11315,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "入間市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/iruma-city/",
     "rents": {
-      "r1": 52250,
-      "k1": 51000,
-      "ldk1": 52000,
-      "ldk2": 70500,
-      "ldk3": 84500
+      "r1": 47000,
+      "k1": 52000,
+      "ldk1": 51500,
+      "ldk2": 71500,
+      "ldk3": 85500
     }
   },
   {
@@ -11399,11 +11327,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "朝霞市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/asaka-city/",
     "rents": {
-      "r1": 50823,
-      "k1": 59708,
-      "ldk1": 81297,
-      "ldk2": 97083,
-      "ldk3": 115703
+      "r1": 52446,
+      "k1": 61809,
+      "ldk1": 83951,
+      "ldk2": 100386,
+      "ldk3": 120141
     }
   },
   {
@@ -11411,11 +11339,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "志木市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/shiki-city/",
     "rents": {
-      "r1": 47000,
-      "k1": 61750,
-      "ldk1": 68000,
-      "ldk2": 83000,
-      "ldk3": 125000
+      "r1": 53005,
+      "k1": 61019,
+      "ldk1": 79146,
+      "ldk2": 97067,
+      "ldk3": 122650
     }
   },
   {
@@ -11423,11 +11351,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "和光市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/wako-city/",
     "rents": {
-      "r1": 64059,
-      "k1": 77311,
-      "ldk1": 94612,
-      "ldk2": 116559,
-      "ldk3": 130653
+      "r1": 64427,
+      "k1": 78356,
+      "ldk1": 100285,
+      "ldk2": 120365,
+      "ldk3": 135425
     }
   },
   {
@@ -11435,11 +11363,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "新座市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/niiza-city/",
     "rents": {
-      "r1": 50195,
-      "k1": 60035,
-      "ldk1": 79186,
-      "ldk2": 99437,
-      "ldk3": 110192
+      "r1": 50307,
+      "k1": 61112,
+      "ldk1": 80111,
+      "ldk2": 99189,
+      "ldk3": 113183
     }
   },
   {
@@ -11447,11 +11375,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "桶川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/okegawa-city/",
     "rents": {
-      "r1": 62000,
+      "r1": 63500,
       "k1": 63000,
-      "ldk1": 54500,
-      "ldk2": 72750,
-      "ldk3": 92950
+      "ldk1": 65500,
+      "ldk2": 73250,
+      "ldk3": 90000
     }
   },
   {
@@ -11459,11 +11387,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "久喜市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kuki-city/",
     "rents": {
-      "r1": 40500,
-      "k1": 51500,
+      "r1": 41500,
+      "k1": 53000,
       "ldk1": 50000,
-      "ldk2": 55500,
-      "ldk3": 75000
+      "ldk2": 55000,
+      "ldk3": 79750
     }
   },
   {
@@ -11471,11 +11399,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北本市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kitamoto-city/",
     "rents": {
-      "r1": 43024,
-      "k1": 49584,
-      "ldk1": 59003,
-      "ldk2": 68543,
-      "ldk3": 79666
+      "r1": 54000,
+      "k1": 51000,
+      "ldk1": 64250,
+      "ldk2": 49650,
+      "ldk3": 75000
     }
   },
   {
@@ -11484,9 +11412,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/yashio-city/",
     "rents": {
       "r1": 65000,
-      "k1": 65750,
-      "ldk1": 57000,
-      "ldk2": 69500,
+      "k1": 65500,
+      "ldk1": 58500,
+      "ldk2": 66500,
       "ldk3": 154500
     }
   },
@@ -11495,11 +11423,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "富士見市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/fujimi-city/",
     "rents": {
-      "r1": 53450,
-      "k1": 60515,
-      "ldk1": 77679,
-      "ldk2": 90413,
-      "ldk3": 103683
+      "r1": 53208,
+      "k1": 60910,
+      "ldk1": 79327,
+      "ldk2": 92445,
+      "ldk3": 109461
     }
   },
   {
@@ -11507,10 +11435,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三鄉市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/misato-city/",
     "rents": {
-      "r1": 68250,
-      "k1": 75750,
-      "ldk1": 62000,
-      "ldk2": 68000,
+      "r1": 68500,
+      "k1": 76000,
+      "ldk1": 60000,
+      "ldk2": 69000,
       "ldk3": 113000
     }
   },
@@ -11519,11 +11447,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "蓮田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hasuda-city/",
     "rents": {
-      "r1": 42000,
-      "k1": 65000,
-      "ldk1": 66000,
-      "ldk2": 72750,
-      "ldk3": 103000
+      "r1": 62000,
+      "k1": 67000,
+      "ldk1": 66750,
+      "ldk2": 70000,
+      "ldk3": 103750
     }
   },
   {
@@ -11531,11 +11459,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "坂戶市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/sakado-city/",
     "rents": {
-      "r1": 31000,
-      "k1": 45000,
+      "r1": 33000,
+      "k1": 45500,
       "ldk1": 50000,
-      "ldk2": 68875,
-      "ldk3": 76500
+      "ldk2": 69100,
+      "ldk3": 78000
     }
   },
   {
@@ -11544,10 +11472,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/satte-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
-      "ldk1": 43000,
-      "ldk2": 57500,
-      "ldk3": 75000
+      "k1": 51000,
+      "ldk1": 52500,
+      "ldk2": 56750,
+      "ldk3": 76000
     }
   },
   {
@@ -11555,11 +11483,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鶴ヶ島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/tsurugashima-city/",
     "rents": {
-      "r1": 34918,
-      "k1": 41400,
-      "ldk1": 53557,
-      "ldk2": 65354,
-      "ldk3": 75436
+      "r1": 35029,
+      "k1": 41834,
+      "ldk1": 55109,
+      "ldk2": 68162,
+      "ldk3": 79220
     }
   },
   {
@@ -11568,9 +11496,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hidaka-city/",
     "rents": {
       "r1": null,
-      "k1": 63000,
-      "ldk1": 56000,
-      "ldk2": 68000,
+      "k1": 64000,
+      "ldk1": 56875,
+      "ldk2": 61500,
       "ldk3": 70000
     }
   },
@@ -11579,11 +11507,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "吉川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/yoshikawa-city/",
     "rents": {
-      "r1": 65000,
-      "k1": 67500,
-      "ldk1": 58000,
-      "ldk2": 75000,
-      "ldk3": 144000
+      "r1": 62000,
+      "k1": 73000,
+      "ldk1": 60000,
+      "ldk2": 95250,
+      "ldk3": 139000
     }
   },
   {
@@ -11591,11 +11519,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "ふじみ野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/fujimino-city/",
     "rents": {
-      "r1": 35000,
-      "k1": 55750,
-      "ldk1": 65000,
-      "ldk2": 76000,
-      "ldk3": 130000
+      "r1": 45406,
+      "k1": 54131,
+      "ldk1": 72329,
+      "ldk2": 86894,
+      "ldk3": 108225
     }
   },
   {
@@ -11603,11 +11531,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "白岡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/shiraoka-city/",
     "rents": {
-      "r1": 60000,
-      "k1": 63000,
-      "ldk1": 62500,
-      "ldk2": 72750,
-      "ldk3": 107000
+      "r1": 62000,
+      "k1": 64500,
+      "ldk1": 65000,
+      "ldk2": 72000,
+      "ldk3": 112500
     }
   },
   {
@@ -11615,10 +11543,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北足立郡伊奈町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kitaadachi_ina-city/",
     "rents": {
-      "r1": null,
-      "k1": 62500,
-      "ldk1": 61250,
-      "ldk2": 62250,
+      "r1": 52000,
+      "k1": 60000,
+      "ldk1": 61000,
+      "ldk2": 63000,
       "ldk3": 87000
     }
   },
@@ -11627,11 +11555,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "入間郡三芳町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/iruma_miyoshi-city/",
     "rents": {
-      "r1": 42312,
-      "k1": 48447,
-      "ldk1": 69443,
-      "ldk2": 81318,
-      "ldk3": 85334
+      "r1": null,
+      "k1": 55000,
+      "ldk1": 77500,
+      "ldk2": 76500,
+      "ldk3": 142500
     }
   },
   {
@@ -11639,8 +11567,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "入間郡毛呂山町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/iruma_moroyama-city/",
     "rents": {
-      "r1": 27000,
-      "k1": 37750,
+      "r1": 28000,
+      "k1": 37500,
       "ldk1": 44500,
       "ldk2": 59000,
       "ldk3": 54000
@@ -11653,7 +11581,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 38000,
-      "ldk1": 42000,
+      "ldk1": 41750,
       "ldk2": null,
       "ldk3": null
     }
@@ -11664,9 +11592,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hiki_namegawa-city/",
     "rents": {
       "r1": null,
-      "k1": 56000,
-      "ldk1": 53500,
-      "ldk2": 64000,
+      "k1": 55000,
+      "ldk1": 54500,
+      "ldk2": 62500,
       "ldk3": null
     }
   },
@@ -11676,7 +11604,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hiki_ranzan-city/",
     "rents": {
       "r1": null,
-      "k1": 52000,
+      "k1": 50500,
       "ldk1": 51250,
       "ldk2": 66000,
       "ldk3": null
@@ -11688,9 +11616,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hiki_ogawa-city/",
     "rents": {
       "r1": null,
-      "k1": 52500,
-      "ldk1": 52375,
-      "ldk2": 62000,
+      "k1": 57500,
+      "ldk1": 55500,
+      "ldk2": 63500,
       "ldk3": null
     }
   },
@@ -11700,9 +11628,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/hiki_kawajima-city/",
     "rents": {
       "r1": null,
-      "k1": 58000,
-      "ldk1": 68000,
-      "ldk2": 67000,
+      "k1": 62000,
+      "ldk1": 61250,
+      "ldk2": 68500,
       "ldk3": null
     }
   },
@@ -11713,8 +11641,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 46000,
-      "ldk1": 70000,
-      "ldk2": 66500,
+      "ldk1": 59500,
+      "ldk2": 64500,
       "ldk3": null
     }
   },
@@ -11724,8 +11652,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kodama_kamisato-city/",
     "rents": {
       "r1": null,
-      "k1": 42500,
-      "ldk1": 44000,
+      "k1": 41000,
+      "ldk1": 46000,
       "ldk2": 56000,
       "ldk3": null
     }
@@ -11736,10 +11664,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/osato_yorii-city/",
     "rents": {
       "r1": null,
-      "k1": 60500,
-      "ldk1": 42000,
+      "k1": 57500,
+      "ldk1": 42500,
       "ldk2": 51500,
-      "ldk3": 50750
+      "ldk3": 51750
     }
   },
   {
@@ -11747,10 +11675,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "南埼玉郡宮代町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/minamisaitama_miyashiro-city/",
     "rents": {
-      "r1": 32000,
+      "r1": 28000,
       "k1": 39000,
-      "ldk1": 45000,
-      "ldk2": 78750,
+      "ldk1": 48000,
+      "ldk2": 75000,
       "ldk3": null
     }
   },
@@ -11760,9 +11688,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kitakatsushika_sugito-city/",
     "rents": {
       "r1": 30000,
-      "k1": 43500,
-      "ldk1": 52875,
-      "ldk2": 59750,
+      "k1": 55000,
+      "ldk1": 44000,
+      "ldk2": 58750,
       "ldk3": null
     }
   },
@@ -11772,9 +11700,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/saitama/kitakatsushika_matsubushi-city/",
     "rents": {
       "r1": null,
-      "k1": 64000,
-      "ldk1": 68000,
-      "ldk2": 71000,
+      "k1": 62000,
+      "ldk1": 64250,
+      "ldk2": 69500,
       "ldk3": 146000
     }
   },
@@ -11784,10 +11712,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/otsu-city/",
     "rents": {
       "r1": 44000,
-      "k1": 54500,
+      "k1": 54000,
       "ldk1": 50000,
-      "ldk2": 56000,
-      "ldk3": 72250
+      "ldk2": 55000,
+      "ldk3": 72500
     }
   },
   {
@@ -11795,11 +11723,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "彦根市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/hikone-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 45500,
-      "ldk1": 46500,
-      "ldk2": 50000,
-      "ldk3": 64500
+      "r1": 46677,
+      "k1": 45407,
+      "ldk1": 54195,
+      "ldk2": 59383,
+      "ldk3": 72967
     }
   },
   {
@@ -11807,11 +11735,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "長濱市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/nagahama-city/",
     "rents": {
-      "r1": 43000,
-      "k1": 40900,
+      "r1": 43500,
+      "k1": 40500,
       "ldk1": 48000,
       "ldk2": 48000,
-      "ldk3": 65000
+      "ldk3": 69000
     }
   },
   {
@@ -11819,9 +11747,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "近江八幡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/omihachiman-city/",
     "rents": {
-      "r1": 52250,
-      "k1": 52425,
-      "ldk1": 56000,
+      "r1": 53000,
+      "k1": 51275,
+      "ldk1": 52000,
       "ldk2": 61500,
       "ldk3": 65000
     }
@@ -11831,10 +11759,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "草津市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/kusatsu-city/",
     "rents": {
-      "r1": 58000,
-      "k1": 55500,
+      "r1": 56000,
+      "k1": 55000,
       "ldk1": 50000,
-      "ldk2": 78250,
+      "ldk2": 76000,
       "ldk3": 105000
     }
   },
@@ -11843,11 +11771,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "守山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/moriyama-city/",
     "rents": {
-      "r1": 55500,
-      "k1": 52500,
-      "ldk1": 63250,
-      "ldk2": 66500,
-      "ldk3": 89000
+      "r1": 54000,
+      "k1": 52000,
+      "ldk1": 59000,
+      "ldk2": 67000,
+      "ldk3": 95000
     }
   },
   {
@@ -11856,10 +11784,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/ritto-city/",
     "rents": {
       "r1": null,
-      "k1": 49500,
-      "ldk1": 61750,
-      "ldk2": 63500,
-      "ldk3": 85000
+      "k1": 48500,
+      "ldk1": 61000,
+      "ldk2": 64000,
+      "ldk3": 87000
     }
   },
   {
@@ -11867,11 +11795,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "甲賀市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/koka-city/",
     "rents": {
-      "r1": 49000,
-      "k1": 47000,
-      "ldk1": 47000,
+      "r1": 49800,
+      "k1": 48425,
+      "ldk1": 48000,
       "ldk2": 52000,
-      "ldk3": 71500
+      "ldk3": 68000
     }
   },
   {
@@ -11879,11 +11807,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "野洲市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/yasu-city/",
     "rents": {
-      "r1": 56000,
-      "k1": 61000,
-      "ldk1": 58500,
-      "ldk2": 63250,
-      "ldk3": 60000
+      "r1": 54500,
+      "k1": 60000,
+      "ldk1": 60000,
+      "ldk2": 63750,
+      "ldk3": 66000
     }
   },
   {
@@ -11891,10 +11819,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "湖南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/konan-city/",
     "rents": {
-      "r1": 55000,
-      "k1": 55000,
-      "ldk1": 53500,
-      "ldk2": 57500,
+      "r1": 44000,
+      "k1": 54500,
+      "ldk1": 54500,
+      "ldk2": 58000,
       "ldk3": 57500
     }
   },
@@ -11906,7 +11834,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 59500,
       "ldk1": 54000,
-      "ldk2": 63000,
+      "ldk2": 65000,
       "ldk3": null
     }
   },
@@ -11915,10 +11843,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東近江市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/higashiomi-city/",
     "rents": {
-      "r1": 36000,
-      "k1": 42750,
-      "ldk1": 47000,
-      "ldk2": 56250,
+      "r1": 46000,
+      "k1": 41000,
+      "ldk1": 47700,
+      "ldk2": 56500,
       "ldk3": 65000
     }
   },
@@ -11927,10 +11855,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "米原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/maibara-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 45000,
-      "ldk1": 52500,
-      "ldk2": 53000,
+      "r1": 40500,
+      "k1": 42000,
+      "ldk1": 52250,
+      "ldk2": 54000,
       "ldk3": null
     }
   },
@@ -11941,8 +11869,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 47000,
-      "ldk1": 51750,
-      "ldk2": 49500,
+      "ldk1": 50750,
+      "ldk2": 49750,
       "ldk3": null
     }
   },
@@ -11953,7 +11881,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 48000,
       "k1": 40000,
-      "ldk1": 48000,
+      "ldk1": 47000,
       "ldk2": 48500,
       "ldk3": null
     }
@@ -11964,9 +11892,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shiga/inukami_toyosato-city/",
     "rents": {
       "r1": null,
-      "k1": 38000,
+      "k1": 38500,
       "ldk1": null,
-      "ldk2": 56000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -11975,11 +11903,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "松江市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shimane/matsue-city/",
     "rents": {
-      "r1": 54000,
-      "k1": 49000,
-      "ldk1": 56000,
-      "ldk2": 67000,
-      "ldk3": 80000
+      "r1": 57500,
+      "k1": 46000,
+      "ldk1": 57000,
+      "ldk2": 67500,
+      "ldk3": 78000
     }
   },
   {
@@ -11988,7 +11916,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shimane/hamada-city/",
     "rents": {
       "r1": null,
-      "k1": 63000,
+      "k1": 58500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -12002,7 +11930,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 63000,
       "ldk1": null,
-      "ldk2": 45300,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -12012,7 +11940,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shimane/yasugi-city/",
     "rents": {
       "r1": null,
-      "k1": 68000,
+      "k1": 67500,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -12023,11 +11951,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "靜岡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/shizuoka-city/",
     "rents": {
-      "r1": 48338,
-      "k1": 49418,
-      "ldk1": 62761,
-      "ldk2": 74063,
-      "ldk3": 88298
+      "r1": 47804,
+      "k1": 49828,
+      "ldk1": 63134,
+      "ldk2": 75068,
+      "ldk3": 89329
     }
   },
   {
@@ -12035,11 +11963,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "靜岡市葵區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/shizuoka_aoi-city/",
     "rents": {
-      "r1": 50563,
-      "k1": 52334,
-      "ldk1": 67196,
-      "ldk2": 81670,
-      "ldk3": 114368
+      "r1": 49989,
+      "k1": 52648,
+      "ldk1": 66768,
+      "ldk2": 83334,
+      "ldk3": 110882
     }
   },
   {
@@ -12047,11 +11975,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "靜岡市駿河區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/shizuoka_suruga-city/",
     "rents": {
-      "r1": 49918,
-      "k1": 51300,
-      "ldk1": 64805,
-      "ldk2": 76696,
-      "ldk3": 84904
+      "r1": 49671,
+      "k1": 51060,
+      "ldk1": 65390,
+      "ldk2": 77449,
+      "ldk3": 92819
     }
   },
   {
@@ -12063,7 +11991,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "k1": 45000,
       "ldk1": 50000,
       "ldk2": 55000,
-      "ldk3": 69000
+      "ldk3": 71250
     }
   },
   {
@@ -12071,11 +11999,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "濱松市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/hamamatsu-city/",
     "rents": {
-      "r1": 40046,
-      "k1": 39662,
-      "ldk1": 52939,
-      "ldk2": 63743,
-      "ldk3": 80298
+      "r1": 40715,
+      "k1": 40172,
+      "ldk1": 53404,
+      "ldk2": 64097,
+      "ldk3": 77664
     }
   },
   {
@@ -12083,11 +12011,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "濱松市中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/hamamatsu_chuo-city/",
     "rents": {
-      "r1": 39923,
-      "k1": 39630,
-      "ldk1": 53111,
-      "ldk2": 64468,
-      "ldk3": 80953
+      "r1": 40233,
+      "k1": 39768,
+      "ldk1": 53275,
+      "ldk2": 64727,
+      "ldk3": 78177
     }
   },
   {
@@ -12095,11 +12023,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "濱松市濱名區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/hamamatsu_hamana-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 41000,
+      "r1": 49000,
+      "k1": 42250,
       "ldk1": 45000,
       "ldk2": 55000,
-      "ldk3": 87000
+      "ldk3": 67000
     }
   },
   {
@@ -12109,8 +12037,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 55000,
-      "ldk2": 55500,
+      "ldk1": 56000,
+      "ldk2": 55000,
       "ldk3": null
     }
   },
@@ -12120,10 +12048,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/numazu-city/",
     "rents": {
       "r1": 37000,
-      "k1": 43000,
+      "k1": 43500,
       "ldk1": 45000,
-      "ldk2": 55000,
-      "ldk3": 72500
+      "ldk2": 57000,
+      "ldk3": 73000
     }
   },
   {
@@ -12131,11 +12059,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "熱海市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/atami-city/",
     "rents": {
-      "r1": 73000,
+      "r1": 77000,
       "k1": 60500,
-      "ldk1": 62000,
-      "ldk2": 65000,
-      "ldk3": 123000
+      "ldk1": 63000,
+      "ldk2": 85000,
+      "ldk3": 146500
     }
   },
   {
@@ -12143,11 +12071,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/mishima-city/",
     "rents": {
-      "r1": 53500,
+      "r1": 54000,
       "k1": 49000,
-      "ldk1": 50000,
+      "ldk1": 52000,
       "ldk2": 58000,
-      "ldk3": 72000
+      "ldk3": 74000
     }
   },
   {
@@ -12156,9 +12084,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/fujinomiya-city/",
     "rents": {
       "r1": 44000,
-      "k1": 42750,
+      "k1": 43000,
       "ldk1": 45000,
-      "ldk2": 48500,
+      "ldk2": 52500,
       "ldk3": 63000
     }
   },
@@ -12167,11 +12095,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "伊東市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/ito-city/",
     "rents": {
-      "r1": 43500,
-      "k1": 39000,
+      "r1": 42000,
+      "k1": 40000,
       "ldk1": 50000,
       "ldk2": 55000,
-      "ldk3": 69000
+      "ldk3": 75500
     }
   },
   {
@@ -12180,10 +12108,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/shimada-city/",
     "rents": {
       "r1": 39000,
-      "k1": 47500,
-      "ldk1": 45000,
-      "ldk2": 57000,
-      "ldk3": 60000
+      "k1": 45000,
+      "ldk1": 43750,
+      "ldk2": 58250,
+      "ldk3": 62500
     }
   },
   {
@@ -12191,11 +12119,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "富士市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/fuji-city/",
     "rents": {
-      "r1": 42000,
+      "r1": 43000,
       "k1": 43000,
       "ldk1": 45000,
       "ldk2": 50000,
-      "ldk3": 61750
+      "ldk3": 62500
     }
   },
   {
@@ -12203,11 +12131,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "磐田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/iwata-city/",
     "rents": {
-      "r1": 36053,
-      "k1": 35014,
-      "ldk1": 47431,
-      "ldk2": 56908,
-      "ldk3": 72354
+      "r1": 34380,
+      "k1": 33988,
+      "ldk1": 46591,
+      "ldk2": 56199,
+      "ldk3": 74818
     }
   },
   {
@@ -12216,9 +12144,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/yaizu-city/",
     "rents": {
       "r1": 37000,
-      "k1": 41500,
+      "k1": 41000,
       "ldk1": 45000,
-      "ldk2": 54750,
+      "ldk2": 55375,
       "ldk3": 64000
     }
   },
@@ -12227,11 +12155,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "掛川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/kakegawa-city/",
     "rents": {
-      "r1": 38500,
-      "k1": 35500,
-      "ldk1": 39000,
-      "ldk2": 52000,
-      "ldk3": 73000
+      "r1": 37000,
+      "k1": 34000,
+      "ldk1": 39800,
+      "ldk2": 53000,
+      "ldk3": 73500
     }
   },
   {
@@ -12239,11 +12167,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "藤枝市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/fujieda-city/",
     "rents": {
-      "r1": 41000,
-      "k1": 47000,
+      "r1": 43000,
+      "k1": 49125,
       "ldk1": 49000,
-      "ldk2": 59375,
-      "ldk3": 74750
+      "ldk2": 59500,
+      "ldk3": 69500
     }
   },
   {
@@ -12251,11 +12179,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "御殿場市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/gotemba-city/",
     "rents": {
-      "r1": 52000,
-      "k1": 61000,
-      "ldk1": 50000,
+      "r1": 58000,
+      "k1": 59500,
+      "ldk1": 48500,
       "ldk2": 60000,
-      "ldk3": 92000
+      "ldk3": 83500
     }
   },
   {
@@ -12263,11 +12191,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "袋井市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/fukuroi-city/",
     "rents": {
-      "r1": 40141,
-      "k1": 37072,
-      "ldk1": 46880,
-      "ldk2": 54101,
-      "ldk3": 60873
+      "r1": 45500,
+      "k1": 37500,
+      "ldk1": 40000,
+      "ldk2": 51700,
+      "ldk3": 75000
     }
   },
   {
@@ -12277,7 +12205,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 52500,
+      "ldk1": 45000,
       "ldk2": null,
       "ldk3": null
     }
@@ -12287,11 +12215,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "裾野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/susono-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 49250,
-      "ldk1": 50000,
-      "ldk2": 61750,
-      "ldk3": 73000
+      "r1": 46000,
+      "k1": 49500,
+      "ldk1": 49500,
+      "ldk2": 61000,
+      "ldk3": 72000
     }
   },
   {
@@ -12300,9 +12228,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/kosai-city/",
     "rents": {
       "r1": 38000,
-      "k1": 41500,
-      "ldk1": 48000,
-      "ldk2": 52750,
+      "k1": 42500,
+      "ldk1": 41000,
+      "ldk2": 52250,
       "ldk3": 63000
     }
   },
@@ -12313,8 +12241,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 53000,
-      "ldk2": 60000,
+      "ldk1": null,
+      "ldk2": 63500,
       "ldk3": null
     }
   },
@@ -12324,10 +12252,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/omaezaki-city/",
     "rents": {
       "r1": 27000,
-      "k1": 31750,
-      "ldk1": 40000,
-      "ldk2": 49500,
-      "ldk3": 45000
+      "k1": 31500,
+      "ldk1": 37000,
+      "ldk2": 48750,
+      "ldk3": 52000
     }
   },
   {
@@ -12335,11 +12263,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "菊川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/kikugawa-city/",
     "rents": {
-      "r1": null,
-      "k1": 33000,
-      "ldk1": 37000,
-      "ldk2": 51000,
-      "ldk3": null
+      "r1": 41269,
+      "k1": 38538,
+      "ldk1": 47800,
+      "ldk2": 54616,
+      "ldk3": 65444
     }
   },
   {
@@ -12348,9 +12276,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/izunokuni-city/",
     "rents": {
       "r1": 32000,
-      "k1": 48500,
-      "ldk1": 53500,
-      "ldk2": 61125,
+      "k1": 50000,
+      "ldk1": 53750,
+      "ldk2": 60500,
       "ldk3": 70000
     }
   },
@@ -12360,10 +12288,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/makinohara-city/",
     "rents": {
       "r1": null,
-      "k1": 28204,
-      "ldk1": 39671,
-      "ldk2": 44477,
-      "ldk3": null
+      "k1": 38500,
+      "ldk1": 41750,
+      "ldk2": 47000,
+      "ldk3": 65000
     }
   },
   {
@@ -12373,7 +12301,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 52500,
+      "ldk1": 50000,
       "ldk2": null,
       "ldk3": null
     }
@@ -12383,10 +12311,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "田方郡函南町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/tagata_kannami-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 50000,
-      "ldk1": 56250,
-      "ldk2": 59500,
+      "r1": 43000,
+      "k1": 49000,
+      "ldk1": 54500,
+      "ldk2": 55000,
       "ldk3": 74000
     }
   },
@@ -12395,10 +12323,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "駿東郡清水町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/sunto_shimizu-city/",
     "rents": {
-      "r1": 43750,
+      "r1": 45000,
       "k1": 50000,
-      "ldk1": 56125,
-      "ldk2": 57500,
+      "ldk1": 56750,
+      "ldk2": 56750,
       "ldk3": 70000
     }
   },
@@ -12407,11 +12335,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "駿東郡長泉町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/sunto_nagaizumi-city/",
     "rents": {
-      "r1": 50900,
-      "k1": 49610,
-      "ldk1": 63024,
-      "ldk2": 74828,
-      "ldk3": 91032
+      "r1": 52000,
+      "k1": 52500,
+      "ldk1": 52000,
+      "ldk2": 69250,
+      "ldk3": 85000
     }
   },
   {
@@ -12420,8 +12348,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/shizuoka/sunto_oyama-city/",
     "rents": {
       "r1": null,
-      "k1": 59000,
-      "ldk1": null,
+      "k1": 60000,
+      "ldk1": 58000,
       "ldk2": 55750,
       "ldk3": null
     }
@@ -12433,7 +12361,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 41000,
-      "ldk1": 47000,
+      "ldk1": 48000,
       "ldk2": 54000,
       "ldk3": 75000
     }
@@ -12446,7 +12374,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 33000,
       "ldk1": 34000,
-      "ldk2": 58000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -12455,11 +12383,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宇都宮市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/utsunomiya-city/",
     "rents": {
-      "r1": 52660,
-      "k1": 50793,
-      "ldk1": 62396,
-      "ldk2": 73504,
-      "ldk3": 87221
+      "r1": 52993,
+      "k1": 50421,
+      "ldk1": 62577,
+      "ldk2": 74676,
+      "ldk3": 89319
     }
   },
   {
@@ -12467,11 +12395,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "足利市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/ashikaga-city/",
     "rents": {
-      "r1": 34000,
-      "k1": 33000,
+      "r1": 29000,
+      "k1": 32500,
       "ldk1": 40000,
-      "ldk2": 44000,
-      "ldk3": 59000
+      "ldk2": 44450,
+      "ldk3": 57500
     }
   },
   {
@@ -12480,10 +12408,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/tochigi-city/",
     "rents": {
       "r1": 50000,
-      "k1": 45750,
+      "k1": 49750,
       "ldk1": 40000,
       "ldk2": 54500,
-      "ldk3": 62250
+      "ldk3": 63250
     }
   },
   {
@@ -12492,10 +12420,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/sano-city/",
     "rents": {
       "r1": 37500,
-      "k1": 36500,
+      "k1": 36000,
       "ldk1": 38000,
       "ldk2": 45000,
-      "ldk3": 65000
+      "ldk3": 70000
     }
   },
   {
@@ -12504,9 +12432,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/kanuma-city/",
     "rents": {
       "r1": null,
-      "k1": 47000,
-      "ldk1": 42000,
-      "ldk2": 50750,
+      "k1": 53000,
+      "ldk1": 41000,
+      "ldk2": 50250,
       "ldk3": null
     }
   },
@@ -12516,9 +12444,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/nikko-city/",
     "rents": {
       "r1": null,
-      "k1": 33000,
-      "ldk1": 42000,
-      "ldk2": 49250,
+      "k1": 42500,
+      "ldk1": 43500,
+      "ldk2": 58000,
       "ldk3": null
     }
   },
@@ -12527,11 +12455,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/oyama-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 46000,
+      "r1": 46500,
+      "k1": 45500,
       "ldk1": 45000,
-      "ldk2": 59000,
-      "ldk3": 81000
+      "ldk2": 60500,
+      "ldk3": 80000
     }
   },
   {
@@ -12540,9 +12468,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/moka-city/",
     "rents": {
       "r1": null,
-      "k1": 47750,
-      "ldk1": 41050,
-      "ldk2": 52500,
+      "k1": 49000,
+      "ldk1": 40000,
+      "ldk2": 52750,
       "ldk3": null
     }
   },
@@ -12551,10 +12479,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大田原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/otawara-city/",
     "rents": {
-      "r1": 35000,
-      "k1": 32500,
-      "ldk1": 45000,
-      "ldk2": 48725,
+      "r1": 37000,
+      "k1": 33000,
+      "ldk1": 44250,
+      "ldk2": 49450,
       "ldk3": 79000
     }
   },
@@ -12564,8 +12492,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/yaita-city/",
     "rents": {
       "r1": null,
-      "k1": 44000,
-      "ldk1": 38500,
+      "k1": 45000,
+      "ldk1": 38000,
       "ldk2": 58000,
       "ldk3": null
     }
@@ -12575,10 +12503,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "那須鹽原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/nasushiobara-city/",
     "rents": {
-      "r1": 43000,
-      "k1": 41500,
-      "ldk1": 36950,
-      "ldk2": 54250,
+      "r1": 45000,
+      "k1": 41000,
+      "ldk1": 35900,
+      "ldk2": 58000,
       "ldk3": 80000
     }
   },
@@ -12588,9 +12516,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/sakura-city/",
     "rents": {
       "r1": null,
-      "k1": 41000,
-      "ldk1": 54000,
-      "ldk2": 61000,
+      "k1": 40000,
+      "ldk1": 53000,
+      "ldk2": 62500,
       "ldk3": null
     }
   },
@@ -12601,9 +12529,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 45000,
-      "ldk1": 54000,
-      "ldk2": 60500,
-      "ldk3": 123000
+      "ldk1": 53550,
+      "ldk2": 60350,
+      "ldk3": 120000
     }
   },
   {
@@ -12612,10 +12540,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/kawachi_kaminokawa-city/",
     "rents": {
       "r1": null,
-      "k1": 45284,
-      "ldk1": 50955,
-      "ldk2": 54636,
-      "ldk3": 71753
+      "k1": 57500,
+      "ldk1": 49250,
+      "ldk2": 56650,
+      "ldk3": null
     }
   },
   {
@@ -12625,8 +12553,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": null,
-      "ldk2": 55000,
+      "ldk1": 48000,
+      "ldk2": null,
       "ldk3": null
     }
   },
@@ -12637,9 +12565,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 44500,
-      "ldk1": 42000,
+      "ldk1": 43000,
       "ldk2": 54500,
-      "ldk3": null
+      "ldk3": 132000
     }
   },
   {
@@ -12648,9 +12576,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/shimotsuga_nogi-city/",
     "rents": {
       "r1": null,
-      "k1": 51000,
-      "ldk1": 48500,
-      "ldk2": 59000,
+      "k1": 42000,
+      "ldk1": 42000,
+      "ldk2": 58000,
       "ldk3": null
     }
   },
@@ -12660,10 +12588,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tochigi/shioya_takanezawa-city/",
     "rents": {
       "r1": null,
-      "k1": 45593,
-      "ldk1": 51336,
-      "ldk2": 57569,
-      "ldk3": 70119
+      "k1": 42000,
+      "ldk1": 47500,
+      "ldk2": 57000,
+      "ldk3": null
     }
   },
   {
@@ -12674,7 +12602,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 81000,
+      "ldk2": 73000,
       "ldk3": null
     }
   },
@@ -12683,11 +12611,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "德島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/tokushima-city/",
     "rents": {
-      "r1": 35590,
-      "k1": 36295,
-      "ldk1": 48781,
-      "ldk2": 56046,
-      "ldk3": 67495
+      "r1": 35043,
+      "k1": 36310,
+      "ldk1": 48767,
+      "ldk2": 56016,
+      "ldk3": 67593
     }
   },
   {
@@ -12695,11 +12623,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鳴門市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/naruto-city/",
     "rents": {
-      "r1": 33500,
-      "k1": 29750,
+      "r1": 45000,
+      "k1": 31000,
       "ldk1": 38000,
-      "ldk2": 44500,
-      "ldk3": 59000
+      "ldk2": 44000,
+      "ldk3": 56000
     }
   },
   {
@@ -12707,11 +12635,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小松島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/komatsushima-city/",
     "rents": {
-      "r1": 38710,
-      "k1": 37161,
-      "ldk1": 43478,
-      "ldk2": 48998,
-      "ldk3": 52220
+      "r1": 37000,
+      "k1": 34625,
+      "ldk1": 40000,
+      "ldk2": 47500,
+      "ldk3": 58750
     }
   },
   {
@@ -12719,10 +12647,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "阿南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/anan-city/",
     "rents": {
-      "r1": 40500,
-      "k1": 37000,
-      "ldk1": 42000,
-      "ldk2": 48500,
+      "r1": 40000,
+      "k1": 38250,
+      "ldk1": 40000,
+      "ldk2": 48000,
       "ldk3": 59000
     }
   },
@@ -12732,10 +12660,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/yoshinogawa-city/",
     "rents": {
       "r1": null,
-      "k1": 32500,
+      "k1": 34250,
       "ldk1": 43500,
-      "ldk2": 43600,
-      "ldk3": null
+      "ldk2": 43500,
+      "ldk3": 55000
     }
   },
   {
@@ -12746,7 +12674,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 44000,
-      "ldk2": 47000,
+      "ldk2": 47500,
       "ldk3": null
     }
   },
@@ -12757,9 +12685,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 49000,
-      "ldk1": 43750,
-      "ldk2": 52500,
-      "ldk3": null
+      "ldk1": 44500,
+      "ldk2": 50000,
+      "ldk3": 55000
     }
   },
   {
@@ -12769,7 +12697,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 31000,
-      "ldk1": 45625,
+      "ldk1": 41000,
       "ldk2": null,
       "ldk3": null
     }
@@ -12780,10 +12708,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/myozai_ishii-city/",
     "rents": {
       "r1": null,
-      "k1": 39000,
-      "ldk1": 44250,
+      "k1": 40000,
+      "ldk1": 45500,
       "ldk2": 53000,
-      "ldk3": 65000
+      "ldk3": 58000
     }
   },
   {
@@ -12791,11 +12719,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "板野郡松茂町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/itano_matsushige-city/",
     "rents": {
-      "r1": null,
-      "k1": 37250,
-      "ldk1": 49000,
-      "ldk2": 50000,
-      "ldk3": 65000
+      "r1": 41963,
+      "k1": 37739,
+      "ldk1": 47661,
+      "ldk2": 57806,
+      "ldk3": 67222
     }
   },
   {
@@ -12803,11 +12731,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "板野郡北島町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/itano_kitajima-city/",
     "rents": {
-      "r1": 38811,
-      "k1": 36095,
-      "ldk1": 46016,
-      "ldk2": 53646,
-      "ldk3": 64587
+      "r1": 39170,
+      "k1": 36349,
+      "ldk1": 45603,
+      "ldk2": 55634,
+      "ldk3": 67550
     }
   },
   {
@@ -12816,10 +12744,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokushima/itano_aizumi-city/",
     "rents": {
       "r1": 40000,
-      "k1": 36500,
-      "ldk1": 44750,
-      "ldk2": 48250,
-      "ldk3": 51500
+      "k1": 35750,
+      "ldk1": 47000,
+      "ldk2": 48500,
+      "ldk3": 57000
     }
   },
   {
@@ -12829,8 +12757,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 29000,
-      "ldk1": null,
-      "ldk2": 54500,
+      "ldk1": 44000,
+      "ldk2": 56000,
       "ldk3": null
     }
   },
@@ -12842,7 +12770,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 40000,
-      "ldk2": 44500,
+      "ldk2": 44625,
       "ldk3": null
     }
   },
@@ -12853,7 +12781,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 44000,
+      "ldk1": 45000,
       "ldk2": null,
       "ldk3": null
     }
@@ -12865,8 +12793,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 44500,
-      "ldk2": 52500,
+      "ldk1": 45000,
+      "ldk2": 51500,
       "ldk3": null
     }
   },
@@ -12875,11 +12803,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "千代田區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/chiyoda-city/",
     "rents": {
-      "r1": 139703,
-      "k1": 154087,
-      "ldk1": 229740,
-      "ldk2": 311167,
-      "ldk3": 468874
+      "r1": 138706,
+      "k1": 154645,
+      "ldk1": 234393,
+      "ldk2": 315884,
+      "ldk3": 512827
     }
   },
   {
@@ -12887,11 +12815,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "中央區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/chuo-city/",
     "rents": {
-      "r1": 135897,
-      "k1": 145037,
-      "ldk1": 209333,
-      "ldk2": 269743,
-      "ldk3": 373856
+      "r1": 135979,
+      "k1": 143818,
+      "ldk1": 212049,
+      "ldk2": 274524,
+      "ldk3": 301223
     }
   },
   {
@@ -12899,11 +12827,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "港區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/minato-city/",
     "rents": {
-      "r1": 142176,
-      "k1": 154072,
-      "ldk1": 277969,
-      "ldk2": 376567,
-      "ldk3": 569469
+      "r1": 141928,
+      "k1": 154993,
+      "ldk1": 276625,
+      "ldk2": 400451,
+      "ldk3": 563132
     }
   },
   {
@@ -12911,11 +12839,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "新宿區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/shinjuku-city/",
     "rents": {
-      "r1": 101375,
-      "k1": 130126,
-      "ldk1": 179814,
-      "ldk2": 239060,
-      "ldk3": 322430
+      "r1": 99588,
+      "k1": 128090,
+      "ldk1": 177661,
+      "ldk2": 236462,
+      "ldk3": 320252
     }
   },
   {
@@ -12923,11 +12851,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "文京區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/bunkyo-city/",
     "rents": {
-      "r1": 101508,
-      "k1": 121592,
-      "ldk1": 179173,
-      "ldk2": 226434,
-      "ldk3": 305904
+      "r1": 102815,
+      "k1": 122662,
+      "ldk1": 179785,
+      "ldk2": 227259,
+      "ldk3": 383806
     }
   },
   {
@@ -12935,11 +12863,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "台東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/taito-city/",
     "rents": {
-      "r1": 120268,
-      "k1": 131405,
-      "ldk1": 185331,
-      "ldk2": 224607,
-      "ldk3": 374028
+      "r1": 123893,
+      "k1": 131738,
+      "ldk1": 185884,
+      "ldk2": 225172,
+      "ldk3": 340042
     }
   },
   {
@@ -12947,11 +12875,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "墨田區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/sumida-city/",
     "rents": {
-      "r1": 108927,
-      "k1": 121643,
-      "ldk1": 172002,
-      "ldk2": 206486,
-      "ldk3": 306936
+      "r1": 113028,
+      "k1": 121515,
+      "ldk1": 173110,
+      "ldk2": 207096,
+      "ldk3": 307516
     }
   },
   {
@@ -12959,11 +12887,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "江東區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/koto-city/",
     "rents": {
-      "r1": 114369,
-      "k1": 122974,
-      "ldk1": 165295,
-      "ldk2": 216061,
-      "ldk3": 279733
+      "r1": 112750,
+      "k1": 122943,
+      "ldk1": 166001,
+      "ldk2": 215919,
+      "ldk3": 279109
     }
   },
   {
@@ -12971,11 +12899,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "品川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/shinagawa-city/",
     "rents": {
-      "r1": 100274,
-      "k1": 116792,
-      "ldk1": 173880,
-      "ldk2": 231705,
-      "ldk3": 282148
+      "r1": 100920,
+      "k1": 117158,
+      "ldk1": 175601,
+      "ldk2": 234204,
+      "ldk3": 280191
     }
   },
   {
@@ -12983,11 +12911,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "目黑區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/meguro-city/",
     "rents": {
-      "r1": 100235,
-      "k1": 123508,
-      "ldk1": 185476,
-      "ldk2": 239875,
-      "ldk3": 364827
+      "r1": 99232,
+      "k1": 123428,
+      "ldk1": 184427,
+      "ldk2": 236905,
+      "ldk3": 364809
     }
   },
   {
@@ -12995,11 +12923,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大田區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/ota-city/",
     "rents": {
-      "r1": 81355,
-      "k1": 97082,
-      "ldk1": 137608,
-      "ldk2": 177644,
-      "ldk3": 244056
+      "r1": 82839,
+      "k1": 97845,
+      "ldk1": 138500,
+      "ldk2": 178789,
+      "ldk3": 244645
     }
   },
   {
@@ -13007,11 +12935,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "世田谷區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/setagaya-city/",
     "rents": {
-      "r1": 79238,
-      "k1": 99716,
-      "ldk1": 149684,
-      "ldk2": 194359,
-      "ldk3": 272506
+      "r1": 80617,
+      "k1": 101229,
+      "ldk1": 150329,
+      "ldk2": 195622,
+      "ldk3": 272858
     }
   },
   {
@@ -13019,11 +12947,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "澀谷區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/shibuya-city/",
     "rents": {
-      "r1": 114875,
-      "k1": 138934,
-      "ldk1": 209669,
-      "ldk2": 297361,
-      "ldk3": 518367
+      "r1": 111925,
+      "k1": 138276,
+      "ldk1": 210928,
+      "ldk2": 293569,
+      "ldk3": 451751
     }
   },
   {
@@ -13031,11 +12959,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "中野區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/nakano-city/",
     "rents": {
-      "r1": 76836,
-      "k1": 100062,
-      "ldk1": 145189,
-      "ldk2": 188218,
-      "ldk3": 236902
+      "r1": 77141,
+      "k1": 100369,
+      "ldk1": 145970,
+      "ldk2": 189177,
+      "ldk3": 238625
     }
   },
   {
@@ -13043,11 +12971,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "杉並區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/suginami-city/",
     "rents": {
-      "r1": 72407,
-      "k1": 92688,
-      "ldk1": 136664,
-      "ldk2": 173203,
-      "ldk3": 230948
+      "r1": 73199,
+      "k1": 93095,
+      "ldk1": 137860,
+      "ldk2": 172145,
+      "ldk3": 231636
     }
   },
   {
@@ -13055,11 +12983,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "豐島區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/toshima-city/",
     "rents": {
-      "r1": 87621,
-      "k1": 107984,
-      "ldk1": 149068,
-      "ldk2": 189919,
-      "ldk3": 273332
+      "r1": 88152,
+      "k1": 108426,
+      "ldk1": 149021,
+      "ldk2": 191110,
+      "ldk3": 255880
     }
   },
   {
@@ -13067,11 +12995,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/kita-city/",
     "rents": {
-      "r1": 76322,
-      "k1": 97976,
-      "ldk1": 136612,
-      "ldk2": 176465,
-      "ldk3": 215557
+      "r1": 75803,
+      "k1": 97965,
+      "ldk1": 137347,
+      "ldk2": 177159,
+      "ldk3": 258337
     }
   },
   {
@@ -13079,11 +13007,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "荒川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/arakawa-city/",
     "rents": {
-      "r1": 84631,
-      "k1": 104542,
-      "ldk1": 144651,
-      "ldk2": 176951,
-      "ldk3": 206638
+      "r1": 87009,
+      "k1": 104177,
+      "ldk1": 145151,
+      "ldk2": 180044,
+      "ldk3": 219516
     }
   },
   {
@@ -13091,11 +13019,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "板橋區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/itabashi-city/",
     "rents": {
-      "r1": 74974,
-      "k1": 91812,
-      "ldk1": 120765,
-      "ldk2": 156032,
-      "ldk3": 214216
+      "r1": 74551,
+      "k1": 91680,
+      "ldk1": 121699,
+      "ldk2": 157299,
+      "ldk3": 215381
     }
   },
   {
@@ -13103,11 +13031,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "練馬區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/nerima-city/",
     "rents": {
-      "r1": 69854,
-      "k1": 86015,
-      "ldk1": 119295,
-      "ldk2": 151147,
-      "ldk3": 184736
+      "r1": 69984,
+      "k1": 86450,
+      "ldk1": 120372,
+      "ldk2": 151650,
+      "ldk3": 182712
     }
   },
   {
@@ -13115,11 +13043,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "足立區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/adachi-city/",
     "rents": {
-      "r1": 70953,
-      "k1": 84933,
-      "ldk1": 114086,
-      "ldk2": 143268,
-      "ldk3": 171553
+      "r1": 71825,
+      "k1": 84949,
+      "ldk1": 114505,
+      "ldk2": 142818,
+      "ldk3": 172656
     }
   },
   {
@@ -13127,11 +13055,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "葛飾區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/katsushika-city/",
     "rents": {
-      "r1": 68923,
-      "k1": 82113,
-      "ldk1": 112291,
-      "ldk2": 143628,
-      "ldk3": 171887
+      "r1": 69604,
+      "k1": 82310,
+      "ldk1": 113416,
+      "ldk2": 144217,
+      "ldk3": 178252
     }
   },
   {
@@ -13139,11 +13067,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "江戶川區",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/edogawa-city/",
     "rents": {
-      "r1": 63632,
-      "k1": 77971,
-      "ldk1": 108716,
-      "ldk2": 132102,
-      "ldk3": 164954
+      "r1": 64397,
+      "k1": 79041,
+      "ldk1": 110343,
+      "ldk2": 135477,
+      "ldk3": 168263
     }
   },
   {
@@ -13151,11 +13079,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "八王子市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/hachioji-city/",
     "rents": {
-      "r1": 45952,
-      "k1": 53814,
-      "ldk1": 73215,
-      "ldk2": 89185,
-      "ldk3": 121657
+      "r1": 46834,
+      "k1": 55163,
+      "ldk1": 74258,
+      "ldk2": 91257,
+      "ldk3": 123781
     }
   },
   {
@@ -13163,11 +13091,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "立川市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/tachikawa-city/",
     "rents": {
-      "r1": 61658,
-      "k1": 72745,
-      "ldk1": 95583,
-      "ldk2": 116338,
-      "ldk3": 136699
+      "r1": 62677,
+      "k1": 74068,
+      "ldk1": 97083,
+      "ldk2": 117067,
+      "ldk3": 140047
     }
   },
   {
@@ -13175,11 +13103,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "武藏野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/musashino-city/",
     "rents": {
-      "r1": 71414,
-      "k1": 84134,
-      "ldk1": 131997,
-      "ldk2": 173846,
-      "ldk3": 232007
+      "r1": 69561,
+      "k1": 83769,
+      "ldk1": 133225,
+      "ldk2": 178844,
+      "ldk3": 234080
     }
   },
   {
@@ -13187,11 +13115,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "三鷹市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/mitaka-city/",
     "rents": {
-      "r1": 59115,
-      "k1": 71927,
-      "ldk1": 107227,
-      "ldk2": 140689,
-      "ldk3": 176842
+      "r1": 60217,
+      "k1": 72844,
+      "ldk1": 108281,
+      "ldk2": 137934,
+      "ldk3": 193936
     }
   },
   {
@@ -13199,10 +13127,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "青梅市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/ome-city/",
     "rents": {
-      "r1": 38000,
-      "k1": 52000,
+      "r1": 37500,
+      "k1": 52500,
       "ldk1": 57000,
-      "ldk2": 71000,
+      "ldk2": 72000,
       "ldk3": 80000
     }
   },
@@ -13211,11 +13139,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "府中市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/tokyo_fuchu-city/",
     "rents": {
-      "r1": 56330,
-      "k1": 68347,
-      "ldk1": 94805,
-      "ldk2": 119431,
-      "ldk3": 159991
+      "r1": 56441,
+      "k1": 69843,
+      "ldk1": 95517,
+      "ldk2": 119257,
+      "ldk3": 156631
     }
   },
   {
@@ -13223,11 +13151,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "昭島市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/akishima-city/",
     "rents": {
-      "r1": 55249,
-      "k1": 60812,
-      "ldk1": 77301,
-      "ldk2": 95127,
-      "ldk3": 119215
+      "r1": 55534,
+      "k1": 60378,
+      "ldk1": 77322,
+      "ldk2": 96391,
+      "ldk3": 118742
     }
   },
   {
@@ -13235,11 +13163,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "調布市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/chofu-city/",
     "rents": {
-      "r1": 58257,
-      "k1": 70991,
-      "ldk1": 102690,
-      "ldk2": 133303,
-      "ldk3": 164873
+      "r1": 58836,
+      "k1": 70849,
+      "ldk1": 101772,
+      "ldk2": 132798,
+      "ldk3": 164713
     }
   },
   {
@@ -13247,11 +13175,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "町田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/machida-city/",
     "rents": {
-      "r1": 53161,
-      "k1": 59294,
-      "ldk1": 79512,
-      "ldk2": 99740,
-      "ldk3": 126118
+      "r1": 52958,
+      "k1": 59369,
+      "ldk1": 79704,
+      "ldk2": 99832,
+      "ldk3": 127818
     }
   },
   {
@@ -13259,11 +13187,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小金井市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/koganei-city/",
     "rents": {
-      "r1": 56287,
-      "k1": 69774,
-      "ldk1": 102049,
-      "ldk2": 133788,
-      "ldk3": 173111
+      "r1": 56988,
+      "k1": 70464,
+      "ldk1": 99230,
+      "ldk2": 131060,
+      "ldk3": 165671
     }
   },
   {
@@ -13271,11 +13199,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "小平市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/kodaira-city/",
     "rents": {
-      "r1": 44542,
-      "k1": 55575,
-      "ldk1": 82901,
-      "ldk2": 103566,
-      "ldk3": 124987
+      "r1": 45185,
+      "k1": 56493,
+      "ldk1": 83511,
+      "ldk2": 102112,
+      "ldk3": 133409
     }
   },
   {
@@ -13283,11 +13211,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "日野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/hino-city/",
     "rents": {
-      "r1": 48305,
-      "k1": 56253,
-      "ldk1": 79333,
-      "ldk2": 101039,
-      "ldk3": 129845
+      "r1": 48675,
+      "k1": 56738,
+      "ldk1": 78630,
+      "ldk2": 99813,
+      "ldk3": 126994
     }
   },
   {
@@ -13295,11 +13223,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東村山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/higashimurayama-city/",
     "rents": {
-      "r1": 47542,
-      "k1": 56355,
-      "ldk1": 73166,
-      "ldk2": 92434,
-      "ldk3": 115225
+      "r1": 47027,
+      "k1": 55880,
+      "ldk1": 73282,
+      "ldk2": 93211,
+      "ldk3": 115087
     }
   },
   {
@@ -13307,11 +13235,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "国分寺市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/kokubunji-city/",
     "rents": {
-      "r1": 49621,
-      "k1": 61188,
-      "ldk1": 93483,
-      "ldk2": 114969,
-      "ldk3": 162775
+      "r1": 49471,
+      "k1": 60537,
+      "ldk1": 92172,
+      "ldk2": 114523,
+      "ldk3": 163455
     }
   },
   {
@@ -13319,11 +13247,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "国立市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/kunitachi-city/",
     "rents": {
-      "r1": 51201,
-      "k1": 61158,
-      "ldk1": 94990,
-      "ldk2": 128136,
-      "ldk3": 176638
+      "r1": 51919,
+      "k1": 61193,
+      "ldk1": 94512,
+      "ldk2": 128098,
+      "ldk3": 175394
     }
   },
   {
@@ -13332,10 +13260,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/fussa-city/",
     "rents": {
       "r1": 45000,
-      "k1": 56125,
+      "k1": 56625,
       "ldk1": 58000,
-      "ldk2": 79250,
-      "ldk3": 96000
+      "ldk2": 79000,
+      "ldk3": 110000
     }
   },
   {
@@ -13343,11 +13271,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "狛江市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/komae-city/",
     "rents": {
-      "r1": 49228,
-      "k1": 66309,
-      "ldk1": 100438,
-      "ldk2": 135342,
-      "ldk3": 175565
+      "r1": 50137,
+      "k1": 66539,
+      "ldk1": 101640,
+      "ldk2": 135637,
+      "ldk3": 181461
     }
   },
   {
@@ -13355,11 +13283,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東大和市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/higashiyamato-city/",
     "rents": {
-      "r1": 57000,
-      "k1": 54500,
+      "r1": 59500,
+      "k1": 54250,
       "ldk1": 60000,
-      "ldk2": 78875,
-      "ldk3": 133500
+      "ldk2": 78750,
+      "ldk3": 100000
     }
   },
   {
@@ -13367,10 +13295,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "清瀬市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/kiyose-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 65250,
+      "r1": 49500,
+      "k1": 64750,
       "ldk1": 66500,
-      "ldk2": 86750,
+      "ldk2": 87250,
       "ldk3": 130000
     }
   },
@@ -13379,11 +13307,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "東久留米市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/higashikurume-city/",
     "rents": {
-      "r1": 45000,
-      "k1": 56500,
-      "ldk1": 62000,
-      "ldk2": 95000,
-      "ldk3": 155000
+      "r1": 45440,
+      "k1": 54351,
+      "ldk1": 74282,
+      "ldk2": 91026,
+      "ldk3": 123623
     }
   },
   {
@@ -13391,11 +13319,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "武藏村山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/musashimurayama-city/",
     "rents": {
-      "r1": 46053,
-      "k1": 50875,
-      "ldk1": 69032,
-      "ldk2": 86517,
-      "ldk3": 116278
+      "r1": 45666,
+      "k1": 49428,
+      "ldk1": 66376,
+      "ldk2": 81805,
+      "ldk3": 98282
     }
   },
   {
@@ -13403,11 +13331,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "多摩市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/tama-city/",
     "rents": {
-      "r1": 42530,
-      "k1": 52201,
-      "ldk1": 74820,
-      "ldk2": 94177,
-      "ldk3": 127341
+      "r1": 43243,
+      "k1": 52588,
+      "ldk1": 75776,
+      "ldk2": 97156,
+      "ldk3": 128369
     }
   },
   {
@@ -13415,11 +13343,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "稻城市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/inagi-city/",
     "rents": {
-      "r1": 50170,
-      "k1": 63604,
-      "ldk1": 92439,
-      "ldk2": 118287,
-      "ldk3": 152731
+      "r1": 54310,
+      "k1": 66618,
+      "ldk1": 94593,
+      "ldk2": 119907,
+      "ldk3": 152823
     }
   },
   {
@@ -13427,9 +13355,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "羽村市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/hamura-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 47500,
-      "ldk1": 56000,
+      "r1": 40000,
+      "k1": 51000,
+      "ldk1": 58000,
       "ldk2": 74500,
       "ldk3": 82000
     }
@@ -13439,11 +13367,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "あきる野市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/akiruno-city/",
     "rents": {
-      "r1": null,
-      "k1": 59000,
+      "r1": 48000,
+      "k1": 58500,
       "ldk1": 54000,
-      "ldk2": 63500,
-      "ldk3": 90000
+      "ldk2": 64000,
+      "ldk3": 87000
     }
   },
   {
@@ -13451,11 +13379,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "西東京市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tokyo/nishitokyo-city/",
     "rents": {
-      "r1": 50627,
-      "k1": 64079,
-      "ldk1": 88827,
-      "ldk2": 110939,
-      "ldk3": 144107
+      "r1": 52719,
+      "k1": 66460,
+      "ldk1": 89833,
+      "ldk2": 112269,
+      "ldk3": 148612
     }
   },
   {
@@ -13465,8 +13393,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 57000,
-      "ldk1": 60000,
-      "ldk2": 72250,
+      "ldk1": 59000,
+      "ldk2": 72500,
       "ldk3": 92000
     }
   },
@@ -13477,8 +13405,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 65000,
-      "ldk2": null,
+      "ldk1": 63000,
+      "ldk2": 75000,
       "ldk3": null
     }
   },
@@ -13488,9 +13416,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tottori/tottori-city/",
     "rents": {
       "r1": 40000,
-      "k1": 39000,
-      "ldk1": 45000,
-      "ldk2": 54000,
+      "k1": 38000,
+      "ldk1": 45500,
+      "ldk2": 53500,
       "ldk3": 88000
     }
   },
@@ -13499,10 +13427,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "米子市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tottori/yonago-city/",
     "rents": {
-      "r1": 29000,
-      "k1": 39125,
-      "ldk1": 47000,
-      "ldk2": 48900,
+      "r1": 50000,
+      "k1": 47000,
+      "ldk1": 51000,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -13513,8 +13441,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 38000,
-      "ldk1": 49000,
-      "ldk2": 53750,
+      "ldk1": 45500,
+      "ldk2": 45000,
       "ldk3": null
     }
   },
@@ -13524,8 +13452,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/tottori/sakaiminato-city/",
     "rents": {
       "r1": null,
-      "k1": 54500,
-      "ldk1": 46500,
+      "k1": 56000,
+      "ldk1": 48000,
       "ldk2": null,
       "ldk3": null
     }
@@ -13538,8 +13466,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": 46000,
       "k1": 36500,
       "ldk1": 45000,
-      "ldk2": 47500,
-      "ldk3": 64000
+      "ldk2": 47000,
+      "ldk3": 62500
     }
   },
   {
@@ -13548,10 +13476,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/takaoka-city/",
     "rents": {
       "r1": 44000,
-      "k1": 39500,
+      "k1": 39000,
       "ldk1": 45000,
-      "ldk2": 46000,
-      "ldk3": 58250
+      "ldk2": 45000,
+      "ldk3": 58000
     }
   },
   {
@@ -13560,9 +13488,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/uozu-city/",
     "rents": {
       "r1": 39000,
-      "k1": 44000,
-      "ldk1": 44875,
-      "ldk2": 51500,
+      "k1": 38000,
+      "ldk1": 45000,
+      "ldk2": 43350,
       "ldk3": null
     }
   },
@@ -13574,7 +13502,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 55250,
+      "ldk2": 52000,
       "ldk3": null
     }
   },
@@ -13584,10 +13512,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/namerikawa-city/",
     "rents": {
       "r1": null,
-      "k1": 39691,
-      "ldk1": 47430,
-      "ldk2": 52155,
-      "ldk3": 82769
+      "k1": 38261,
+      "ldk1": 46819,
+      "ldk2": 51436,
+      "ldk3": 66449
     }
   },
   {
@@ -13595,10 +13523,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "黑部市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/kurobe-city/",
     "rents": {
-      "r1": 44000,
-      "k1": 60000,
-      "ldk1": 46250,
-      "ldk2": 62000,
+      "r1": 46000,
+      "k1": 61500,
+      "ldk1": 46500,
+      "ldk2": 59000,
       "ldk3": null
     }
   },
@@ -13608,8 +13536,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/tonami-city/",
     "rents": {
       "r1": null,
-      "k1": 64000,
-      "ldk1": 62000,
+      "k1": 63000,
+      "ldk1": 62500,
       "ldk2": 65000,
       "ldk3": 81500
     }
@@ -13620,9 +13548,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/oyabe-city/",
     "rents": {
       "r1": null,
-      "k1": 54000,
-      "ldk1": 44000,
-      "ldk2": 54250,
+      "k1": 56000,
+      "ldk1": 46500,
+      "ldk2": 58000,
       "ldk3": null
     }
   },
@@ -13633,8 +13561,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 50750,
-      "ldk2": 53750,
+      "ldk1": 47250,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -13644,9 +13572,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/toyama/imizu-city/",
     "rents": {
       "r1": 48500,
-      "k1": 44500,
+      "k1": 43000,
       "ldk1": 55000,
-      "ldk2": 50625,
+      "ldk2": 50250,
       "ldk3": null
     }
   },
@@ -13657,8 +13585,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 39500,
-      "ldk2": 53000,
+      "ldk1": 39000,
+      "ldk2": 54000,
       "ldk3": null
     }
   },
@@ -13670,7 +13598,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": 44000,
-      "ldk2": 54000,
+      "ldk2": 54500,
       "ldk3": null
     }
   },
@@ -13679,11 +13607,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "和歌山市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/wakayama-city/",
     "rents": {
-      "r1": 34000,
+      "r1": 35000,
       "k1": 41000,
-      "ldk1": 42750,
+      "ldk1": 42000,
       "ldk2": 43000,
-      "ldk3": 59500
+      "ldk3": 57500
     }
   },
   {
@@ -13691,11 +13619,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "海南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/kainan-city/",
     "rents": {
-      "r1": 39250,
+      "r1": 42000,
       "k1": 42000,
-      "ldk1": 46900,
-      "ldk2": 46000,
-      "ldk3": null
+      "ldk1": 45900,
+      "ldk2": 47000,
+      "ldk3": 55000
     }
   },
   {
@@ -13703,11 +13631,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "橋本市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/hashimoto-city/",
     "rents": {
-      "r1": 41500,
+      "r1": 42500,
       "k1": 42000,
       "ldk1": 47750,
       "ldk2": 45250,
-      "ldk3": 60000
+      "ldk3": 62500
     }
   },
   {
@@ -13716,10 +13644,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/arida-city/",
     "rents": {
       "r1": null,
-      "k1": 56000,
-      "ldk1": 43500,
-      "ldk2": 45125,
-      "ldk3": 48500
+      "k1": 51000,
+      "ldk1": 43000,
+      "ldk2": 45500,
+      "ldk3": 50000
     }
   },
   {
@@ -13728,9 +13656,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/gobo-city/",
     "rents": {
       "r1": 39000,
-      "k1": 43500,
-      "ldk1": 41500,
-      "ldk2": 50000,
+      "k1": 42000,
+      "ldk1": 41000,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -13740,9 +13668,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/tanabe-city/",
     "rents": {
       "r1": null,
-      "k1": 65000,
-      "ldk1": 55750,
-      "ldk2": null,
+      "k1": 61500,
+      "ldk1": 62250,
+      "ldk2": 65000,
       "ldk3": null
     }
   },
@@ -13753,9 +13681,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 32000,
-      "ldk1": 45950,
-      "ldk2": 46625,
-      "ldk3": 56000
+      "ldk1": 47950,
+      "ldk2": 46000,
+      "ldk3": 52750
     }
   },
   {
@@ -13765,9 +13693,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": 46000,
       "k1": 35000,
-      "ldk1": 38250,
-      "ldk2": 50375,
-      "ldk3": 55750
+      "ldk1": 45125,
+      "ldk2": 50500,
+      "ldk3": 53000
     }
   },
   {
@@ -13778,7 +13706,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": null,
       "ldk1": null,
-      "ldk2": 54000,
+      "ldk2": 53000,
       "ldk3": null
     }
   },
@@ -13789,7 +13717,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 43500,
+      "ldk1": 43000,
       "ldk2": 45000,
       "ldk3": null
     }
@@ -13801,7 +13729,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 43000,
+      "ldk1": 42000,
       "ldk2": null,
       "ldk3": null
     }
@@ -13813,8 +13741,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 51375,
-      "ldk2": 56000,
+      "ldk1": 50500,
+      "ldk2": 58000,
       "ldk3": null
     }
   },
@@ -13837,8 +13765,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 44000,
-      "ldk2": 57500,
+      "ldk1": 45000,
+      "ldk2": 55000,
       "ldk3": null
     }
   },
@@ -13855,15 +13783,27 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     }
   },
   {
+    "region": "和歌山",
+    "district": "西牟婁郡白濱町",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/wakayama/nishimuro_shirahama-city/",
+    "rents": {
+      "r1": null,
+      "k1": 36100,
+      "ldk1": null,
+      "ldk2": null,
+      "ldk3": null
+    }
+  },
+  {
     "region": "山形",
     "district": "山形市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/yamagata-city/",
     "rents": {
-      "r1": 47019,
-      "k1": 45694,
-      "ldk1": 57563,
-      "ldk2": 66614,
-      "ldk3": 81548
+      "r1": 47273,
+      "k1": 45876,
+      "ldk1": 57570,
+      "ldk2": 66008,
+      "ldk3": 80592
     }
   },
   {
@@ -13871,11 +13811,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "米澤市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/yonezawa-city/",
     "rents": {
-      "r1": 46000,
-      "k1": 37250,
-      "ldk1": 45000,
-      "ldk2": 45000,
-      "ldk3": 66500
+      "r1": 34616,
+      "k1": 34837,
+      "ldk1": 43197,
+      "ldk2": 50857,
+      "ldk3": 70194
     }
   },
   {
@@ -13883,11 +13823,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "鶴岡市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/tsuruoka-city/",
     "rents": {
-      "r1": 44500,
-      "k1": 56000,
-      "ldk1": 50250,
-      "ldk2": 57000,
-      "ldk3": 75000
+      "r1": 44000,
+      "k1": 57000,
+      "ldk1": 45500,
+      "ldk2": 60500,
+      "ldk3": null
     }
   },
   {
@@ -13896,9 +13836,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/sakata-city/",
     "rents": {
       "r1": null,
-      "k1": 48000,
+      "k1": 55000,
       "ldk1": 52250,
-      "ldk2": 55500,
+      "ldk2": 55750,
       "ldk3": null
     }
   },
@@ -13908,8 +13848,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/shinjo-city/",
     "rents": {
       "r1": null,
-      "k1": 64000,
-      "ldk1": 44500,
+      "k1": 63000,
+      "ldk1": null,
       "ldk2": null,
       "ldk3": null
     }
@@ -13921,7 +13861,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 42000,
-      "ldk1": 41500,
+      "ldk1": 43000,
       "ldk2": 55000,
       "ldk3": null
     }
@@ -13932,9 +13872,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/kaminoyama-city/",
     "rents": {
       "r1": null,
-      "k1": 65000,
-      "ldk1": 46500,
-      "ldk2": 63000,
+      "k1": 64000,
+      "ldk1": 46000,
+      "ldk2": 53500,
       "ldk3": null
     }
   },
@@ -13944,8 +13884,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/murayama-city/",
     "rents": {
       "r1": null,
-      "k1": 53000,
-      "ldk1": 45000,
+      "k1": 46500,
+      "ldk1": 44000,
       "ldk2": 52000,
       "ldk3": null
     }
@@ -13957,8 +13897,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 46500,
-      "ldk1": 48000,
-      "ldk2": 57000,
+      "ldk1": 44500,
+      "ldk2": 56000,
       "ldk3": null
     }
   },
@@ -13968,8 +13908,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/tendo-city/",
     "rents": {
       "r1": null,
-      "k1": 46500,
-      "ldk1": 49900,
+      "k1": 45000,
+      "ldk1": 50500,
       "ldk2": null,
       "ldk3": null
     }
@@ -13981,8 +13921,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 48000,
-      "ldk1": 47500,
-      "ldk2": 52500,
+      "ldk1": 46750,
+      "ldk2": 52750,
       "ldk3": null
     }
   },
@@ -13992,9 +13932,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamagata/nanyo-city/",
     "rents": {
       "r1": null,
-      "k1": 33500,
+      "k1": 35000,
       "ldk1": 40000,
-      "ldk2": 44300,
+      "ldk2": 44200,
       "ldk3": null
     }
   },
@@ -14005,7 +13945,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 45250,
+      "ldk1": 42500,
       "ldk2": null,
       "ldk3": null
     }
@@ -14017,8 +13957,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": 39000,
-      "ldk1": 43000,
-      "ldk2": 54000,
+      "ldk1": 46000,
+      "ldk2": 51500,
       "ldk3": null
     }
   },
@@ -14028,7 +13968,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/shimonoseki-city/",
     "rents": {
       "r1": 34000,
-      "k1": 32500,
+      "k1": 33250,
       "ldk1": 42000,
       "ldk2": 47000,
       "ldk3": 49000
@@ -14039,11 +13979,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "宇部市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/ube-city/",
     "rents": {
-      "r1": 33800,
-      "k1": 39950,
+      "r1": 33250,
+      "k1": 38900,
       "ldk1": 46000,
-      "ldk2": 51000,
-      "ldk3": 60000
+      "ldk2": 50750,
+      "ldk3": 61000
     }
   },
   {
@@ -14051,11 +13991,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "山口市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/yamaguchi-city/",
     "rents": {
-      "r1": 37705,
-      "k1": 37611,
-      "ldk1": 47936,
-      "ldk2": 56260,
-      "ldk3": 70090
+      "r1": 38176,
+      "k1": 38599,
+      "ldk1": 48436,
+      "ldk2": 56591,
+      "ldk3": 70438
     }
   },
   {
@@ -14063,11 +14003,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "防府市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/hofu-city/",
     "rents": {
-      "r1": 44742,
-      "k1": 40679,
-      "ldk1": 47575,
-      "ldk2": 54613,
-      "ldk3": 62425
+      "r1": 49500,
+      "k1": 43000,
+      "ldk1": 44500,
+      "ldk2": 50050,
+      "ldk3": null
     }
   },
   {
@@ -14076,9 +14016,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/kudamatsu-city/",
     "rents": {
       "r1": 48000,
-      "k1": 59000,
-      "ldk1": 61000,
-      "ldk2": 63000,
+      "k1": 60000,
+      "ldk1": 63000,
+      "ldk2": 61750,
       "ldk3": null
     }
   },
@@ -14087,11 +14027,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "岩国市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/iwakuni-city/",
     "rents": {
-      "r1": 41500,
-      "k1": 42000,
-      "ldk1": 44500,
-      "ldk2": 52750,
-      "ldk3": 60625
+      "r1": 40000,
+      "k1": 44000,
+      "ldk1": 44000,
+      "ldk2": 54000,
+      "ldk3": 60000
     }
   },
   {
@@ -14100,9 +14040,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/hikari-city/",
     "rents": {
       "r1": null,
-      "k1": 59000,
+      "k1": 58500,
       "ldk1": 43000,
-      "ldk2": 52000,
+      "ldk2": 50500,
       "ldk3": null
     }
   },
@@ -14112,7 +14052,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/yanai-city/",
     "rents": {
       "r1": null,
-      "k1": 44500,
+      "k1": 45000,
       "ldk1": null,
       "ldk2": null,
       "ldk3": null
@@ -14123,10 +14063,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "周南市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamaguchi/shunan-city/",
     "rents": {
-      "r1": 44750,
-      "k1": 54000,
-      "ldk1": 50000,
-      "ldk2": 58500,
+      "r1": 44000,
+      "k1": 48500,
+      "ldk1": 58750,
+      "ldk2": 55500,
       "ldk3": 78000
     }
   },
@@ -14138,8 +14078,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
       "r1": null,
       "k1": 42000,
       "ldk1": 47000,
-      "ldk2": 49150,
-      "ldk3": 70000
+      "ldk2": 50650,
+      "ldk3": 66000
     }
   },
   {
@@ -14149,8 +14089,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 51000,
-      "ldk2": 55000,
+      "ldk1": 50000,
+      "ldk2": 54500,
       "ldk3": null
     }
   },
@@ -14159,11 +14099,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "甲府市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/kofu-city/",
     "rents": {
-      "r1": 35000,
-      "k1": 40000,
-      "ldk1": 49000,
-      "ldk2": 55000,
-      "ldk3": 80500
+      "r1": 40379,
+      "k1": 41885,
+      "ldk1": 53749,
+      "ldk2": 62030,
+      "ldk3": 77495
     }
   },
   {
@@ -14171,10 +14111,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "富士吉田市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/fujiyoshida-city/",
     "rents": {
-      "r1": 48000,
-      "k1": 66000,
+      "r1": 47750,
+      "k1": 67000,
       "ldk1": 63500,
-      "ldk2": 84000,
+      "ldk2": 80500,
       "ldk3": null
     }
   },
@@ -14184,9 +14124,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/tsuru-city/",
     "rents": {
       "r1": 48000,
-      "k1": 55500,
-      "ldk1": 61000,
-      "ldk2": 73250,
+      "k1": 55000,
+      "ldk1": 65000,
+      "ldk2": 77000,
       "ldk3": null
     }
   },
@@ -14196,9 +14136,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/yamanashi-city/",
     "rents": {
       "r1": null,
-      "k1": 42000,
-      "ldk1": 48000,
-      "ldk2": 59750,
+      "k1": 51000,
+      "ldk1": 49500,
+      "ldk2": 58875,
       "ldk3": null
     }
   },
@@ -14207,8 +14147,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "大月市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/otsuki-city/",
     "rents": {
-      "r1": 38000,
-      "k1": null,
+      "r1": 40000,
+      "k1": 39000,
       "ldk1": 45000,
       "ldk2": null,
       "ldk3": null
@@ -14219,11 +14159,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "韮崎市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/nirasaki-city/",
     "rents": {
-      "r1": 55202,
-      "k1": 54089,
-      "ldk1": 63323,
-      "ldk2": 72220,
-      "ldk3": 86536
+      "r1": null,
+      "k1": 55000,
+      "ldk1": 53500,
+      "ldk2": 65500,
+      "ldk3": null
     }
   },
   {
@@ -14231,11 +14171,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "南アルプス市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/minamiarupusu-city/",
     "rents": {
-      "r1": 42182,
-      "k1": 44195,
-      "ldk1": 55050,
-      "ldk2": 59732,
-      "ldk3": 76898
+      "r1": 45254,
+      "k1": 45893,
+      "ldk1": 54845,
+      "ldk2": 58711,
+      "ldk3": 65067
     }
   },
   {
@@ -14243,10 +14183,10 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "北杜市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/hokuto-city/",
     "rents": {
-      "r1": 55000,
+      "r1": 54500,
       "k1": null,
-      "ldk1": 71000,
-      "ldk2": 92500,
+      "ldk1": 63500,
+      "ldk2": 98000,
       "ldk3": null
     }
   },
@@ -14256,9 +14196,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/kai-city/",
     "rents": {
       "r1": 38000,
-      "k1": 46875,
+      "k1": 42500,
       "ldk1": 50000,
-      "ldk2": 56000,
+      "ldk2": 55000,
       "ldk3": 70000
     }
   },
@@ -14267,11 +14207,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "笛吹市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/fuefuki-city/",
     "rents": {
-      "r1": null,
-      "k1": 45000,
-      "ldk1": 47000,
+      "r1": 39000,
+      "k1": 42500,
+      "ldk1": 48000,
       "ldk2": 55000,
-      "ldk3": 75000
+      "ldk3": 64000
     }
   },
   {
@@ -14279,11 +14219,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "上野原市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/uenohara-city/",
     "rents": {
-      "r1": 29500,
-      "k1": 39000,
-      "ldk1": 50000,
-      "ldk2": null,
-      "ldk3": null
+      "r1": 29770,
+      "k1": 31376,
+      "ldk1": 47277,
+      "ldk2": 55414,
+      "ldk3": 78550
     }
   },
   {
@@ -14293,7 +14233,7 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 50000,
+      "ldk1": null,
       "ldk2": 57000,
       "ldk3": null
     }
@@ -14303,11 +14243,23 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "中央市",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/chuo-city/",
     "rents": {
-      "r1": 40000,
-      "k1": 45500,
-      "ldk1": 47000,
+      "r1": 47500,
+      "k1": 46500,
+      "ldk1": 46000,
       "ldk2": 55000,
-      "ldk3": 84500
+      "ldk3": 80000
+    }
+  },
+  {
+    "region": "山梨",
+    "district": "西八代郡市川三鄉町",
+    "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/nishiyatsushiro_ichikawamisato-city/",
+    "rents": {
+      "r1": null,
+      "k1": null,
+      "ldk1": 58500,
+      "ldk2": null,
+      "ldk3": null
     }
   },
   {
@@ -14328,9 +14280,9 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/minamikoma_fujikawa-city/",
     "rents": {
       "r1": null,
-      "k1": 50000,
+      "k1": 49750,
       "ldk1": 53000,
-      "ldk2": 59000,
+      "ldk2": 60000,
       "ldk3": null
     }
   },
@@ -14339,11 +14291,11 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "district": "中巨摩郡昭和町",
     "sourceUrl": "https://www.athome.co.jp/chintai/souba/yamanashi/nakakoma_showa-city/",
     "rents": {
-      "r1": 54256,
-      "k1": 51113,
-      "ldk1": 58521,
-      "ldk2": 66537,
-      "ldk3": 74084
+      "r1": 55862,
+      "k1": 51314,
+      "ldk1": 61002,
+      "ldk2": 71776,
+      "ldk3": 83910
     }
   },
   {
@@ -14353,8 +14305,8 @@ export const atHomeNationwideRentSnapshots: AtHomeNationwideRentSnapshotRow[] = 
     "rents": {
       "r1": null,
       "k1": null,
-      "ldk1": 67000,
-      "ldk2": 76500,
+      "ldk1": 66250,
+      "ldk2": 78000,
       "ldk3": null
     }
   }

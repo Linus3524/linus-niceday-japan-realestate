@@ -1411,8 +1411,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 116000,
-        "districtScale": 1.29,
+        "rent": 113000,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 15000000,
         "monthlyPayment": 0,
@@ -1481,7 +1481,7 @@
       },
       "expected": {
         "rent": 82000,
-        "districtScale": 0.6089999999999999,
+        "districtScale": 0.588,
         "modifierPrice": 6000,
         "price": 13300000,
         "monthlyPayment": 35350,
@@ -1547,7 +1547,7 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 66000,
+        "rent": 67000,
         "districtScale": 0.72,
         "modifierPrice": 7000,
         "price": 5900000,
@@ -1613,8 +1613,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 92000,
-        "districtScale": 0.43499999999999994,
+        "rent": 94000,
+        "districtScale": 0.445,
         "modifierPrice": 4000,
         "price": 8100000,
         "monthlyPayment": 810000,
@@ -1679,8 +1679,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 129000,
-        "districtScale": 1.29,
+        "rent": 128000,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 39600000,
         "monthlyPayment": 0,
@@ -1748,8 +1748,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 167000,
-        "districtScale": 1.29,
+        "rent": 166000,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 21600000,
         "monthlyPayment": 57411,
@@ -1812,8 +1812,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 73000,
-        "districtScale": 0.6089999999999999,
+        "rent": 70000,
+        "districtScale": 0.588,
         "modifierPrice": 6000,
         "price": 24000000,
         "monthlyPayment": 57142.857142857145,
@@ -1948,8 +1948,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 124000,
-        "districtScale": 0.43499999999999994,
+        "rent": 125000,
+        "districtScale": 0.445,
         "modifierPrice": 4000,
         "price": 20200000,
         "monthlyPayment": 0,
@@ -2014,8 +2014,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 225000,
-        "districtScale": 1.29,
+        "rent": 222000,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 60000000,
         "monthlyPayment": 116666.66666666667,
@@ -2081,8 +2081,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 163000,
-        "districtScale": 1.29,
+        "rent": 161000,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 79200000,
         "monthlyPayment": 270562,
@@ -2151,7 +2151,7 @@
       },
       "expected": {
         "rent": 147000,
-        "districtScale": 0.6089999999999999,
+        "districtScale": 0.588,
         "modifierPrice": 6000,
         "price": 19400000,
         "monthlyPayment": 1963196,
@@ -2213,7 +2213,7 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 161000,
+        "rent": 162000,
         "districtScale": 0.72,
         "modifierPrice": 7000,
         "price": 51000000,
@@ -2282,8 +2282,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 199000,
-        "districtScale": 0.43499999999999994,
+        "rent": 202000,
+        "districtScale": 0.445,
         "modifierPrice": 4000,
         "price": 71500000,
         "monthlyPayment": 190040,
@@ -2350,7 +2350,7 @@
       },
       "expected": {
         "rent": 206000,
-        "districtScale": 1.29,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 66600000,
         "monthlyPayment": 227518,
@@ -2416,7 +2416,7 @@
       },
       "expected": {
         "rent": 278000,
-        "districtScale": 1.29,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 92500000,
         "monthlyPayment": 9250000,
@@ -2481,8 +2481,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 255000,
-        "districtScale": 0.6089999999999999,
+        "rent": 234000,
+        "districtScale": 0.588,
         "modifierPrice": 6000,
         "price": 110100000,
         "monthlyPayment": 0,
@@ -2550,7 +2550,7 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 221000,
+        "rent": 226000,
         "districtScale": 0.72,
         "modifierPrice": 7000,
         "price": 37700000,
@@ -2614,8 +2614,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 213000,
-        "districtScale": 0.43499999999999994,
+        "rent": 211000,
+        "districtScale": 0.445,
         "modifierPrice": 4000,
         "price": 64500000,
         "monthlyPayment": 153571.42857142858,
@@ -2684,8 +2684,8 @@
         "buyAvailableCash": 15000000
       },
       "expected": {
-        "rent": 369000,
-        "districtScale": 1.29,
+        "rent": 349000,
+        "districtScale": 1.28,
         "modifierPrice": 13000,
         "price": 184800000,
         "monthlyPayment": 18700960,

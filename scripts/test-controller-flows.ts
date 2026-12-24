@@ -241,6 +241,23 @@ try {
     return value;
   };
 
+  // 推薦項目的估價金額跟著每月租金快照變動，不和歷史 fixture 比數字；
+  // 移除前先確認金額彼此合理，車站、順序與判定結果仍須與 fixture 完全一致。
+  let checkedRentFigures = 0;
+  const withoutRentFigures = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(withoutRentFigures);
+    if (value && typeof value === "object") {
+      const record = value as Record<string, unknown>;
+      const isEstimate = ["estimate", "rangeLow", "rangeHigh", "budgetGap"].every(key => typeof record[key] === "number");
+      if (!isEstimate) return Object.fromEntries(Object.entries(record).map(([key, item]) => [key, withoutRentFigures(item)]));
+      const { estimate, rangeLow, rangeHigh, budgetGap: _budgetGap, ...rest } = record as Record<string, number>;
+      assert.ok(rangeLow > 0 && rangeLow <= estimate && estimate <= rangeHigh, "推薦估價必須落在自己的區間內");
+      checkedRentFigures++;
+      return Object.fromEntries(Object.entries(rest).map(([key, item]) => [key, withoutRentFigures(item)]));
+    }
+    return value;
+  };
+
   // The historical fixture stays immutable. Only the explicitly fixed race
   // checkpoints use new assertions; unaffected form/API results keep the baseline.
   const changed = new Set(["preview-reverse-completion", "preview-completes-after-removal", "analysis-loading-guard-and-file-switch", "analysis-old-file-response", "analysis-current-file-response", "shared-unmount-ignores-rejection"]);
@@ -259,8 +276,14 @@ try {
       // 同一次修正也讓 PDF 匯出的 payload 帶上 safety；治安結果被清掉時它是 null。
       // 歷史 fixture 產生於此欄位存在之前，因此比對前先移除，與上面 state 的處理一致。
       assert.deepEqual(withoutOriginBus(withoutSafety(withoutStationLines(withoutSharedCommute(actual.pending)))), old.pending, name + " requests");
-    } else assert.deepEqual(withoutBudgetAlternatives(withoutOriginBus(withoutStationLines(withoutSharedCommute(value)))), expected.snapshots[name], name);
+    } else assert.deepEqual(
+      withoutRentFigures(withoutBudgetAlternatives(withoutOriginBus(withoutStationLines(withoutSharedCommute(value))))),
+      withoutRentFigures(expected.snapshots[name]),
+      name
+    );
   }
+
+  assert.ok(checkedRentFigures > 0, "本地推薦的流程應包含估價金額");
 
   // 同上：確認替代方向真的有產生且標示正確，否則剝離會無聲通過。
   assert.ok(budgetAlternatives.length > 0, "本地推薦的流程應產生預算替代");

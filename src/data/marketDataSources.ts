@@ -59,7 +59,7 @@ export const marketDataSources: MarketDataSourcePolicy[] = [
     label: "At Home 公開行情頁",
     kinds: ["rent_listing", "sale_listing"],
     statistic: "租金、中古公寓、中古戶建與土地的公開刊登行情",
-    publicationCadence: "最近 3 個月滾動平均；本站每季更新一次",
+    publicationCadence: "最近 3 個月滾動平均；本站每月更新租金與中古公寓，戶建與土地每季更新",
     reviewCadenceDays: 100,
     ingestionStatus: "enabled",
     automatedIngestionAllowed: true,

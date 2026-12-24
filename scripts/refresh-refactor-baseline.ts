@@ -64,16 +64,17 @@ mock.timers.enable({ apis: ["Date"], now: Date.parse(fixtures.clock) });
 const changes: BaselineChange[] = [];
 for (const entry of fixtures.calculator) {
   const actual = computeCalculatorContract(entry.input);
+  const previousPrice = entry.expected.price;
   const { updated, changed } = applyPriceOnlyUpdate(entry.name, entry.expected, actual);
-  if (changed.length) {
+  if (changed.length) entry.expected = updated;
+  if (changed.includes("price")) {
     changes.push({
       name: entry.name,
       district: String(entry.input.calcDistrict),
       layout: String(entry.input.calcRoomType),
-      before: Number(entry.expected.price),
+      before: Number(previousPrice),
       after: Number(updated.price)
     });
-    entry.expected = updated;
   }
 }
 mock.timers.reset();

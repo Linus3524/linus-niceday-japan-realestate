@@ -26,14 +26,15 @@ export function computeCalculatorContract(input: CalculatorInput) {
   }) as Record<string, unknown>;
 }
 
-/** 行情更新只會合理地動到這幾個由成交資料算出的欄位。 */
-export const DATA_DRIVEN_FIELDS = ["price", "monthlyPayment", "districtPrice"] as const;
+/** 行情更新只會合理地動到這幾個由成交／租金快照算出的欄位。 */
+export const DATA_DRIVEN_FIELDS = ["price", "monthlyPayment", "districtPrice", "rent", "districtScale"] as const;
 
 /** 只有這些檔案變動時，才可以重新產生基準；只要動到程式就不行。 */
 export const SNAPSHOT_FILES = [
   "src/data/mlitBuySnapshot.ts",
   "src/data/atHomeSaleSnapshot.ts",
   "src/data/atHomeNationwideRentSnapshot.ts",
+  "src/data/atHomeRentSnapshot.ts",
 ];
 export const BASELINE_FILE = "scripts/fixtures/refactor-baseline.json";
 
@@ -43,12 +44,12 @@ export function assertOnlySnapshotsChanged(changedFiles: string[]) {
   if (others.length) throw new Error(`不是純資料更新，不可重新產生基準：${others.join("、")}`);
 }
 
-/** 回傳更新後的預期值與變動欄位；動到價格以外的欄位代表不只是行情變了，必須交給人看。 */
+/** 回傳更新後的預期值與變動欄位；動到行情以外的欄位代表不只是行情變了，必須交給人看。 */
 export function applyPriceOnlyUpdate(name: string, expected: Record<string, unknown>, actual: Record<string, unknown>) {
   const keys = new Set([...Object.keys(expected), ...Object.keys(actual)]);
   const changed = [...keys].filter(key => JSON.stringify(expected[key]) !== JSON.stringify(actual[key]));
   const unexpected = changed.filter(key => !(DATA_DRIVEN_FIELDS as readonly string[]).includes(key));
-  if (unexpected.length) throw new Error(`${name} 有價格以外的欄位變動，不可自動更新：${unexpected.join("、")}`);
+  if (unexpected.length) throw new Error(`${name} 有行情以外的欄位變動，不可自動更新：${unexpected.join("、")}`);
   return { updated: { ...expected, ...Object.fromEntries(changed.map(key => [key, actual[key]])) }, changed };
 }
 
