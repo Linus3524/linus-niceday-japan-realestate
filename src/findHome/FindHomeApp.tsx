@@ -7,14 +7,16 @@ import { ArrowLeft, Check, CircleHelp, Minus, Plus, QrCode, X } from "lucide-rea
 import { applicationRoutes } from "../data/rentStaticSearchData";
 import { linusContact } from "../data/rentGuideData";
 import { requirementLines, requirementText } from "../lib/findHome/lead";
-import { evaluateRentGuardrails, isCommuteAreaDescription, type GuardrailNotice } from "../lib/findHome/guardrails";
+import { evaluateRentGuardrails, isCommuteAreaDescription, REFERENCE_AGES, REFERENCE_MAIN_REGIONS, REFERENCE_REGIONS, REFERENCE_STRUCTURES, TOKYO_WARDS, referenceRentDate, referenceRents, rentHint, type GuardrailNotice } from "../lib/findHome/guardrails";
 import { writeCalculatorHandoff } from "../lib/findHome/handoff";
-import { FIND_HOME_DRAFT_KEY, emptyFindHomeForm, newIdempotencyKey, type FindHomeDraft, type FindHomeFormState } from "../lib/findHome/draft";
+import { FIND_HOME_DRAFT_KEY, emptyFindHomeForm, newIdempotencyKey, upgradeFindHomeForm, type FindHomeDraft, type FindHomeFormState } from "../lib/findHome/draft";
 import { trackAction } from "../lib/trackView";
 import { useOrderedSwap } from "../lib/motion";
 import {
+  RENT_ORDER_ERROR,
+  initialCostEstimates,
   ADJUSTABLE_OPTIONS, FIELD_STEP, IF_NOT_FOUND_OPTIONS,
-  AGE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, MIN_AREA_OPTIONS, GENDER_OPTIONS, LAYOUT_OPTIONS, LIMITS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, MUST_HAVE_OPTIONS, PET_COUNT_OPTIONS, PET_KIND_OPTIONS, STRUCTURE_OPTIONS, WALK_OPTIONS, ON_MATCH_OPTIONS, OTHER_AGENTS_OPTIONS, REASON_OPTIONS,
+  AGE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, MIN_AREA_OPTIONS, GENDER_OPTIONS, LAYOUT_OPTIONS, LIMITS, MOVE_IN_OPTIONS, CONDITION_OPTIONS, FURNISHING_OPTIONS, INITIAL_COST_READY_OPTIONS, MUST_LIMIT, PET_COUNT_OPTIONS, PET_KIND_OPTIONS, buildConditions, isStructureCondition, mustConditions, niceConditions, WALK_OPTIONS, ON_MATCH_OPTIONS, OTHER_AGENTS_OPTIONS, REASON_OPTIONS,
   NO_VISA_PROCESS, RESIDENCE_OPTIONS, VISA_TYPE_OPTIONS, visaProgressQuestion, labelOf, validateContactStep, validateDecision, validateRequirement,
   type ContactChannel, type FieldErrors, type Option, type Requirement, type StepId,
 } from "../lib/findHome/schema";
@@ -41,7 +43,7 @@ function loadDraft(): Draft | null {
     const raw = localStorage.getItem(DRAFT_KEY);
     if (!raw) return null;
     const draft = JSON.parse(raw) as Draft;
-    return draft?.form && draft.idempotencyKey ? draft : null;
+    return draft?.form && draft.idempotencyKey ? { ...draft, form: upgradeFindHomeForm(draft.form) } : null;
   } catch { return null; }
 }
 
@@ -167,6 +169,105 @@ function ApplicationRoutePicker({ selected, onToggle }: { selected: string[]; on
   );
 }
 
+function ReferenceTabs({ label, options, value, onChange }: { label: string; options: readonly { id: string; label: string }[]; value: string; onChange: (id: string) => void }) {
+  return (
+    <div className="mt-2 flex items-center gap-2" role="group" aria-label={label}>
+      <span className="w-7 shrink-0 text-[12px] text-[#66736C]">{label}</span>
+      <div className="grid flex-1 grid-cols-3">
+        {options.map((option, index) => (
+          <button key={option.id} type="button" aria-pressed={value === option.id} onClick={() => onChange(option.id)}
+            className={`relative min-h-9 whitespace-nowrap border px-1 text-[12px] ${index ? "-ml-px" : ""} ${value === option.id ? "z-10 border-[#00A174] bg-[#EFFAF6] font-bold text-[#00805C]" : "border-[#DDE3DF] text-[#3F5147] hover:border-[#00A174]"}`}>
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** 固定顯示的參考行情：先看到大致租金，再填地區與預算。可換地區、屋齡與構造，也可展開全部。 */
+function RentReference() {
+  const [region, setRegion] = useState(TOKYO_WARDS);
+  const [age, setAge] = useState("from15to30");
+  const [structure, setStructure] = useState("non-wood");
+  const [all, setAll] = useState(false);
+  const total = useMemo(() => referenceRents(region, true, age, structure), [region, age, structure]);
+  const rows = useMemo(() => referenceRents(region, all, age, structure), [region, all, age, structure]);
+  const date = referenceRentDate(region);
+  const pickRegion = (name: string) => { setRegion(name); setAll(false); };
+  const cell = "whitespace-nowrap px-1.5 py-1.5 text-right font-jost";
+  return (
+    <div className="border border-[#DDE3DF] p-3" id="rent-reference">
+      <div className="flex items-center justify-between gap-3">
+        <p className="text-[14px] font-bold text-[#1A2A22]">先參考各區平均月租</p>
+        <div className="w-32 shrink-0">
+          <SelectBox id="rent-reference-region" value={REFERENCE_MAIN_REGIONS.includes(region) ? "" : region}
+            options={[{ id: "", label: "其他地區" }, ...REFERENCE_REGIONS.filter(name => !REFERENCE_MAIN_REGIONS.includes(name)).map(name => ({ id: name, label: name }))]}
+            onChange={name => pickRegion(name || TOKYO_WARDS)} />
+        </div>
+      </div>
+      <ReferenceTabs label="地區" options={REFERENCE_MAIN_REGIONS.map(name => ({ id: name, label: name }))} value={region} onChange={pickRegion} />
+      <ReferenceTabs label="屋齡" options={REFERENCE_AGES} value={age} onChange={setAge} />
+      <ReferenceTabs label="構造" options={REFERENCE_STRUCTURES} value={structure} onChange={setStructure} />
+      <table className="mt-2 w-full border-collapse text-[13px]">
+        <thead><tr className="border-b border-[#DDE3DF] text-[12px] text-[#66736C]">
+          <th className="py-1.5 text-left font-normal">地區</th><th className={`${cell} font-normal`}>1R</th><th className={`${cell} font-normal`}>1K・1DK</th><th className={`${cell} font-normal`}>1LDK</th>
+        </tr></thead>
+        <tbody>{rows.map(row => (
+          <tr key={row.district} className="border-b border-[#ECEFEC] last:border-0">
+            <th scope="row" className="py-1.5 text-left font-bold text-[#3F5147]">{row.district}</th>
+            {[row.r1, row.k1, row.ldk1].map(value => value.toFixed(1)).map((text, index) => (
+              <td key={index} className={`${cell} ${Number(text) > 10 ? "font-bold text-[#B42318]" : ""}`}>{text} 萬</td>
+            ))}
+          </tr>
+        ))}</tbody>
+      </table>
+      {total.length > rows.length || all ? (
+        <button type="button" aria-expanded={all} onClick={() => setAll(current => !current)} className="mt-2 min-h-9 w-full border border-[#DDE3DF] text-[13px] font-bold text-[#00A174] hover:border-[#00A174]">
+          {all ? "收合" : `看全部 ${total.length} 個地區`}
+        </button>
+      ) : null}
+      <p className="mt-2 text-[12px] leading-relaxed text-[#66736C]">
+        單位為萬円，依 1K・1DK 由高到低排列，紅字為超過 10 萬円，管理費可能另計。「15～30 年、非木造」為{date ? ` ${date.replaceAll("-", "/")} ` : ""}刊登平均，其他選項為本站推估。
+      </p>
+    </div>
+  );
+}
+
+/** 初期費用：先依月租算出一般金額，再問能不能準備，不請客人自己猜數字。 */
+function InitialCostField({ idealMan, maxMan, value, carriedLimit, error, onChange, onClearLimit }: {
+  idealMan: number; maxMan: number; value?: string; carriedLimit: string; error?: string; onChange: (id: string) => void; onClearLimit: () => void;
+}) {
+  const estimates = initialCostEstimates(idealMan, maxMan);
+  return (
+    <Field id="initialCostReady" label="初期費用可以準備嗎？" error={error}>
+      <div id="initial-cost-estimate" className="border border-[#00A174] bg-[#EFFAF6] px-3 py-2.5">
+        <p className="text-[13px] font-bold text-[#00805C]">預估初期費用</p>
+        {estimates.length ? (
+          <div className={estimates.length > 1 ? "mt-1 grid grid-cols-2 gap-3" : "mt-1"}>
+            {estimates.map(item => (
+              <div key={item.label} className="font-bold text-[#1A2A22]">
+                <p className="text-[12px] text-[#3F5147]">{item.label}月租 {item.rent} 萬円</p>
+                <p className="whitespace-nowrap text-[13px]"><span className="font-jost text-[22px] leading-tight sm:text-[26px]">{item.low}～{item.high}</span> 萬円</p>
+              </div>
+            ))}
+          </div>
+        ) : <p className="mt-0.5 text-[18px] font-bold text-[#1A2A22]">約 4～6 個月租金</p>}
+        <p className="mt-1 text-[12px] leading-relaxed text-[#66736C]">
+          {estimates.length ? "以月租的 4～6 倍估算" : "填完上方月租後會顯示金額"}，入住前需一次付清。包含押金、禮金、仲介費、保證費與火災險等。
+        </p>
+      </div>
+      <Chips options={INITIAL_COST_READY_OPTIONS} selected={value ? [value] : []} onToggle={onChange} />
+      {value === "reduce" && <p className="text-[12px] leading-relaxed text-[#6E5629]">我會優先找免禮金或免押金的物件；這類房源較少，可能需要放寬其他條件。</p>}
+      {carriedLimit && (
+        <p className="text-[12px] text-[#66736C]">已從先前的條件帶入上限：{carriedLimit} 萬円
+          <button type="button" onClick={onClearLimit} className="ml-2 font-bold text-[#00A174] underline">移除上限</button>
+        </p>
+      )}
+    </Field>
+  );
+}
+
 // ───────────────────────── 主畫面 ─────────────────────────
 
 export function FindHomeApp() {
@@ -206,59 +307,33 @@ export function FindHomeApp() {
 
   const r = form.requirement;
   const d = form.decision;
-  // 數字欄位（月租／初期費用）在游標輸入過程中絕不新彈出提醒，等離開欄位（onBlur）才溫和顯示；
-  // 若把金額改回正常範圍或清空則立刻收起。
-  const [editingNumeric, setEditingNumeric] = useState<"rent" | "initialCost" | null>(null);
-  const [customInitialCost, setCustomInitialCost] = useState(false);
-  const [settledNumeric, setSettledNumeric] = useState(() => ({
-    rentIdealMan: form.requirement.rentIdealMan,
-    rentMaxMan: form.requirement.rentMaxMan,
-    initialCostMaxMan: form.requirement.initialCostMaxMan,
-  }));
-  const liveGuardrails = useMemo(() => evaluateRentGuardrails(r, d), [r, d]);
-
-  useEffect(() => {
-    const next = {
-      rentIdealMan: r.rentIdealMan,
-      rentMaxMan: r.rentMaxMan,
-      initialCostMaxMan: r.initialCostMaxMan,
-    };
-    if (editingNumeric === null) {
-      setSettledNumeric(next);
-      return;
-    }
-    if (editingNumeric === "initialCost" && !liveGuardrails.initialCost) {
-      setSettledNumeric(prev => (prev.initialCostMaxMan === r.initialCostMaxMan ? prev : { ...prev, initialCostMaxMan: r.initialCostMaxMan }));
-    }
-    if (editingNumeric === "rent" && !liveGuardrails.rentMarket && !liveGuardrails.ageOrStructure) {
-      setSettledNumeric(prev =>
-        prev.rentIdealMan === r.rentIdealMan && prev.rentMaxMan === r.rentMaxMan
-          ? prev
-          : { ...prev, rentIdealMan: r.rentIdealMan, rentMaxMan: r.rentMaxMan },
-      );
-    }
-  }, [r.rentIdealMan, r.rentMaxMan, r.initialCostMaxMan, editingNumeric, liveGuardrails.initialCost, liveGuardrails.rentMarket, liveGuardrails.ageOrStructure]);
-
-  const settledGuardrails = useMemo(
-    () => evaluateRentGuardrails({ ...r, ...settledNumeric }, d),
-    [r, settledNumeric, d],
-  );
-  const guardrails = useMemo(() => ({
-    ...liveGuardrails,
-    rentMarket: liveGuardrails.rentMarket
-      ? (editingNumeric === "rent" ? settledGuardrails.rentMarket : liveGuardrails.rentMarket)
-      : null,
-    ageOrStructure: liveGuardrails.ageOrStructure
-      ? (editingNumeric === "rent" ? settledGuardrails.ageOrStructure : liveGuardrails.ageOrStructure)
-      : null,
-    initialCost: liveGuardrails.initialCost
-      ? (editingNumeric !== null ? settledGuardrails.initialCost : liveGuardrails.initialCost)
-      : null,
-  }), [liveGuardrails, settledGuardrails, editingNumeric]);
-
+  // 月租輸入中不跳合併提醒，離開欄位後才依最新內容顯示。
+  const [editingRent, setEditingRent] = useState(false);
+  // 理想高於最高：填完就提示，改正後立刻消失，不必等按下一步
+  const rentReversed = Number(r.rentMaxMan) > 0 && Number(r.rentIdealMan) > Number(r.rentMaxMan);
+  const guardrails = useMemo(() => evaluateRentGuardrails(r, d), [r, d]);
+  const must = mustConditions(r);
+  const nice = niceConditions(r);
   const setReq = (patch: Partial<FormState["requirement"]>) => setForm(prev => ({ ...prev, requirement: { ...prev.requirement, ...patch } }));
   const setDec = (patch: Partial<FormState["decision"]>) => setForm(prev => ({ ...prev, decision: { ...prev.decision, ...patch } }));
   const toggle = (list: string[], id: string) => (list.includes(id) ? list.filter(item => item !== id) : [...list, id]);
+
+  /** 更新「一定要有／有的話更好／家具家電」，一起換算成儲存格式；取消寵物時清掉寵物細節。 */
+  const setConditions = (nextMust: string[], nextNice: string[], furnishing = r.furnishing) => {
+    const next = buildConditions(nextMust, nextNice, furnishing === "required");
+    setReq({ ...next, furnishing, ...(next.mustHaves.includes("pets") ? {} : { petKinds: undefined, petCounts: undefined, petOther: undefined }) });
+  };
+  const toggleMust = (id: string) => {
+    if (must.includes(id)) return setConditions(must.filter(item => item !== id), nice);
+    // 非木造與 RC 只會有一個：選了另一個就直接替換
+    const base = isStructureCondition(id) ? must.filter(item => !isStructureCondition(item)) : must;
+    if (base.length >= MUST_LIMIT) return;
+    setConditions([...base, id], nice.filter(item => item !== id && !(isStructureCondition(id) && isStructureCondition(item))));
+  };
+  const toggleNice = (id: string) => {
+    const base = isStructureCondition(id) ? nice.filter(item => item === id || !isStructureCondition(item)) : nice;
+    setConditions(must, toggle(base, id));
+  };
 
   const scrollToError = (nextErrors: FieldErrors) => {
     const first = Object.keys(nextErrors)[0];
@@ -340,8 +415,7 @@ export function FindHomeApp() {
 
   const applyPreset = (id: string) => {
     const preset = PREVIEW_PRESETS.find(p => p.id === id) ?? PREVIEW_PRESETS[0];
-    setEditingNumeric(null);
-    setCustomInitialCost(false);
+    setEditingRent(false);
     setPresetId(preset.id);
     setForm(preset.form());
     setErrors({});
@@ -459,10 +533,11 @@ export function FindHomeApp() {
                   )}
                 </div>
               )}
+              <RentReference />
               <Field id="areas" label="想住哪裡？" hint="地區、路線或車站都可以，例如：中野、高圓寺、中央線。" error={errors.areas}>
                 <input className={inputClass} maxLength={LIMITS.areas} value={r.areas} onChange={e => setReq({ areas: e.target.value })} placeholder="例：中野、中央線沿線" />
                 {isCommuteAreaDescription(r.areas) && (
-                  <p className="mt-1.5 text-xs text-[#92400e]">這裡填地區、路線或車站名就好（例如：澀谷、山手線、五反田站）；通勤時間或距離可以寫在下面的「通勤地點」，我會幫您算。</p>
+                  <p className="mt-1.5 text-xs text-[#92400e]">這裡請填寫地區、路線或車站名（例如：澀谷、山手線、五反田站）；通勤時間或距離可寫在下方的「通勤地點」，我會一併確認。</p>
                 )}
               </Field>
               <Field id="commuteTarget" label="通勤地點" optional hint="公司、學校或最近的車站，我會幫您一起看通勤時間。">
@@ -488,14 +563,14 @@ export function FindHomeApp() {
 
           {step === 2 && (
             <>
-              <Field id="rentIdealMan" label="月租金（含管理費、共益費）" error={errors.rentIdealMan || errors.rentMaxMan}>
+              <Field id="rentIdealMan" label="月租金（含管理費、共益費）" hint={rentHint(r.areas, r.layouts)} error={errors.rentIdealMan || (rentReversed ? (editingRent ? undefined : RENT_ORDER_ERROR) : errors.rentMaxMan === RENT_ORDER_ERROR ? undefined : errors.rentMaxMan)}>
                 <div className="grid grid-cols-2 gap-2">
                   <ManInput
                     id="rent-ideal"
                     label="理想"
                     value={r.rentIdealMan}
-                    onFocus={() => setEditingNumeric("rent")}
-                    onBlur={() => setEditingNumeric(current => (current === "rent" ? null : current))}
+                    onFocus={() => setEditingRent(true)}
+                    onBlur={() => setEditingRent(false)}
                     onChange={v => setReq({ rentIdealMan: v })}
                     placeholder="11.5"
                   />
@@ -503,86 +578,23 @@ export function FindHomeApp() {
                     id="rent-max"
                     label="最高"
                     value={r.rentMaxMan}
-                    onFocus={() => setEditingNumeric("rent")}
-                    onBlur={() => setEditingNumeric(current => (current === "rent" ? null : current))}
+                    onFocus={() => setEditingRent(true)}
+                    onBlur={() => setEditingRent(false)}
                     onChange={v => setReq({ rentMaxMan: v })}
                     placeholder="15"
                   />
                 </div>
-                {guardrails.rentMarket && <SoftWarning notice={guardrails.rentMarket} />}
               </Field>
               <span id="field-rentMaxMan" />
-              <Field
-                id="initialCostMaxMan"
-                label="初期費用上限"
-                optional
-                hint={(() => {
-                  const ref = Number(r.rentMaxMan) || Number(r.rentIdealMan);
-                  if (Number.isFinite(ref) && ref > 0) {
-                    return `押金、禮金、仲介費等入住一次付清的費用，日本一般約為月租的 4～6 倍（依您的月租約 ${Math.round(ref * 4)}～${Math.round(ref * 6)} 萬円，不確定選不設上限即可）。`;
-                  }
-                  return "押金、禮金、仲介費等入住一次付清的費用，日本一般約為月租的 4～6 倍（填完上方月租後會自動算出參考選項）。";
-                })()}
-                error={errors.initialCostMaxMan}
-              >
-                {(() => {
-                  const ref = Number(r.rentMaxMan) || Number(r.rentIdealMan);
-                  const hasRef = Number.isFinite(ref) && ref > 0;
-                  const m4 = hasRef ? Math.round(ref * 4) : 0;
-                  const m5 = hasRef ? Math.round(ref * 5) : 0;
-                  const m6 = hasRef ? Math.round(ref * 6) : 0;
-                  const quickOptions: Option[] = [
-                    { id: "none", label: "不確定，先不設上限" },
-                    ...(hasRef && m4 > 0 ? [{ id: String(m4), label: `約 ${m4} 萬（4 倍・偏緊）` }] : []),
-                    ...(hasRef && m5 > m4 ? [{ id: String(m5), label: `約 ${m5} 萬（5 倍・常見）` }] : []),
-                    ...(hasRef && m6 > m5 ? [{ id: String(m6), label: `約 ${m6} 萬（6 倍・充裕）` }] : []),
-                    { id: "custom", label: "自行填寫" },
-                  ];
-                  const presetIds = new Set(quickOptions.map(o => o.id).filter(id => id !== "none" && id !== "custom"));
-                  const isPresetValue = Boolean(r.initialCostMaxMan) && presetIds.has(r.initialCostMaxMan);
-                  const showCustom = customInitialCost || (Boolean(r.initialCostMaxMan) && !isPresetValue);
-                  const selectedId = showCustom ? "custom" : r.initialCostMaxMan ? r.initialCostMaxMan : "none";
-                  return (
-                    <div className="space-y-2.5">
-                      <Chips
-                        options={quickOptions}
-                        selected={[selectedId]}
-                        onToggle={id => {
-                          if (id === "none") {
-                            setCustomInitialCost(false);
-                            setEditingNumeric(null);
-                            setReq({ initialCostMaxMan: "" });
-                          } else if (id === "custom") {
-                            setCustomInitialCost(true);
-                          } else {
-                            setCustomInitialCost(false);
-                            setEditingNumeric(null);
-                            setReq({ initialCostMaxMan: id });
-                          }
-                        }}
-                      />
-                      {showCustom && (
-                        <div className="w-48">
-                          <ManInput
-                            id="initial-cost"
-                            value={r.initialCostMaxMan}
-                            onFocus={() => setEditingNumeric("initialCost")}
-                            onBlur={() => setEditingNumeric(current => (current === "initialCost" ? null : current))}
-                            onChange={v => setReq({ initialCostMaxMan: v })}
-                            placeholder={hasRef ? String(m5) : "50"}
-                          />
-                        </div>
-                      )}
-                    </div>
-                  );
-                })()}
-                {guardrails.initialCost && (
-                  <SoftWarning
-                    notice={guardrails.initialCost}
-                    onAction={guardrails.initialCost.actionLabel ? () => { setCustomInitialCost(false); setEditingNumeric(null); setReq({ initialCostMaxMan: "" }); } : undefined}
-                  />
-                )}
-              </Field>
+              <InitialCostField
+                idealMan={rentReversed ? 0 : Number(r.rentIdealMan) || 0}
+                maxMan={rentReversed ? 0 : Number(r.rentMaxMan) || 0}
+                value={r.initialCostReady}
+                carriedLimit={r.initialCostMaxMan}
+                error={errors.initialCostReady}
+                onChange={id => setReq({ initialCostReady: id })}
+                onClearLimit={() => setReq({ initialCostMaxMan: "" })}
+              />
               <div className="grid grid-cols-2 gap-3">
                 <Field id="walkMaxMin" label="徒步到車站">
                   <SelectBox id="walk-max" value={r.walkMaxMin || "0"} options={WALK_OPTIONS} onChange={v => setReq({ walkMaxMin: v })} />
@@ -591,23 +603,36 @@ export function FindHomeApp() {
                   <SelectBox id="age-max" value={r.ageMaxYears || "0"} options={AGE_OPTIONS} onChange={v => setReq({ ageMaxYears: v })} />
                 </Field>
               </div>
-              <Field id="structure" label="建築結構" hint="怕吵或在意隔音，建議選非木造以上。">
-                <SelectBox id="structure" value={r.structure || "any"} options={STRUCTURE_OPTIONS} onChange={v => setReq({ structure: v })} />
-                {guardrails.ageOrStructure && <SoftWarning notice={guardrails.ageOrStructure} />}
+              <Field id="furnishing" label="可以接受空屋嗎？" hint="日本租屋多為空屋，通常不附家具、冰箱、洗衣機和照明。" error={errors.furnishing}>
+                <Chips options={FURNISHING_OPTIONS} selected={r.furnishing ? [r.furnishing] : []} onToggle={id => setConditions(must, nice, id)} />
               </Field>
-              <Field id="mustHaves" label="想要的條件" hint="可複選。" error={errors.mustHaves}>
+              <Field id="top3" label="一定要有的條件" hint={`最多 ${MUST_LIMIT} 項，請依在意的順序點選（已選 ${must.length} / ${MUST_LIMIT}）。缺少其中任何一項的物件，原則上不會推薦。`} error={errors.top3}>
+                <div className="flex flex-wrap gap-2">
+                  {CONDITION_OPTIONS.map(option => {
+                    const order = must.indexOf(option.id);
+                    const on = order >= 0;
+                    const swaps = isStructureCondition(option.id) && must.some(isStructureCondition);
+                    return (
+                      <button
+                        key={option.id}
+                        type="button"
+                        aria-pressed={on}
+                        disabled={!on && !swaps && must.length >= MUST_LIMIT}
+                        onClick={() => toggleMust(option.id)}
+                        className={`flex min-h-10 items-center gap-1.5 border px-3.5 text-[13px] transition-colors disabled:opacity-40 ${on ? "border-[#00A174] bg-[#F0FAF6] font-bold text-[#00A174]" : "border-[#DDE3DF] bg-white text-[#3F5147] hover:border-[#00A174]"}`}
+                      >
+                        {on && <span className="flex h-4 w-4 items-center justify-center bg-[#00A174] font-jost text-[11px] text-white">{order + 1}</span>}
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </Field>
+              <Field id="mustHaves" label="有的話更好" optional hint="可複選，不限數量。沒有也會推薦給您，符合越多越優先。">
                 <Chips
-                  options={MUST_HAVE_OPTIONS}
-                  selected={r.mustHaves}
-                  onToggle={id => {
-                    const mustHaves = toggle(r.mustHaves, id);
-                    // 取消「可養寵物」時，寵物的細節一起清掉
-                    const pets = mustHaves.includes("pets") ? {} : { petKinds: undefined, petCounts: undefined, petOther: undefined };
-                    setReq({ mustHaves, top3: r.top3.filter(item => mustHaves.includes(item)), ...pets });
-                  }}
-                />
-                <SoftWarning
-                  notices={[guardrails.furnished, guardrails.mustHavesLoad].filter((item): item is GuardrailNotice => Boolean(item))}
+                  options={CONDITION_OPTIONS.filter(option => !must.includes(option.id) && !(isStructureCondition(option.id) && must.some(isStructureCondition)))}
+                  selected={nice}
+                  onToggle={toggleNice}
                 />
               </Field>
               {r.mustHaves.includes("pets") && (
@@ -643,29 +668,7 @@ export function FindHomeApp() {
                   )}
                 </div>
               )}
-              {r.mustHaves.length > 0 && (
-                <Field id="top3" label="其中最不能妥協的 3 項" hint={`至少選 1 項、最多 3 項（已選 ${r.top3.length} / 3），照您在意的順序點選即可。`} error={errors.top3}>
-                  <div className="flex flex-wrap gap-2">
-                    {r.mustHaves.map(id => {
-                      const order = r.top3.indexOf(id);
-                      const on = order >= 0;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          aria-pressed={on}
-                          disabled={!on && r.top3.length >= 3}
-                          onClick={() => setReq({ top3: on ? r.top3.filter(item => item !== id) : [...r.top3, id] })}
-                          className={`flex min-h-10 items-center gap-1.5 border px-3 text-[13px] disabled:opacity-40 ${on ? "border-[#00A174] bg-[#F0FAF6] font-bold text-[#00A174]" : "border-[#DDE3DF] text-[#3F5147]"}`}
-                        >
-                          {on && <span className="flex h-4 w-4 items-center justify-center bg-[#00A174] font-jost text-[11px] text-white">{order + 1}</span>}
-                          {labelOf(MUST_HAVE_LABEL_OPTIONS, id)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </Field>
-              )}
+              {!editingRent && guardrails.summary && <SoftWarning notice={guardrails.summary} />}
               <Field id="adjustable" label="找不到時，可以調整哪些？" hint="可複選；若不想調整其他條件，可以單選「維持原條件」。" error={errors.adjustable}>
                 <Chips
                   options={ADJUSTABLE_OPTIONS}

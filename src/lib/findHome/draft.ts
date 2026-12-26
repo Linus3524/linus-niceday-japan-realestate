@@ -1,4 +1,4 @@
-import type { ContactChannel, StepId } from "./schema.js";
+import { CONDITION_FORMAT, MUST_LIMIT, type ContactChannel, type StepId } from "./schema.js";
 
 /**
  * 問卷草稿（存在客人自己瀏覽器的 localStorage）。
@@ -14,6 +14,7 @@ export interface FindHomeFormState {
     residence?: string; entryDate?: string; visa?: string; visaType?: string; visaTypeOther?: string; nationality?: string;
     areas: string; commuteTarget: string; occupants: number; layouts: string[]; minAreaSqm: string;
     rentIdealMan: string; rentMaxMan: string; initialCostMaxMan: string; walkMaxMin?: string; ageMaxYears?: string; structure?: string;
+    conditionFormat?: number; structureRank?: number; furnishing?: string; initialCostReady?: string;
     mustHaves: string[]; top3: string[]; adjustable: string[]; petKinds?: string[]; petCounts?: Record<string, number>; petOther?: string;
   };
   decision: { onMatch?: string; applicationRoutes?: string[]; ifNotFound?: string; otherAgents?: string; note: string };
@@ -35,7 +36,7 @@ export interface FindHomeDraft {
 export const emptyFindHomeForm = (): FindHomeFormState => ({
   requirement: {
     reasons: [], areas: "", commuteTarget: "", occupants: 1, layouts: [], minAreaSqm: "",
-    rentIdealMan: "", rentMaxMan: "", initialCostMaxMan: "", mustHaves: [], top3: [], adjustable: [],
+    rentIdealMan: "", rentMaxMan: "", initialCostMaxMan: "", conditionFormat: CONDITION_FORMAT, mustHaves: [], top3: [], adjustable: [],
   },
   decision: { note: "" },
   nickname: "",
@@ -43,6 +44,24 @@ export const emptyFindHomeForm = (): FindHomeFormState => ({
   contactTimes: [],
   privacyAck: false,
 });
+
+/** 改版前存的草稿轉成新版條件題：家具家電改為獨立一題，其餘選擇保留。 */
+export function upgradeFindHomeForm(form: FindHomeFormState): FindHomeFormState {
+  const req = form.requirement;
+  if (req.conditionFormat === CONDITION_FORMAT) return form;
+  const mustHaves = req.mustHaves || [];
+  return {
+    ...form,
+    requirement: {
+      ...req,
+      conditionFormat: CONDITION_FORMAT,
+      furnishing: req.furnishing ?? (mustHaves.includes("furnished") ? "required" : undefined),
+      structure: req.structure === "any" ? undefined : req.structure,
+      mustHaves,
+      top3: (req.top3 || []).filter(id => id !== "furnished").slice(0, MUST_LIMIT),
+    },
+  };
+}
 
 export function newIdempotencyKey() {
   try { return crypto.randomUUID().replace(/-/g, ""); } catch { return `${Date.now().toString(36)}${Math.random().toString(36).slice(2)}`.padEnd(20, "x"); }

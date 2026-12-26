@@ -69,6 +69,16 @@ export const AGE_RANGE_OPTIONS = [
 /** 不需要再問簽證辦理進度的身分。 */
 export const NO_VISA_PROCESS: readonly string[] = VISA_TYPES_WITHOUT_PROCESS;
 
+export const RENT_ORDER_ERROR = "最高月租需大於或等於理想月租。";
+
+/** 初期費用估算：月租的 4～6 倍；理想與最高都有填就各算一個，相同或只填一個時只列一個。 */
+export function initialCostEstimates(idealMan: number, maxMan: number): { label: string; rent: number; low: number; high: number }[] {
+  const rents = idealMan > 0 && maxMan > 0 && idealMan !== maxMan
+    ? [{ label: "理想", rent: idealMan }, { label: "最高", rent: maxMan }]
+    : [{ label: "", rent: maxMan || idealMan }].filter(item => item.rent > 0);
+  return rents.map(item => ({ ...item, low: Math.round(item.rent * 4), high: Math.round(item.rent * 6) }));
+}
+
 /** 簽證辦理進度（海外、且需要辦簽證時才問）。 */
 export const VISA_OPTIONS = [
   { id: "issued", label: "已核發" },
@@ -197,6 +207,56 @@ export const STRUCTURE_OPTIONS = [
   { id: "rc", label: "鋼筋混凝土以上（RC・SRC 造）" },
 ] as const satisfies readonly Option[];
 
+/** 家具家電：日本多為空屋出租，獨立成一題，不再放在條件清單裡。 */
+export const FURNISHING_OPTIONS = [
+  { id: "own", label: "可以，家具家電自行準備" },
+  { id: "rental", label: "可以，想了解租借或二手" },
+  { id: "required", label: "一定要附家具家電" },
+] as const satisfies readonly Option[];
+
+/** 初期費用：先給估算金額，再問能不能準備。 */
+export const INITIAL_COST_READY_OPTIONS = [
+  { id: "ok", label: "可以準備" },
+  { id: "reduce", label: "希望壓低" },
+  { id: "unsure", label: "還不確定" },
+] as const satisfies readonly Option[];
+
+/** 新版條件題（一定要有最多 3 項／有的話更好）的格式代號；沒有這個欄位的是舊問卷。 */
+export const CONDITION_FORMAT = 2;
+export const MUST_LIMIT = 3;
+const STRUCTURE_CONDITIONS = [
+  { id: "non-wood", label: "非木造（鐵骨造以上）" },
+  { id: "rc", label: "RC・SRC 造" },
+] as const satisfies readonly Option[];
+/** 新版條件題的選項：建築結構和設備放在一起選，家具家電另外問。 */
+export const CONDITION_OPTIONS: readonly Option[] = [...STRUCTURE_CONDITIONS, ...MUST_HAVE_OPTIONS.filter(option => option.id !== "furnished")];
+export const isStructureCondition = (id: string) => STRUCTURE_CONDITIONS.some(option => option.id === id);
+
+interface ConditionFields { mustHaves: readonly string[]; top3: readonly string[]; structure?: string; structureRank?: number }
+/** 「一定要有」的完整順序（把建築結構插回客人點選的位置）。 */
+export function mustConditions(r: ConditionFields): string[] {
+  const list = r.top3.filter(id => id !== "furnished");
+  if (r.structureRank && r.structure && r.structure !== "any") list.splice(r.structureRank - 1, 0, r.structure);
+  return list;
+}
+/** 「有的話更好」：已勾選、但不在「一定要有」裡的條件。 */
+export function niceConditions(r: ConditionFields): string[] {
+  const extras = r.mustHaves.filter(id => id !== "furnished" && !r.top3.includes(id));
+  return r.structure && r.structure !== "any" && !r.structureRank ? [r.structure, ...extras] : extras;
+}
+/** 由兩組選擇組回儲存格式。 */
+export function buildConditions(must: readonly string[], nice: readonly string[], furnished: boolean) {
+  const rank = must.findIndex(isStructureCondition);
+  const top3 = must.filter(id => !isStructureCondition(id));
+  const extras = nice.filter(id => !isStructureCondition(id) && !top3.includes(id));
+  return {
+    top3,
+    mustHaves: [...top3, ...extras, ...(furnished ? ["furnished"] : [])],
+    structure: rank >= 0 ? must[rank] : nice.find(isStructureCondition),
+    structureRank: rank >= 0 ? rank + 1 : undefined,
+  };
+}
+
 export const ADJUSTABLE_OPTIONS = [
   { id: "budget", label: "提高預算" },
   { id: "area", label: "擴大地區" },
@@ -298,6 +358,12 @@ export interface Requirement {
   rentIdealMan: number; // 萬円，含管理費
   rentMaxMan: number;
   initialCostMaxMan?: number;
+  /** 2 = 新版條件題：top3 是「一定要有」，mustHaves 其餘是「有的話更好」。 */
+  conditionFormat?: typeof CONDITION_FORMAT;
+  /** 建築結構在「一定要有」裡的順位；沒有代表「有的話更好」。 */
+  structureRank?: number;
+  furnishing?: Ids<typeof FURNISHING_OPTIONS>;
+  initialCostReady?: Ids<typeof INITIAL_COST_READY_OPTIONS>;
   mustHaves: MustHave[];
   top3: MustHave[];
   adjustable: Adjustable[];
@@ -505,7 +571,7 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
   if (check(2)) {
     if (rentIdeal === null || rentIdeal <= 0 || rentIdeal > LIMITS.maxRentMan) errors.rentIdealMan = "請填理想月租（萬円）。";
     if (rentMax === null || rentMax <= 0 || rentMax > LIMITS.maxRentMan) errors.rentMaxMan = "請填最高月租（萬円）。";
-    if (rentIdeal !== null && rentMax !== null && rentMax > 0 && rentIdeal > rentMax) errors.rentMaxMan = "最高月租需大於或等於理想月租。";
+    if (rentIdeal !== null && rentMax !== null && rentMax > 0 && rentIdeal > rentMax) errors.rentMaxMan = RENT_ORDER_ERROR;
     if (initialCost !== null) {
       if (initialCost <= 0 || initialCost > 1000) errors.initialCostMaxMan = "初期費用請填 1–1000 萬円之間，或先留空。";
       else value.initialCostMaxMan = initialCost;
@@ -515,6 +581,17 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
     const age = toNumber(input?.ageMaxYears);
     if (age !== null && AGE_OPTIONS.some(option => option.id === String(age)) && age > 0) value.ageMaxYears = age;
     if (has(STRUCTURE_OPTIONS, input?.structure) && input.structure !== "any") value.structure = input.structure;
+    if (input?.conditionFormat === CONDITION_FORMAT) {
+      value.conditionFormat = CONDITION_FORMAT;
+      const rank = toNumber(input?.structureRank);
+      if (value.structure && rank !== null && Number.isInteger(rank) && rank >= 1 && rank <= MUST_LIMIT) value.structureRank = rank;
+      if (has(FURNISHING_OPTIONS, input?.furnishing)) value.furnishing = input.furnishing;
+      else if (!lenient) errors.furnishing = "請選擇能否接受空屋。";
+      if (has(INITIAL_COST_READY_OPTIONS, input?.initialCostReady)) value.initialCostReady = input.initialCostReady;
+      else if (!lenient) errors.initialCostReady = "請選擇初期費用的準備狀況。";
+      value.top3 = value.top3.filter(id => id !== "furnished").slice(0, value.structureRank ? MUST_LIMIT - 1 : MUST_LIMIT);
+      value.mustHaves = [...mustHaves.filter(id => id !== "furnished"), ...(value.furnishing === "required" ? ["furnished" as MustHave] : [])];
+    }
     if (adjustable.length === 0) errors.adjustable = "請至少選一項；若都不想調整可以選「維持原條件」。";
     if (mustHaves.includes("pets" as MustHave)) {
       const petKinds = pickMany(PET_KIND_OPTIONS, input?.petKinds);
@@ -534,7 +611,9 @@ export function validateRequirement(input: any, step?: StepId, lenient = false):
         else if (!lenient) errors.petOther = "請填是什麼動物。";
       }
     }
-    if (!lenient && mustHaves.length === 0) errors.mustHaves = "請至少選一項想要的條件。";
+    if (value.conditionFormat) {
+      if (!lenient && mustConditions(value).length === 0) errors.top3 = "請至少選一項一定要有的條件。";
+    } else if (!lenient && mustHaves.length === 0) errors.mustHaves = "請至少選一項想要的條件。";
     else if (!lenient && value.top3.length === 0) errors.top3 = "請至少選一項最不能妥協的條件。";
   }
 
@@ -597,7 +676,7 @@ export function validateSubmission(input: any): { ok: boolean; value?: FindHomeS
 /** 欄位屬於哪一步：後端回傳錯誤時，前端跳回第一個有錯的步驟。 */
 export const FIELD_STEP: Record<string, StepId> = {
   gender: 1, ageRange: 1, moveIn: 1, moveInDate: 1, residence: 1, visaType: 1, visaTypeOther: 1, nationality: 1, entryDate: 1, visa: 1, areas: 1, occupants: 1, layouts: 1, minAreaSqm: 1,
-  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, adjustable: 2, mustHaves: 2, top3: 2, petKinds: 2, petCounts: 2, petOther: 2,
+  rentIdealMan: 2, rentMaxMan: 2, initialCostMaxMan: 2, initialCostReady: 2, furnishing: 2, adjustable: 2, mustHaves: 2, top3: 2, petKinds: 2, petCounts: 2, petOther: 2,
   onMatch: 3, applicationRoutes: 3,
   nickname: 4, contact: 4, privacyAck: 4,
 };

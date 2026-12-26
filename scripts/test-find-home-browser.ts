@@ -274,8 +274,10 @@ try {
   await next();
   await page.locator("#rent-ideal").fill("10");
   await page.locator("#rent-max").fill("12");
-  await choice("mustHaves", "電梯");
+  await choice("initialCostReady", "可以準備");
+  await choice("furnishing", "可以，家具家電自行準備");
   await choice("top3", "電梯");
+  await choice("mustHaves", "免費網路");
   await choice("adjustable", "擴大地區");
   await next();
   await page

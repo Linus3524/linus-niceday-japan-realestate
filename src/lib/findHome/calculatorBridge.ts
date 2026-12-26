@@ -93,8 +93,9 @@ export function criteriaToFindHomeDraft(criteria: RentSearchCriteria, now = Date
   req.walkMaxMin = ceilOption(WALK_OPTIONS, criteria.walkMinutes);
   req.ageMaxYears = ceilOption(AGE_OPTIONS, criteria.buildingAgeMax);
   const structure = criteria.structure || "";
-  req.structure = /RC|SRC|鋼筋/i.test(structure) ? "rc" : /鐵骨|鉄骨|S造/i.test(structure) ? "non-wood" : undefined;
+  req.structure = /RC|SRC|鋼筋/i.test(structure) ? "rc" : /鐵骨|鉄骨|S造|非木/i.test(structure) ? "non-wood" : undefined;
   req.mustHaves = FLAG_MAP.filter(flag => flag.read(criteria)).map(flag => flag.id);
+  if (req.mustHaves.includes("furnished")) req.furnishing = "required";
   if (criteria.applicationChannel === "overseas") req.residence = "overseas";
   else if (criteria.applicationChannel === "domestic") req.residence = "japan";
   if (criteria.visaType && VISA_TYPE_OPTIONS.some(option => option.id === criteria.visaType)) req.visaType = criteria.visaType;

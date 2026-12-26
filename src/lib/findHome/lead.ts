@@ -3,8 +3,9 @@ import { BUY_REQUIREMENT_FIELDS, computeBuyDimensions } from "./buyLead.js";
 import { evaluateRentGuardrails, type GuardrailTag } from "./guardrails.js";
 import type { LeadRadar } from "./radar.js";
 import {
+  initialCostEstimates,
   ADJUSTABLE_OPTIONS, AGE_RANGE_OPTIONS, APPLICATION_ROUTE_OPTIONS, GENDER_OPTIONS, IF_NOT_FOUND_OPTIONS, LAYOUT_OPTIONS, MOVE_IN_OPTIONS, MUST_HAVE_LABEL_OPTIONS, ON_MATCH_OPTIONS, petSummary, STRUCTURE_OPTIONS,
-  OTHER_AGENTS_OPTIONS, REASON_LABEL_OPTIONS, RESIDENCE_OPTIONS, VISA_TYPE_OPTIONS, visaProgressQuestion, labelOf, labelsOf,
+  OTHER_AGENTS_OPTIONS, REASON_LABEL_OPTIONS, RESIDENCE_OPTIONS, VISA_TYPE_OPTIONS, visaProgressQuestion, CONDITION_OPTIONS, FURNISHING_OPTIONS, INITIAL_COST_READY_OPTIONS, mustConditions, niceConditions, labelOf, labelsOf,
   type ContactChannel, type ContactTime, type Decision, type LeadSource, type Requirement,
 } from "./schema.js";
 
@@ -226,6 +227,8 @@ export function toSummary(lead: Lead): LeadSummary {
 
 const yen = (man: number | undefined) => (man ? `¥${Math.round(man * 10000).toLocaleString("en-US")}` : "—");
 
+const CONDITION_LABELS = [...MUST_HAVE_LABEL_OPTIONS, ...CONDITION_OPTIONS];
+
 /** 需求欄位的顯示方式：變更紀錄與後台個案頁共用。 */
 export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; /** 名稱會隨內容改變時使用；匯出表格的欄名仍用 label。 */ labelFor?: (req: Requirement) => string; format: (req: Requirement) => string }[] = [
   { key: "gender", label: "性別", format: r => (r.gender ? labelOf(GENDER_OPTIONS, r.gender) : "—") },
@@ -248,8 +251,17 @@ export const REQUIREMENT_FIELDS: { key: keyof Requirement; label: string; /** �
   { key: "rentIdealMan", label: "理想月租", format: r => yen(r.rentIdealMan) },
   { key: "rentMaxMan", label: "最高月租", format: r => yen(r.rentMaxMan) },
   { key: "initialCostMaxMan", label: "初期費用上限", format: r => yen(r.initialCostMaxMan) },
-  { key: "mustHaves", label: "想要的條件", format: r => labelsOf(MUST_HAVE_LABEL_OPTIONS, r.mustHaves) },
-  { key: "top3", label: "最不能妥協", format: r => labelsOf(MUST_HAVE_LABEL_OPTIONS, r.top3) },
+  { key: "initialCostReady", label: "初期費用", format: r => {
+    if (!r.initialCostReady) return "—";
+    const estimates = initialCostEstimates(r.rentIdealMan ?? 0, r.rentMaxMan ?? 0);
+    const range = estimates.length ? `（${estimates.map(e => `${e.label || "一般"}約 ${e.low}～${e.high}`).join("、")} 萬円）` : "";
+    return `${labelOf(INITIAL_COST_READY_OPTIONS, r.initialCostReady)}${range}`;
+  } },
+  { key: "top3", label: "最不能妥協", labelFor: r => (r.conditionFormat ? "一定要有" : "最不能妥協"),
+    format: r => labelsOf(CONDITION_LABELS, r.conditionFormat ? mustConditions(r) : r.top3) },
+  { key: "mustHaves", label: "想要的條件", labelFor: r => (r.conditionFormat ? "有的話更好" : "想要的條件"),
+    format: r => labelsOf(CONDITION_LABELS, r.conditionFormat ? niceConditions(r) : r.mustHaves) },
+  { key: "furnishing", label: "能否接受空屋", format: r => (r.furnishing ? labelOf(FURNISHING_OPTIONS, r.furnishing) : "—") },
   { key: "petKinds", label: "寵物", format: r => (r.petKinds?.length ? petSummary(r) : "—") },
   { key: "adjustable", label: "可以調整", format: r => labelsOf(ADJUSTABLE_OPTIONS, r.adjustable) },
 ];

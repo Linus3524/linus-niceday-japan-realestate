@@ -1,5 +1,7 @@
 import { districtStations, rentRates } from "../../data/housingMarket.js";
-import type { RentRate } from "../../data/rentGuideData.js";
+import type { BudgetModifierId, RentRate } from "../../data/rentGuideData.js";
+import { createRentEstimator } from "../calculator/rentEstimate.js";
+import type { RoomType } from "../rentAnalysis.js";
 
 /**
  * 租房找房問卷（/find-home）的溫和即時防呆（Soft Warning）規則。
@@ -21,7 +23,9 @@ export type GuardrailId =
   | "must-haves-load"
   | "tight-with-keep"
   | "tight-with-viewing"
-  | "visa-short-term";
+  | "visa-short-term"
+  | "visa-not-applied"
+  | "condition-summary";
 
 export interface GuardrailNotice {
   id: GuardrailId;
@@ -39,6 +43,7 @@ export interface GuardrailTag {
 }
 
 export interface GuardrailInput {
+  residence?: string;
   visaType?: string;
   visaTypeOther?: string;
   areas?: string;
@@ -51,6 +56,12 @@ export interface GuardrailInput {
   structure?: string;
   mustHaves?: readonly string[];
   adjustable?: readonly string[];
+  /** 新版條件題：只有「一定要有」會限制房源，「有的話更好」不列入提醒。 */
+  conditionFormat?: number;
+  top3?: readonly string[];
+  structureRank?: number;
+  furnishing?: string;
+  initialCostReady?: string;
   onMatch?: string;
 }
 
@@ -63,6 +74,8 @@ export interface RentGuardrailsResult {
   mustHavesLoad: GuardrailNotice | null;
   adjustableKeep: GuardrailNotice | null;
   viewingTight: GuardrailNotice | null;
+  /** 問卷用的合併提醒：行情、結構、屋齡與設備整理成一則。 */
+  summary: GuardrailNotice | null;
   /** 給後台列表與詳情頁一眼辨識的精簡條件提醒標籤。 */
   tags: GuardrailTag[];
   /** 是否命中至少一項偏緊或疑似誤填條件（用於判斷「維持原條件」與「先看房」提醒）。 */
@@ -80,7 +93,8 @@ const LAYOUT_TO_RATE_KEY: Record<string, RateLayoutKey> = {
   "2LDK+": "ldk2",
 };
 
-const SHORT_TERM_VISA_PATTERN = /觀光|光觀|旅遊|旅游|免簽|免签|短期|尚未申請|還沒申請/;
+const SHORT_TERM_VISA_PATTERN = /觀光|光觀|旅遊|旅游|免簽|免签|短期/;
+const VISA_NOT_APPLIED_PATTERN = /尚未申請|還沒申請|未申請|还没申请|尚未申请/;
 
 /** 偵測客人在「想住哪裡」寫的是通勤時間／距離描述而非實際居住區（Step 1 提示與 Step 2 跳過行情共用）。 */
 export const COMMUTE_AREA_DESCRIPTION_PATTERN =
@@ -361,17 +375,126 @@ function formatMan(value: number): string {
   return Number.isInteger(rounded) ? String(rounded) : rounded.toFixed(1);
 }
 
+/** 預算不夠時，會明顯推高租金或減少房源的條件。 */
+const HARD_CONDITION_LABEL: Record<string, string> = {
+  "non-wood": "非木造", rc: "RC 造", elevator: "電梯", autolock: "一樓門禁", washbasin: "獨立洗面台",
+};
+
+/** 把行情、結構、屋齡與設備整理成一則提醒，最多點名兩項需要取捨的條件；沒有需要取捨的就不提醒。 */
+function buildConditionSummary({ input, mustHaves, structure, ageMax, benchmark, budgetTight, rentMarket, ageOrStructure }: {
+  input: GuardrailInput; mustHaves: readonly string[]; structure?: string; ageMax: number | null; benchmark: AreaBenchmark | null;
+  budgetTight: boolean; rentMarket: GuardrailNotice | null; ageOrStructure: GuardrailNotice | null;
+}): GuardrailNotice | null {
+  const ordered = mustHaves.filter(id => id !== "furnished");
+  if (structure && structure !== "any") ordered.splice((input.structureRank ?? 1) - 1, 0, structure);
+  const isAge = ageMax !== null && ageMax <= 15;
+  const hard = [
+    ...ordered.filter(id => HARD_CONDITION_LABEL[id] && (budgetTight || (id === "rc" && ageOrStructure))),
+    ...(isAge && (budgetTight || ageOrStructure) ? ["age"] : []),
+  ].slice(0, 2);
+  const label = (id: string) => `「${id === "age" ? `屋齡 ${ageMax} 年內` : HARD_CONDITION_LABEL[id]}」`;
+
+  const parts: string[] = [];
+  if (hard.length === 2) parts.push(`${label(hard[0])}與${label(hard[1])}會讓選擇明顯變少，建議先保留較在意的一項。`);
+  else if (hard[0] === "age") parts.push(`${label("age")}會讓選擇明顯變少；若能放寬到 20 年內，選擇會較多。`);
+  else if (hard[0] === "rc") parts.push(`${label("rc")}會讓選擇明顯變少；若能接受鐵骨造，選擇會較多。`);
+  else if (hard[0]) parts.push(`${label(hard[0])}會讓選擇明顯變少；若這項最重要，建議提高預算或擴大地區。`);
+  if (budgetTight && ordered.includes("pets")) parts.push("「可養寵物」的房源較少，押金也可能增加，建議提高預算或擴大地區。");
+  if (ordered.includes("no-key-money") && ordered.includes("no-deposit")) parts.push("同時指定免禮金與免押金，選擇會較有限；若主要想降低初期費用，可先保留其中一項。");
+  if (mustHaves.includes("furnished")) parts.push("附家具家電的房源較少，租金也常較高；若能接受空屋，可改用租借或購買二手。");
+  else if (budgetTight && ordered.includes("free-internet")) parts.push("「免費網路」多數情況可在入住後自行申辦，不一定要列為必要條件。");
+  else if (budgetTight && ordered.includes("bidet")) parts.push("「免治馬桶」可在取得房東同意後自行加裝，不一定要列為必要條件。");
+
+  let opening = "";
+  if (rentMarket && benchmark) {
+    const start = Math.ceil(benchmark.benchmarkMan * 0.78 * 2) / 2;
+    opening = `以「${benchmark.areaLabel}」的 ${benchmark.layoutLabel} 來看，目前市場常見起跳約 ${formatMan(start)} 萬円，高於您的月租上限。`;
+    if (!parts.length) parts.push("建議提高預算，或一併考慮鄰近地區與沿線較外圍的車站。");
+  } else if (budgetTight && benchmark && parts.length) {
+    opening = `以「${benchmark.areaLabel}」的 ${benchmark.layoutLabel} 來看，您的月租上限接近或低於行情，條件越多，符合的房源會越少。`;
+  }
+  if (!parts.length) return null;
+  const lead = hard.length ? (opening ? "其中" : "以目前的月租上限，") : "";
+  return { id: "condition-summary", severity: rentMarket?.severity ?? "warn", message: `${opening}${lead}${parts.join("")}` };
+}
+
+export interface ReferenceRentRow { district: string; r1: number; k1: number; ldk1: number }
+export const TOKYO_WARDS = "東京 23 區";
+/** 收合時先列的主要地區；沒列到的縣市取租金最高的六個。 */
+const FEATURED: Record<string, readonly string[]> = {
+  [TOKYO_WARDS]: ["新宿區", "豐島區", "中野區", "板橋區", "練馬區", "足立區"],
+  神奈川: ["橫濱市西區", "橫濱市中區", "橫濱市神奈川區", "橫濱市港北區", "川崎市中原區", "川崎市川崎區"],
+  大阪: ["大阪市北區", "大阪市中央區", "大阪市西區", "大阪市浪速區", "大阪市天王寺區", "大阪市淀川區"],
+};
+const REFERENCE_GROUPS = new Map<string, (typeof rentRates)[number][]>();
+for (const rate of rentRates) {
+  if (![rate.r1, rate.k1, rate.ldk1].every(value => parseFloat(value) > 0)) continue;
+  const group = rate.region === "東京都" ? (rate.district.endsWith("區") ? TOKYO_WARDS : "東京 市部") : rate.region;
+  REFERENCE_GROUPS.set(group, [...(REFERENCE_GROUPS.get(group) ?? []), rate]);
+}
+export const REFERENCE_MAIN_REGIONS: readonly string[] = [TOKYO_WARDS, "神奈川", "大阪"];
+export const REFERENCE_REGIONS: readonly string[] = [...REFERENCE_GROUPS.keys()];
+
+/**
+ * 刊登平均視為「15～30 年、非木造」；其他選項沿用租屋健檢的加減價，兩邊金額才會一致。
+ * 15 年內：5 年內 +1 萬、5～10 年 +5 千、10～15 年 0，取中間的 +5 千。
+ */
+export const REFERENCE_AGES = [
+  { id: "within15", label: "15 年內", mods: ["age_within_10y"] },
+  { id: "from15to30", label: "15～30 年", mods: [] },
+  { id: "over30", label: "30 年以上", mods: ["age_over_30y"] },
+] as const satisfies readonly { id: string; label: string; mods: readonly BudgetModifierId[] }[];
+export const REFERENCE_STRUCTURES = [
+  { id: "wood", label: "木造", mods: ["wooden"] },
+  { id: "non-wood", label: "非木造", mods: [] },
+  { id: "elevator", label: "非木造＋電梯", mods: ["autolock_elevator"] },
+] as const satisfies readonly { id: string; label: string; mods: readonly BudgetModifierId[] }[];
+
+/** 參考行情（萬円），依 1K 由高到低。 */
+export function referenceRents(region: string = TOKYO_WARDS, all = true, age = "from15to30", structure = "non-wood"): ReferenceRentRow[] {
+  const calcModifiers = [
+    ...(REFERENCE_AGES.find(option => option.id === age)?.mods ?? []),
+    ...(REFERENCE_STRUCTURES.find(option => option.id === structure)?.mods ?? []),
+  ];
+  const man = (calcDistrict: string, calcRoomType: RoomType) =>
+    createRentEstimator({ calcDistrict, calcRoomType, calcModifiers, calcStation: "none" }).getCalculatedRent() / 10000;
+  const rows = (REFERENCE_GROUPS.get(region) ?? [])
+    .map(({ district }) => ({ district, r1: man(district, "r1"), k1: man(district, "k1"), ldk1: man(district, "ldk1") }))
+    .sort((a, b) => b.k1 - a.k1);
+  if (all) return rows;
+  const featured = FEATURED[region];
+  return featured ? rows.filter(row => featured.includes(row.district)) : rows.slice(0, 6);
+}
+export const referenceRentDate = (region: string) =>
+  (REFERENCE_GROUPS.get(region) ?? []).map(rate => rate.sourceDate ?? "").sort().at(-1) ?? "";
+
+/** 月租欄位旁的一句行情：認得出地區就用該區，認不出就用三個參考地區。 */
+export function rentHint(areas: string | undefined, layouts: readonly string[] | undefined): string {
+  const benchmark = resolveAreaBenchmark(areas, layouts);
+  if (benchmark) {
+    const many = matchAreaRates(areas).length > 1;
+    return `參考行情：${benchmark.areaLabel}的 ${benchmark.layoutLabel}，平均月租${many ? "較低的一區" : ""}約 ${formatMan(benchmark.benchmarkMan)} 萬円。`;
+  }
+  const picked = (layouts ?? []).map(layout => LAYOUT_TO_RATE_KEY[layout]);
+  const key = picked.includes("r1") ? "r1" : picked.includes("k1") || !picked.length ? "k1" : "ldk1";
+  const rows = referenceRents().filter(row => ["新宿區", "中野區", "足立區"].includes(row.district));
+  return `參考行情（${RATE_KEY_LABEL[key]} 平均月租）：${rows.map(row => `${row.district}約 ${formatMan(row[key])} 萬円`).join("、")}。`;
+}
+
 /** 評估租房問卷所有即時防呆條件，回傳前台提示與後台標籤。 */
 export function evaluateRentGuardrails(
   input: GuardrailInput,
-  decision?: { onMatch?: string },
+  decision?: { onMatch?: string; applicationRoutes?: readonly string[] },
 ): RentGuardrailsResult {
   const rentIdeal = parsePositiveNumber(input.rentIdealMan);
   const rentMax = parsePositiveNumber(input.rentMaxMan);
   const initialCost = parsePositiveNumber(input.initialCostMaxMan);
   const ageMax = parsePositiveNumber(input.ageMaxYears);
-  const occupants = parsePositiveNumber(input.occupants);
-  const mustHaves = input.mustHaves ?? [];
+  const isNewFormat = Boolean(input.conditionFormat);
+  const mustHaves = isNewFormat
+    ? [...(input.top3 ?? []).filter(id => id !== "furnished"), ...(input.furnishing === "required" ? ["furnished"] : [])]
+    : input.mustHaves ?? [];
+  const structure = isNewFormat && !input.structureRank ? undefined : input.structure;
   const adjustable = input.adjustable ?? [];
   const onMatch = decision?.onMatch ?? input.onMatch;
   const monthlyRef = rentMax ?? rentIdeal;
@@ -382,9 +505,17 @@ export function evaluateRentGuardrails(
   let visaOther: GuardrailNotice | null = null;
   if (input.visaType === "other" && SHORT_TERM_VISA_PATTERN.test(input.visaTypeOther || "")) {
     const message =
-      "觀光簽證（短期滯在）或尚未申請簽證通常無法申請日本一般長期租約，會需要改看月租公寓或 Share House；送出後我也會依您的實際情況說明可行方案。";
+      "觀光、免簽等短期停留身分，通常無法申請一般長期租約，可考慮月租公寓或 Share House。送出後，我會依您的情況說明可行方案。";
     visaOther = { id: "visa-short-term", severity: "warn", message };
     tags.push({ id: "visa-short-term", label: "特殊簽證", severity: "warn", detail: message });
+  } else if (input.visaType === "other" && VISA_NOT_APPLIED_PATTERN.test(input.visaTypeOther || "")) {
+    const message = "簽證尚未申請時，也可以先了解行情與流程；正式申請租屋時，通常需要提供簽證或 COE 的辦理進度。";
+    visaOther = { id: "visa-not-applied", severity: "warn", message };
+    tags.push({ id: "visa-not-applied", label: "簽證未申請", severity: "warn", detail: message });
+  }
+
+  if (input.initialCostReady === "reduce") {
+    tags.push({ id: "initial-cost-reduce", label: "初期想壓低", severity: "warn", detail: "客人希望壓低初期費用，可優先找免禮金、免押金的物件。" });
   }
 
   // 1. 初期費用即時防呆（維持 < 月租 4 倍為第二級門檻）
@@ -443,12 +574,12 @@ export function evaluateRentGuardrails(
       ageMax <= 15 &&
       (benchmarkMan !== null ? rentMax <= benchmarkMan : rentMax <= 8.5);
     const rcTight =
-      input.structure === "rc" &&
+      structure === "rc" &&
       (benchmarkMan !== null ? rentMax <= benchmarkMan * 0.9 : rentMax <= 8.5);
 
     if (ageTight || rcTight) {
       const message = ageTight
-        ? "屋齡越新或指定鋼筋混凝土（RC／SRC 造），租金通常比同區中古高出約 1～2 成；搭配目前月租上限會大幅縮小房源。若願意將屋齡放寬到 15～20 年內（含翻新），選擇會多很多。"
+        ? `指定屋齡 ${ageMax} 年內，租金通常比同區中古高出約 1～2 成；搭配目前月租上限會大幅縮小房源。若能放寬到 20 年內，選擇會較多。`
         : "指定鋼筋混凝土（RC／SRC 造）的租金通常比同區一般物件高出約 1～2 成；搭配目前月租上限會大幅縮小房源。若願意考慮「非木造（鐵骨造以上）」或稍放寬預算，選擇會多很多。";
       ageOrStructure = { id: "age-or-structure-tight", severity: "warn", message };
       tags.push({
@@ -491,7 +622,15 @@ export function evaluateRentGuardrails(
     rentMax !== null &&
     (benchmarkMan !== null ? rentMax <= benchmarkMan : rentMax <= 8.5);
 
+  // 新版：預算不高於行情時，「一定要有」裡會推高租金的條件也算偏緊。
+  const budgetTight = benchmarkMan !== null && rentMax !== null && rentMax <= benchmarkMan;
+  const summary = isNewFormat
+    ? buildConditionSummary({ input, mustHaves, structure, ageMax, benchmark, budgetTight, rentMarket, ageOrStructure })
+    : null;
+  const mustTight = isNewFormat && budgetTight && Boolean(summary);
+
   const hasTightCondition = Boolean(
+    mustTight ||
     initialCostNotice ||
       rentMarket ||
       ageOrStructure ||
@@ -502,6 +641,7 @@ export function evaluateRentGuardrails(
 
   // Step 3 看房提醒聚焦於真正「條件緊／競爭高」的情況，排除單純把初期費用單位打錯（< 2x）時的誤觸
   const hasCompetitiveTightCondition = Boolean(
+    mustTight ||
     initialCostNotice?.id === "initial-cost-tight" ||
       rentMarket ||
       ageOrStructure ||
@@ -513,20 +653,25 @@ export function evaluateRentGuardrails(
   let adjustableKeep: GuardrailNotice | null = null;
   if (hasTightCondition && adjustable.includes("keep")) {
     const message =
-      "目前設定的條件組合較嚴格，若同時選擇「維持原條件」，市場上可能暫時沒有完全符合的空房；如果願意勾選 1～2 項可彈性調整的方向，會比較容易幫您找到合適物件。";
+      "若選擇「維持原條件」，可能需要較長時間等待。勾選 1～2 項可調整的方向，會較容易找到合適物件。";
     adjustableKeep = { id: "tight-with-keep", severity: "warn", message };
     tags.push({ id: "tight-with-keep", label: "維持原條件", severity: "warn", detail: message });
   }
 
-  // 6. Step 3：預算偏緊／要求偏高＋勾選「希望先看房（內見）」提醒
+  // 6. Step 3：希望先看房，但人在海外、預算條件偏緊或條件很多時提醒
   let viewingTight: GuardrailNotice | null = null;
-  if (hasCompetitiveTightCondition && onMatch === "view-first") {
-    const isSingle = occupants === null || occupants <= 1;
-    const message = isSingle
-      ? "您目前的預算與條件落在單身租屋競爭最激烈的區間，熱門物件常在退租前就被以「先行申請／先行契約」訂走，實際能安排看房（內見）的機會可能偏少。建議下方也考慮勾選「先行申請／先行契約」，或先評估可彈性放寬的條件。"
-      : "您目前的預算與條件篩選較嚴格，符合條件的熱門物件往往很快就被以「先行申請／先行契約」訂走，實際能安排看房（內見）的機會可能偏少。建議下方也考慮勾選「先行申請／先行契約」，或先評估可彈性放寬的條件。";
+  const conditionCount = mustHaves.length + (structure ? 1 : 0) + (isNewFormat ? (input.mustHaves ?? []).filter(id => id !== "furnished").length : 0);
+  const overseas = input.residence === "overseas";
+  const competitive = hasCompetitiveTightCondition || (isNewFormat && budgetTight);
+  if (onMatch === "view-first" && (overseas || competitive || conditionCount >= 6)) {
+    const reasons = [
+      overseas ? "人在海外時，較難配合實際看房的時間。" : "",
+      competitive ? "以目前的預算與條件，符合的物件較少，競爭也較激烈。" : conditionCount >= 6 ? "條件較多時，符合的物件較少，競爭也較激烈。" : "",
+    ].join("");
+    const accepted = ["advance-application", "advance-contract"].every(id => decision?.applicationRoutes?.includes(id));
+    const message = `${reasons}條件好的物件常在前房客退租前，就以先行申請或先行契約成交，不一定有機會先看房。${accepted ? "" : "若可以接受，建議在下方一併勾選這兩種申請方式。"}`;
     viewingTight = { id: "tight-with-viewing", severity: "warn", message };
-    tags.push({ id: "tight-with-viewing", label: "偏緊要看房", severity: "warn", detail: message });
+    tags.push({ id: "tight-with-viewing", label: overseas && !competitive ? "海外要看房" : "偏緊要看房", severity: "warn", detail: message });
   }
 
   return {
@@ -538,6 +683,7 @@ export function evaluateRentGuardrails(
     mustHavesLoad,
     adjustableKeep,
     viewingTight,
+    summary,
     tags,
     hasTightCondition,
   };

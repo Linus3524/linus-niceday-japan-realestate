@@ -4,7 +4,9 @@
  */
 import assert from "node:assert/strict";
 import { computeDimensions, diffRequirement, requirementLines, requirementPrompt, requirementText, toSummary } from "../src/lib/findHome/lead";
-import { evaluateRentGuardrails, isCommuteAreaDescription, matchAreaRates, normalizePlace, resolveAreaBenchmarkMan } from "../src/lib/findHome/guardrails";
+import { buildConditions, mustConditions, niceConditions } from "../src/lib/findHome/schema";
+import { emptyFindHomeForm, upgradeFindHomeForm } from "../src/lib/findHome/draft";
+import { evaluateRentGuardrails, REFERENCE_REGIONS, referenceRents, rentHint, isCommuteAreaDescription, matchAreaRates, normalizePlace, resolveAreaBenchmarkMan } from "../src/lib/findHome/guardrails";
 import { districtStations, rentRates } from "../src/data/housingMarket";
 import * as OpenCC from "opencc-js";
 import { buildLeadEmail } from "../src/lib/leadNotify";
@@ -483,7 +485,7 @@ await test("費用試算條件 → 問卷草稿：可直接通過第 2 步驗證
   assert.equal(req.residence, "japan");
   assert.equal(req.visaType, "留學");
   // 帶入的欄位要能通過問卷驗證（第 2 步只差「可以調整」「最不能妥協」「寵物種類與數量」由客人自己選）
-  const step2 = validateRequirement({ ...req, adjustable: ["budget"], top3: ["autolock"], petKinds: ["cat"], petCounts: { cat: 1 } }, 2);
+  const step2 = validateRequirement({ ...req, furnishing: "own", initialCostReady: "ok", adjustable: ["budget"], top3: ["autolock"], petKinds: ["cat"], petCounts: { cat: 1 } }, 2);
   assert.deepEqual(step2.errors, {});
 });
 
@@ -857,7 +859,12 @@ await test("防呆：家具家電、雙免、條件 ≥ 6 項、偏緊條件＋�
 });
 
 await test("防呆：其他簽證填觀光／光觀／尚未申請觸發提醒，配偶簽證不觸發", () => {
-  for (const text of ["觀光簽", "光觀簽證", "旅遊免簽", "尚未申請", "還沒申請簽證"]) {
+  for (const text of ["尚未申請", "配偶簽證，還沒申請"]) {
+    const hit = evaluateRentGuardrails({ visaType: "other", visaTypeOther: text });
+    assert.equal(hit.visaOther?.id, "visa-not-applied", text);
+    assert.doesNotMatch(hit.visaOther!.message, /觀光/);
+  }
+  for (const text of ["觀光簽", "光觀簽證", "旅遊免簽", "觀光簽證（還沒申請長簽）"]) {
     const hit = evaluateRentGuardrails({ visaType: "other", visaTypeOther: text });
     assert.equal(hit.visaOther?.id, "visa-short-term", text);
     assert.ok(hit.tags.some(t => t.label === "特殊簽證"), text);
@@ -866,13 +873,13 @@ await test("防呆：其他簽證填觀光／光觀／尚未申請觸發提醒�
   assert.equal(ok.visaOther, null);
 });
 
-await test("防呆：偏緊條件＋勾選希望先看房（內見），區分單身與多人；正常預算或想儘快申請不觸發", () => {
+await test("防呆：偏緊條件＋勾選希望先看房（內見），正常預算或想儘快申請不觸發", () => {
   const soloTightView = evaluateRentGuardrails(
     { areas: "澀谷區", layouts: ["1K"], occupants: 1, rentMaxMan: "8" },
     { onMatch: "view-first" },
   );
   assert.equal(soloTightView.viewingTight?.id, "tight-with-viewing");
-  assert.match(soloTightView.viewingTight!.message, /單身租屋競爭最激烈/);
+  assert.match(soloTightView.viewingTight!.message, /先行申請或先行契約/);
   assert.ok(soloTightView.tags.some(t => t.label === "偏緊要看房"));
 
   const multiTightView = evaluateRentGuardrails(
@@ -880,7 +887,6 @@ await test("防呆：偏緊條件＋勾選希望先看房（內見），區分�
     { onMatch: "view-first" },
   );
   assert.equal(multiTightView.viewingTight?.id, "tight-with-viewing");
-  assert.doesNotMatch(multiTightView.viewingTight!.message, /單身租屋/);
 
   const normalView = evaluateRentGuardrails(
     { areas: "中野區", layouts: ["1K"], occupants: 1, rentMaxMan: "12" },
@@ -894,6 +900,15 @@ await test("防呆：偏緊條件＋勾選希望先看房（內見），區分�
   );
   assert.equal(tightApply.viewingTight, null);
 
+  // 人在海外、或條件很多時，預算充裕也要提醒；已勾選兩種申請方式就不再建議勾選
+  const easy = { conditionFormat: 2, areas: "中野區", layouts: ["1K"], occupants: 1, rentMaxMan: "15", top3: ["elevator"], mustHaves: [] as string[] };
+  assert.equal(evaluateRentGuardrails(easy, { onMatch: "view-first" }).viewingTight, null);
+  const overseasView = evaluateRentGuardrails({ ...easy, residence: "overseas" }, { onMatch: "view-first" });
+  assert.match(overseasView.viewingTight!.message, /人在海外.*建議在下方一併勾選/);
+  assert.ok(overseasView.tags.some(t => t.label === "海外要看房"));
+  assert.match(evaluateRentGuardrails({ ...easy, mustHaves: ["autolock", "balcony", "south-facing", "separate-bath", "second-floor"] }, { onMatch: "view-first" }).viewingTight!.message, /^條件較多時/);
+  assert.doesNotMatch(evaluateRentGuardrails({ ...easy, residence: "overseas" }, { onMatch: "view-first", applicationRoutes: ["advance-application", "advance-contract"] }).viewingTight!.message, /建議在下方/);
+
   // 月租充裕、僅初期費用誤填（< 2x）時，不誤觸 Step 3 競爭激烈看房提醒
   const typoOnlyView = evaluateRentGuardrails(
     { areas: "中野區", layouts: ["1K"], occupants: 1, rentMaxMan: "13", initialCostMaxMan: "10" },
@@ -901,6 +916,78 @@ await test("防呆：偏緊條件＋勾選希望先看房（內見），區分�
   );
   assert.equal(typoOnlyView.initialCost?.id, "initial-cost-typo");
   assert.equal(typoOnlyView.viewingTight, null);
+});
+
+const newForm = (patch: Record<string, unknown> = {}) => {
+  const form = validInput();
+  Object.assign(form.requirement, { conditionFormat: 2, furnishing: "own", initialCostReady: "ok", ageMaxYears: "",
+    ...buildConditions(["non-wood", "free-internet"], ["elevator"], false), ...patch });
+  return form;
+};
+
+await test("新版條件題：一定要有最多 3 項、家具與初期費用必填，文字版分開列出", () => {
+  const value = validateSubmission(newForm()).value!.requirement;
+  assert.deepEqual(mustConditions(value), ["non-wood", "free-internet"]);
+  assert.deepEqual(niceConditions(value), ["elevator"]);
+  const text = requirementText(null, value);
+  assert.match(text, /一定要有：非木造（鐵骨造以上）、免費網路/);
+  assert.match(text, /有的話更好：電梯/);
+  assert.match(text, /能否接受空屋：可以，家具家電自行準備/);
+  assert.match(text, /初期費用：可以準備（理想約 34～51、最高約 40～60 萬円）/);
+  assert.doesNotMatch(text, /最不能妥協|想要的條件/);
+
+  const four = validateSubmission(newForm({ top3: ["elevator", "autolock", "pets"], mustHaves: ["elevator", "autolock", "separate-bath"], structure: "rc", structureRank: 1 })).value!.requirement;
+  assert.ok(mustConditions(four).length <= 3);
+  const missing = validateSubmission(newForm({ furnishing: undefined, initialCostReady: undefined, top3: [], structureRank: undefined })).errors!;
+  assert.ok(missing.furnishing && missing.initialCostReady && missing.top3);
+  assert.ok(validateSubmission(newForm({ furnishing: "required" })).value!.requirement.mustHaves.includes("furnished"), "費用試算與雷達仍讀得到家具條件");
+  const only = validateSubmission(newForm(buildConditions(["rc"], [], false))).value!.requirement;
+  assert.deepEqual(mustConditions(only), ["rc"], "只選建築結構也能送出");
+});
+
+await test("改版相容：舊頁面仍可送出、舊資料顯示不變、舊草稿可以接著填", () => {
+  const old = validateSubmission(validInput()).value!.requirement;
+  assert.equal(old.conditionFormat, undefined);
+  assert.match(requirementText(null, old), /想要的條件：.*\n?/);
+  assert.match(requirementText(null, old), /最不能妥協：電梯/);
+  const draft = emptyFindHomeForm();
+  Object.assign(draft.requirement, { conditionFormat: undefined, mustHaves: ["furnished", "elevator", "pets"], top3: ["furnished", "elevator"], structure: "rc" });
+  const next = upgradeFindHomeForm(draft).requirement;
+  assert.equal(next.furnishing, "required");
+  assert.deepEqual(mustConditions(next), ["elevator"]);
+  assert.deepEqual(niceConditions(next), ["rc", "pets"]);
+});
+
+await test("合併提醒：低預算點名非木造、網路給替代做法；加分條件與寬裕預算不提醒", () => {
+  const run = (rentMaxMan: string, must: string[], nice: string[] = [], extra = {}) =>
+    evaluateRentGuardrails({ conditionFormat: 2, areas: "新宿區", layouts: ["1K"], rentMaxMan, ...buildConditions(must, nice, false), ...extra });
+  const tight = run("10", ["non-wood", "free-internet"]);
+  assert.equal(tight.rentMarket, null);
+  assert.match(tight.summary!.message, /接近或低於行情.*其中「非木造」.*「免費網路」多數情況可在入住後自行申辦/);
+  assert.match(run("8", ["non-wood"]).summary!.message, /常見起跳約 10 萬円，高於您的月租上限/);
+  assert.equal(run("10", ["second-floor"], ["non-wood", "free-internet"]).summary, null, "有的話更好不算限制");
+  assert.equal(run("16", ["non-wood", "elevator", "free-internet"]).summary, null);
+  const age = run("12", ["second-floor"], [], { ageMaxYears: "10" }).summary!.message;
+  assert.match(age, /屋齡 10 年內.*放寬到 20 年內/);
+  assert.doesNotMatch(age, /RC/);
+  const three = run("9", ["rc", "elevator", "autolock"], [], { ageMaxYears: "10" }).summary!.message;
+  assert.match(three, /「RC 造」與「電梯」/);
+  assert.doesNotMatch(three, /一樓門禁|屋齡/, "最多點名兩項");
+  assert.equal(run("9", ["non-wood"], [], { areas: "中央線沿線" }).summary, null, "只寫路線時沒有行情可比");
+  assert.match(rentHint("中央線沿線", ["1K"]), /新宿區約.*中野區約.*足立區約/);
+  assert.match(rentHint("練馬區", ["1K"]), /練馬區的 1K/);
+  assert.equal(referenceRents().length, 23, "23 區都要列出");
+  assert.equal(referenceRents(undefined, false).length, 6);
+  for (const region of REFERENCE_REGIONS) {
+    const rows = referenceRents(region);
+    assert.ok(rows.length > 0 && rows.every((row, index) => index === 0 || row.k1 <= rows[index - 1].k1), region);
+    assert.ok(rows.every(row => [row.r1, row.k1, row.ldk1].every(value => value > 0)), region);
+  }
+  for (const region of ["東京 23 區", "神奈川", "大阪"]) assert.equal(referenceRents(region, false).length, 6, region);
+  // 屋齡、構造沿用租屋健檢的加減價：中野區係數 1，正好等於原始金額
+  const nakano = (age?: string, structure?: string) => referenceRents(undefined, true, age, structure).find(row => row.district === "中野區")!.k1;
+  assert.deepEqual([nakano(), nakano("within15"), nakano("over30"), nakano("from15to30", "wood"), nakano("within15", "elevator")].map(value => value.toFixed(1)),
+    ["10.0", "10.5", "9.5", "9.0", "11.0"]);
 });
 
 await test("後台摘要自動帶出租房條件標籤，買房不產生", () => {
